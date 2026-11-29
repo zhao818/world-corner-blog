@@ -1,0 +1,25 @@
+@media (max-width: 640px) {
+  :root { --reader-toolbar-height: 82px; }
+
+  .topbar {
+    display: grid;
+    grid-template-areas: "back title title" "font theme contents";
+    grid-template-columns: minmax(96px, 1fr) auto auto;
+    grid-template-rows: repeat(2, minmax(0, 1fr));
+    height: var(--reader-toolbar-height);
+    gap: 2px 6px;
+    padding: 4px 10px;
+  }
+  .tb-back { grid-area: back; justify-self: start; }
+  .tb-title { grid-area: title; max-width: none; text-align: right; }
+  .tb-title .tb-sub, .tb-spacer { display: none; }
+  .tb-font { grid-area: font; display: flex; gap: 4px; }
+  #th-toggle { grid-area: theme; }
+  #dw-toggle { grid-area: contents; }
+
+  .tb-btn { min-height: 34px; padding: 4px 9px; }
+  .tb-font .tb-btn { justify-content: center; min-width: 36px; padding-inline: 5px; }
+  .progress, .drawer { top: var(--reader-toolbar-height); }
+  .wrap { padding-top: calc(var(--reader-toolbar-height) + 24px); }
+  .chapter { scroll-margin-top: calc(var(--reader-toolbar-height) + 18px); }
+}

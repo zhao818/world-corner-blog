@@ -142,6 +142,10 @@ a { color:var(--gold); text-decoration:none; }
 .foot a { color:var(--gold); }
 
 @media (max-width:720px) {
+  .topbar { gap:10px; padding:0 12px; }
+  .tb-back { flex:none; white-space:nowrap; }
+  .tb-title { min-width:0; font-size:.85rem; letter-spacing:.02em; }
+  .tb-sub, .tb-spacer { display:none; }
   .edges { grid-template-columns:1fr; }
   .entry-row { grid-template-columns:1fr; }
   .masthead h1 { font-size:1.6rem; }

@@ -467,6 +467,7 @@
   display: flex;
   gap: 8px;
 }
+.promo-tab-short { display: none; }
 .promo-tab {
   display: inline-flex;
   align-items: center;
@@ -696,6 +697,14 @@
   .hero-actions {
     margin-left: 0;
   }
+  .promo-modal-backdrop { padding: 12px; }
+  .promo-modal-dialog { display: flex; flex-direction: column; max-height: calc(100dvh - 24px); }
+  .promo-modal-header { padding: 6px 8px; gap: 6px; }
+  .promo-tabs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); flex: 1; gap: 4px; }
+  .promo-tab { justify-content: center; padding: 4px; min-height: 44px; white-space: nowrap; }
+  .promo-tab svg, .promo-tab-long { display: none; }
+  .promo-tab-short { display: inline; }
+  .promo-modal-body { min-height: 0; padding: 12px; }
   .mp-promo-grid {
     grid-template-columns: 1fr;
     text-align: center;
