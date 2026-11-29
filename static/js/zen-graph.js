@@ -259,6 +259,7 @@
       if (!searchQuery) return true;
       var q = searchQuery.toLowerCase();
       if (n.title.toLowerCase().indexOf(q) !== -1) return true;
+      if (n.description.toLowerCase().indexOf(q) !== -1) return true;
       if (n.tags && n.tags.some(function(t) { return t.toLowerCase().indexOf(q) !== -1; })) return true;
       return false;
     }

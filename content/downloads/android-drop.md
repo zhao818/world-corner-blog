@@ -1,6 +1,6 @@
 ---
 title: "安卓拖拽传文件"
-description: "把 Windows 电脑里的文件拖到桌面纸飞机图标，就能发送到自己绑定的安卓手机。"
+description: "下载 Windows 软件安装包，把电脑里的文件拖到纸飞机图标，就能发送到自己绑定的安卓手机。"
 url: "/downloads/android-drop/"
 hideMeta: true
 ShowToc: false

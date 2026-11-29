@@ -1,5 +1,6 @@
 ---
 title: "软件下载"
+description: "下载安卓应用 APK 和 Windows 软件安装包。"
 ---
 
 [安卓应用下载](/downloads/apps/) · 世界一隅、工程填报、电熔焊机

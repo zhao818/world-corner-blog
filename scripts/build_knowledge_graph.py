@@ -25,6 +25,7 @@ EXCLUDE_FILENAMES = {
     "_index.md", "_index.en.md", "archives.md", "archives.en.md",
     "search.md", "search.en.md", "graph.md", "graph.en.md"
 }
+GRAPH_SECTION_INDEXES = {"downloads/_index.md"}
 
 # 栏目分类映射与友好名称
 SECTION_NAMES = {
@@ -36,6 +37,7 @@ SECTION_NAMES = {
     "pitfalls": "工程避坑",
     "audiobook": "九书听读",
     "collections": "合集整理",
+    "downloads": "软件下载",
     "about": "关于一隅"
 }
 
@@ -72,7 +74,9 @@ def get_rel_permalink(file_path):
     is_en = filename.endswith(".en.md")
     
     # 去除扩展名
-    if is_en:
+    if filename in {"_index.md", "_index.en.md"}:
+        slug = ""
+    elif is_en:
         slug = filename[:-6]
     elif filename.endswith(".md"):
         slug = filename[:-3]
@@ -101,10 +105,11 @@ def main():
     # 1. 扫描所有文件并收集基础信息
     for root, _, files in os.walk(CONTENT_DIR):
         for f in files:
-            if not f.endswith(".md") or f in EXCLUDE_FILENAMES:
-                continue
-                
             file_path = Path(root) / f
+            if not f.endswith(".md"):
+                continue
+            if f in EXCLUDE_FILENAMES and file_path.relative_to(CONTENT_DIR).as_posix() not in GRAPH_SECTION_INDEXES:
+                continue
             try:
                 raw_text = file_path.read_text(encoding="utf-8", errors="ignore")
             except Exception as e:

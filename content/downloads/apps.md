@@ -1,7 +1,7 @@
 ---
 title: "安卓应用下载"
 url: "/downloads/apps/"
-description: "在安卓手机上点选应用，下载后打开 APK 即可安装。"
+description: "安卓应用 APK 软件下载，包括世界一隅、工程填报和电熔焊机。"
 hideMeta: true
 ShowToc: false
 comments: false

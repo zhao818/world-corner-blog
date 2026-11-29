@@ -1,0 +1,17 @@
+{{- $pages := site.RegularPages -}}
+{{- range slice "/downloads" "/downloads/apps" "/downloads/android-drop" -}}
+  {{- with site.GetPage . -}}
+    {{- $pages = $pages | append . -}}
+  {{- end -}}
+{{- end -}}
+{{- $index := slice -}}
+{{- range uniq $pages -}}
+  {{- if and (not .Params.searchHidden) (ne .Layout "archives") (ne .Layout "search") -}}
+    {{- $summary := .Summary -}}
+    {{- if and (eq .Section "downloads") .Description -}}
+      {{- $summary = .Description -}}
+    {{- end -}}
+    {{- $index = $index | append (dict "title" .Title "content" .Plain "permalink" .Permalink "summary" $summary) -}}
+  {{- end -}}
+{{- end -}}
+{{- $index | jsonify -}}
