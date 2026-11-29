@@ -285,14 +285,19 @@ $$v_{90} = \frac{13600}{90} = 151.1 ; \text{米/天}$$ $$v_{120} = \frac{13600}{
 
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {
         anchor.addEventListener("click", function (e) {
+            var href = this.getAttribute("href");
+            if (!href || !href.startsWith("#")) return;
+            var id = href.slice(1);
+            var target = document.getElementById(decodeURIComponent(id));
+            if (!target) return;
+
             e.preventDefault();
-            var id = this.getAttribute("href").substr(1);
             if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-                document.querySelector(`[id='${decodeURIComponent(id)}']`).scrollIntoView({
+                target.scrollIntoView({
                     behavior: "smooth"
                 });
             } else {
-                document.querySelector(`[id='${decodeURIComponent(id)}']`).scrollIntoView();
+                target.scrollIntoView();
             }
             if (id === "top") {
                 history.replaceState(null, null, " ");
