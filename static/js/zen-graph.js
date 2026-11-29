@@ -440,7 +440,11 @@
           linkBtn.textContent = isEn ? 'Search all with this tag →' : '搜索该标签全部文章 →';
         } else {
           linkBtn.href = node.url;
-          linkBtn.textContent = isEn ? 'Read full essay →' : '进入阅读全文 →';
+          if (node.sectionKey === 'downloads') {
+            linkBtn.textContent = isEn ? 'Open download page' : '打开下载页';
+          } else {
+            linkBtn.textContent = isEn ? 'Read full essay →' : '进入阅读全文 →';
+          }
         }
         linkBtn.style.display = 'inline-flex';
       }
