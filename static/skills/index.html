@@ -33,7 +33,7 @@
 <body>
 <div class="wrap">
   <h1>🛠 技能总表</h1>
-  <p class="meta">Claude Code / GitHub App / 项目内技能清单 · 共 64 项 · 生成于 2026-11-08</p>
+  <p class="meta">Claude Code / GitHub App / 项目内技能清单 · 共 65 项 · 生成于 2026-11-29</p>
   <div class="filters">
     <input id="q" type="search" placeholder="搜索技能名或用途…" autocomplete="off">
     <select id="g">
@@ -41,11 +41,12 @@
       <option value="claude">Claude 全局技能</option><option value="githubapp">GitHub App 捆绑技能</option><option value="project">项目内技能(codebuddy + codex)</option>
     </select>
   </div>
-  <p class="count" id="count">共 64 项</p>
+  <p class="count" id="count">共 65 项</p>
   <div class="cards" id="cards"></div>
 </div>
 <script>
-var DATA = [{g:"claude",gn:"Claude 全局技能",n:"arkcli-agent",d:"arkcli agent：管理 ARK Managed Agents，包括 Agent / Skill / Env / Session / File / Memory Store / Vault / MCP OAuth。控制面优先走 ForTop/OpenTOP，Session 运行时和 Files 走数据面直联。"},
+var DATA = [{g:"claude",gn:"Claude 全局技能",n:"android-cli",d:"Provides instructions for installing and using the `android` CLI. The `android` command-line tool is a critical tool for Android development and helps you create new Android projects, install APKs onto devices and emulators and launch and run apps on them, manage and interact with Android virtual devices (including screenshots and UI inspection), manage Android SDK components, look up official Android documentation, and discover and install official Android skills."},
+{g:"claude",gn:"Claude 全局技能",n:"arkcli-agent",d:"arkcli agent：管理 ARK Managed Agents，包括 Agent / Skill / Env / Session / File / Memory Store / Vault / MCP OAuth。控制面优先走 ForTop/OpenTOP，Session 运行时和 Files 走数据面直联。"},
 {g:"claude",gn:"Claude 全局技能",n:"arkcli-api-explorer",d:"arkcli Raw API Explorer：调用已注册的 Action 作为产品命令的兜底能力。当现有 `arkcli &lt;domain&gt; &lt;verb&gt;` 无法覆盖需求，或需要验证底层 Action 契约时使用。"},
 {g:"claude",gn:"Claude 全局技能",n:"arkcli-auth",d:"arkcli 认证管理：交互式登录、Volc SSO 登录、查看状态、退出登录、生成 ARK API Key (apikey)、以及云开发机/CI 用 `arkcli init-volc` 从 VOLC_INIT_* 环境变量无交互引导 platform profile。0.1.16 起 SSO 登录走 Gate 1+2 自动绑定 Profile 切面 (type/region/project/owner_trn)；AK/SK login 通道暂关。当用户需要初始化凭证、排查鉴权问题、切换认证方式、生成或重选 ARK API Key、或在已注入凭证的环境无交互引导时使用。反触发：用户问 TTS/ASR/语音模型能力、接入或调用时，不要引导 `auth apikey`，只转 models search 说明 arkcli 当前仅支持广场发现。"},
 {g:"claude",gn:"Claude 全局技能",n:"arkcli-billing",d:"查询火山引擎 ARK 拆分账单明细（结算金额、Token 用量计费），支持按账期月、月范围、Endpoint、API Key、产品编码等维度过滤。当用户问账单、花了多少钱、对账、账期、按 EP / API Key 拆账、按产品拆账、月度账单、出账明细时使用。注意 billing 跟 usage stats 不同：stats 出推理量（近实时），billing 出结算金额（T+1 出账，财务口径）。"},
