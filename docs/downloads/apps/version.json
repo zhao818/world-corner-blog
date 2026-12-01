@@ -1,0 +1,41 @@
+{
+  "updatedAt": "2026-12-01T15:16:00+08:00",
+  "apps": {
+    "welder": {
+      "appId": "xyz.worldcorner.welder",
+      "appName": "电熔焊机",
+      "versionCode": 3,
+      "versionName": "1.0.2",
+      "fileName": "welder-v1.0.2.apk",
+      "sizeBytes": 3335860,
+      "sizeMB": 3.18,
+      "sha256": "1aae1d1cf2dc97fa3729796e317342878abbc23285b78ba61fd4b846fda977eb",
+      "forceUpdate": false,
+      "changelog": "修复加入工程项目跳转 pm.worldcorner.xyz / site.worldcorner.xyz 后原生蓝牙插件未就绪问题"
+    },
+    "worldcorner": {
+      "appId": "xyz.worldcorner.audio",
+      "appName": "世界一隅",
+      "versionCode": 2,
+      "versionName": "1.0.1",
+      "fileName": "worldcorner-v1.0.1.apk",
+      "sizeBytes": 6489497,
+      "sizeMB": 6.19,
+      "sha256": "a8a697023f472f7c64f0d84c7024f559d9dff5689848ed2d24e3d1edb67a3e87",
+      "forceUpdate": false,
+      "changelog": "桌面换用微光地球图标，启动时四角星呈现一次呼吸光效"
+    },
+    "collect": {
+      "appId": "xyz.worldcorner.collect",
+      "appName": "工程填报",
+      "versionCode": 1,
+      "versionName": "1.0.0",
+      "fileName": "collect-v1.0.0.apk",
+      "sizeBytes": 3546157,
+      "sizeMB": 3.38,
+      "sha256": "586a1254793fb31bf1e6fab4addda1214d6531fb8c1333c94ade85551e8b450e",
+      "forceUpdate": false,
+      "changelog": "首个独立 Android 版本，接入现有工程填报平台"
+    }
+  }
+}
