@@ -206,9 +206,10 @@
     });
 
     $('hero-mascot').innerHTML = mascotSvg(clearedCount > 0 ? 'happy' : 'thinking');
-    $('hero-stage-badge').textContent = '阶段 1 · 初中数学基础（可汗顺序 · ' + skin.shortLabel + '）';
+    var isStage2 = nextUnit && nextUnit.id === 'u5_algebra1';
+    $('hero-stage-badge').textContent = (isStage2 ? '阶段 2 · 代数 I（高中起步 · ' : '阶段 1 · 初中数学基础（可汗顺序 · ') + skin.shortLabel + '）';
     $('hero-next-title').textContent = (clearedCount === allLevels.length)
-      ? '🎉 已通关全部 22 关！可任意重刷挑战满分'
+      ? ('🎉 已通关全部 ' + allLevels.length + ' 关！可任意重刷挑战满分')
       : ('下一关：' + nextLevel.title);
     $('hero-next-sub').textContent = (nextUnit ? nextUnit.title + ' · ' : '') + '每关 3–5 分钟';
     var pct = allLevels.length ? Math.round((clearedCount / allLevels.length) * 100) : 0;
@@ -233,16 +234,20 @@
       '</div>' +
       '<span class="daily-strip-prog">' + xpToday + ' / ' + dailyTarget + ' XP</span>';
 
-    // 更新 3D 境域快捷飞跃按钮文案（随皮肤切换）
+    // 更新 3D 境域快捷飞跃按钮文案（5 境全覆盖，随皮肤切换）
     var hudZones = $('map3d-zones-hud');
     if (hudZones) {
       hudZones.innerHTML = skin.id === 'galaxy'
-        ? '<button type="button" class="hud-chip" data-fly-unit="u1_ratios">🪐 启明星港</button>' +
-          '<button type="button" class="hud-chip" data-fly-unit="u2_negatives">☄️ 零度星渊</button>' +
-          '<button type="button" class="hud-chip" data-fly-unit="u3_equations">✨ 银河枢机</button>'
-        : '<button type="button" class="hud-chip" data-fly-unit="u1_ratios">🌊 苦海扁舟</button>' +
-          '<button type="button" class="hud-chip" data-fly-unit="u2_negatives">❄️ 寒渊冰阶</button>' +
-          '<button type="button" class="hud-chip" data-fly-unit="u3_equations">⛰️ 泰山之巅</button>';
+        ? '<button type="button" class="hud-chip" data-fly-unit="u1_ratios">🪐 启明</button>' +
+          '<button type="button" class="hud-chip" data-fly-unit="u2_negatives">☄️ 零度</button>' +
+          '<button type="button" class="hud-chip" data-fly-unit="u3_equations">✨ 银河</button>' +
+          '<button type="button" class="hud-chip" data-fly-unit="u4_geometry">🌠 几何</button>' +
+          '<button type="button" class="hud-chip" data-fly-unit="u5_algebra1">💫 函数</button>'
+        : '<button type="button" class="hud-chip" data-fly-unit="u1_ratios">🌊 苦海</button>' +
+          '<button type="button" class="hud-chip" data-fly-unit="u2_negatives">❄️ 寒渊</button>' +
+          '<button type="button" class="hud-chip" data-fly-unit="u3_equations">⛰️ 泰山</button>' +
+          '<button type="button" class="hud-chip" data-fly-unit="u4_geometry">☁️ 仙桥</button>' +
+          '<button type="button" class="hud-chip" data-fly-unit="u5_algebra1">🏯 仙宫</button>';
       hudZones.querySelectorAll('.hud-chip').forEach(function (b) {
         b.addEventListener('click', function () {
           Sound.tap();
@@ -811,6 +816,7 @@
     session.currentQ = q;
     session.userAnswer = null;
     session.checked = false;
+    session.lastWasWrong = false;
 
     updatePlayHeader();
 
@@ -1144,6 +1150,7 @@
         ? ('🔥 ' + session.combo + ' 连击！' + praises[session.combo % praises.length])
         : praises[session.correctCount % praises.length];
       $('feedback-detail').innerHTML = res.feedbackHtml || q.explanationHtml || '';
+      if ($('btn-feedback-tutor')) $('btn-feedback-tutor').hidden = true;
       nextBtn.className = 'btn-3d btn-green full-btn';
       nextBtn.textContent = session.queue.length === 0 ? '查看通关结算 →' : '继续';
     } else {
@@ -1151,6 +1158,7 @@
       if (!q._isRetry) {
         session.firstPassErrors += 1;
       }
+      session.lastWasWrong = true;
       Sound.wrong();
       Storage.loseHeart();
 
@@ -1175,6 +1183,7 @@
       $('feedback-ico').textContent = '!';
       $('feedback-title').textContent = '差一点点，看看解析：';
       $('feedback-detail').innerHTML = res.feedbackHtml || q.explanationHtml || '';
+      if ($('btn-feedback-tutor')) $('btn-feedback-tutor').hidden = false;
       nextBtn.className = 'btn-3d btn-red full-btn';
       nextBtn.textContent = '明白了，继续';
     }
@@ -1417,6 +1426,22 @@
       box.hidden = false;
     });
 
+    if ($('btn-quiz-tutor')) {
+      $('btn-quiz-tutor').addEventListener('click', function () {
+        Sound.tap();
+        if (global.MathTutor) global.MathTutor.open();
+      });
+    }
+
+    if ($('btn-feedback-tutor')) {
+      $('btn-feedback-tutor').addEventListener('click', function () {
+        Sound.tap();
+        if (global.MathTutor) {
+          global.MathTutor.open('我刚才这题做错了，请用循循善诱的方式帮我找出哪里想偏了，带我重新理解一下！');
+        }
+      });
+    }
+
     $('math-keypad').addEventListener('click', function (e) {
       var btn = e.target.closest('.k-btn');
       if (!btn) return;
@@ -1573,6 +1598,24 @@
       return;
     }
     bindEvents();
+    if (global.MathTutor && typeof global.MathTutor.init === 'function') {
+      global.MathTutor.init({
+        getContext: function () {
+          var nextLvl = getNextPlayableLevel();
+          if (session && session.currentQ && !$('play-overlay').hidden) {
+            return {
+              unitTitle: session.unit ? session.unit.title : '',
+              levelTitle: session.level ? session.level.title : '',
+              lessonFormula: session.level && session.level.lesson ? session.level.lesson.formulaHtml : '',
+              question: session.currentQ,
+              userAnswer: session.userAnswer,
+              wasWrong: !!session.lastWasWrong
+            };
+          }
+          return { nextLevelTitle: nextLvl ? nextLvl.title : '' };
+        }
+      });
+    }
     syncTopbar();
     renderMapTab();
   }

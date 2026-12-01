@@ -67,11 +67,13 @@
           var index = nodes.length;
           var count = unit.levels.length;
           var t = count <= 1 ? 0.5 : li / (count - 1);
-          var unitRadius = ui === 0 ? 4.65 : (ui === 1 ? 3.85 : 3.0);
+          var radii = [4.7, 4.1, 3.55, 3.25, 2.95];
+          var unitRadius = radii[ui] || 2.8;
           var turn = t * Math.PI * 2.12 + ui * 0.88 - 0.95;
-          var rise = ui === 0 ? 0.5 + t * 0.65 : (ui === 1 ? 4.9 + t * 1.2 : 10.0 + t * 1.45);
-          var wobble = Math.sin(li * 2.15 + ui) * 0.46;
-          var p = vec(Math.cos(turn) * unitRadius + wobble, rise, Math.sin(turn) * unitRadius * 0.82 + (ui - 1) * 1.3);
+          var rises = [0.5 + t * 0.7, 4.6 + t * 1.15, 9.0 + t * 1.25, 13.4 + t * 1.25, 17.6 + t * 1.3];
+          var rise = rises[ui] != null ? rises[ui] : (17.6 + (ui - 4) * 4.2 + t * 1.2);
+          var wobble = Math.sin(li * 2.15 + ui) * 0.44;
+          var p = vec(Math.cos(turn) * unitRadius + wobble, rise, Math.sin(turn) * unitRadius * 0.82 + (ui - 2) * 0.9);
           var node = { level: level, unit: unit, unitIndex: ui, localIndex: li, index: index, p: p, radius: level.isBoss ? 0.77 : 0.57 };
           nodes.push(node);
           levelById[level.id] = node;
@@ -167,8 +169,20 @@
     function terrainFaces(list, time) {
       // Floating archipelago foundations, with faceted shores and layered cliffs.
       var islands = skin === 'galaxy'
-        ? [{ x: -7, y: -0.3, z: -3, r: 5.4 }, { x: 6, y: 4, z: -4, r: 4.5 }, { x: 0, y: 9, z: -5, r: 4.8 }]
-        : [{ x: -1, y: -0.8, z: 0, r: 10.7 }, { x: 0, y: 4.1, z: -2, r: 7.7 }, { x: 0.8, y: 9, z: -3, r: 7.0 }];
+        ? [
+          { x: -7, y: -0.3, z: -3, r: 5.4 },
+          { x: 6, y: 4, z: -4, r: 4.5 },
+          { x: 0, y: 8.6, z: -5, r: 4.8 },
+          { x: -4.2, y: 13.0, z: -2.2, r: 4.4 },
+          { x: 3.6, y: 17.2, z: -1.5, r: 4.2 }
+        ]
+        : [
+          { x: -1, y: -0.8, z: 0, r: 10.7 },
+          { x: 0, y: 4.0, z: -1.5, r: 7.7 },
+          { x: 0.6, y: 8.5, z: -2.4, r: 6.9 },
+          { x: -0.5, y: 12.9, z: -1.2, r: 5.8 },
+          { x: 0.4, y: 17.1, z: -0.6, r: 5.2 }
+        ];
       islands.forEach(function (island, ii) {
         var seg = 12;
         var ring = [];
@@ -180,13 +194,27 @@
         for (var q = 0; q < seg; q++) {
           var next = (q + 1) % seg;
           var mid = vec(island.x, island.y - 0.42, island.z);
-          var landFill = skin === 'galaxy' ? (q % 3 === 0 ? '#263b69' : '#1a2b51') : (ii === 0 ? (q % 3 === 0 ? '#28a7a0' : '#187985') : (ii === 1 ? (q % 3 === 0 ? '#a5e7f3' : '#78bfd7') : (q % 3 === 0 ? '#b18ac8' : '#8063ad')));
+          var landFill = skin === 'galaxy'
+            ? (q % 3 === 0 ? '#263b69' : '#1a2b51')
+            : (ii === 0 ? (q % 3 === 0 ? '#28a7a0' : '#187985')
+              : (ii === 1 ? (q % 3 === 0 ? '#a5e7f3' : '#78bfd7')
+                : (ii === 2 ? (q % 3 === 0 ? '#b18ac8' : '#8063ad')
+                  : (ii === 3 ? (q % 3 === 0 ? '#5eead4' : '#0f766e')
+                    : (q % 3 === 0 ? '#93c5fd' : '#1d4ed8')))));
           face(list, [ring[q], ring[next], mid], landFill);
         }
-        // Warm summit plate over the ice and mountain islands.
+        // Warm summit plate over the elevated islands.
         if (skin === 'ascend' && ii > 0) {
           var top = vec(island.x, island.y + 0.05, island.z);
-          for (var t = 0; t < seg; t++) face(list, [top, ring[t], ring[(t + 1) % seg]], ii === 1 ? ['#d8f6f4', '#91d2e0', '#c6eff2'][t % 3] : ['#704a95', '#8e67a9', '#c39773'][t % 3]);
+          var plates = [
+            null,
+            ['#d8f6f4', '#91d2e0', '#c6eff2'],
+            ['#704a95', '#8e67a9', '#c39773'],
+            ['#ccfbf1', '#5eead4', '#2dd4bf'],
+            ['#dbeafe', '#93c5fd', '#fcd34d']
+          ];
+          var pal = plates[ii] || plates[4];
+          for (var t = 0; t < seg; t++) face(list, [top, ring[t], ring[(t + 1) % seg]], pal[t % 3]);
         }
       });
 
@@ -203,22 +231,26 @@
         coneFaces(list, 4.8, 4.0, -4.5, 3.2, 3.8, 8, ['#31587d', '#a5ddec', '#d9f4f1', '#5689a9'], 1.8);
         coneFaces(list, 0.3, 8.8, -4.3, 4.0, 5.8, 9, ['#493b73', '#735692', '#9879a7', '#d3a76b', '#b78a5f'], 0.7);
         coneFaces(list, -2.4, 8.7, -2.1, 2.7, 3.8, 7, ['#5c487f', '#9274a4', '#c49a6b'], 3.3);
-        // Floating isles and distant gate silhouettes.
-        coneFaces(list, -9.2, 12.6, -9.7, 2.4, 1.8, 8, ['#6e7db2', '#8c9ad1', '#c2a1cf'], 1.4);
-        coneFaces(list, 9.2, 15.2, -11, 2.0, 2.0, 8, ['#524786', '#9a6cbd', '#d8aa70'], 4.1);
+        // Floating celestial bridge (Unit 4) and golden sky palace spires (Unit 5).
+        coneFaces(list, -3.4, 12.9, -2.5, 2.5, 3.6, 7, ['#0f766e', '#2dd4bf', '#99f6e4', '#115e59'], 1.4);
+        coneFaces(list, 3.1, 13.0, -1.9, 2.2, 3.1, 7, ['#134e4a', '#5eead4', '#ccfbf1'], 2.9);
+        coneFaces(list, 0.2, 17.1, -1.6, 3.2, 4.9, 9, ['#1e3a8a', '#3b82f6', '#93c5fd', '#fbbf24', '#fef08a'], 4.1);
+        coneFaces(list, -2.6, 17.0, 0.4, 2.0, 3.0, 7, ['#1d4ed8', '#60a5fa', '#fde68a'], 5.2);
       } else {
         // Galaxy nebulae are rendered as a low-poly ring of colored star clouds.
-        for (var n = 0; n < 30; n++) {
-          var a2 = n * TAU / 30 + time * 0.000025;
-          var rr = 7.5 + hash(n + 70) * 4.2;
+        for (var n = 0; n < 36; n++) {
+          var a2 = n * TAU / 36 + time * 0.000025;
+          var rr = 7.5 + hash(n + 70) * 4.4;
           var cx = Math.cos(a2) * rr, cz = Math.sin(a2) * rr * 0.68;
-          var cy = 3 + n % 3 * 3;
+          var cy = 2 + (n % 5) * 4.0;
           coneFaces(list, cx, cy, cz, 0.18 + hash(n) * 0.4, 0.35 + hash(n + 5) * 0.8, 5, ['#443c8c', '#354f94', '#712f87', '#3788a3'], n + 0.3);
         }
-        // Three orbital worlds.
+        // Five orbital worlds matching Units 1-5.
         sphereFaces(list, vec(-5.8, 0.7, -2), 1.95, ['#255d8d', '#3c9ba4', '#73d6cf', '#825fb0'], 0.1);
-        sphereFaces(list, vec(5.4, 5.0, -3), 1.65, ['#24518c', '#54b6df', '#9beaff', '#704bba'], 1.2);
-        sphereFaces(list, vec(0.6, 10.2, -3.2), 2.0, ['#553b94', '#9864c4', '#f3cb78', '#be8ce5'], 0.4);
+        sphereFaces(list, vec(5.4, 4.8, -3), 1.65, ['#24518c', '#54b6df', '#9beaff', '#704bba'], 1.2);
+        sphereFaces(list, vec(0.6, 9.6, -3.2), 1.9, ['#553b94', '#9864c4', '#f3cb78', '#be8ce5'], 0.4);
+        sphereFaces(list, vec(-4.0, 14.0, -2.0), 1.75, ['#0f766e', '#2dd4bf', '#99f6e4', '#0284c7'], 2.1);
+        sphereFaces(list, vec(3.2, 18.2, -1.4), 1.95, ['#1d4ed8', '#60a5fa', '#fcd34d', '#c084fc'], 3.2);
       }
     }
 
@@ -493,7 +525,7 @@
         if (!current && !hovered && !boss && item.scale < 18) return;
         var text = node.level.title || ('第 ' + (node.localIndex + 1) + ' 关');
         if (boss) {
-          var bossNames = { u1_ratios: '比与百分数', u2_negatives: '负数试炼', u3_equations: '代数试炼' };
+          var bossNames = { u1_ratios: '比与百分数', u2_negatives: '负数试炼', u3_equations: '代数试炼', u4_geometry: '几何勾股', u5_algebra1: '代数 I' };
           text = '🏆 ' + (bossNames[node.unit.id] || text.replace(/^单元\s*BOSS[：:]?\s*/, '').replace(/综合|终极|启蒙/g, '').replace(/试炼$/, '试炼'));
         }
         var priority = current ? 4 : (hovered ? 3 : (boss ? 2 : 1));
@@ -617,7 +649,7 @@
           camera.yaw -= dx * sensitivity;
           movement.yaw = -dx * sensitivity * 0.28;
           // One-finger vertical travel follows the ascending world axis while adding a subtle orbit tilt.
-          camera.ty = clamp(camera.ty + dy * 0.025, -2.5, 16.5);
+          camera.ty = clamp(camera.ty + dy * 0.025, -2.5, 23.5);
           camera.pitch = clamp(camera.pitch + dy * 0.0007, 0.32, 1.18);
           movement.rise = dy * 0.0022;
           drag.x = e.clientX; drag.y = e.clientY; drag.last = Date.now();

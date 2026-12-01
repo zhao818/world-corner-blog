@@ -4,8 +4,8 @@
 
   var TAU = Math.PI * 2;
   var REALMS = {
-    ascend: ['苦海扁舟', '寒渊冰阶', '泰山之巅'],
-    galaxy: ['启明星港', '零度星渊', '银河枢机']
+    ascend: ['苦海扁舟', '寒渊冰阶', '泰山之巅', '凌霄仙桥', '凌霄仙宫'],
+    galaxy: ['启明星港', '零度星渊', '银河枢机', '几何星团', '函数星云']
   };
   function esc(value) {
     return String(value == null ? '' : value).replace(/[&<>"']/g, function (ch) {
@@ -16,8 +16,8 @@
   function getBossTitle(level, unitIndex, skin) {
     if (!level.isBoss) return level.title || '数学关卡';
     var names = skin === 'galaxy'
-      ? ['比率星门', '负数双星', '代数核心']
-      : ['比与百分数', '负数试炼', '代数试炼'];
+      ? ['比率星门', '负数双星', '代数核心', '勾股星环', '函数枢纽']
+      : ['比与百分数', '负数试炼', '代数试炼', '几何勾股', '代数 I'];
     return '🏆 ' + (names[unitIndex] || '终极试炼');
   }
 
@@ -58,13 +58,30 @@
         out += '<path d="M' + (mx - 79) + ' ' + (my + 47) + ' L' + (mx - 36) + ' ' + (my - 32 - m * 3) + ' L' + (mx - 4) + ' ' + (my + 8) + ' L' + (mx + 25) + ' ' + (my - 77) + ' L' + (mx + 84) + ' ' + (my + 48) + 'Z" fill="#bfeeff" opacity=".63"/><path d="M' + (mx - 36) + ' ' + (my - 32) + ' L' + (mx - 4) + ' ' + (my + 8) + ' L' + (mx + 25) + ' ' + (my - 77) + ' L' + (mx + 18) + ' ' + (my + 48) + ' L' + (mx - 54) + ' ' + (my + 48) + 'Z" fill="#658eb4" opacity=".8"/><path d="M0 ' + (my + 47) + ' H390" stroke="#ddf8ff" stroke-width="2" opacity=".16"/>';
       }
       out += '<path d="M-12 271 Q85 177 206 231 T410 169" fill="none" stroke="#9ff9ff" stroke-width="15" opacity=".07"/><path d="M-12 271 Q85 177 206 231 T410 169" fill="none" stroke="#d7ffff" stroke-width="2" opacity=".25"/>';
-    } else if (!galaxy) {
+    } else if (!galaxy && unitIndex === 2) {
       out += '<circle cx="310" cy="74" r="100" fill="url(#' + id + '-glow)"/>';
       for (var peak = 0; peak < 5; peak++) {
         var px = 10 + peak * 92, py = 198 + peak * 149;
         out += '<path d="M' + (px - 86) + ' ' + (py + 90) + ' L' + px + ' ' + (py - 75 - peak * 4) + ' L' + (px + 86) + ' ' + (py + 90) + 'Z" fill="' + (peak % 2 ? '#725b9c' : '#564b83') + '"/><path d="M' + px + ' ' + (py - 75 - peak * 4) + ' L' + (px + 86) + ' ' + (py + 90) + ' H' + (px + 5) + 'Z" fill="#d3a66e" opacity=".67"/><path d="M' + (px - 13) + ' ' + (py - 46) + ' l13 -29 14 29Z" fill="#fff1ce" opacity=".86"/>';
       }
       out += '<path d="M20 0 Q185 106 95 225 T295 461 T117 800 T295 ' + height + '" fill="none" stroke="#ffd989" stroke-width="11" opacity=".12"/><path d="M20 0 Q185 106 95 225 T295 461 T117 800 T295 ' + height + '" fill="none" stroke="#ffeab4" stroke-width="2" opacity=".36"/><ellipse cx="200" cy="72" rx="190" ry="48" fill="url(#' + id + '-glow)" opacity=".8"/>';
+    } else if (!galaxy && unitIndex === 3) {
+      // 第四境：凌霄仙桥（翠青云海 + 勾股三角悬峰 + 天桥）
+      out += '<rect width="390" height="' + height + '" fill="#0c3c4c" opacity=".68"/>';
+      for (var tri = 0; tri < 4; tri++) {
+        var tx2 = 52 + tri * 98, ty2 = 210 + tri * 150;
+        out += '<polygon points="' + (tx2 - 58) + ',' + (ty2 + 54) + ' ' + (tx2 - 58) + ',' + (ty2 - 42) + ' ' + (tx2 + 64) + ',' + (ty2 + 54) + '" fill="#14b8a6" fill-opacity=".28" stroke="#99f6e4" stroke-opacity=".55" stroke-width="2"/>' +
+          '<rect x="' + (tx2 - 58) + '" y="' + (ty2 + 40) + '" width="14" height="14" fill="none" stroke="#fde68a" stroke-opacity=".75" stroke-width="1.6"/>';
+      }
+      out += '<path d="M-10 340 Q195 270 400 340" fill="none" stroke="#99f6e4" stroke-width="8" opacity=".24"/><ellipse cx="110" cy="190" rx="110" ry="24" fill="#ccfbf1" opacity=".16"/><ellipse cx="295" cy="520" rx="125" ry="26" fill="#ccfbf1" opacity=".15"/>';
+    } else if (!galaxy) {
+      // 第五境：凌霄仙宫（星蓝金阙 + 坐标星格 + 飞檐宫殿剪影）
+      out += '<rect width="390" height="' + height + '" fill="#172554" opacity=".76"/>';
+      for (var fx = 30; fx < 390; fx += 44) out += '<path d="M' + fx + ' 0 V' + height + '" stroke="#93c5fd" stroke-opacity=".1"/>';
+      for (var fy = 60; fy < height; fy += 44) out += '<path d="M0 ' + fy + ' H390" stroke="#93c5fd" stroke-opacity=".1"/>';
+      out += '<path d="M25 ' + (height - 90) + ' L365 180" stroke="#fcd34d" stroke-width="3" stroke-dasharray="8 6" opacity=".48"/>' +
+        '<circle cx="195" cy="96" r="88" fill="url(#' + id + '-glow)"/>' +
+        '<path d="M125 220 L195 168 L265 220 H244 V262 H146 V220 Z" fill="#1e3a8a" stroke="#fde68a" stroke-width="2" opacity=".75"/>';
     }
     if (galaxy && unitIndex === 0) {
       out += '<circle cx="290" cy="102" r="58" fill="url(#' + id + '-glow)"/><circle cx="290" cy="102" r="26" fill="#4c80cb" stroke="#b3eaff" stroke-width="3"/><ellipse cx="290" cy="102" rx="52" ry="15" transform="rotate(-24 290 102)" fill="none" stroke="#ffd991" stroke-width="7" opacity=".9"/><ellipse cx="290" cy="102" rx="58" ry="19" transform="rotate(-24 290 102)" fill="none" stroke="#ad9df8" stroke-width="2"/><path d="M0 250 Q80 226 160 251 T320 250 T430 267" fill="none" stroke="#71dbff" stroke-width="2" opacity=".32"/>';
@@ -143,8 +160,8 @@
       var clearedCount = levels.filter(function (level) { return !!completed[level.id]; }).length;
       var realm = (REALMS[skin] || REALMS.ascend)[unitIndex] || unit.title;
       var hint = skin === 'galaxy'
-        ? ['引力弹弓 · 入港校准', '正负双星 · 轨道稳定', '星云核心 · 能量汇流'][unitIndex]
-        : ['初境 · 百分启航', '中境 · 寒渊破冰', '高境 · 踏阶登峰'][unitIndex];
+        ? (['引力弹弓 · 入港校准', '正负双星 · 轨道稳定', '星云核心 · 能量汇流', '勾股星团 · 几何测绘', '函数星云 · 代数跃迁'][unitIndex] || '高阶星域 · 深度探索')
+        : (['初境 · 百分启航', '中境 · 寒渊破冰', '高境 · 踏阶登峰', '仙境 · 凌霄勾股', '天宫 · 函数初悟'][unitIndex] || '高阶仙域 · 持续飞升');
       html += '<section class="m2d-unit" data-m2d-unit="' + esc(unit.id) + '" style="height:' + height + 'px">' + artSvg(skin, unitIndex, height) +
         '<header class="m2d-header"><div class="m2d-head-main"><div class="m2d-realm">' + esc(realm) + ' · 第 ' + (unitIndex + 1) + ' 境</div>' +
         '<h2 class="m2d-title">' + esc(String(unit.title || '数学单元').replace(/^第\s*\d+\s*单元[：:]\s*/, '')) + '</h2><div class="m2d-meta">' + clearedCount + ' / ' + levels.length + ' 关 · ' + esc(unit.khanRef || '数学探索') + '</div></div>' +
@@ -168,12 +185,16 @@
         ? [
           [{ ico: '🪐', text: '星港' }, { ico: '🚀', text: '跃迁站' }],
           [{ ico: '☄️', text: '虫洞' }, { ico: '🌑', text: '反物质星' }],
-          [{ ico: '🌟', text: '平衡星核' }, { ico: '🛸', text: '方程舰桥' }]
+          [{ ico: '🌟', text: '平衡星核' }, { ico: '🛸', text: '方程舰桥' }],
+          [{ ico: '🌠', text: '勾股星门' }, { ico: '📐', text: '棱镜星云' }],
+          [{ ico: '💫', text: '坐标光网' }, { ico: '🛰️', text: '函数主舰' }]
         ]
         : [
           [{ ico: '⛵', text: '启航扁舟' }, { ico: '🗼', text: '比例灯塔' }],
           [{ ico: '🏔️', text: '零度冰峰' }, { ico: '🌌', text: '极光裂谷' }],
-          [{ ico: '🌅', text: '金顶日出' }, { ico: '⛩️', text: '南天门' }]
+          [{ ico: '🌅', text: '金顶日出' }, { ico: '⛩️', text: '南天门' }],
+          [{ ico: '☁️', text: '凌霄天桥' }, { ico: '🔺', text: '勾股仙峰' }],
+          [{ ico: '🏯', text: '函数金阙' }, { ico: '📈', text: '斜率玉阶' }]
         ];
       var lm = landmarkSets[unitIndex] || landmarkSets[0];
       html += '<div class="m2d-landmark" style="--m2d-x:6px;--m2d-y:180px"><b>' + lm[0].ico + '</b>' + esc(lm[0].text) + '</div>' +
