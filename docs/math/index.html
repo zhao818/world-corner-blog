@@ -304,6 +304,15 @@
         </div>
 
         <div class="card">
+          <h3>📮 用户反馈与题目纠错</h3>
+          <p class="backup-tip">遇到题干笔误、地图手感问题，或想优先加哪些高中章节，随时点下面提交（自动附带当前进度与设备信息）。</p>
+          <button type="button" class="btn-3d btn-blue full-btn" id="btn-open-feedback">
+            📮 提交建议 / 反馈问题
+          </button>
+          <div id="feedback-history-list" class="feedback-history-list"></div>
+        </div>
+
+        <div class="card">
           <h3>💾 进度备份与迁移</h3>
           <p class="backup-tip">免登录零服务器，复制下面这段存档码发给自己，在另一台手机或电脑粘贴导入即可同步进度。</p>
           <div class="backup-actions">
@@ -381,8 +390,9 @@
         <div class="quiz-meta-row">
           <span class="quiz-type-tag" id="quiz-type-tag">选择题</span>
           <span class="quiz-combo-tag" id="quiz-combo-tag" hidden>🔥 2 连击</span>
-          <button type="button" class="quiz-hint-btn" id="btn-quiz-hint">💡 看提示</button>
-          <button type="button" class="quiz-tutor-btn" id="btn-quiz-tutor">🦊 问助教</button>
+          <button type="button" class="quiz-hint-btn" id="btn-quiz-hint">💡 提示</button>
+          <button type="button" class="quiz-tutor-btn" id="btn-quiz-tutor">🦊 助教</button>
+          <button type="button" class="quiz-report-btn" id="btn-quiz-report" title="反馈本题问题">📮</button>
         </div>
 
         <h3 class="quiz-prompt" id="quiz-prompt"></h3>

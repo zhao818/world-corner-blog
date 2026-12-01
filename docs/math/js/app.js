@@ -682,6 +682,132 @@
         '</div>';
     });
     $('badges-grid').innerHTML = bHtml;
+    renderFeedbackHistory();
+  }
+
+  /* ====== V4.1: 用户反馈与题目纠错 ====== */
+  var FB_KEY = 'wc_math_feedback_v1';
+
+  function loadFeedbackList() {
+    try {
+      var raw = global.localStorage.getItem(FB_KEY);
+      var arr = raw ? JSON.parse(raw) : [];
+      return Array.isArray(arr) ? arr : [];
+    } catch (e) {
+      return [];
+    }
+  }
+
+  function saveFeedbackItem(item) {
+    var list = loadFeedbackList();
+    list.unshift(item);
+    if (list.length > 20) list = list.slice(0, 20);
+    try { global.localStorage.setItem(FB_KEY, JSON.stringify(list)); } catch (e) {}
+    renderFeedbackHistory();
+  }
+
+  function renderFeedbackHistory() {
+    var wrap = $('feedback-history-list');
+    if (!wrap) return;
+    var list = loadFeedbackList();
+    if (list.length === 0) {
+      wrap.innerHTML = '';
+      return;
+    }
+    wrap.innerHTML = list.slice(0, 5).map(function (it) {
+      return (
+        '<div class="fb-hist-item">' +
+          '<div class="fb-hist-head"><span>' + escapeHtml(it.category) + '</span><span>' + escapeHtml(it.time) + '</span></div>' +
+          '<div>' + escapeHtml(it.text) + '</div>' +
+        '</div>'
+      );
+    }).join('');
+  }
+
+  function openFeedbackModal(defaultCategory) {
+    var cats = ['🐛 题目纠错', '💡 功能建议', '🗺️ 3D/2D 地图', '📚 想学的新章节'];
+    var activeCat = defaultCategory || cats[0];
+    var ctxLine = '';
+    if (session && session.currentQ && !$('play-overlay').hidden) {
+      var cleanQ = String(session.currentQ.promptHtml || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+      ctxLine = '当前关卡：' + (session.level ? session.level.title : '') + ' | 题干：' + cleanQ.slice(0, 80);
+    } else {
+      var st = Storage.get();
+      ctxLine = '当前进度：已通 ' + Object.keys(st.completed).length + ' 关 · 视图：' + (st.settings.mapView || '3d') + ' · 屏幕：' + window.innerWidth + '×' + window.innerHeight;
+    }
+
+    var html =
+      '<div class="fb-cat-row" id="fb-cat-row">' +
+        cats.map(function (c) {
+          return '<button type="button" class="fb-cat-btn' + (c === activeCat ? ' active' : '') + '" data-cat="' + escapeHtml(c) + '">' + escapeHtml(c) + '</button>';
+        }).join('') +
+      '</div>' +
+      '<div class="fb-ctx-preview">📌 自动附带上下文：' + escapeHtml(ctxLine) + '</div>' +
+      '<textarea id="fb-text" class="fb-textarea" placeholder="写下你遇到的问题、纠错细节或想要的改进…"></textarea>' +
+      '<button type="button" class="btn-3d btn-green full-btn" id="btn-fb-save">保存反馈到本机并复制内容</button>' +
+      '<div class="fb-btn-grid">' +
+        '<button type="button" class="btn-3d btn-blue" id="btn-fb-github" style="font-size:13px;padding:10px 8px;">去 GitHub 提交 ↗</button>' +
+        '<button type="button" class="btn-3d btn-outline" id="btn-fb-copy" style="font-size:13px;padding:10px 8px;">仅复制反馈文本</button>' +
+      '</div>';
+
+    openModal('📮 用户反馈与题目纠错', html);
+
+    $('fb-cat-row').querySelectorAll('.fb-cat-btn').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        Sound.tap();
+        activeCat = btn.getAttribute('data-cat');
+        $('fb-cat-row').querySelectorAll('.fb-cat-btn').forEach(function (b) {
+          b.classList.toggle('active', b === btn);
+        });
+      });
+    });
+
+    function buildFormatted() {
+      var content = ($('fb-text').value || '').trim();
+      if (!content) {
+        showToast('请先写一点反馈内容哦');
+        return null;
+      }
+      var timeStr = new Date().toLocaleString('zh-CN', { hour12: false });
+      var body = '【数学冒险 · 用户反馈】\n分类：' + activeCat + '\n时间：' + timeStr + '\n' + ctxLine + '\n\n反馈内容：\n' + content;
+      return { category: activeCat, text: content, time: timeStr, body: body };
+    }
+
+    $('btn-fb-save').addEventListener('click', function () {
+      var data = buildFormatted();
+      if (!data) return;
+      saveFeedbackItem({ category: data.category, text: data.text, time: data.time });
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(data.body).catch(function () {});
+      }
+      closeModal();
+      showToast('✅ 反馈已记录并复制，感谢你的建议！');
+    });
+
+    $('btn-fb-copy').addEventListener('click', function () {
+      var data = buildFormatted();
+      if (!data) return;
+      saveFeedbackItem({ category: data.category, text: data.text, time: data.time });
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(data.body).then(function () {
+          showToast('📋 已复制反馈文本！');
+        }).catch(function () {
+          showToast('✅ 已保存到反馈历史');
+        });
+      }
+    });
+
+    $('btn-fb-github').addEventListener('click', function () {
+      var data = buildFormatted();
+      if (!data) return;
+      saveFeedbackItem({ category: data.category, text: data.text, time: data.time });
+      var title = '[数学冒险] ' + data.category + '：' + data.text.slice(0, 28);
+      var url = 'https://github.com/zhao818/world-corner-blog/issues/new?title=' +
+        encodeURIComponent(title) + '&body=' + encodeURIComponent(data.body);
+      window.open(url, '_blank', 'noopener');
+      closeModal();
+      showToast('✅ 已打开 GitHub 反馈页并本地留档');
+    });
   }
 
   /* ====== 闯关主流程 ====== */
@@ -1430,6 +1556,20 @@
       $('btn-quiz-tutor').addEventListener('click', function () {
         Sound.tap();
         if (global.MathTutor) global.MathTutor.open();
+      });
+    }
+
+    if ($('btn-quiz-report')) {
+      $('btn-quiz-report').addEventListener('click', function () {
+        Sound.tap();
+        openFeedbackModal('🐛 题目纠错');
+      });
+    }
+
+    if ($('btn-open-feedback')) {
+      $('btn-open-feedback').addEventListener('click', function () {
+        Sound.tap();
+        openFeedbackModal('💡 功能建议');
       });
     }
 
