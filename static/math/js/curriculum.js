@@ -28,7 +28,7 @@
       id: 'u1_ratios', order: 1, theme: 'green', badgeId: 'badge_u1',
       title: '第 1 单元：比、比例与百分数',
       subtitle: '从比较两组数量，到解决折扣、税率和正比例问题。',
-      khanRef: 'Khan 6th Grade · Unit 1-3', khanUrl: 'https://www.khanacademy.org/math/cc-sixth-grade-math',
+      khanRef: '可汗中文版 · 六年级（比与百分数）', khanUrl: 'https://zh.khanacademy.org/math/cc-sixth-grade-math',
       guidebook: [
         { title: '比：按顺序比较两种数量', body: 'a:b 表示 a 与 b 的比较，顺序很重要；化简比时，两项同时除以相同的公因数。' },
         { title: '单位率：每 1 单位对应多少', body: '把比较关系化成“每 1 个”的数量，例如每件单价或每小时速度。' },
@@ -51,7 +51,7 @@
     {
       id: 'u2_negatives', order: 2, theme: 'blue', badgeId: 'badge_u2',
       title: '第 2 单元：负数与有理数', subtitle: '用数轴理解方向、大小，以及负数的四则运算。',
-      khanRef: 'Khan 6th–7th Grade · Negative Numbers', khanUrl: 'https://www.khanacademy.org/math/cc-seventh-grade-math',
+      khanRef: '可汗中文版 · 七年级第 1 单元（有理数）', khanUrl: 'https://zh.khanacademy.org/math/cc-seventh-grade-math',
       guidebook: [
         { title: '数轴：方向和距离', body: '0 右边是正数，左边是负数；离 0 的距离叫绝对值。' },
         { title: '比较负数', body: '数轴上越靠右的数越大，所以 -2 大于 -5。' },
@@ -70,7 +70,7 @@
     {
       id: 'u3_equations', order: 3, theme: 'purple', badgeId: 'badge_u3',
       title: '第 3 单元：代数表达式与一元一次方程', subtitle: '把文字变成表达式，用平衡思维解方程。',
-      khanRef: 'Khan 7th–8th Grade · Equations', khanUrl: 'https://www.khanacademy.org/math/pre-algebra/xb4832e56:equations-expressions-inequalities',
+      khanRef: '可汗中文版 · 七年级 / 初级代数（整式与方程）', khanUrl: 'https://zh.khanacademy.org/math/pre-algebra',
       guidebook: [
         { title: '字母表示数', body: '用字母代表未知或可变的数；代入具体数值即可求表达式的值。' },
         { title: '合并同类项', body: '只有字母部分相同的项才能合并；分配律帮助去括号。' },
@@ -85,15 +85,59 @@
         level('u3_equations', 5, 'u3_l5', '含括号方程与不等式', '📐', [skill.parentheses], false, lesson('先使用分配律去括号；不等式两边乘除负数时要反向。', '−2<span class="m-var">x</span> < 6  →  <span class="m-var">x</span> > −3', '解 2(x + 3) = 14', ['分配律：2x + 6 = 14。', '两边减 6：2x = 8。', '两边除以 2：x = 4。'], '负数乘除不等式两边时，记得翻转符号。')),
         level('u3_equations', 6, 'u3_l6', '单元 BOSS：代数启蒙终极试炼', '🏆', [skill.variable, skill.likeTerms, skill.oneStep, skill.twoStep], true, lesson('把表达式化简、代入和方程求解组合起来。', '去括号 → 合并同类项 → 逆运算求解 → 代回检查', '综合方程', ['先整理两边的表达式。', '用相同运算保持等式平衡。', '求得未知数后代回原式验证。'], '步骤拼块要按逻辑顺序放置，最后检查等式。'))
       ]
+    },
+    {
+      id: 'u4_geometry', order: 4, theme: 'teal', badgeId: 'badge_u4',
+      title: '第 4 单元：几何基础与勾股定理',
+      subtitle: '从三角形内角和与面积，一路掌握勾股定理的核心直觉。',
+      khanRef: '可汗中文版 · 八年级第 1 单元（三角形与勾股）', khanUrl: 'https://zh.khanacademy.org/math/cc-eighth-grade-math',
+      guidebook: [
+        { title: '三角形内角和', body: '任意三角形的三个内角相加都是 180°；已知两个角，可以用 180° 减去它们求第三个角。' },
+        { title: '面积与周长', body: '周长是图形边长的总和；三角形面积等于底乘高再除以 2，平行四边形面积等于底乘高。' },
+        { title: '圆周率 π', body: '圆周长 C = 2πr，圆面积 A = πr²；答案可保留为含 π 的形式。' },
+        { title: '勾股定理', body: '直角三角形两条直角边为 a、b，斜边为 c，则 a²+b²=c²。' }
+      ],
+      levels: [
+        level('u4_geometry', 1, 'u4_l1', '角度与三角形内角和', '📐', ['angle_sum'], false, lesson('三角形三个内角的和恒为 180°。已知两个角，就能求出第三个角。', 'A + B + C = 180°', '求三角形第三个角', ['已知两个角是 55° 和 65°。', '先把已知角相加：55° + 65° = 120°。', '第三个角是 180° − 120° = 60°。'], '三角形内角和固定为 180°。')),
+        level('u4_geometry', 2, 'u4_l2', '图形周长与面积', '🧱', ['area_perimeter'], false, lesson('周长是边长总和；面积用底和垂直高度计算。', '三角形面积 = 底 × 高 ÷ 2', '计算三角形面积', ['底为 8，高为 5。', '底乘高：8 × 5 = 40。', '三角形面积是 40 ÷ 2 = 20。'], '平行四边形面积不需要除以 2。')),
+        level('u4_geometry', 3, 'u4_l3', '圆的周长与面积', '⭕', ['circle_measure'], false, lesson('圆周长和圆面积都可以用 π 表示，先看清题目问的是哪一个。', '圆周长 = 2πr；圆面积 = πr²', '半径为 3 的圆', ['周长公式是 2πr。', '代入 r = 3：2 × π × 3。', '周长为 6π。'], '面积公式中的半径要平方。')),
+        level('u4_geometry', 4, 'u4_l4', '勾股定理：求斜边', '🔺', ['pythagorean_hyp'], false, lesson('直角三角形的两条直角边平方和，等于斜边的平方。', 'a² + b² = c²', '直角边为 3 和 4', ['代入勾股定理：3² + 4² = c²。', '计算平方和：9 + 16 = 25。', '所以斜边 c = 5。'], '斜边是直角的对边，也是最长边。')),
+        level('u4_geometry', 5, 'u4_l5', '勾股定理：求直角边与判定', '🧭', ['pythagorean_leg'], false, lesson('已知斜边和一条直角边，可用平方差求另一条直角边；最长边平方等于另两边平方和时是直角三角形。', 'a² + b² = c²', '斜边为 13，一条直角边为 5', ['设另一条直角边为 x。', 'x² + 5² = 13²，所以 x² = 144。', '因此 x = 12。'], '斜边必须是三条边中的最长边。')),
+        level('u4_geometry', 6, 'u4_l6', '单元 BOSS：几何与勾股综合试炼', '🏆', ['angle_sum', 'area_perimeter', 'circle_measure', 'pythagorean_hyp', 'pythagorean_leg'], true, lesson('综合运用角度、面积、圆和勾股定理。', '按题目选择对应公式，再代入已知量。', '几何综合挑战', ['先标出已知角、长度和图形类型。', '选择公式并代入数值。', '检查单位、平方和斜边位置。'], '把图形信息写出来，再逐步计算。'))
+      ]
+    },
+    {
+      id: 'u5_algebra1', order: 5, theme: 'blue', badgeId: 'badge_u5',
+      title: '第 5 单元：函数入门与代数 I',
+      subtitle: '迈入高中数学：玩转平面坐标系、斜率截距、函数、方程组与二次分解。',
+      khanRef: '可汗中文版 · 代数基础 / 代数1（函数与方程组）', khanUrl: 'https://zh.khanacademy.org/math/algebra',
+      guidebook: [
+        { title: '平面直角坐标系', body: '点用有序数对 (x, y) 表示；先沿 x 轴，再沿 y 轴定位，坐标符号决定所在象限。' },
+        { title: '一次函数', body: 'y = kx + b 中，k 是斜率，b 是 y 轴截距；斜率表示 x 每变化 1 时 y 的变化量。' },
+        { title: '函数映射', body: '函数 f(x) 把输入 x 映射为唯一输出；求 f(x) 时把输入代入表达式。' },
+        { title: '方程组与因式分解', body: '方程组的解要同时满足每个方程；x²+bx+c 可尝试写成 (x+p)(x+q)。' }
+      ],
+      levels: [
+        level('u5_algebra1', 1, 'u5_l1', '平面坐标系与象限', '📍', ['coord_quadrant'], false, lesson('平面上的点用 (x, y) 表示。x 决定左右，y 决定上下。', '先横坐标 x，再纵坐标 y', '定位点 (−2, 3)', ['从原点出发，沿 x 轴向左 2 格。', '再向上移动 3 格。', '横坐标为负、纵坐标为正，点在第二象限。'], '坐标顺序不能交换。')),
+        level('u5_algebra1', 2, 'u5_l2', '斜率与截距（y = kx + b）', '📈', ['slope_intercept'], false, lesson('在 y = kx + b 中，k 表示斜率，b 表示直线与 y 轴交点的纵坐标。', 'y = kx + b', '识别 y = 2x − 3', ['比较 y = 2x − 3 与 y = kx + b。', 'x 的系数是 2，所以斜率 k = 2。', '常数项是 −3，所以 y 轴截距 b = −3。'], '斜率看 x 的系数，截距看常数项。')),
+        level('u5_algebra1', 3, 'u5_l3', '函数概念与 f(x) 求值', '⚙️', ['function_eval'], false, lesson('函数把输入 x 映射到唯一的输出 f(x)。求值时把输入代入表达式。', 'f(x) = 2x + 1', '求 f(3)', ['把 x 替换为 3。', '计算 2 × 3 + 1。', '所以 f(3) = 7。'], 'f(3) 表示输入 3 后的函数值。')),
+        level('u5_algebra1', 4, 'u5_l4', '二元一次方程组求解', '🔗', ['linear_system'], false, lesson('方程组的解是同时满足两个方程的一组数。可以用消元或代入法求解。', 'x + y = S；x − y = D', '解 x + y = 11，x − y = 3', ['两个方程相加，消去 y。', '得到 2x = 14，所以 x = 7。', '代回第一个方程，得到 y = 4。'], '消元时，对等式两边做相同运算。')),
+        level('u5_algebra1', 5, 'u5_l5', '二次方程初探与因式分解', '✨', ['quadratic_factor'], false, lesson('二次三项式 x²+bx+c 有时可以分解为两个一次因式的乘积。', 'x² + (p+q)x + pq = (x+p)(x+q)', '分解 x² + 5x + 6', ['找两个数，它们的和是 5。', '这两个数的积是 6：2 和 3。', '所以 x² + 5x + 6 = (x+2)(x+3)。'], '检查两数的和与积是否分别对应系数和常数项。')),
+        level('u5_algebra1', 6, 'u5_l6', '单元 BOSS：代数 I 终极试炼', '🏆', ['coord_quadrant', 'slope_intercept', 'function_eval', 'linear_system', 'quadratic_factor'], true, lesson('综合运用坐标、一次函数、函数求值、方程组和因式分解。', '识别结构 → 选择方法 → 代入验证', '代数 I 综合挑战', ['先判断题目属于坐标、函数还是方程组。', '选取对应规则并逐步求解。', '把结果代回原题验证。'], '逐题读清所求的量，再选择合适的方法。'))
+      ]
     }
   ];
 
+  // 严格核对手机可汗学院中文版 App「数学」官方目录顺序：
+  // 六年级 → 七年级 → 八年级 → 初级代数 → 代数基础 → 代数1 → 代数2 → 基础几何 → 高中几何 → 三角函数
   var stages = [
-    { id: 'stage_middle', order: 1, title: '初中数学基础', enTitle: 'Middle School Math · Pre-algebra', grades: '6–8 年级 / Pre-algebra', status: 'live', khanUrl: 'https://www.khanacademy.org/math/pre-algebra', desc: '从比、比例和百分数出发，逐步学习负数、有理数、代数表达式与方程。', topics: [{ name: '比、比例与百分数', playable: true }, { name: '负数与有理数', playable: true }, { name: '代数表达式与方程', playable: true }, { name: '几何与统计', playable: false }] },
-    { id: 'stage_algebra1', order: 2, title: '代数 I', enTitle: 'Algebra 1', grades: '高中起步 / Algebra 1', status: 'soon', khanUrl: 'https://www.khanacademy.org/math/algebra', desc: '从线性方程和函数开始，扩展到二次关系、多项式与建模。', topics: [{ name: '线性方程与不等式', playable: false }, { name: '函数与方程组', playable: false }, { name: '指数与多项式', playable: false }, { name: '二次方程', playable: false }] },
-    { id: 'stage_geometry', order: 3, title: '高中几何', enTitle: 'High School Geometry', grades: '高中 / Geometry', status: 'soon', khanUrl: 'https://www.khanacademy.org/math/geometry', desc: '学习几何证明、全等与相似、圆、坐标几何和立体图形。', topics: [{ name: '几何基础与证明', playable: false }, { name: '全等与相似', playable: false }, { name: '圆与解析几何', playable: false }, { name: '立体几何', playable: false }] },
-    { id: 'stage_algebra2', order: 4, title: '代数 II', enTitle: 'Algebra 2', grades: '高中进阶 / Algebra 2', status: 'soon', khanUrl: 'https://www.khanacademy.org/math/algebra2', desc: '深入研究多项式、复数、指数对数、函数变换和三角关系。', topics: [{ name: '多项式与复数', playable: false }, { name: '指数与对数', playable: false }, { name: '函数变换', playable: false }, { name: '有理函数与三角', playable: false }] },
-    { id: 'stage_trig_precalc', order: 5, title: '三角函数与预备微积分', enTitle: 'Trigonometry & Precalculus', grades: '高中拓展 / Precalculus', status: 'soon', khanUrl: 'https://www.khanacademy.org/math/precalculus', desc: '衔接高等数学，学习三角函数、向量、复数、极限与函数分析。', topics: [{ name: '三角函数与恒等式', playable: false }, { name: '向量与矩阵', playable: false }, { name: '复数与参数曲线', playable: false }, { name: '极限与连续', playable: false }] }
+    { id: 'stage_g6', order: 1, title: '六年级（小学衔接初中）', enTitle: 'Grade 6', grades: '可汗中文版 · 六年级', status: 'live', khanUrl: 'https://zh.khanacademy.org/math/cc-sixth-grade-math', desc: '对应第 1 单元：从比、比例表格、单位率与百分数起步，搭稳进入初中的核心数感。', topics: [{ name: '比与等值比', playable: true }, { name: '单位率与正比例', playable: true }, { name: '百分数与折扣', playable: true }] },
+    { id: 'stage_g7', order: 2, title: '七年级（有理数与方程）', enTitle: 'Grade 7', grades: '可汗中文版 · 七年级', status: 'live', khanUrl: 'https://zh.khanacademy.org/math/cc-seventh-grade-math', desc: '严格按手机 App 七年级起点：第 1 单元「有理数」（负数入门、数轴、相反数、绝对值、四则运算），随后衔接整式、一元一次方程与不等式。', topics: [{ name: '有理数（负数/数轴/相反数）', playable: true }, { name: '负数加减乘除', playable: true }, { name: '整式与合并同类项', playable: true }, { name: '一元一次方程与不等式', playable: true }] },
+    { id: 'stage_g8', order: 3, title: '八年级（三角形与勾股定理）', enTitle: 'Grade 8', grades: '可汗中文版 · 八年级', status: 'live', khanUrl: 'https://zh.khanacademy.org/math/cc-eighth-grade-math', desc: '严格按手机 App 八年级起点：第 1 单元「三角形」（边、角与内角和），扩展到周长面积、圆与勾股定理。', topics: [{ name: '三角形的边与角', playable: true }, { name: '周长、面积与圆', playable: true }, { name: '勾股定理与应用', playable: true }, { name: '一次函数入门', playable: true }] },
+    { id: 'stage_prealg_basics', order: 4, title: '初级代数 → 代数基础 → 代数1', enTitle: 'Pre-algebra · Algebra Basics · Algebra 1', grades: '可汗中文版 · 代数主线', status: 'live', khanUrl: 'https://zh.khanacademy.org/math/algebra', desc: '对应第 5 单元：平面直角坐标系、斜率与截距、函数 f(x)、二元一次方程组与二次因式分解。', topics: [{ name: '平面直角坐标系', playable: true }, { name: '斜率与截距 y=kx+b', playable: true }, { name: '函数求值与方程组', playable: true }, { name: '二次方程因式分解', playable: true }] },
+    { id: 'stage_alg2', order: 5, title: '代数2', enTitle: 'Algebra 2', grades: '可汗中文版 · 高中代数进阶', status: 'soon', khanUrl: 'https://zh.khanacademy.org/math/algebra2', desc: '深入多项式、复数、指数与对数、有理函数与函数变换。', topics: [{ name: '多项式与复数', playable: false }, { name: '指数与对数函数', playable: false }, { name: '有理函数与变换', playable: false }] },
+    { id: 'stage_geom', order: 6, title: '基础几何 → 高中几何', enTitle: 'Basic Geometry · High School Geometry', grades: '可汗中文版 · 几何专精', status: 'soon', khanUrl: 'https://zh.khanacademy.org/math/geometry', desc: '系统训练几何变换、全等与相似证明、圆与解析几何、立体几何。', topics: [{ name: '几何变换与全等', playable: false }, { name: '相似三角形证明', playable: false }, { name: '圆与解析几何', playable: false }] },
+    { id: 'stage_trig', order: 7, title: '三角函数', enTitle: 'Trigonometry', grades: '可汗中文版 · 三角专题', status: 'soon', khanUrl: 'https://zh.khanacademy.org/math/trigonometry', desc: '从直角三角形三角比到单位圆、弧度制、三角函数图像与恒等式。', topics: [{ name: '直角三角形三角比', playable: false }, { name: '单位圆与弧度制', playable: false }, { name: '三角恒等式与图像', playable: false }] }
   ];
 
   var badges = [
@@ -103,7 +147,9 @@
     { id: 'mistake_hunter', icon: '🎯', name: '错题猎手', desc: '通过复习掌握一道错题。' },
     { id: 'badge_u1', icon: '📊', name: '比例开拓者', desc: '完成比、比例与百分数单元。' },
     { id: 'badge_u2', icon: '🌡️', name: '负数探险家', desc: '完成负数与有理数单元。' },
-    { id: 'badge_u3', icon: '🧩', name: '代数启蒙者', desc: '完成代数表达式与方程单元。' }
+    { id: 'badge_u3', icon: '🧩', name: '代数启蒙者', desc: '完成代数表达式与方程单元。' },
+    { id: 'badge_u4', icon: '🔺', name: '勾股建筑师', desc: '完成几何基础与勾股定理单元。' },
+    { id: 'badge_u5', icon: '📈', name: '函数领航员', desc: '完成函数入门与代数 I 单元。' }
   ];
 
   var quests = [

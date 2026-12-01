@@ -1,0 +1,326 @@
+/* 循循善诱 AI 数学助教（复用世界一隅主站流式接口 + 当前题目上下文感知 + 离线兜底） */
+(function (global) {
+  'use strict';
+
+  var AI_API = 'https://api.worldcorner.xyz/community/api/ai';
+  var history = [];
+  var isBusy = false;
+  var contextProvider = null;
+
+  function $(id) { return document.getElementById(id); }
+
+  function stripHtml(html) {
+    return String(html || '')
+      .replace(/<svg[\s\S]*?<\/svg>/gi, '[图解]')
+      .replace(/<[^>]+>/g, ' ')
+      .replace(/&lt;/g, '<')
+      .replace(/&gt;/g, '>')
+      .replace(/&amp;/g, '&')
+      .replace(/\s+/g, ' ')
+      .trim();
+  }
+
+  function escapeHtml(str) {
+    return String(str || '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function formatReply(text) {
+    var safe = escapeHtml(text);
+    safe = safe.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+    safe = safe.replace(/`([^`]+)`/g, '<code class="tutor-code">$1</code>');
+    safe = safe.replace(/\n/g, '<br>');
+    return safe;
+  }
+
+  function getCtx() {
+    if (typeof contextProvider === 'function') {
+      try { return contextProvider() || {}; } catch (e) { return {}; }
+    }
+    return {};
+  }
+
+  function renderQuickChips() {
+    var wrap = $('tutor-quick-chips');
+    if (!wrap) return;
+    var ctx = getCtx();
+    var chips = ctx.question
+      ? [
+        '这道题第一步该怎么想？',
+        '用生活中的例子给我讲讲这个知识点',
+        '帮我看看我哪里容易踩坑',
+        '给我一步步拆解，但先别直接说最终答案'
+      ]
+      : [
+        '按可汗学院顺序，我现在应该怎么学最顺？',
+        '为什么负数乘负数等于正数？',
+        '勾股定理 a²+b²=c² 怎么直观记住？',
+        '一次函数 y=kx+b 的斜率和截距怎么理解？'
+      ];
+
+    var ctxBar = $('tutor-context-bar');
+    if (ctxBar) {
+      if (ctx.question) {
+        var qText = stripHtml(ctx.question.promptHtml).slice(0, 56);
+        ctxBar.innerHTML = '📌 <strong>已关联当前题</strong>（' + escapeHtml(ctx.levelTitle || '闯关中') + '）：' + escapeHtml(qText) + (qText.length >= 56 ? '…' : '');
+        ctxBar.hidden = false;
+      } else if (ctx.nextLevelTitle) {
+        ctxBar.innerHTML = '🧭 <strong>当前进度</strong>：' + escapeHtml(ctx.nextLevelTitle) + '（随时问我任何初高中数学问题）';
+        ctxBar.hidden = false;
+      } else {
+        ctxBar.hidden = true;
+      }
+    }
+
+    wrap.innerHTML = chips.map(function (c) {
+      return '<button type="button" class="tutor-chip" data-q="' + escapeHtml(c) + '">' + escapeHtml(c) + '</button>';
+    }).join('');
+
+    wrap.querySelectorAll('.tutor-chip').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        sendQuestion(btn.getAttribute('data-q'));
+      });
+    });
+  }
+
+  function appendMessage(role, html, extraClass) {
+    var log = $('tutor-messages');
+    if (!log) return null;
+    var row = document.createElement('div');
+    row.className = 'tutor-msg ' + role + (extraClass ? (' ' + extraClass) : '');
+    row.innerHTML =
+      '<div class="tutor-msg-avatar">' + (role === 'user' ? '🙂' : '🦊') + '</div>' +
+      '<div class="tutor-msg-bubble">' + html + '</div>';
+    log.appendChild(row);
+    log.scrollTop = log.scrollHeight;
+    return row;
+  }
+
+  function buildPromptPayload(userText) {
+    var ctx = getCtx();
+    var lines = [
+      '【角色与教学原则】你是「数学冒险」里的 AI 数学助教（小狐数老师）。请称呼我“同学”，严格做到：',
+      '1. 循循善诱、答有所问：先直接回应我问的疑惑，再用生活化的直观比喻讲透底层原理。',
+      '2. 启发式引导：如果我在做题，先带我迈出第一步，并抛出一个简单的小问题让我自己思考，除非我明确要求“直接给答案和完整步骤”，否则先不直接泄底最终答案。',
+      '3. 表达简练清晰，适合手机竖屏阅读（分段短、重点加粗、每次控制在 180 字以内）。'
+    ];
+    if (ctx.levelTitle) lines.push('【当前关卡】' + ctx.levelTitle + (ctx.unitTitle ? ('（' + ctx.unitTitle + '）') : ''));
+    if (ctx.lessonFormula) lines.push('【本关核心公式】' + stripHtml(ctx.lessonFormula));
+    if (ctx.question) {
+      lines.push('【当前题目】' + stripHtml(ctx.question.promptHtml));
+      if (ctx.question.hint) lines.push('【题目提示】' + stripHtml(ctx.question.hint));
+      if (ctx.userAnswer !== null && ctx.userAnswer !== undefined && ctx.userAnswer !== '') {
+        lines.push('【我刚才的作答】' + (Array.isArray(ctx.userAnswer) ? ctx.userAnswer.join(' → ') : String(ctx.userAnswer)) + (ctx.wasWrong ? '（答错了）' : ''));
+      }
+    }
+    lines.push('【我的问题】' + userText);
+    return lines.join('\n');
+  }
+
+  function buildOfflineFallback(userText) {
+    var ctx = getCtx();
+    var parts = ['（当前云端助教暂忙，切换为本地离线苏格拉底引导）\n'];
+    if (ctx.question) {
+      parts.push('同学，我们先盯住这道题的**已知条件**：' + stripHtml(ctx.question.promptHtml));
+      if (ctx.question.hint) {
+        parts.push('\n💡 **第一步线索**：' + stripHtml(ctx.question.hint));
+      }
+      if (/答案|怎么算|步骤|直接/.test(userText) && ctx.question.explanationHtml) {
+        parts.push('\n✅ **分步拆解**：' + stripHtml(ctx.question.explanationHtml));
+      } else {
+        parts.push('\n🤔 **小问题考考你**：顺着上面那条线索，你能先把第一步算出来发给我看看吗？如果想直接看完整拆解，点“直接告诉我步骤”即可。');
+      }
+    } else {
+      parts.push('同学好！关于「' + userText + '」，建议从**最简单的数字代入**或**画图（数轴/坐标系/图形）**开始建立直觉。你也可以打开任意一关，在题目里点「🦊 问助教」，我就能结合具体题目一步步带你推导！');
+    }
+    return parts.join('\n');
+  }
+
+  function sendQuestion(rawText) {
+    var text = String(rawText || '').trim();
+    if (!text || isBusy) return;
+
+    var input = $('tutor-input');
+    if (input) input.value = '';
+    var sendBtn = $('btn-tutor-send');
+
+    appendMessage('user', escapeHtml(text));
+    isBusy = true;
+    if (sendBtn) sendBtn.disabled = true;
+
+    var aiRow = appendMessage(
+      'assistant',
+      '<div class="tutor-thought-slot"></div>' +
+      '<div class="tutor-stream-body"><span class="tutor-typing">🦊 正在结合本题构思引导思路…</span></div>'
+    );
+    var thoughtSlot = aiRow.querySelector('.tutor-thought-slot');
+    var bodyEl = aiRow.querySelector('.tutor-stream-body');
+    var log = $('tutor-messages');
+
+    var messagesToSend = history.slice(-6);
+    messagesToSend.push({ role: 'user', content: buildPromptPayload(text) });
+
+    var fullReply = '';
+    var fullThought = '';
+    var thoughtBox = null;
+    var thoughtBody = null;
+    var finished = false;
+
+    function finalize(replyText) {
+      if (finished) return;
+      finished = true;
+      isBusy = false;
+      if (sendBtn) sendBtn.disabled = false;
+      if (thoughtBox) thoughtBox.removeAttribute('open');
+      var finalOut = replyText && replyText.trim() ? replyText : buildOfflineFallback(text);
+      bodyEl.innerHTML = formatReply(finalOut);
+      history.push({ role: 'user', content: text });
+      history.push({ role: 'assistant', content: finalOut });
+      if (history.length > 10) history = history.slice(-10);
+      if (log) log.scrollTop = log.scrollHeight;
+    }
+
+    var controller = typeof AbortController === 'function' ? new AbortController() : null;
+    var timer = setTimeout(function () {
+      if (controller) controller.abort();
+      finalize(fullReply);
+    }, 28000);
+
+    fetch(AI_API, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      signal: controller ? controller.signal : undefined,
+      body: JSON.stringify({
+        messages: messagesToSend,
+        stream: true,
+        tab: 'ai',
+        lang: 'zh'
+      })
+    }).then(function (res) {
+      if (!res.ok || !res.body) throw new Error('HTTP ' + res.status);
+      var reader = res.body.getReader();
+      var decoder = new TextDecoder('utf-8');
+      var buf = '';
+
+      function pump() {
+        return reader.read().then(function (chunk) {
+          if (chunk.done) {
+            clearTimeout(timer);
+            finalize(fullReply);
+            return;
+          }
+          buf += decoder.decode(chunk.value, { stream: true });
+          var lines = buf.split('\n');
+          buf = lines.pop();
+          for (var i = 0; i < lines.length; i++) {
+            var line = lines[i].trim();
+            if (!line.startsWith('data:')) continue;
+            var raw = line.replace(/^data:\s*/, '');
+            if (!raw) continue;
+            try {
+              var obj = JSON.parse(raw);
+              if (obj.t) {
+                if (!thoughtBox) {
+                  thoughtBox = document.createElement('details');
+                  thoughtBox.className = 'tutor-thought';
+                  thoughtBox.innerHTML = '<summary>💭 助教思考过程 ▾</summary><div class="tutor-thought-body"></div>';
+                  thoughtSlot.appendChild(thoughtBox);
+                  thoughtBody = thoughtBox.querySelector('.tutor-thought-body');
+                }
+                fullThought += obj.t;
+                if (thoughtBody) thoughtBody.innerHTML = formatReply(fullThought);
+              }
+              if (obj.d) {
+                fullReply += obj.d;
+                bodyEl.innerHTML = formatReply(fullReply);
+                if (log) log.scrollTop = log.scrollHeight;
+              }
+              if (obj.done) {
+                clearTimeout(timer);
+                finalize(fullReply);
+                return;
+              }
+            } catch (e) {}
+          }
+          return pump();
+        });
+      }
+      return pump();
+    }).catch(function () {
+      clearTimeout(timer);
+      finalize(fullReply);
+    });
+  }
+
+  function open(autoPrompt) {
+    var drawer = $('tutor-backdrop');
+    if (!drawer) return;
+    drawer.hidden = false;
+    renderQuickChips();
+    var log = $('tutor-messages');
+    if (log && log.children.length === 0) {
+      appendMessage(
+        'assistant',
+        '你好同学！我是你的 <strong>AI 数学助教</strong> 🦊<br>做题卡壳时别慌，我不会冷冰冰甩答案，而是会顺着你的思路<strong>循循善诱、答有所问</strong>，一步步带你把原理想通。点下方问题，或直接打字问我吧！'
+      );
+    }
+    if (autoPrompt) {
+      sendQuestion(autoPrompt);
+    } else {
+      var input = $('tutor-input');
+      if (input) setTimeout(function () { input.focus(); }, 180);
+    }
+  }
+
+  function close() {
+    var drawer = $('tutor-backdrop');
+    if (drawer) drawer.hidden = true;
+  }
+
+  function clearHistory() {
+    history = [];
+    var log = $('tutor-messages');
+    if (log) log.innerHTML = '';
+    appendMessage('assistant', '对话已清空，随时可以把当前题目或不懂的概念发给我 🦊');
+  }
+
+  function init(opts) {
+    contextProvider = opts && opts.getContext ? opts.getContext : null;
+    var fab = $('btn-tutor-fab');
+    if (fab) fab.addEventListener('click', function () { open(); });
+
+    var closeBtn = $('btn-tutor-close');
+    if (closeBtn) closeBtn.addEventListener('click', close);
+
+    var clearBtn = $('btn-tutor-clear');
+    if (clearBtn) clearBtn.addEventListener('click', clearHistory);
+
+    var backdrop = $('tutor-backdrop');
+    if (backdrop) {
+      backdrop.addEventListener('click', function (e) {
+        if (e.target === backdrop) close();
+      });
+    }
+
+    var form = $('tutor-form');
+    if (form) {
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var input = $('tutor-input');
+        if (input && input.value.trim()) {
+          sendQuestion(input.value);
+        }
+      });
+    }
+  }
+
+  global.MathTutor = {
+    init: init,
+    open: open,
+    close: close,
+    sendQuestion: sendQuestion
+  };
+})(window);

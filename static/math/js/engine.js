@@ -5,6 +5,7 @@
   var calls = Object.create(null);
   var lastPick = Object.create(null);
   var lastQuestionSignature = Object.create(null);
+  var patternCalls = Object.create(null);
   var serial = 0;
 
   function escapeHtml(value) {
@@ -29,6 +30,12 @@
     return value;
   }
 
+  function nextPattern(skillId, count) {
+    var index = patternCalls[skillId] || 0;
+    patternCalls[skillId] = index + 1;
+    return index % count;
+  }
+
   function uniqueId(prefix) {
     serial += 1;
     return prefix + '_' + Date.now().toString(36) + '_' + serial.toString(36);
@@ -45,13 +52,14 @@
 
   function choiceQuestion(skillId, prompt, answer, distractors, opts) {
     opts = opts || {};
+    var optionLimit = Math.max(2, Math.min(4, Number(opts.optionLimit) || 4));
     var vals = [String(answer)];
     distractors.forEach(function (v) {
       v = String(v);
-      if (vals.indexOf(v) === -1 && vals.length < 4) vals.push(v);
+      if (vals.indexOf(v) === -1 && vals.length < optionLimit) vals.push(v);
     });
     var bump = 1;
-    while (vals.length < 4) {
+    while (vals.length < optionLimit) {
       var fallback = String(answer) + (bump++);
       if (vals.indexOf(fallback) === -1) vals.push(fallback);
     }
@@ -74,7 +82,7 @@
     opts = opts || {};
     var q = {
       id: uniqueId(skillId), skillId: skillId, type: 'keypad', typeLabel: '填空计算',
-      promptHtml: prompt, hint: opts.hint || '按运算顺序计算，并检查单位。',
+      promptHtml: prompt, visualHtml: opts.visualHtml || '', hint: opts.hint || '按运算顺序计算，并检查单位。',
       answer: String(answer), placeholder: opts.placeholder || '输入答案',
       explanationHtml: opts.explanationHtml || ('答案是 <strong>' + formatMath(answer) + '</strong>。')
     };
@@ -383,6 +391,306 @@
       });
   }
 
+  function mathSvg(content, label) {
+    return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 150" role="img" aria-label="' + escapeHtml(label) + '" class="math-visual">' +
+      '<rect x="1" y="1" width="238" height="148" rx="12" fill="#f8fafc" stroke="#cbd5e1"/>' + content + '</svg>';
+  }
+
+  function triangleSvg(labels, rightAngle) {
+    var angleMark = rightAngle ? '<path d="M42 108 L56 108 L56 122" fill="none" stroke="#0f766e" stroke-width="2.5"/>' :
+      '<path d="M57 109 Q68 112 69 122" fill="none" stroke="#0f766e" stroke-width="2.5"/>';
+    return mathSvg('<path d="M42 122 L42 25 L196 122 Z" fill="#ccfbf1" stroke="#0f766e" stroke-width="3"/>' + angleMark +
+      '<text x="38" y="17" font-size="14" fill="#0f172a">' + escapeHtml(labels.top || '') + '</text>' +
+      '<text x="8" y="139" font-size="14" fill="#0f172a">' + escapeHtml(labels.left || '') + '</text>' +
+      '<text x="158" y="139" font-size="14" fill="#0f172a">' + escapeHtml(labels.bottom || '') + '</text>' +
+      (labels.hyp ? '<text x="126" y="63" font-size="14" fill="#0f172a">' + escapeHtml(labels.hyp) + '</text>' : ''), '三角形示意图');
+  }
+
+  function makeAngleSum() {
+    var a = nextInt('angle_sum_a', 25, 88);
+    var b = nextInt('angle_sum_b', 25, 88);
+    if (a + b >= 165) b = 164 - a;
+    var answer = 180 - a - b;
+    var visual = triangleSvg({ top: answer + '°', left: a + '°', bottom: b + '°' }, false);
+    var prompt = '三角形的两个内角分别是 <strong>' + a + '°</strong> 和 <strong>' + b + '°</strong>。求第三个内角。';
+    if (nextPattern('angle_sum_mode', 2) === 0) {
+      return keypadQuestion('angle_sum', prompt, answer, {
+        unit: '°', numericValue: answer, visualHtml: visual,
+        hint: '三角形内角和是 180°，用 180° 减去已知的两个角。',
+        explanationHtml: '180° − ' + a + '° − ' + b + '° = <strong>' + answer + '°</strong>。'
+      });
+    }
+    return choiceQuestion('angle_sum', prompt, answer + '°', [(answer + 10) + '°', (180 - a) + '°', (180 - b) + '°'], {
+      visualHtml: visual, hint: '三个内角相加必须等于 180°。',
+      explanationHtml: '第三个角为 180° − ' + a + '° − ' + b + '° = <strong>' + answer + '°</strong>。'
+    });
+  }
+
+  function makeAreaPerimeter() {
+    var kind = nextPattern('area_perimeter_kind', 3);
+    var base = nextInt('area_perimeter_base', 4, 14);
+    var height = nextInt('area_perimeter_height', 2, 10);
+    var area;
+    var title;
+    var visual;
+    if (kind === 0) {
+      if (base % 2) base += 1;
+      area = base * height / 2;
+      title = '三角形';
+      visual = mathSvg('<path d="M45 122 L195 122 L143 30 Z" fill="#dbeafe" stroke="#2563eb" stroke-width="3"/><path d="M143 30 L143 122" stroke="#64748b" stroke-dasharray="5 4"/><path d="M143 110 L155 110 L155 122" fill="none" stroke="#64748b" stroke-width="2"/><text x="100" y="143" font-size="14" fill="#0f172a">底 ' + base + '</text><text x="148" y="82" font-size="14" fill="#0f172a">高 ' + height + '</text>', '标注底和高的三角形');
+    } else if (kind === 1) {
+      area = base * height;
+      title = '平行四边形';
+      visual = mathSvg('<path d="M76 30 L205 30 L164 122 L35 122 Z" fill="#dbeafe" stroke="#2563eb" stroke-width="3"/><path d="M76 30 L76 122" stroke="#64748b" stroke-dasharray="5 4"/><path d="M76 110 L88 110 L88 122" fill="none" stroke="#64748b" stroke-width="2"/><text x="94" y="143" font-size="14" fill="#0f172a">底 ' + base + '</text><text x="82" y="82" font-size="14" fill="#0f172a">高 ' + height + '</text>', '标注底和高的平行四边形');
+    } else {
+      var top = Math.max(2, base - nextInt('area_perimeter_top_delta', 2, 6));
+      if (top % 2 !== base % 2) top += 1;
+      area = (base + top) * height / 2;
+      title = '梯形';
+      visual = mathSvg('<path d="M75 30 L165 30 L205 122 L35 122 Z" fill="#dbeafe" stroke="#2563eb" stroke-width="3"/><path d="M75 30 L75 122" stroke="#64748b" stroke-dasharray="5 4"/><path d="M75 110 L87 110 L87 122" fill="none" stroke="#64748b" stroke-width="2"/><text x="108" y="22" font-size="13" fill="#0f172a">上底 ' + top + '</text><text x="99" y="143" font-size="13" fill="#0f172a">下底 ' + base + '</text><text x="81" y="82" font-size="14" fill="#0f172a">高 ' + height + '</text>', '标注上底下底和高的梯形');
+    }
+    var prompt = '求图中' + title + '的面积。';
+    if (nextPattern('area_perimeter_mode', 2) === 0) {
+      var formula = kind === 0 ? base + ' × ' + height + ' ÷ 2' : (kind === 1 ? base + ' × ' + height : '(' + base + ' + ' + top + ') × ' + height + ' ÷ 2');
+      return keypadQuestion('area_perimeter', prompt, area, {
+        unit: '平方单位', numericValue: area, visualHtml: visual,
+        hint: kind === 0 ? '三角形面积 = 底 × 高 ÷ 2。' : (kind === 1 ? '平行四边形面积 = 底 × 高。' : '梯形面积 = (上底 + 下底) × 高 ÷ 2。'),
+        explanationHtml: formula + ' = <strong>' + area + ' 平方单位</strong>。'
+      });
+    }
+    return choiceQuestion('area_perimeter', prompt, String(area), [String(area + height), String(Math.max(1, area - base)), String(area * 2)], {
+      visualHtml: visual, hint: kind === 0 ? '三角形面积要用底乘高再除以 2。' : (kind === 1 ? '平行四边形面积 = 底 × 高。' : '梯形面积用两底之和乘高再除以 2。'),
+      explanationHtml: '按' + title + '的面积公式计算，面积是 <strong>' + area + ' 平方单位</strong>。'
+    });
+  }
+
+  function makeCircleMeasure() {
+    var radius = nextInt('circle_measure_radius', 2, 9);
+    var circumference = nextPattern('circle_measure_kind', 2) === 0;
+    var coefficient = circumference ? 2 * radius : radius * radius;
+    var answer = coefficient + 'π';
+    var visual = mathSvg('<circle cx="118" cy="76" r="52" fill="#e0f2fe" stroke="#0284c7" stroke-width="3"/><circle cx="118" cy="76" r="3" fill="#0f172a"/><path d="M118 76 L170 76" stroke="#0f172a" stroke-width="2"/><text x="137" y="68" font-size="15" fill="#0f172a">r = ' + radius + '</text>', '标注半径的圆');
+    var prompt = '圆的半径是 <strong>' + radius + '</strong>。求圆的' + (circumference ? '周长' : '面积') + '，用 π 表示。';
+    var wrongs = [Math.max(1, coefficient - 2) + 'π', (coefficient + 2) + 'π', (circumference ? radius * radius : 2 * radius) + 'π'];
+    return choiceQuestion('circle_measure', prompt, answer, wrongs, {
+      visualHtml: visual, hint: circumference ? '圆周长公式是 2πr。' : '圆面积公式是 πr²。',
+      explanationHtml: circumference ? '2π × ' + radius + ' = <strong>' + answer + '</strong>。' : 'π × ' + radius + '² = <strong>' + answer + '</strong>。'
+    });
+  }
+
+  var pythagoreanTriples = [[3, 4, 5], [6, 8, 10], [5, 12, 13], [8, 15, 17], [9, 12, 15], [12, 16, 20]];
+
+  function makePythagoreanHyp() {
+    var triple = pythagoreanTriples[nextInt('pythagorean_hyp_triple', 0, pythagoreanTriples.length - 1)];
+    var a = triple[0], b = triple[1], c = triple[2];
+    var visual = triangleSvg({ top: '?', left: String(a), bottom: String(b), hyp: String(c) }, true);
+    var prompt = '直角三角形的两条直角边分别是 <strong>' + a + '</strong> 和 <strong>' + b + '</strong>。求斜边 c。';
+    if (nextPattern('pythagorean_hyp_mode', 2) === 0) {
+      return keypadQuestion('pythagorean_hyp', prompt, c, {
+        numericValue: c, visualHtml: visual, hint: '使用 a² + b² = c²，先平方再相加，最后开平方。',
+        explanationHtml: a + '² + ' + b + '² = ' + (a * a) + ' + ' + (b * b) + ' = ' + (c * c) + '，所以斜边是 <strong>' + c + '</strong>。'
+      });
+    }
+    var chips = [
+      { id: 'square', labelHtml: formatMath(a + '² + ' + b + '² = c²') },
+      { id: 'substitute', labelHtml: formatMath((a * a) + ' + ' + (b * b) + ' = c²') },
+      { id: 'sum', labelHtml: formatMath((c * c) + ' = c²') },
+      { id: 'root', labelHtml: formatMath('c = ' + c) },
+      { id: 'wrong_subtract', labelHtml: formatMath((b * b) + ' - ' + (a * a) + ' = c²') }
+    ];
+    return stepQuestion('pythagorean_hyp', prompt, chips, ['square', 'substitute', 'sum', 'root'],
+      a + '² + ' + b + '² = ' + (a * a) + ' + ' + (b * b) + ' = ' + (c * c) + '，因此 c = <strong>' + c + '</strong>。', visual);
+  }
+
+  function makePythagoreanLeg() {
+    var triple = pythagoreanTriples[nextInt('pythagorean_leg_triple', 0, pythagoreanTriples.length - 1)];
+    if (nextPattern('pythagorean_leg_mode', 2) === 0) {
+      var knownIndex = nextInt('pythagorean_leg_known', 0, 1);
+      var known = triple[knownIndex], answer = triple[1 - knownIndex], hyp = triple[2];
+      var visual = triangleSvg({ top: '?', left: String(known), bottom: String(answer), hyp: String(hyp) }, true);
+      return keypadQuestion('pythagorean_leg', '直角三角形的斜边是 <strong>' + hyp + '</strong>，一条直角边是 <strong>' + known + '</strong>。求另一条直角边。', answer, {
+        numericValue: answer, visualHtml: visual, hint: '用较长边平方减去已知直角边平方，再对结果开平方。',
+        explanationHtml: hyp + '² − ' + known + '² = ' + (hyp * hyp - known * known) + '，另一条直角边是 <strong>' + answer + '</strong>。'
+      });
+    }
+    var valid = nextInt('pythagorean_leg_valid', 0, 1) === 0;
+    var a = triple[0], b = triple[1], c = triple[2] + (valid ? 0 : 1);
+    var works = a * a + b * b === c * c;
+    var visualCheck = mathSvg('<path d="M48 120 L48 32 L188 120 Z" fill="#fef3c7" stroke="#b45309" stroke-width="3"/><path d="M58 113 Q71 108 77 120" fill="none" stroke="#b45309" stroke-width="2.5"/><text x="24" y="78" font-size="14" fill="#0f172a">' + a + '</text><text x="104" y="140" font-size="14" fill="#0f172a">' + b + '</text><text x="138" y="68" font-size="14" fill="#0f172a">' + c + '</text><text x="82" y="20" font-size="13" fill="#0f172a">直角？</text>', '标注三边并待判断角度的三角形');
+    return choiceQuestion('pythagorean_leg', '三边长为 <strong>' + a + '</strong>、<strong>' + b + '</strong>、<strong>' + c + '</strong> 的三角形是直角三角形吗？', works ? '能' : '不能', ['能', '不能'], {
+      optionLimit: 2, visualHtml: visualCheck, hint: '把最长边当作 c，检查较短两边平方和是否等于 c²。',
+      explanationHtml: a + '² + ' + b + '² = ' + (a * a + b * b) + '，而 ' + c + '² = ' + (c * c) + '，所以<strong>' + (works ? '能' : '不能') + '</strong>构成直角三角形。'
+    });
+  }
+
+  function coordinateSvg(x, y) {
+    var parts = [];
+    for (var i = 0; i <= 8; i++) {
+      var p = 30 + i * 22.5;
+      parts.push('<path d="M' + p + ' 30 V210 M30 ' + p + ' H210" stroke="#dbe4ee" stroke-width="1"/>');
+    }
+    parts.push('<path d="M30 120 H210 M120 210 V30" stroke="#334155" stroke-width="2"/><path d="M210 120 l-7 -4 v8 z M120 30 l-4 7 h8 z" fill="#334155"/>');
+    var cx = 120 + x * 22.5, cy = 120 - y * 22.5;
+    parts.push('<circle cx="' + cx + '" cy="' + cy + '" r="6" fill="#ef4444" stroke="#fff" stroke-width="2"/>');
+    return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" role="img" aria-label="平面直角坐标系中的红点" class="math-visual"><rect x="1" y="1" width="238" height="238" rx="12" fill="#fff" stroke="#cbd5e1"/>' + parts.join('') + '</svg>';
+  }
+
+  function makeCoordQuadrant() {
+    var x = nextInt('coord_quadrant_x', -4, 4);
+    var y = nextInt('coord_quadrant_y', -4, 4);
+    if (x === 0) x = 2;
+    if (y === 0) y = -3;
+    var quadrants = { '1,1': '第一象限', '-1,1': '第二象限', '-1,-1': '第三象限', '1,-1': '第四象限' };
+    var quadrant = quadrants[(x > 0 ? 1 : -1) + ',' + (y > 0 ? 1 : -1)];
+    var askQuadrant = nextPattern('coord_quadrant_mode', 2) === 0;
+    var answer = askQuadrant ? quadrant : '(' + x + ', ' + y + ')';
+    var choices = askQuadrant ? ['第一象限', '第二象限', '第三象限', '第四象限'].filter(function (v) { return v !== answer; }) : [
+      '(' + (-x) + ', ' + y + ')', '(' + x + ', ' + (-y) + ')', '(' + y + ', ' + x + ')'
+    ];
+    return choiceQuestion('coord_quadrant', askQuadrant ? '红点位于第几象限？' : '读出坐标系中红点的坐标。', answer, choices, {
+      visualHtml: coordinateSvg(x, y), hint: askQuadrant ? '看横坐标和纵坐标的正负号。' : '先读横坐标 x，再读纵坐标 y。',
+      explanationHtml: askQuadrant ? '横坐标为 ' + x + '，纵坐标为 ' + y + '，所以在<strong>' + quadrant + '</strong>。' : '先读 x = ' + x + '，再读 y = ' + y + '，坐标为 <strong>(' + x + ', ' + y + ')</strong>。'
+    });
+  }
+
+  function lineGraphSvg(k, b) {
+    var parts = [];
+    function px(x) { return 120 + x * 22; }
+    function py(y) { return 75 - y * 13; }
+    for (var i = -4; i <= 4; i++) {
+      parts.push('<path d="M' + px(i) + ' 23 V127 M32 ' + py(i) + ' H208" stroke="#e2e8f0" stroke-width="1"/>');
+    }
+    parts.push('<path d="M32 75 H208 M120 127 V23" stroke="#334155" stroke-width="2"/>');
+    var pts = [];
+    for (var x = -4; x <= 4; x += 0.1) {
+      var y = k * x + b;
+      if (y >= -4 && y <= 4) pts.push(px(x).toFixed(1) + ',' + py(y).toFixed(1));
+    }
+    parts.push('<polyline points="' + pts.join(' ') + '" fill="none" stroke="#2563eb" stroke-width="3"/>');
+    return mathSvg(parts.join(''), '一次函数直线坐标图');
+  }
+
+  function makeSlopeIntercept() {
+    var ks = [-3, -2, -1, 1, 2, 3];
+    var k = ks[nextInt('slope_intercept_k', 0, ks.length - 1)];
+    var b = nextInt('slope_intercept_b', -3, 3);
+    var visual = lineGraphSvg(k, b);
+    var kText = k + 'x';
+    var bText = b < 0 ? ' − ' + Math.abs(b) : (b > 0 ? ' + ' + b : '');
+    var equation = 'y = ' + kText + bText;
+    var mode = nextPattern('slope_intercept_mode', 3);
+    if (mode === 0) {
+      return keypadQuestion('slope_intercept', '直线 ' + formatMath(equation) + ' 的斜率 k 是多少？', k, {
+        numericValue: k, visualHtml: visual, hint: '比较 y = kx + b，x 的系数就是斜率。',
+        explanationHtml: '在 ' + formatMath(equation) + ' 中，x 的系数是 <strong>' + k + '</strong>。'
+      });
+    }
+    if (mode === 1) {
+      return choiceQuestion('slope_intercept', '直线 ' + formatMath(equation) + ' 与 y 轴的截距 b 是多少？', String(b), [String(b + 1), String(b - 1), String(-b - 2)], {
+        visualHtml: visual, hint: '看直线与 y 轴相交处的纵坐标，也就是常数项。',
+        explanationHtml: '直线与 y 轴相交于纵坐标 <strong>' + b + '</strong>，所以 b = ' + b + '。'
+      });
+    }
+    var y1 = b, y2 = k + b;
+    return keypadQuestion('slope_intercept', '直线上两点为 (0, ' + y1 + ') 和 (1, ' + y2 + ')。求这条直线的斜率。', k, {
+      numericValue: k, visualHtml: visual, hint: '斜率 = 纵坐标变化量 ÷ 横坐标变化量。',
+      explanationHtml: '( ' + y2 + ' − ' + y1 + ' ) ÷ (1 − 0) = <strong>' + k + '</strong>。'
+    });
+  }
+
+  function functionSvg(x, result) {
+    return mathSvg('<rect x="28" y="46" width="66" height="52" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/><rect x="146" y="46" width="66" height="52" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/><path d="M96 72 H141 M134 65 L141 72 L134 79" stroke="#475569" stroke-width="2" fill="none"/><text x="48" y="40" font-size="13" fill="#0f172a">输入 x</text><text x="164" y="40" font-size="13" fill="#0f172a">输出 f(x)</text><text x="53" y="78" font-size="18" fill="#0f172a">' + x + '</text><text x="166" y="78" font-size="18" fill="#0f172a">?</text><text x="73" y="125" font-size="13" fill="#475569">代入函数规则</text>', '函数输入输出示意图');
+  }
+
+  function makeFunctionEval() {
+    var quadratic = nextPattern('function_eval_kind', 2) === 1;
+    var x = nextInt('function_eval_x', -3, 4);
+    var a = nextInt('function_eval_a', -3, 3);
+    if (a === 0) a = 2;
+    var b = nextInt('function_eval_b', -5, 5);
+    var c = nextInt('function_eval_c', -5, 5);
+    var result = quadratic ? x * x + c : a * x + b;
+    var fn = quadratic ? 'f(x) = x² ' + (c < 0 ? '− ' + Math.abs(c) : '+ ' + c) : 'f(x) = ' + a + 'x ' + (b < 0 ? '− ' + Math.abs(b) : '+ ' + b);
+    var prompt = '已知 ' + formatMath(fn) + '，求 <strong>f(' + x + ')</strong>。';
+    var wrongSigned = quadratic ? x * x - c : a * Math.abs(x) + b;
+    var wrongOrder = quadratic ? (x + c) * (x + c) : a * (x + b);
+    return keypadQuestion('function_eval', prompt, result, {
+      numericValue: result, visualHtml: functionSvg(x, result), hint: '把括号里的输入值代入每个 x，再按运算顺序计算。',
+      explanationHtml: '代入 x = ' + x + ' 后，函数值为 <strong>' + result + '</strong>。',
+      diagnose: function (raw) {
+        var value = parseNumeric(raw);
+        if (!isFinite(value)) return '';
+        if (x < 0 && !quadratic && value === wrongSigned) return '代入负数时漏掉了负号。把整个 x 用括号代入后再计算。';
+        if (value === wrongOrder) return '检查代入后是否按运算顺序先算乘方或乘法。';
+        return '';
+      }
+    });
+  }
+
+  function systemSvg(x, y) {
+    var cx = 120 + x * 4;
+    var cy = 78 - y * 3;
+    return mathSvg('<path d="M' + (cx - 68) + ' ' + (cy + 34) + ' L' + (cx + 68) + ' ' + (cy - 34) + ' M' + (cx - 68) + ' ' + (cy - 34) + ' L' + (cx + 68) + ' ' + (cy + 34) + '" stroke="#2563eb" stroke-width="3"/><circle cx="' + cx + '" cy="' + cy + '" r="6" fill="#ef4444"/><text x="38" y="137" font-size="12" fill="#0f172a">交点就是同时满足两个方程的解</text>', '方程组两条直线交点示意图');
+  }
+
+  function makeLinearSystem() {
+    var x = nextInt('linear_system_x', 2, 8);
+    var y = nextInt('linear_system_y', 1, 7);
+    if (x === y) y = y === 7 ? 6 : y + 1;
+    var sum = x + y, difference = x - y;
+    var mode = nextPattern('linear_system_mode', 2);
+    var visual = systemSvg(x, y);
+    if (mode === 0) {
+      var askX = nextPattern('linear_system_target', 2) === 0;
+      var target = askX ? x : y;
+      return keypadQuestion('linear_system', '解方程组：<strong>x + y = ' + sum + '</strong>，<strong>x − y = ' + difference + '</strong>。求 ' + (askX ? 'x' : 'y') + '。', target, {
+        numericValue: target, visualHtml: visual, hint: '将两个方程相加或相减，先消去一个未知数。',
+        explanationHtml: '消元可得 x = ' + x + '、y = ' + y + '，所以 <strong>' + (askX ? 'x' : 'y') + ' = ' + target + '</strong>。'
+      });
+    }
+    var chips = [
+      { id: 'add', labelHtml: formatMath('相加：2x = ' + (2 * x)) },
+      { id: 'solve_x', labelHtml: formatMath('解得 x = ' + x) },
+      { id: 'substitute', labelHtml: formatMath('代入 x + y = ' + sum + '，得到 y = ' + y) },
+      { id: 'solve_y', labelHtml: formatMath('解得 y = ' + y) },
+      { id: 'wrong_add', labelHtml: formatMath('相加：2y = ' + (2 * y)) },
+      { id: 'wrong_substitute', labelHtml: formatMath('代入 x − y = ' + sum) }
+    ];
+    return stepQuestion('linear_system', '拼出方程组 x + y = ' + sum + '、x − y = ' + difference + ' 的消元与代入步骤。', chips,
+      ['add', 'solve_x', 'substitute', 'solve_y'], '两式相加得 2x = ' + (2 * x) + '，解得 x = ' + x + '；代入 x + y = ' + sum + '，得 y = ' + y + '。', visual);
+  }
+
+  function rootLineSvg(rootA, rootB) {
+    return mathSvg('<path d="M35 82 H205 M35 82 l7 -5 v10 z M205 82 l-7 -5 v10 z" fill="#334155" stroke="#334155" stroke-width="2"/><circle cx="' + (120 + rootA * 12) + '" cy="82" r="6" fill="#ef4444"/><circle cx="' + (120 + rootB * 12) + '" cy="82" r="6" fill="#2563eb"/><text x="' + (111 + rootA * 12) + '" y="112" font-size="13" fill="#0f172a">' + rootA + '</text><text x="' + (111 + rootB * 12) + '" y="55" font-size="13" fill="#0f172a">' + rootB + '</text><text x="106" y="137" font-size="12" fill="#475569">方程的两个根</text>', '数轴上的二次方程根');
+  }
+
+  function makeQuadraticFactor() {
+    var p = nextInt('quadratic_factor_p', -5, 5);
+    var q = nextInt('quadratic_factor_q', -5, 5);
+    if (p === 0) p = 2;
+    if (q === 0 || q === p) q = (p === 5 ? -4 : p + 1);
+    if (q === 0 || q === p) q = -3;
+    var coefficient = p + q, constant = p * q;
+    var poly = 'x² ' + (coefficient < 0 ? '− ' + Math.abs(coefficient) : '+ ' + coefficient) + 'x ' + (constant < 0 ? '− ' + Math.abs(constant) : '+ ' + constant);
+    var factor = '(x ' + (p < 0 ? '− ' + Math.abs(p) : '+ ' + p) + ')(x ' + (q < 0 ? '− ' + Math.abs(q) : '+ ' + q) + ')';
+    var root1 = -p, root2 = -q;
+    var visual = rootLineSvg(root1, root2);
+    if (nextPattern('quadratic_factor_mode', 2) === 0) {
+      var wrongA = '(x ' + (p < 0 ? '+ ' + Math.abs(p) : '− ' + p) + ')(x ' + (q < 0 ? '+ ' + Math.abs(q) : '− ' + q) + ')';
+      var wrongB = '(x ' + (p < 0 ? '− ' + Math.abs(p) : '+ ' + p) + ')(x ' + (q < 0 ? '+ ' + Math.abs(q) : '− ' + q) + ')';
+      var wrongC = '(x ' + (p < 0 ? '+ ' + Math.abs(p) : '− ' + p) + ')(x ' + (q < 0 ? '− ' + Math.abs(q) : '+ ' + q) + ')';
+      return choiceQuestion('quadratic_factor', '将 <strong>' + formatMath(poly) + '</strong> 因式分解。', factor, [wrongA, wrongB, wrongC], {
+        visualHtml: visual, hint: '找两个数，它们的和是 x 的系数，积是常数项。',
+        explanationHtml: p + ' + ' + q + ' = ' + coefficient + '，且 ' + p + ' × ' + q + ' = ' + constant + '，所以为 <strong>' + formatMath(factor) + '</strong>。'
+      });
+    }
+    var largerRoot = Math.max(root1, root2);
+    return keypadQuestion('quadratic_factor', '解方程 <strong>' + formatMath(poly) + ' = 0</strong>，求较大的根。', largerRoot, {
+      numericValue: largerRoot, visualHtml: visual, hint: '先因式分解，再令每个一次因式分别等于 0。',
+      explanationHtml: formatMath(poly) + ' = ' + formatMath(factor) + ' = 0，所以两根是 ' + root1 + ' 和 ' + root2 + '；较大根为 <strong>' + largerRoot + '</strong>。'
+    });
+  }
+
   var generators = {
     ratio_basics: makeRatioBasics,
     ratio_simplify: makeRatioSimplify,
@@ -403,7 +711,17 @@
     combine_like_terms: makeLikeTerms,
     equation_one_step: makeOneStep,
     equation_two_step: makeTwoStep,
-    parentheses_inequality: makeParentheses
+    parentheses_inequality: makeParentheses,
+    angle_sum: makeAngleSum,
+    area_perimeter: makeAreaPerimeter,
+    circle_measure: makeCircleMeasure,
+    pythagorean_hyp: makePythagoreanHyp,
+    pythagorean_leg: makePythagoreanLeg,
+    coord_quadrant: makeCoordQuadrant,
+    slope_intercept: makeSlopeIntercept,
+    function_eval: makeFunctionEval,
+    linear_system: makeLinearSystem,
+    quadratic_factor: makeQuadraticFactor
   };
 
   function generateSkillQuestion(skillId) {

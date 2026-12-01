@@ -382,6 +382,7 @@
           <span class="quiz-type-tag" id="quiz-type-tag">选择题</span>
           <span class="quiz-combo-tag" id="quiz-combo-tag" hidden>🔥 2 连击</span>
           <button type="button" class="quiz-hint-btn" id="btn-quiz-hint">💡 看提示</button>
+          <button type="button" class="quiz-tutor-btn" id="btn-quiz-tutor">🦊 问助教</button>
         </div>
 
         <h3 class="quiz-prompt" id="quiz-prompt"></h3>
@@ -432,7 +433,10 @@
           <span class="feedback-title" id="feedback-title">太棒了！</span>
         </div>
         <div class="feedback-detail" id="feedback-detail"></div>
-        <button type="button" class="btn-3d full-btn" id="btn-next-question">继续</button>
+        <div class="feedback-actions">
+          <button type="button" class="btn-3d btn-outline feedback-tutor-btn" id="btn-feedback-tutor" hidden>🦊 助教讲讲</button>
+          <button type="button" class="btn-3d full-btn" id="btn-next-question">继续</button>
+        </div>
       </div>
     </div>
 
@@ -498,6 +502,38 @@
     </div>
   </div>
 
+  <!-- 悬浮 AI 数学助教入口（循循善诱 · 答有所问） -->
+  <button type="button" class="tutor-fab" id="btn-tutor-fab" aria-label="打开 AI 数学助教">
+    <span class="tutor-fab-ico">🦊</span>
+    <span class="tutor-fab-txt">AI 助教</span>
+  </button>
+
+  <!-- AI 数学助教底部抽屉 -->
+  <div id="tutor-backdrop" class="tutor-backdrop" hidden>
+    <div class="tutor-sheet" role="dialog" aria-modal="true" aria-label="AI 数学助教">
+      <div class="tutor-head">
+        <div class="tutor-head-left">
+          <span class="tutor-head-ico">🦊</span>
+          <div>
+            <div class="tutor-head-title">小狐数 · AI 数学助教</div>
+            <div class="tutor-head-sub">循循善诱 · 答有所问 · 结合本题启发</div>
+          </div>
+        </div>
+        <div class="tutor-head-actions">
+          <button type="button" class="tutor-head-btn" id="btn-tutor-clear" title="清空对话">清空</button>
+          <button type="button" class="modal-close" id="btn-tutor-close" aria-label="关闭助教">✕</button>
+        </div>
+      </div>
+      <div class="tutor-context-bar" id="tutor-context-bar" hidden></div>
+      <div class="tutor-messages" id="tutor-messages"></div>
+      <div class="tutor-quick-chips" id="tutor-quick-chips"></div>
+      <form class="tutor-form" id="tutor-form">
+        <input type="text" id="tutor-input" class="tutor-input" placeholder="问我卡在哪一步，或任何数学原理…" autocomplete="off" maxlength="300">
+        <button type="submit" class="tutor-send-btn" id="btn-tutor-send">发送</button>
+      </form>
+    </div>
+  </div>
+
   <!-- Toast 轻提示 -->
   <div id="toast" class="toast" hidden></div>
 
@@ -508,6 +544,7 @@
   <script src="js/map3d.js"></script>
   <script src="js/map2d.js"></script>
   <script src="js/engine.js"></script>
+  <script src="js/tutor.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>
