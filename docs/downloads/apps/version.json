@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-01T21:12:30+08:00",
+  "updatedAt": "2026-12-02T06:40:00+08:00",
   "apps": {
     "welder": {
       "appId": "xyz.worldcorner.welder",
@@ -36,6 +36,18 @@
       "sha256": "586a1254793fb31bf1e6fab4addda1214d6531fb8c1333c94ade85551e8b450e",
       "forceUpdate": false,
       "changelog": "首个独立 Android 版本，接入现有工程填报平台"
+    },
+    "math": {
+      "appId": "xyz.worldcorner.math",
+      "appName": "数学冒险",
+      "versionCode": 1,
+      "versionName": "1.0.0",
+      "fileName": "math-v1.0.0.apk",
+      "sizeBytes": 3207865,
+      "sizeMB": 3.06,
+      "sha256": "84daa8a00bbd4b567ad5435e052d65ba869dada98e580511d0fea25188b49c52",
+      "forceUpdate": false,
+      "changelog": "首个独立 Android 版本：可汗学院顺序数学闯关，含 3D/2D 世界地图与 AI 数学助教"
     }
   }
 }
