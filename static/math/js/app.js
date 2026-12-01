@@ -1,0 +1,1585 @@
+/* 数学冒险主控应用：多邻国风蛇形闯关地图 + 5种互动题型 + 错题回炉 + 吉祥物 + 备份 */
+(function (global) {
+  'use strict';
+
+  var Sound = global.MathSound;
+  var Storage = global.MathStorage;
+
+  var activeTab = 'map';
+  var session = null; // 当前闯关或错题特训状态
+  var map3dCtrl = null;
+  var selected3dLevel = null;
+
+  /* ====== 原创 SVG 吉祥物（小狐数：4种表情状态） ====== */
+  function mascotSvg(mood) {
+    var eyes = '<circle cx="37" cy="44" r="4.5" fill="#1f2937"/><circle cx="63" cy="44" r="4.5" fill="#1f2937"/><circle cx="38.5" cy="42.5" r="1.5" fill="#fff"/><circle cx="64.5" cy="42.5" r="1.5" fill="#fff"/>';
+    var mouth = '<path d="M44 55 Q50 61 56 55" stroke="#1f2937" stroke-width="3" stroke-linecap="round" fill="none"/>';
+    var extra = '';
+    if (mood === 'celebrate') {
+      eyes = '<path d="M32 45 Q37 38 42 45" stroke="#1f2937" stroke-width="3.2" stroke-linecap="round" fill="none"/><path d="M58 45 Q63 38 68 45" stroke="#1f2937" stroke-width="3.2" stroke-linecap="round" fill="none"/>';
+      mouth = '<path d="M41 53 Q50 65 59 53 Z" fill="#ff4b4b"/>';
+      extra = '<text x="14" y="24" font-size="16">✨</text><text x="74" y="22" font-size="16">⭐</text>';
+    } else if (mood === 'encourage') {
+      mouth = '<path d="M44 58 Q50 53 56 58" stroke="#1f2937" stroke-width="3" stroke-linecap="round" fill="none"/>';
+      extra = '<circle cx="29" cy="52" r="4" fill="#fca5a5" opacity="0.65"/><circle cx="71" cy="52" r="4" fill="#fca5a5" opacity="0.65"/>';
+    } else if (mood === 'thinking') {
+      extra = '<text x="74" y="24" font-size="17" font-weight="900" fill="#1cb0f6">?</text>';
+    }
+    return (
+      '<svg viewBox="0 0 100 100" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">' +
+        '<polygon points="18,40 28,12 45,30" fill="#58cc02"/>' +
+        '<polygon points="82,40 72,12 55,30" fill="#58cc02"/>' +
+        '<polygon points="23,35 29,18 40,29" fill="#d9f99d"/>' +
+        '<polygon points="77,35 71,18 60,29" fill="#d9f99d"/>' +
+        '<rect x="16" y="24" width="68" height="62" rx="26" fill="#58cc02"/>' +
+        '<rect x="24" y="34" width="52" height="44" rx="20" fill="#ffffff"/>' +
+        '<circle cx="50" cy="20" r="7" fill="#ffc800"/>' +
+        eyes + mouth +
+        '<text x="50" y="75" text-anchor="middle" font-size="12" font-weight="900" fill="#46a302">π</text>' +
+        extra +
+      '</svg>'
+    );
+  }
+
+  /* ====== 工具函数 ====== */
+  function $(id) { return document.getElementById(id); }
+
+  var toastTimer = null;
+  function showToast(msg) {
+    var el = $('toast');
+    el.textContent = msg;
+    el.hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () {
+      el.hidden = true;
+    }, 2400);
+  }
+
+  function escapeHtml(str) {
+    return String(str || '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function formatDuration(ms) {
+    var sec = Math.max(1, Math.round(ms / 1000));
+    var m = Math.floor(sec / 60);
+    var s = sec % 60;
+    return m + ':' + String(s).padStart(2, '0');
+  }
+
+  /* ====== 顶部状态栏 & 导航同步 ====== */
+  function syncTopbar() {
+    var st = Storage.get();
+    $('stat-streak').textContent = st.streak;
+    $('stat-xp').textContent = st.xp;
+    $('stat-hearts').textContent = st.settings.unlimitedHearts ? '∞' : st.hearts;
+    Sound.setEnabled(st.settings.sound);
+
+    var dot = $('nav-mistake-dot');
+    if (st.mistakes.length > 0) {
+      dot.textContent = st.mistakes.length > 9 ? '9+' : st.mistakes.length;
+      dot.hidden = false;
+    } else {
+      dot.hidden = true;
+    }
+  }
+
+  function switchTab(tabName) {
+    if (activeTab === 'map' && tabName !== 'map' && map3dCtrl) {
+      map3dCtrl.destroy();
+      map3dCtrl = null;
+    }
+    activeTab = tabName;
+    document.querySelectorAll('.tab-panel').forEach(function (sec) {
+      sec.classList.toggle('active', sec.getAttribute('data-tab') === tabName);
+    });
+    document.querySelectorAll('.nav-item').forEach(function (btn) {
+      btn.classList.toggle('active', btn.getAttribute('data-target') === tabName);
+    });
+    if (tabName === 'map') renderMapTab();
+    if (tabName === 'league') renderLeagueTab();
+    if (tabName === 'review') renderReviewTab();
+    if (tabName === 'syllabus') renderSyllabusTab();
+    if (tabName === 'profile') renderProfileTab();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  /* ====== 计算当前推荐关卡 ====== */
+  function getNextPlayableLevel() {
+    var C = global.MathCurriculum;
+    var st = Storage.get();
+    var all = C.getAllLevels();
+    for (var i = 0; i < all.length; i++) {
+      if (!st.completed[all[i].id]) {
+        return all[i];
+      }
+    }
+    return all[all.length - 1];
+  }
+
+  function isLevelUnlocked(level, allLevels, completed) {
+    var idx = allLevels.findIndex(function (l) { return l.id === level.id; });
+    if (idx <= 0) return true;
+    // 允许顺序解锁，且已通关的始终可重玩
+    if (completed[level.id]) return true;
+    return !!completed[allLevels[idx - 1].id];
+  }
+
+  /* ====== 动态绘制关卡节点之间的 SVG 蜿蜒路径 ====== */
+  function drawUnitTrails(container, skin) {
+    requestAnimationFrame(function () {
+      container.querySelectorAll('.unit-terrain-card').forEach(function (card) {
+        var unitId = card.getAttribute('data-unit');
+        var stage = card.querySelector('.terrain-stage');
+        var svg = card.querySelector('.trail-svg');
+        if (!stage || !svg) return;
+        var nodes = Array.from(stage.querySelectorAll('.node-btn'));
+        if (nodes.length < 2) return;
+
+        var stageRect = stage.getBoundingClientRect();
+        var w = Math.max(1, Math.round(stageRect.width));
+        var h = Math.max(1, Math.round(stageRect.height));
+        svg.setAttribute('viewBox', '0 0 ' + w + ' ' + h);
+
+        var zoneCfg = (skin && skin.units && skin.units[unitId]) || {};
+        var pendingColor = zoneCfg.trailColor || 'rgba(255,255,255,0.5)';
+        var doneColor = zoneCfg.trailDone || '#ffe066';
+
+        var pts = nodes.map(function (btn) {
+          var r = btn.getBoundingClientRect();
+          return {
+            x: Math.round(r.left - stageRect.left + r.width / 2),
+            y: Math.round(r.top - stageRect.top + r.height / 2),
+            cleared: btn.classList.contains('state-cleared')
+          };
+        });
+
+        var segs = [];
+        for (var i = 0; i < pts.length - 1; i++) {
+          var p1 = pts[i];
+          var p2 = pts[i + 1];
+          var midY = Math.round((p1.y + p2.y) / 2);
+          var d = 'M ' + p1.x + ' ' + p1.y + ' C ' + p1.x + ' ' + midY + ', ' + p2.x + ' ' + midY + ', ' + p2.x + ' ' + p2.y;
+          if (p1.cleared) {
+            segs.push('<path d="' + d + '" fill="none" stroke="' + doneColor + '" stroke-width="7" stroke-linecap="round" opacity="0.88"/>');
+            segs.push('<path d="' + d + '" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="6 8" opacity="0.85"/>');
+          } else {
+            segs.push('<path d="' + d + '" fill="none" stroke="' + pendingColor + '" stroke-width="5" stroke-linecap="round" stroke-dasharray="7 9"/>');
+          }
+        }
+        svg.innerHTML = segs.join('');
+      });
+    });
+  }
+
+  /* ====== Tab 1: 渲染沉浸式地形闯关地图 ====== */
+  function renderMapTab() {
+    var C = global.MathCurriculum;
+    var W = global.MathWorld;
+    var st = Storage.get();
+    var allLevels = C.getAllLevels();
+    var clearedCount = allLevels.filter(function (l) { return !!st.completed[l.id]; }).length;
+    var nextLevel = getNextPlayableLevel();
+    var nextUnit = C.getUnitByLevelId(nextLevel.id);
+
+    // 段位与联赛状态
+    var rankInfo = W.getRankInfo(st.xp);
+    var league = W.getLeagueStandings(st);
+    var curSkinId = (st.settings && st.settings.mapSkin) || 'ascend';
+    var skin = W.getSkin(curSkinId);
+
+    $('hero-rank-icon').textContent = rankInfo.current.icon;
+    $('hero-rank-name').textContent = rankInfo.current.name + ' · ' + rankInfo.current.realm;
+    $('hero-rank-emblem').innerHTML = W.rankEmblemSvg(rankInfo.current);
+    $('hero-rank-motto').textContent = rankInfo.current.motto;
+    $('btn-hero-league').textContent = '🏆 第 ' + league.myRank + ' 名';
+    $('hero-rank-fill').style.width = rankInfo.progressPct + '%';
+    $('hero-rank-next').textContent = rankInfo.next
+      ? ('距' + rankInfo.next.name + '还差 ' + rankInfo.xpToNext + ' XP')
+      : '已达神界最高段位 👑';
+
+    document.querySelectorAll('.skin-btn').forEach(function (b) {
+      b.classList.toggle('active', b.getAttribute('data-skin') === skin.id);
+    });
+
+    $('hero-mascot').innerHTML = mascotSvg(clearedCount > 0 ? 'happy' : 'thinking');
+    $('hero-stage-badge').textContent = '阶段 1 · 初中数学基础（可汗顺序 · ' + skin.shortLabel + '）';
+    $('hero-next-title').textContent = (clearedCount === allLevels.length)
+      ? '🎉 已通关全部 22 关！可任意重刷挑战满分'
+      : ('下一关：' + nextLevel.title);
+    $('hero-next-sub').textContent = (nextUnit ? nextUnit.title + ' · ' : '') + '每关 3–5 分钟';
+    var pct = allLevels.length ? Math.round((clearedCount / allLevels.length) * 100) : 0;
+    $('hero-progress-fill').style.width = pct + '%';
+    $('hero-progress-text').textContent = clearedCount + ' / ' + allLevels.length + ' 关';
+
+    var cta = $('btn-continue-play');
+    cta.textContent = clearedCount === 0 ? '开始第 1 关 →' : '继续闯关：' + nextLevel.title + ' →';
+    cta.onclick = function () {
+      Sound.tap();
+      startLevel(nextLevel.id);
+    };
+
+    // 今日小任务简条
+    var dailyTarget = 25;
+    var xpToday = st.daily.xpToday || 0;
+    var doneDaily = xpToday >= dailyTarget;
+    $('daily-strip').innerHTML =
+      '<div class="daily-strip-left">' +
+        '<span>' + (doneDaily ? '✅' : '🎯') + '</span>' +
+        '<span>' + (doneDaily ? '今日经验目标已达成！' : '今日目标：拿到 25 XP（过 1 关新课即可）') + '</span>' +
+      '</div>' +
+      '<span class="daily-strip-prog">' + xpToday + ' / ' + dailyTarget + ' XP</span>';
+
+    // 更新 3D 境域快捷飞跃按钮文案（随皮肤切换）
+    var hudZones = $('map3d-zones-hud');
+    if (hudZones) {
+      hudZones.innerHTML = skin.id === 'galaxy'
+        ? '<button type="button" class="hud-chip" data-fly-unit="u1_ratios">🪐 启明星港</button>' +
+          '<button type="button" class="hud-chip" data-fly-unit="u2_negatives">☄️ 零度星渊</button>' +
+          '<button type="button" class="hud-chip" data-fly-unit="u3_equations">✨ 银河枢机</button>'
+        : '<button type="button" class="hud-chip" data-fly-unit="u1_ratios">🌊 苦海扁舟</button>' +
+          '<button type="button" class="hud-chip" data-fly-unit="u2_negatives">❄️ 寒渊冰阶</button>' +
+          '<button type="button" class="hud-chip" data-fly-unit="u3_equations">⛰️ 泰山之巅</button>';
+      hudZones.querySelectorAll('.hud-chip').forEach(function (b) {
+        b.addEventListener('click', function () {
+          Sound.tap();
+          if (map3dCtrl && map3dCtrl.focusUnit) {
+            map3dCtrl.focusUnit(b.getAttribute('data-fly-unit'));
+          }
+        });
+      });
+    }
+
+    // 3D 沙盘 / 2D 画卷模式切换
+    var mapView = (st.settings && st.settings.mapView) || '3d';
+    var has3d = !!(global.MathMap3D && typeof global.MathMap3D.mount === 'function');
+    var use3d = (mapView === '3d' && has3d);
+    document.querySelectorAll('.view-btn').forEach(function (b) {
+      b.classList.toggle('active', b.getAttribute('data-view') === (use3d ? '3d' : '2d'));
+    });
+    $('map-mode-label').textContent = use3d
+      ? '3D 立体世界沙盘 · 拖拽旋转/点击灯塔'
+      : '2D 分层地形画卷 · 纵向逐关推进';
+
+    var shell3d = $('map3d-shell');
+    var path2d = $('path-container');
+    shell3d.hidden = !use3d;
+    path2d.hidden = use3d;
+
+    if (use3d) {
+      mountOrUpdate3DMap(C.UNITS, st.completed, nextLevel.id, skin.id);
+    } else if (map3dCtrl) {
+      map3dCtrl.destroy();
+      map3dCtrl = null;
+    }
+
+    var container = $('path-container');
+    if (global.MathMap2D && typeof global.MathMap2D.render === 'function') {
+      global.MathMap2D.render(container, {
+        units: C.UNITS,
+        completed: st.completed,
+        nextLevelId: nextLevel.id,
+        skin: skin.id,
+        onSelectLevel: function (lvl, meta) {
+          Sound.tap();
+          if (meta && !meta.unlocked && !meta.cleared) {
+            openUnlockConfirmModal(lvl.id);
+          } else {
+            startLevel(lvl.id);
+          }
+        },
+        onOpenGuide: function (unitId) {
+          Sound.tap();
+          openUnitGuideModal(unitId);
+        },
+        onOpenSyllabus: function () {
+          Sound.tap();
+          switchTab('syllabus');
+        }
+      });
+      return;
+    }
+
+    // 兜底：若 map2d.js 未加载则使用内置 2D 渲染
+    // 渲染所有单元为沉浸式 2D 地形图画卷（2D 模式直接可见）
+    var offsets = [0, 1, 2, 3, 0, 4, 5, 6, 4, 0];
+    var html = '';
+    C.UNITS.forEach(function (unit) {
+      var unitCleared = unit.levels.filter(function (l) { return !!st.completed[l.id]; }).length;
+      var zone = (skin.units && skin.units[unit.id]) || {};
+      var landmarksHtml = (zone.landmarks || []).map(function (lm) {
+        return '<div class="landmark-chip side-' + lm.side + '" style="top:' + lm.top + '"><span>' + lm.emoji + '</span><span>' + escapeHtml(lm.text) + '</span></div>';
+      }).join('');
+
+      html +=
+        '<section class="unit-terrain-card ' + (zone.bgClass || '') + '" data-unit="' + unit.id + '">' +
+          (zone.svgBg || '') +
+          '<div class="unit-banner">' +
+            '<div>' +
+              '<div class="unit-zone-badge">' + escapeHtml(zone.zoneTag || unit.khanRef) + ' · ' + unitCleared + '/' + unit.levels.length + '</div>' +
+              '<h2 class="unit-banner-title">' + escapeHtml(unit.title) + '</h2>' +
+              '<p class="unit-banner-sub">' + escapeHtml(zone.zoneLore || unit.subtitle) + '</p>' +
+              '<div class="unit-rank-hint">⚔️ ' + escapeHtml(zone.rankHint || '') + ' · ' + escapeHtml(unit.khanRef) + '</div>' +
+            '</div>' +
+            '<button type="button" class="unit-guide-btn" data-guide-unit="' + unit.id + '">' +
+              '<span>📖</span><span>速览</span>' +
+            '</button>' +
+          '</div>' +
+          '<div class="terrain-stage">' +
+            '<div class="terrain-landmarks">' + landmarksHtml + '</div>' +
+            '<svg class="trail-svg" aria-hidden="true"></svg>' +
+            '<div class="nodes-path">';
+
+      unit.levels.forEach(function (lvl, i) {
+        var rec = st.completed[lvl.id];
+        var unlocked = isLevelUnlocked(lvl, allLevels, st.completed);
+        var isCurrent = (lvl.id === nextLevel.id && !rec);
+        var stateCls = rec ? 'state-cleared' : (isCurrent ? ('state-current theme-' + unit.theme) : (unlocked ? 'state-unlocked' : 'state-locked'));
+        var offsetCls = 'node-offset-' + offsets[i % offsets.length];
+        var labelCls = (!unlocked && !rec) ? 'node-label muted' : 'node-label';
+        var crown = rec && rec.perfect ? '<span class="node-crown" title="满分皇冠">👑</span>' : (rec ? '<span class="node-crown" title="已通关">⭐</span>' : '');
+        var bubble = isCurrent ? '<div class="node-start-bubble">出发</div>' : '';
+
+        html +=
+          '<div class="path-node-row ' + offsetCls + '">' +
+            bubble +
+            '<button type="button" class="node-btn ' + stateCls + '" data-level-id="' + lvl.id + '" data-unlocked="' + (unlocked ? '1' : '0') + '" aria-label="' + escapeHtml(lvl.title) + '">' +
+              crown +
+              '<span>' + (unlocked || rec ? lvl.icon : '🔒') + '</span>' +
+            '</button>' +
+            '<div class="' + labelCls + '">' + (lvl.isBoss ? '🏆 ' : '') + escapeHtml(lvl.title) + '</div>' +
+          '</div>';
+      });
+
+      html += '</div></div></section>';
+    });
+
+    // 仙界 / 神界星系后续预告画卷
+    html += '<div class="future-realm-stack">';
+    (skin.futureRealms || []).forEach(function (fr) {
+      html +=
+        '<div class="future-realm-card">' +
+          '<div class="future-realm-top">' +
+            '<span style="font-size:22px;">' + fr.icon + '</span>' +
+            '<span class="future-realm-rank">' + escapeHtml(fr.rank) + '</span>' +
+          '</div>' +
+          '<h4>' + escapeHtml(fr.title) + '</h4>' +
+          '<p>' + escapeHtml(fr.desc) + '</p>' +
+        '</div>';
+    });
+    html +=
+      '<button type="button" class="btn-3d btn-outline full-btn" id="btn-view-full-syllabus">查看完整初高中可汗星图大纲 →</button>' +
+    '</div>';
+
+    var container = $('path-container');
+    container.innerHTML = html;
+
+    // 绘制各单元 SVG 发光蜿蜒路径（仅 2D 可见时计算）
+    if (!path2d.hidden) {
+      drawUnitTrails(container, skin);
+    }
+
+    // 绑定节点点击与速览按钮
+    container.querySelectorAll('.node-btn').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var lvlId = btn.getAttribute('data-level-id');
+        var unlocked = btn.getAttribute('data-unlocked') === '1';
+        Sound.tap();
+        if (!unlocked) {
+          openUnlockConfirmModal(lvlId);
+        } else {
+          startLevel(lvlId);
+        }
+      });
+    });
+
+    container.querySelectorAll('.unit-guide-btn').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        Sound.tap();
+        openUnitGuideModal(btn.getAttribute('data-guide-unit'));
+      });
+    });
+
+    var viewSylBtn = $('btn-view-full-syllabus');
+    if (viewSylBtn) {
+      viewSylBtn.addEventListener('click', function () {
+        Sound.tap();
+        switchTab('syllabus');
+      });
+    }
+  }
+
+  /* ====== V3: 3D 地图挂载、联动与选中关卡浮卡 ====== */
+  function hide3dPop() {
+    selected3dLevel = null;
+    var pop = $('map3d-pop');
+    if (pop) pop.hidden = true;
+    var hint = $('map3d-hint');
+    if (hint) hint.hidden = false;
+  }
+
+  function show3dLevelPop(level, meta) {
+    selected3dLevel = { level: level, meta: meta || {} };
+    var unit = (meta && meta.unit) || global.MathCurriculum.getUnitByLevelId(level.id);
+    $('pop3d-ico').textContent = level.icon || '⭐';
+    var statusTxt = meta && meta.perfect ? '👑 已满分' : (meta && meta.cleared ? '⭐ 已通关' : (meta && meta.unlocked ? '🟢 可闯关' : '🔒 可跳关挑战'));
+    $('pop3d-kicker').textContent = (unit ? unit.title + ' · ' : '') + '第 ' + level.index + ' 关 · ' + statusTxt;
+    $('pop3d-title').textContent = (level.isBoss ? '🏆 ' : '') + level.title;
+    var btn = $('btn-pop3d-play');
+    if (meta && !meta.unlocked && !meta.cleared) {
+      btn.className = 'btn-3d btn-blue full-btn';
+      btn.textContent = '🔓 跳关直接挑战 →';
+    } else {
+      btn.className = 'btn-3d btn-green full-btn';
+      btn.textContent = (meta && meta.cleared) ? '重刷冲满分 →' : '进入本关闯关 →';
+    }
+    $('map3d-hint').hidden = true;
+    $('map3d-pop').hidden = false;
+  }
+
+  function mountOrUpdate3DMap(units, completed, nextLevelId, skinId) {
+    var canvas = $('map3d-canvas');
+    if (!canvas || !global.MathMap3D) return;
+    if (!map3dCtrl) {
+      map3dCtrl = global.MathMap3D.mount(canvas, {
+        units: units,
+        completed: completed,
+        nextLevelId: nextLevelId,
+        skin: skinId,
+        onSelectLevel: function (level, meta) {
+          Sound.tap();
+          show3dLevelPop(level, meta);
+        }
+      });
+    } else {
+      map3dCtrl.setSkin(skinId);
+      map3dCtrl.updateData({ units: units, completed: completed, nextLevelId: nextLevelId });
+      map3dCtrl.resize();
+    }
+  }
+
+  /* ====== Tab 2: 段位与联赛排行榜 ====== */
+  function renderLeagueTab() {
+    var W = global.MathWorld;
+    var st = Storage.get();
+    var league = W.getLeagueStandings(st);
+    var rankInfo = league.rankInfo;
+
+    $('league-my-tier-tag').textContent = '当前：' + rankInfo.current.name + ' · ' + rankInfo.current.realm;
+    $('league-title').textContent = league.leagueName;
+    $('league-my-rank').textContent = '#' + league.myRank;
+
+    var tipBar = $('league-tip-bar');
+    if (league.myRank === 1) {
+      tipBar.className = 'league-tip-bar promo';
+      tipBar.textContent = '👑 你正领跑本组第 1 名！继续保持即可强势晋级下一段位！';
+    } else if (league.inPromotionZone) {
+      tipBar.className = 'league-tip-bar promo';
+      tipBar.textContent = '🟢 你已进入前 3 晋级区！再拿 ' + league.xpToOvertake + ' XP 即可超越「' + league.abovePlayer.name + '」';
+    } else {
+      tipBar.className = 'league-tip-bar';
+      tipBar.textContent = '⚡ 再拿 ' + league.xpToOvertake + ' XP 即可超越第 ' + (league.myRank - 1) + ' 名「' + league.abovePlayer.name + '」';
+    }
+
+    // 七阶飞升段位阶梯
+    $('rank-ladder').innerHTML = W.RANKS.map(function (r) {
+      var reached = st.xp >= r.minXp;
+      var isCur = r.id === rankInfo.current.id;
+      return (
+        '<div class="ladder-step ' + (isCur ? 'current' : (reached ? 'reached' : '')) + '" title="' + escapeHtml(r.name + ' · ' + r.realm + '（' + r.minXp + ' XP）') + '">' +
+          '<div class="ladder-ico">' + r.icon + '</div>' +
+          '<div class="ladder-name">' + escapeHtml(r.name.replace('神界', '')) + '</div>' +
+          '<div class="ladder-xp">' + r.minXp + '</div>' +
+        '</div>'
+      );
+    }).join('');
+
+    // 渲染榜单列表（带前 3 名晋级线）
+    var medals = ['🥇', '🥈', '🥉'];
+    var listHtml = '';
+    league.entries.forEach(function (entry, idx) {
+      var pos = idx + 1;
+      var topCls = pos <= 3 ? (' top-' + pos) : '';
+      var meCls = entry.isMe ? ' is-me' : '';
+      listHtml +=
+        '<div class="league-row' + topCls + meCls + '">' +
+          '<div class="league-pos">' + (pos <= 3 ? medals[pos - 1] : pos) + '</div>' +
+          '<div class="league-avatar">' + entry.avatar + '</div>' +
+          '<div class="league-user">' +
+            '<div class="league-name">' + escapeHtml(entry.name) + '</div>' +
+            '<div class="league-sub">' + escapeHtml(entry.tag) + ' · 🔥 ' + entry.streak + ' 天</div>' +
+          '</div>' +
+          '<div class="league-xp">⚡ ' + entry.xp + ' XP</div>' +
+        '</div>';
+      if (pos === 3) {
+        listHtml += '<div class="league-divider">▲ 以上前 3 名进入段位晋级区 ▲</div>';
+      }
+    });
+    $('league-list').innerHTML = listHtml;
+  }
+
+  /* ====== 弹窗：单元速览 & 跳关确认 ====== */
+  function openModal(title, bodyHtml) {
+    $('modal-title').textContent = title;
+    $('modal-body').innerHTML = bodyHtml;
+    $('modal-backdrop').hidden = false;
+  }
+
+  function closeModal() {
+    $('modal-backdrop').hidden = true;
+  }
+
+  function openUnitGuideModal(unitId) {
+    var unit = global.MathCurriculum.getUnitById(unitId);
+    if (!unit) return;
+    var html = '<p style="margin-top:0;color:#64748b;font-size:13px;">对应可汗课程：<strong>' + escapeHtml(unit.khanRef) + '</strong></p>';
+    (unit.guidebook || []).forEach(function (item) {
+      html +=
+        '<div class="guide-block">' +
+          '<h4>' + escapeHtml(item.title) + '</h4>' +
+          '<p>' + item.body + '</p>' +
+        '</div>';
+    });
+    if (unit.khanUrl) {
+      html +=
+        '<a href="' + unit.khanUrl + '" target="_blank" rel="noopener noreferrer" class="btn-3d btn-blue full-btn" style="text-decoration:none;margin-top:6px;">' +
+          '前往 Khan Academy 原版视频课程 ↗' +
+        '</a>';
+    }
+    openModal('📖 ' + unit.title + ' · 概念速览', html);
+  }
+
+  function openUnlockConfirmModal(levelId) {
+    var lvl = global.MathCurriculum.getLevelById(levelId);
+    if (!lvl) return;
+    var html =
+      '<p style="margin-top:0;">「<strong>' + escapeHtml(lvl.title) + '</strong>」排在后面的顺序中。正常建议逐关解锁，但如果你已经掌握前面的内容，也可以直接跳关挑战！</p>' +
+      '<button type="button" class="btn-3d btn-green full-btn" id="btn-confirm-jump">直接进入本关挑战 →</button>';
+    openModal('🔓 跳关挑战', html);
+    $('btn-confirm-jump').addEventListener('click', function () {
+      closeModal();
+      startLevel(levelId);
+    });
+  }
+
+  /* ====== Tab 2: 错题复盘与每日任务 ====== */
+  function renderReviewTab() {
+    var C = global.MathCurriculum;
+    var st = Storage.get();
+    var mistakes = st.mistakes || [];
+
+    $('review-count-num').textContent = mistakes.length;
+    $('daily-date-label').textContent = Storage.todayStr();
+    var startBtn = $('btn-start-review');
+    if (mistakes.length > 0) {
+      $('review-hero-title').textContent = '发现 ' + mistakes.length + ' 个薄弱知识点';
+      $('review-hero-sub').textContent = '系统会用全新数字重新出题，答对后自动移出错题本！';
+      startBtn.disabled = false;
+    } else {
+      $('review-hero-title').textContent = '太棒了，目前没有积压错题！';
+      $('review-hero-sub').textContent = '继续推进新关卡，做错的知识点会自动收进这里，随时可换新数重练。';
+      startBtn.disabled = true;
+    }
+
+    // 今日小任务
+    var qHtml = '';
+    C.DAILY_QUESTS.forEach(function (q) {
+      var cur = st.daily[q.metric] || 0;
+      var pct = Math.min(100, Math.round((cur / q.target) * 100));
+      var done = cur >= q.target;
+      qHtml +=
+        '<div class="quest-item ' + (done ? 'done' : '') + '">' +
+          '<div class="quest-top">' +
+            '<span>' + (done ? '✅ ' : '🎯 ') + escapeHtml(q.title) + '</span>' +
+            '<span>' + Math.min(cur, q.target) + ' / ' + q.target + '</span>' +
+          '</div>' +
+          '<div class="quest-bar"><div class="quest-bar-fill" style="width:' + pct + '%"></div></div>' +
+        '</div>';
+    });
+    $('daily-quests-list').innerHTML = qHtml;
+
+    // 错题列表
+    if (mistakes.length === 0) {
+      $('mistake-list').innerHTML = '<div class="empty-state">目前干干净净，还没有错题记录 ✨</div>';
+    } else {
+      var mHtml = '';
+      mistakes.forEach(function (m) {
+        mHtml +=
+          '<div class="mistake-item">' +
+            '<div class="mistake-head">' +
+              '<span class="mistake-skill">' + escapeHtml(m.levelTitle || m.skillId) + '</span>' +
+              '<span class="pill-tag">出错 ' + (m.count || 1) + ' 次</span>' +
+            '</div>' +
+            '<div class="mistake-q">' + escapeHtml(m.promptText) + '</div>' +
+            (m.tip ? '<div class="mistake-tip">' + escapeHtml(m.tip) + '</div>' : '') +
+          '</div>';
+      });
+      $('mistake-list').innerHTML = mHtml;
+    }
+  }
+
+  /* ====== Tab 3: 可汗学院初高中完整大纲 ====== */
+  function renderSyllabusTab() {
+    var C = global.MathCurriculum;
+    var html = '';
+    C.STAGES.forEach(function (stg) {
+      var live = stg.status === 'live';
+      html +=
+        '<div class="stage-card ' + (live ? 'active-stage' : '') + '">' +
+          '<div class="stage-head">' +
+            '<div>' +
+              '<span class="stage-tag ' + (live ? 'live' : 'soon') + '">' +
+                (live ? '🟢 已上线可闯关' : '🗺️ 路线图规划中') + ' · ' + escapeHtml(stg.grades) +
+              '</span>' +
+              '<h3 class="stage-title">阶段 ' + stg.order + '：' + escapeHtml(stg.title) + '</h3>' +
+            '</div>' +
+            '<a class="stage-khan-link" href="' + stg.khanUrl + '" target="_blank" rel="noopener noreferrer">可汗原课 ↗</a>' +
+          '</div>' +
+          '<p class="stage-desc">' + escapeHtml(stg.desc) + '</p>' +
+          '<div class="stage-topics">' +
+            stg.topics.map(function (t) {
+              return '<span class="topic-chip ' + (t.playable ? 'playable' : '') + '">' +
+                (t.playable ? '✓ ' : '') + escapeHtml(t.name) + '</span>';
+            }).join('') +
+          '</div>' +
+        '</div>';
+    });
+    $('syllabus-container').innerHTML = html;
+  }
+
+  /* ====== Tab 4: 成就与设置 ====== */
+  function renderProfileTab() {
+    var C = global.MathCurriculum;
+    var st = Storage.get();
+    var cleared = Object.keys(st.completed).length;
+    var perfect = Object.keys(st.completed).filter(function (k) { return st.completed[k].perfect; }).length;
+
+    $('prof-streak').textContent = st.streak;
+    $('prof-xp').textContent = st.xp;
+    $('prof-cleared').textContent = cleared;
+    $('prof-perfect').textContent = perfect;
+
+    $('toggle-sound').checked = !!st.settings.sound;
+    $('toggle-unlimited-hearts').checked = !!st.settings.unlimitedHearts;
+    $('toggle-skip-lesson').checked = !!st.settings.skipLessonOnReplay;
+
+    var bHtml = '';
+    C.BADGES.forEach(function (b) {
+      var earned = st.badges.indexOf(b.id) !== -1;
+      bHtml +=
+        '<div class="badge-item ' + (earned ? 'earned' : '') + '">' +
+          '<div class="badge-ico">' + b.icon + '</div>' +
+          '<div class="badge-name">' + escapeHtml(b.name) + '</div>' +
+          '<div class="badge-desc">' + escapeHtml(b.desc) + '</div>' +
+        '</div>';
+    });
+    $('badges-grid').innerHTML = bHtml;
+  }
+
+  /* ====== 闯关主流程 ====== */
+  function showPlayStage(stageId) {
+    ['stage-lesson', 'stage-quiz', 'stage-complete', 'stage-out-of-hearts'].forEach(function (id) {
+      $(id).hidden = (id !== stageId);
+    });
+  }
+
+  function updatePlayHeader() {
+    var st = Storage.get();
+    $('play-hearts-num').textContent = st.settings.unlimitedHearts ? '∞' : st.hearts;
+    if (!session) return;
+    var total = Math.max(1, session.totalGoal);
+    var done = Math.min(total, session.correctCount);
+    $('play-progress-fill').style.width = Math.round((done / total) * 100) + '%';
+  }
+
+  function startLevel(levelId) {
+    var C = global.MathCurriculum;
+    var E = global.MathEngine;
+    var st = Storage.get();
+    var level = C.getLevelById(levelId);
+    var unit = C.getUnitByLevelId(levelId);
+    if (!level) return;
+
+    if (!st.settings.unlimitedHearts && st.hearts <= 0) {
+      $('play-overlay').hidden = false;
+      $('hearts-mascot').innerHTML = mascotSvg('encourage');
+      showPlayStage('stage-out-of-hearts');
+      updatePlayHeader();
+      return;
+    }
+
+    var questions = E.generateLevelQuestions(level);
+    session = {
+      mode: 'level',
+      level: level,
+      unit: unit,
+      queue: questions,
+      totalGoal: questions.length,
+      answeredFirstPass: 0,
+      firstPassErrors: 0,
+      correctCount: 0,
+      combo: 0,
+      startedAt: Date.now(),
+      currentQ: null,
+      userAnswer: null,
+      checked: false,
+      retrySkillsQueued: {}
+    };
+
+    $('play-overlay').hidden = false;
+    updatePlayHeader();
+
+    var alreadyCleared = !!st.completed[level.id];
+    if (alreadyCleared && st.settings.skipLessonOnReplay) {
+      beginQuizPhase();
+    } else {
+      renderLessonCard(level, unit);
+      showPlayStage('stage-lesson');
+    }
+  }
+
+  function startReviewSession() {
+    var E = global.MathEngine;
+    var st = Storage.get();
+    var mistakes = st.mistakes || [];
+    if (mistakes.length === 0) return;
+
+    var picked = mistakes.slice(0, 5);
+    var questions = picked.map(function (m) {
+      var q = E.generateSkillQuestion(m.skillId);
+      q._reviewSkill = m.skillId;
+      return q;
+    });
+
+    session = {
+      mode: 'review',
+      level: { id: 'review', title: '错题特训', isBoss: false },
+      unit: null,
+      queue: questions,
+      totalGoal: questions.length,
+      answeredFirstPass: 0,
+      firstPassErrors: 0,
+      correctCount: 0,
+      combo: 0,
+      startedAt: Date.now(),
+      currentQ: null,
+      userAnswer: null,
+      checked: false,
+      resolvedSkills: [],
+      retrySkillsQueued: {}
+    };
+
+    $('play-overlay').hidden = false;
+    updatePlayHeader();
+    beginQuizPhase();
+  }
+
+  function renderLessonCard(level, unit) {
+    var les = level.lesson;
+    $('lesson-kicker').textContent = (unit ? unit.title + ' · ' : '') + '第 ' + level.index + ' 关' + (level.isBoss ? ' · 🏆 BOSS 试炼' : '');
+    $('lesson-title').textContent = level.icon + ' ' + level.title;
+    $('lesson-mascot').innerHTML = mascotSvg('happy');
+    $('lesson-intro').innerHTML = les.intro;
+    $('lesson-formula').innerHTML = les.formulaHtml;
+    $('lesson-example').innerHTML =
+      '<div class="ex-head">✏️ ' + escapeHtml(les.exampleTitle || '看一个例子') + '</div>' +
+      les.exampleSteps.map(function (s) {
+        return '<div style="margin-bottom:4px;">' + s + '</div>';
+      }).join('');
+    $('lesson-tip').innerHTML = '💡 ' + les.tip;
+  }
+
+  function beginQuizPhase() {
+    showPlayStage('stage-quiz');
+    nextQuestion();
+  }
+
+  function nextQuestion() {
+    $('feedback-drawer').hidden = true;
+    $('quiz-hint-box').hidden = true;
+    $('quiz-footer').hidden = false;
+
+    if (!session || session.queue.length === 0) {
+      finishSession();
+      return;
+    }
+
+    var q = session.queue.shift();
+    session.currentQ = q;
+    session.userAnswer = null;
+    session.checked = false;
+
+    updatePlayHeader();
+
+    $('quiz-type-tag').textContent = q._isRetry ? '🔁 错题再战' : (q.typeLabel || '互动练习');
+    var comboEl = $('quiz-combo-tag');
+    if (session.combo >= 2) {
+      comboEl.textContent = '🔥 ' + session.combo + ' 连击';
+      comboEl.hidden = false;
+    } else {
+      comboEl.hidden = true;
+    }
+
+    $('btn-quiz-hint').hidden = !q.hint;
+    $('quiz-prompt').innerHTML = q.promptHtml;
+
+    var vis = $('quiz-visual');
+    if (q.visualHtml) {
+      vis.innerHTML = q.visualHtml;
+      vis.hidden = false;
+    } else {
+      vis.innerHTML = '';
+      vis.hidden = true;
+    }
+
+    $('math-keypad').hidden = (q.type !== 'keypad');
+    var checkBtn = $('btn-check-answer');
+    checkBtn.disabled = true;
+
+    renderQuestionInteract(q);
+    $('quiz-scroll').scrollTop = 0;
+  }
+
+  /* ====== 5 种互动题型渲染器 ====== */
+  function renderQuestionInteract(q) {
+    var box = $('quiz-interact');
+    box.innerHTML = '';
+
+    if (q.type === 'choice') {
+      var grid = document.createElement('div');
+      grid.className = 'choice-grid' + (q.twoCol ? ' two-col' : '');
+      var letters = ['A', 'B', 'C', 'D'];
+      q.options.forEach(function (opt, idx) {
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'choice-btn';
+        btn.innerHTML = '<span class="choice-idx">' + letters[idx] + '</span><span>' + opt.labelHtml + '</span>';
+        btn.addEventListener('click', function () {
+          if (session.checked) return;
+          Sound.tap();
+          grid.querySelectorAll('.choice-btn').forEach(function (b) { b.classList.remove('selected'); });
+          btn.classList.add('selected');
+          session.userAnswer = opt.value;
+          $('btn-check-answer').disabled = false;
+        });
+        grid.appendChild(btn);
+      });
+      box.appendChild(grid);
+      return;
+    }
+
+    if (q.type === 'keypad') {
+      session.userAnswer = '';
+      var wrap = document.createElement('div');
+      wrap.className = 'keypad-display-wrap';
+      wrap.innerHTML =
+        '<div class="keypad-display empty" id="keypad-display">' +
+          '<span id="keypad-value">' + escapeHtml(q.placeholder || '请用下方数学小键盘输入') + '</span>' +
+          (q.unit ? '<span class="keypad-unit">' + escapeHtml(q.unit) + '</span>' : '') +
+        '</div>';
+      box.appendChild(wrap);
+      return;
+    }
+
+    if (q.type === 'visual_bar') {
+      var total = q.totalCells || 10;
+      var stepVal = q.cellStepValue || 10;
+      var unitLbl = q.unitLabel || '%';
+      session.userAnswer = 0;
+
+      var cols = total <= 10 ? 5 : 10;
+      var vwrap = document.createElement('div');
+      vwrap.className = 'vbar-wrap';
+      vwrap.innerHTML =
+        '<div class="vbar-readout">' +
+          '<span>点击格子涂色（共 ' + total + ' 格）</span>' +
+          '<span class="val" id="vbar-val">0' + escapeHtml(unitLbl) + '</span>' +
+        '</div>' +
+        '<div class="vbar-cells" id="vbar-cells" style="grid-template-columns:repeat(' + cols + ',1fr)"></div>' +
+        '<div class="vbar-controls">' +
+          '<button type="button" class="vbar-step-btn" id="vbar-minus">− 1 格</button>' +
+          '<button type="button" class="vbar-step-btn" id="vbar-plus">+ 1 格</button>' +
+        '</div>';
+      box.appendChild(vwrap);
+
+      var cellsEl = $('vbar-cells');
+      function paintBar(count) {
+        count = Math.max(0, Math.min(total, count));
+        session.userAnswer = count;
+        $('vbar-val').textContent = (count * stepVal) + unitLbl + '（' + count + '/' + total + ' 格）';
+        cellsEl.querySelectorAll('.vbar-cell').forEach(function (c, i) {
+          c.classList.toggle('filled', i < count);
+        });
+        $('btn-check-answer').disabled = (count === 0);
+      }
+
+      for (var i = 0; i < total; i++) {
+        (function (index) {
+          var cell = document.createElement('button');
+          cell.type = 'button';
+          cell.className = 'vbar-cell';
+          cell.setAttribute('aria-label', '第 ' + (index + 1) + ' 格');
+          cell.addEventListener('click', function () {
+            if (session.checked) return;
+            Sound.tap();
+            var nextCount = (session.userAnswer === index + 1) ? index : (index + 1);
+            paintBar(nextCount);
+          });
+          cellsEl.appendChild(cell);
+        })(i);
+      }
+
+      $('vbar-minus').addEventListener('click', function () {
+        if (session.checked) return;
+        Sound.tap();
+        paintBar(session.userAnswer - 1);
+      });
+      $('vbar-plus').addEventListener('click', function () {
+        if (session.checked) return;
+        Sound.tap();
+        paintBar(session.userAnswer + 1);
+      });
+      return;
+    }
+
+    if (q.type === 'number_line') {
+      var min = typeof q.min === 'number' ? q.min : -6;
+      var max = typeof q.max === 'number' ? q.max : 6;
+      var span = max - min;
+      var wrapNl = document.createElement('div');
+      wrapNl.className = 'nline-wrap';
+      wrapNl.innerHTML =
+        '<div class="nline-readout" id="nline-readout">请点击下方刻度选出位置</div>' +
+        '<svg class="nline-svg" id="nline-svg" viewBox="0 0 360 100"></svg>' +
+        '<div class="nline-ticks-grid" id="nline-ticks"></div>';
+      box.appendChild(wrapNl);
+
+      function drawNumberLine(selectedVal) {
+        var svg = $('nline-svg');
+        var pad = 22;
+        var w = 360 - pad * 2;
+        function xOf(v) { return pad + ((v - min) / span) * w; }
+
+        var parts = [];
+        parts.push('<line x1="12" y1="56" x2="348" y2="56" stroke="#94a3b8" stroke-width="3.5" stroke-linecap="round"/>');
+        parts.push('<polygon points="352,56 344,51 344,61" fill="#94a3b8"/>');
+        parts.push('<polygon points="8,56 16,51 16,61" fill="#94a3b8"/>');
+
+        for (var v = min; v <= max; v++) {
+          var x = xOf(v);
+          var isZero = v === 0;
+          parts.push('<line x1="' + x + '" y1="' + (isZero ? 44 : 49) + '" x2="' + x + '" y2="' + (isZero ? 68 : 63) + '" stroke="' + (isZero ? '#1f2937' : '#64748b') + '" stroke-width="' + (isZero ? 3 : 2) + '"/>');
+          if (v % 2 === 0 || span <= 10) {
+            parts.push('<text x="' + x + '" y="84" text-anchor="middle" font-size="11" font-weight="' + (isZero ? '900' : '700') + '" fill="' + (isZero ? '#1f2937' : '#64748b') + '">' + v + '</text>');
+          }
+        }
+
+        if (typeof q.startVal === 'number') {
+          var sx = xOf(q.startVal);
+          parts.push('<circle cx="' + sx + '" cy="56" r="7" fill="#ffc800" stroke="#b45309" stroke-width="2.5"/>');
+          parts.push('<text x="' + sx + '" y="30" text-anchor="middle" font-size="11" font-weight="900" fill="#b45309">起点 ' + q.startVal + '</text>');
+        }
+
+        if (typeof selectedVal === 'number') {
+          var tx = xOf(selectedVal);
+          if (typeof q.startVal === 'number' && selectedVal !== q.startVal) {
+            var sx2 = xOf(q.startVal);
+            var midX = (sx2 + tx) / 2;
+            parts.push('<path d="M ' + sx2 + ' 46 Q ' + midX + ' 14 ' + tx + ' 46" stroke="#1cb0f6" stroke-width="2.5" stroke-dasharray="4 3" fill="none"/>');
+          }
+          parts.push('<circle cx="' + tx + '" cy="56" r="9" fill="#1cb0f6" stroke="#ffffff" stroke-width="2.5"/>');
+          parts.push('<text x="' + tx + '" y="20" text-anchor="middle" font-size="12" font-weight="900" fill="#0369a1">' + selectedVal + '</text>');
+        }
+
+        svg.innerHTML = parts.join('');
+      }
+
+      drawNumberLine(null);
+
+      var ticksEl = $('nline-ticks');
+      for (var t = min; t <= max; t++) {
+        (function (val) {
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'nline-tick-btn';
+          btn.textContent = String(val);
+          btn.addEventListener('click', function () {
+            if (session.checked) return;
+            Sound.tap();
+            ticksEl.querySelectorAll('.nline-tick-btn').forEach(function (b) { b.classList.remove('selected'); });
+            btn.classList.add('selected');
+            session.userAnswer = val;
+            $('nline-readout').textContent = '已选择：' + val;
+            drawNumberLine(val);
+            $('btn-check-answer').disabled = false;
+          });
+          ticksEl.appendChild(btn);
+        })(t);
+      }
+      return;
+    }
+
+    if (q.type === 'step_blocks') {
+      session.userAnswer = [];
+      var swrap = document.createElement('div');
+      swrap.innerHTML =
+        '<div class="blocks-answer-zone" id="blocks-answer-zone">' +
+          '<div class="blocks-placeholder">按正确解题顺序，依次点击下方步骤块 👇</div>' +
+        '</div>' +
+        '<div class="blocks-bank" id="blocks-bank"></div>';
+      box.appendChild(swrap);
+
+      function renderBlocks() {
+        var zone = $('blocks-answer-zone');
+        var bank = $('blocks-bank');
+        var picked = session.userAnswer;
+
+        if (picked.length === 0) {
+          zone.innerHTML = '<div class="blocks-placeholder">按正确解题顺序，依次点击下方步骤块 👇</div>';
+        } else {
+          zone.innerHTML = '';
+          picked.forEach(function (cid, idx) {
+            var chip = q.chips.find(function (c) { return c.id === cid; });
+            if (!chip) return;
+            var btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'step-chip in-answer';
+            btn.innerHTML = '<span>第 ' + (idx + 1) + ' 步：' + chip.labelHtml + '</span><span>✕</span>';
+            btn.addEventListener('click', function () {
+              if (session.checked) return;
+              Sound.tap();
+              session.userAnswer = session.userAnswer.filter(function (id) { return id !== cid; });
+              renderBlocks();
+            });
+            zone.appendChild(btn);
+          });
+        }
+
+        bank.innerHTML = '';
+        q.chips.forEach(function (chip) {
+          var used = picked.indexOf(chip.id) !== -1;
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'step-chip' + (used ? ' used' : '');
+          btn.innerHTML = chip.labelHtml;
+          btn.addEventListener('click', function () {
+            if (session.checked || used) return;
+            Sound.tap();
+            session.userAnswer.push(chip.id);
+            renderBlocks();
+          });
+          bank.appendChild(btn);
+        });
+
+        $('btn-check-answer').disabled = (picked.length < q.answerOrder.length);
+      }
+
+      renderBlocks();
+    }
+  }
+
+  /* ====== 小键盘输入处理 ====== */
+  function handleKeypadPress(key) {
+    if (!session || session.checked || !session.currentQ || session.currentQ.type !== 'keypad') return;
+    Sound.tap();
+    var cur = String(session.userAnswer || '');
+    if (key === 'BACK') {
+      cur = cur.slice(0, -1);
+    } else if (key === 'CLEAR') {
+      cur = '';
+    } else if (cur.length < 12) {
+      if (key === '-' && cur.length > 0 && cur.indexOf('/') === -1 && cur.indexOf(':') === -1) {
+        cur = cur.startsWith('-') ? cur.slice(1) : ('-' + cur);
+      } else {
+        cur += key;
+      }
+    }
+    session.userAnswer = cur;
+    var disp = $('keypad-display');
+    var valEl = $('keypad-value');
+    if (!disp || !valEl) return;
+    if (cur.length === 0) {
+      disp.classList.add('empty');
+      valEl.textContent = session.currentQ.placeholder || '请用下方数学小键盘输入';
+      $('btn-check-answer').disabled = true;
+    } else {
+      disp.classList.remove('empty');
+      valEl.textContent = cur;
+      $('btn-check-answer').disabled = false;
+    }
+  }
+
+  /* ====== 校验答案 + 多邻国反馈抽屉 + 错题回炉 ====== */
+  function checkCurrentAnswer() {
+    if (!session || session.checked || !session.currentQ) return;
+    var q = session.currentQ;
+    var res = global.MathEngine.checkAnswer(q, session.userAnswer);
+    session.checked = true;
+
+    if (!q._isRetry) {
+      session.answeredFirstPass += 1;
+    }
+
+    var drawer = $('feedback-drawer');
+    var nextBtn = $('btn-next-question');
+    $('quiz-footer').hidden = true;
+    $('math-keypad').hidden = true;
+
+    if (res.correct) {
+      session.correctCount += 1;
+      session.combo += 1;
+      Sound.correct(session.combo);
+
+      if (session.mode === 'review' && q._reviewSkill) {
+        session.resolvedSkills.push(q._reviewSkill);
+      }
+
+      var praises = ['太棒了！', '漂亮，完全正确！', '思路很清晰！', '干得漂亮！'];
+      drawer.className = 'feedback-drawer is-correct';
+      $('feedback-ico').textContent = '✓';
+      $('feedback-title').textContent = session.combo >= 3
+        ? ('🔥 ' + session.combo + ' 连击！' + praises[session.combo % praises.length])
+        : praises[session.correctCount % praises.length];
+      $('feedback-detail').innerHTML = res.feedbackHtml || q.explanationHtml || '';
+      nextBtn.className = 'btn-3d btn-green full-btn';
+      nextBtn.textContent = session.queue.length === 0 ? '查看通关结算 →' : '继续';
+    } else {
+      session.combo = 0;
+      if (!q._isRetry) {
+        session.firstPassErrors += 1;
+      }
+      Sound.wrong();
+      Storage.loseHeart();
+
+      // 记入错题本
+      Storage.recordMistake(
+        q.skillId,
+        session.level ? session.level.title : '综合练习',
+        q.promptHtml,
+        (res.feedbackHtml || q.explanationHtml || '').replace(/<[^>]+>/g, '').slice(0, 110)
+      );
+
+      // 像多邻国一样：本关末尾自动追加一道“同知识点换新数”的重练题！
+      if (!session.retrySkillsQueued[q.skillId]) {
+        session.retrySkillsQueued[q.skillId] = true;
+        var retryQ = global.MathEngine.generateSkillQuestion(q.skillId);
+        retryQ._isRetry = true;
+        session.queue.push(retryQ);
+        session.totalGoal += 1;
+      }
+
+      drawer.className = 'feedback-drawer is-wrong';
+      $('feedback-ico').textContent = '!';
+      $('feedback-title').textContent = '差一点点，看看解析：';
+      $('feedback-detail').innerHTML = res.feedbackHtml || q.explanationHtml || '';
+      nextBtn.className = 'btn-3d btn-red full-btn';
+      nextBtn.textContent = '明白了，继续';
+    }
+
+    updatePlayHeader();
+    syncTopbar();
+    drawer.hidden = false;
+  }
+
+  function proceedAfterFeedback() {
+    var st = Storage.get();
+    if (!st.settings.unlimitedHearts && st.hearts <= 0) {
+      $('feedback-drawer').hidden = true;
+      $('hearts-mascot').innerHTML = mascotSvg('encourage');
+      showPlayStage('stage-out-of-hearts');
+      return;
+    }
+    nextQuestion();
+  }
+
+  /* ====== 通关结算与撒花（含段位晋升检测） ====== */
+  function finishSession() {
+    Sound.complete();
+    var W = global.MathWorld;
+    var beforeXp = Storage.get().xp;
+    var beforeRank = W ? W.getRankInfo(beforeXp).current : null;
+    var beforePos = W ? W.getLeagueStandings(Storage.get()).myRank : null;
+
+    var elapsed = Date.now() - session.startedAt;
+    var acc = session.answeredFirstPass > 0
+      ? Math.round(((session.answeredFirstPass - session.firstPassErrors) / session.answeredFirstPass) * 100)
+      : 100;
+    acc = Math.max(0, Math.min(100, acc));
+
+    var result;
+    if (session.mode === 'review') {
+      result = Storage.completeReviewSession(acc, session.resolvedSkills);
+      $('complete-title').textContent = '错题特训完成！';
+      $('complete-sub').textContent = '攻克了 ' + session.resolvedSkills.length + ' 个薄弱点，记忆更牢了！';
+    } else {
+      result = Storage.completeLevel(
+        session.level.id,
+        acc,
+        !!session.level.isBoss,
+        session.unit ? session.unit.badgeId : null
+      );
+      $('complete-title').textContent = acc === 100 ? '👑 满分通关！' : '🎉 关卡完成！';
+      $('complete-sub').textContent = '「' + session.level.title + '」已掌握，继续向更高境界飞升！';
+    }
+
+    var afterRank = W ? W.getRankInfo(Storage.get().xp).current : null;
+    var afterPos = W ? W.getLeagueStandings(Storage.get()).myRank : null;
+    var rankUpEl = $('complete-rankup');
+    if (beforeRank && afterRank && afterRank.tier > beforeRank.tier) {
+      rankUpEl.textContent = '⚔️ 段位飞升！晋级 ' + afterRank.icon + ' ' + afterRank.name + ' · ' + afterRank.realm;
+      rankUpEl.hidden = false;
+    } else if (beforePos && afterPos && afterPos < beforePos) {
+      rankUpEl.textContent = '🚀 联赛排名飙升！第 ' + beforePos + ' 名 → 第 ' + afterPos + ' 名！';
+      rankUpEl.hidden = false;
+    } else {
+      rankUpEl.hidden = true;
+    }
+
+    $('complete-mascot').innerHTML = mascotSvg('celebrate');
+    $('comp-xp').textContent = '+' + result.xpEarned + ' XP';
+    $('comp-acc').textContent = acc + '%';
+    $('comp-time').textContent = formatDuration(elapsed);
+
+    var noteEl = $('complete-xp-note');
+    if (result.xpNote) {
+      noteEl.textContent = result.xpNote;
+      noteEl.hidden = false;
+    } else {
+      noteEl.hidden = true;
+    }
+
+    var badgeBox = $('complete-badge-unlock');
+    if (result.unlockedBadges && result.unlockedBadges.length > 0) {
+      var names = result.unlockedBadges.map(function (bid) {
+        var b = global.MathCurriculum.getBadgeById(bid);
+        return b ? (b.icon + ' ' + b.name) : bid;
+      });
+      badgeBox.textContent = '🏅 解锁新徽章：' + names.join('、');
+      badgeBox.hidden = false;
+    } else {
+      badgeBox.hidden = true;
+    }
+
+    spawnConfetti();
+    showPlayStage('stage-complete');
+    syncTopbar();
+  }
+
+  function spawnConfetti() {
+    var layer = $('confetti-layer');
+    layer.innerHTML = '';
+    var colors = ['#58cc02', '#1cb0f6', '#ffc800', '#ff4b4b', '#a855f7'];
+    for (var i = 0; i < 28; i++) {
+      var p = document.createElement('span');
+      p.className = 'confetti-piece';
+      p.style.left = Math.round(Math.random() * 96) + '%';
+      p.style.background = colors[i % colors.length];
+      p.style.animationDelay = (Math.random() * 0.6).toFixed(2) + 's';
+      layer.appendChild(p);
+    }
+  }
+
+  function closePlayOverlay() {
+    $('play-overlay').hidden = true;
+    session = null;
+    syncTopbar();
+    switchTab(activeTab);
+  }
+
+  /* ====== 事件绑定与启动 ====== */
+  function bindEvents() {
+    document.querySelectorAll('.nav-item').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        Sound.tap();
+        switchTab(btn.getAttribute('data-target'));
+      });
+    });
+
+    $('btn-hero-rank').addEventListener('click', function () {
+      Sound.tap();
+      switchTab('league');
+    });
+
+    $('btn-hero-league').addEventListener('click', function () {
+      Sound.tap();
+      switchTab('league');
+    });
+
+    document.querySelectorAll('.skin-btn').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var nextSkin = btn.getAttribute('data-skin');
+        Sound.tap();
+        Storage.setSetting('mapSkin', nextSkin);
+        renderMapTab();
+        showToast(nextSkin === 'galaxy' ? '🌌 已切换至「星系远征」星图皮肤' : '🏔️ 已切换至「书山飞升」山水仙境皮肤');
+      });
+    });
+
+    document.querySelectorAll('.view-btn').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var nextView = btn.getAttribute('data-view');
+        Sound.tap();
+        hide3dPop();
+        $('map3d-shell').classList.remove('fullscreen');
+        Storage.setSetting('mapView', nextView);
+        renderMapTab();
+      });
+    });
+
+    $('btn-3d-focus').addEventListener('click', function () {
+      Sound.tap();
+      if (map3dCtrl) map3dCtrl.focusCurrent();
+    });
+    $('btn-3d-zoom-in').addEventListener('click', function () {
+      Sound.tap();
+      if (map3dCtrl) map3dCtrl.zoomBy(0.2);
+    });
+    $('btn-3d-zoom-out').addEventListener('click', function () {
+      Sound.tap();
+      if (map3dCtrl) map3dCtrl.zoomBy(-0.2);
+    });
+    $('btn-3d-reset').addEventListener('click', function () {
+      Sound.tap();
+      hide3dPop();
+      if (map3dCtrl) map3dCtrl.resetCamera();
+    });
+    $('btn-3d-expand').addEventListener('click', function () {
+      Sound.tap();
+      var shell = $('map3d-shell');
+      shell.classList.toggle('fullscreen');
+      $('btn-3d-expand').textContent = shell.classList.contains('fullscreen') ? '✕' : '⛶';
+      if (map3dCtrl) {
+        requestAnimationFrame(function () { map3dCtrl.resize(); });
+      }
+    });
+    $('btn-pop3d-close').addEventListener('click', function () {
+      Sound.tap();
+      hide3dPop();
+    });
+    $('btn-pop3d-play').addEventListener('click', function () {
+      if (!selected3dLevel) return;
+      var lvlId = selected3dLevel.level.id;
+      Sound.tap();
+      hide3dPop();
+      $('map3d-shell').classList.remove('fullscreen');
+      $('btn-3d-expand').textContent = '⛶';
+      startLevel(lvlId);
+    });
+
+    window.addEventListener('resize', function () {
+      if (activeTab === 'map' && global.MathWorld) {
+        if (map3dCtrl) map3dCtrl.resize();
+        var curSkinId = (Storage.get().settings && Storage.get().settings.mapSkin) || 'ascend';
+        if (!$('path-container').hidden) {
+          drawUnitTrails($('path-container'), global.MathWorld.getSkin(curSkinId));
+        }
+      }
+    });
+
+    $('btn-streak').addEventListener('click', function () {
+      var st = Storage.get();
+      showToast('已连续学习 ' + st.streak + ' 天，每天过 1 关就能续上火苗！');
+    });
+    $('btn-xp').addEventListener('click', function () {
+      showToast('新关首通与错题复习给高额 XP，鼓励扎实推进');
+    });
+    $('btn-hearts').addEventListener('click', function () {
+      var st = Storage.get();
+      if (st.settings.unlimitedHearts) {
+        showToast('当前已开启「无限生命自习模式」');
+      } else if (st.hearts < 5) {
+        Storage.refillHearts();
+        syncTopbar();
+        showToast('❤️ 已为你免费补满 5 颗红心！');
+      } else {
+        showToast('当前红心已满（5/5），可在成就页切换无限生命');
+      }
+    });
+
+    $('btn-play-close').addEventListener('click', function () {
+      Sound.tap();
+      closePlayOverlay();
+    });
+
+    $('btn-start-quiz').addEventListener('click', function () {
+      Sound.tap();
+      beginQuizPhase();
+    });
+
+    $('btn-quiz-hint').addEventListener('click', function () {
+      if (!session || !session.currentQ || !session.currentQ.hint) return;
+      Sound.tap();
+      var box = $('quiz-hint-box');
+      box.innerHTML = '💡 提示：' + session.currentQ.hint;
+      box.hidden = false;
+    });
+
+    $('math-keypad').addEventListener('click', function (e) {
+      var btn = e.target.closest('.k-btn');
+      if (!btn) return;
+      handleKeypadPress(btn.getAttribute('data-key'));
+    });
+
+    // 电脑键盘快捷支持（方便电脑端调试/自玩）
+    document.addEventListener('keydown', function (e) {
+      if ($('play-overlay').hidden || !session) return;
+      if (!$('stage-quiz').hidden) {
+        if (e.key === 'Enter') {
+          if (!$('feedback-drawer').hidden) {
+            proceedAfterFeedback();
+          } else if (!$('btn-check-answer').disabled) {
+            checkCurrentAnswer();
+          }
+          return;
+        }
+        if (session.currentQ && session.currentQ.type === 'keypad' && !session.checked) {
+          if (/^[0-9\-\/\.:%]$/.test(e.key)) {
+            handleKeypadPress(e.key);
+          } else if (e.key === 'Backspace') {
+            handleKeypadPress('BACK');
+          }
+        }
+      }
+    });
+
+    $('btn-check-answer').addEventListener('click', checkCurrentAnswer);
+    $('btn-next-question').addEventListener('click', function () {
+      Sound.tap();
+      proceedAfterFeedback();
+    });
+    $('btn-complete-done').addEventListener('click', function () {
+      Sound.tap();
+      closePlayOverlay();
+    });
+
+    $('btn-refill-hearts').addEventListener('click', function () {
+      Sound.tap();
+      Storage.refillHearts();
+      syncTopbar();
+      updatePlayHeader();
+      if (session && session.queue.length > 0) {
+        showPlayStage('stage-quiz');
+        nextQuestion();
+      } else {
+        closePlayOverlay();
+      }
+    });
+
+    $('btn-enable-unlimited-now').addEventListener('click', function () {
+      Sound.tap();
+      Storage.setSetting('unlimitedHearts', true);
+      Storage.refillHearts();
+      syncTopbar();
+      updatePlayHeader();
+      showToast('已开启无限生命自习模式！');
+      if (session && session.queue.length > 0) {
+        showPlayStage('stage-quiz');
+        nextQuestion();
+      } else {
+        closePlayOverlay();
+      }
+    });
+
+    $('btn-hearts-exit').addEventListener('click', closePlayOverlay);
+
+    $('btn-start-review').addEventListener('click', function () {
+      Sound.tap();
+      startReviewSession();
+    });
+
+    $('btn-clear-mistakes').addEventListener('click', function () {
+      if (Storage.get().mistakes.length === 0) return;
+      Storage.clearAllMistakes();
+      syncTopbar();
+      renderReviewTab();
+      showToast('已清空错题记录');
+    });
+
+    $('toggle-sound').addEventListener('change', function (e) {
+      Storage.setSetting('sound', e.target.checked);
+      Sound.setEnabled(e.target.checked);
+      if (e.target.checked) Sound.tap();
+    });
+
+    $('toggle-unlimited-hearts').addEventListener('change', function (e) {
+      Storage.setSetting('unlimitedHearts', e.target.checked);
+      syncTopbar();
+    });
+
+    $('toggle-skip-lesson').addEventListener('change', function (e) {
+      Storage.setSetting('skipLessonOnReplay', e.target.checked);
+    });
+
+    $('btn-export-save').addEventListener('click', function () {
+      var code = Storage.exportCode();
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(code).then(function () {
+          showToast('✅ 存档码已复制到剪贴板！');
+        }).catch(function () {
+          openModal('💾 复制存档码', '<textarea style="width:100%;height:120px;font-size:12px;">' + escapeHtml(code) + '</textarea>');
+        });
+      } else {
+        openModal('💾 复制存档码', '<textarea style="width:100%;height:120px;font-size:12px;">' + escapeHtml(code) + '</textarea>');
+      }
+    });
+
+    $('btn-import-save').addEventListener('click', function () {
+      openModal(
+        '📥 导入存档码',
+        '<p style="margin-top:0;font-size:13px;color:#64748b;">粘贴之前导出的 <code>MQ1:...</code> 存档码：</p>' +
+        '<textarea id="import-code-input" style="width:100%;height:110px;padding:10px;border:2px solid #cbd5e1;border-radius:12px;font-size:12px;" placeholder="MQ1:..."></textarea>' +
+        '<button type="button" class="btn-3d btn-green full-btn" style="margin-top:10px;" id="btn-do-import">确认导入</button>'
+      );
+      $('btn-do-import').addEventListener('click', function () {
+        try {
+          Storage.importCode($('import-code-input').value);
+          closeModal();
+          syncTopbar();
+          renderProfileTab();
+          showToast('✅ 进度恢复成功！');
+        } catch (err) {
+          showToast('❌ ' + err.message);
+        }
+      });
+    });
+
+    $('btn-reset-save').addEventListener('click', function () {
+      openModal(
+        '⚠️ 确认重置进度？',
+        '<p style="margin-top:0;">这会清空所有通关记录、XP 和连续天数，且无法撤销。</p>' +
+        '<button type="button" class="btn-3d btn-red full-btn" id="btn-confirm-reset">确认清空全部进度</button>'
+      );
+      $('btn-confirm-reset').addEventListener('click', function () {
+        Storage.reset();
+        closeModal();
+        syncTopbar();
+        renderProfileTab();
+        showToast('进度已重置');
+      });
+    });
+
+    $('btn-modal-close').addEventListener('click', closeModal);
+    $('modal-backdrop').addEventListener('click', function (e) {
+      if (e.target === $('modal-backdrop')) closeModal();
+    });
+  }
+
+  function init() {
+    if (!global.MathCurriculum || !global.MathEngine) {
+      document.body.innerHTML = '<div style="padding:24px;text-align:center;">题库模块加载失败，请刷新重试。</div>';
+      return;
+    }
+    bindEvents();
+    syncTopbar();
+    renderMapTab();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})(window);

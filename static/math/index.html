@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#58CC02">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <title>数学冒险 · 可汗顺序多邻国风数学闯关 | 世界一隅</title>
+  <meta name="description" content="参考 Khan Academy 初中到高中数学顺序、融合 Duolingo 闯关节奏的手机优先数学学习游戏。">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- 顶部状态栏 -->
+    <header class="topbar" id="topbar">
+      <div class="topbar-inner">
+        <a href="/" class="back-home" title="返回世界一隅主站">
+          <span class="back-arrow">←</span>
+          <span class="back-label">世界一隅</span>
+        </a>
+        <div class="stat-pills">
+          <button type="button" class="stat-pill streak" id="btn-streak" aria-label="连续学习天数">
+            <span class="stat-ico">🔥</span>
+            <span id="stat-streak">0</span>
+          </button>
+          <button type="button" class="stat-pill xp" id="btn-xp" aria-label="累计经验值">
+            <span class="stat-ico">⚡</span>
+            <span id="stat-xp">0</span>
+          </button>
+          <button type="button" class="stat-pill hearts" id="btn-hearts" aria-label="当前生命值">
+            <span class="stat-ico">❤️</span>
+            <span id="stat-hearts">5</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- 主内容视口（4个 Tab 页面） -->
+    <main class="main-view" id="main-view">
+      <!-- Tab 1: 闯关地图 -->
+      <section class="tab-panel active" id="tab-map" data-tab="map">
+        <!-- 顶部段位与继续闯关卡片 -->
+        <div class="hero-card" id="hero-card">
+          <div class="hero-top">
+            <button type="button" class="hero-rank-pill" id="btn-hero-rank">
+              <span id="hero-rank-icon">🥉</span>
+              <span id="hero-rank-name">青铜 · 学海渡客</span>
+            </button>
+            <div class="skin-switcher" role="group" aria-label="地图主题皮肤">
+              <button type="button" class="skin-btn active" data-skin="ascend">🏔️ 书山</button>
+              <button type="button" class="skin-btn" data-skin="galaxy">🌌 星系</button>
+            </div>
+          </div>
+
+          <div class="hero-rank-bar-row">
+            <div class="hero-rank-emblem" id="hero-rank-emblem" aria-hidden="true"></div>
+            <div class="hero-rank-meta">
+              <div class="hero-rank-line">
+                <span class="hero-rank-motto" id="hero-rank-motto">学海无涯苦作舟，起航第一桨！</span>
+                <button type="button" class="league-mini-pill" id="btn-hero-league">🏆 第 12 名</button>
+              </div>
+              <div class="hero-progress-wrap">
+                <div class="hero-progress-track rank-track">
+                  <div class="hero-progress-fill rank-fill" id="hero-rank-fill" style="width: 0%"></div>
+                </div>
+                <span class="hero-progress-text" id="hero-rank-next">距白银还差 75 XP</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-body">
+            <div class="mascot-wrap" id="hero-mascot" aria-hidden="true"></div>
+            <div class="hero-info">
+              <div class="hero-stage-mini" id="hero-stage-badge">阶段 1 · 初中数学基础（可汗顺序）</div>
+              <h1 class="hero-title" id="hero-next-title">准备出发：认识“比”</h1>
+              <p class="hero-sub" id="hero-next-sub">按可汗学院初高中顺序 · 每关 3–5 分钟</p>
+              <div class="hero-progress-wrap">
+                <div class="hero-progress-track">
+                  <div class="hero-progress-fill" id="hero-progress-fill" style="width: 0%"></div>
+                </div>
+                <span class="hero-progress-text" id="hero-progress-text">0 / 22 关</span>
+              </div>
+            </div>
+          </div>
+          <button type="button" class="btn-3d btn-green hero-cta" id="btn-continue-play">
+            继续闯关 →
+          </button>
+        </div>
+
+        <!-- 今日小任务条 -->
+        <div class="daily-strip" id="daily-strip"></div>
+
+        <!-- V3: 3D/2D 视图切换与三维交互世界沙盘 -->
+        <div class="map-mode-bar">
+          <div class="map-mode-title">
+            <span>🌍</span>
+            <span id="map-mode-label">3D 立体世界沙盘 · 拖拽旋转/点击关卡</span>
+          </div>
+          <div class="view-toggle" role="group" aria-label="地图维度切换">
+            <button type="button" class="view-btn active" data-view="3d">3D 沙盘</button>
+            <button type="button" class="view-btn" data-view="2d">2D 画卷</button>
+          </div>
+        </div>
+
+        <div class="map3d-shell" id="map3d-shell">
+          <canvas id="map3d-canvas" class="map3d-canvas" aria-label="三维数学闯关地图"></canvas>
+
+          <!-- 左上角境域快速飞跃条 -->
+          <div class="map3d-zones-hud" id="map3d-zones-hud">
+            <button type="button" class="hud-chip" data-fly-unit="u1_ratios">🌊 苦海</button>
+            <button type="button" class="hud-chip" data-fly-unit="u2_negatives">❄️ 寒渊</button>
+            <button type="button" class="hud-chip" data-fly-unit="u3_equations">⛰️ 泰山</button>
+          </div>
+
+          <!-- 右侧镜头控制钮 -->
+          <div class="map3d-controls">
+            <button type="button" class="hud-icon-btn" id="btn-3d-focus" title="飞向当前关卡">🎯</button>
+            <button type="button" class="hud-icon-btn" id="btn-3d-zoom-in" title="放大">＋</button>
+            <button type="button" class="hud-icon-btn" id="btn-3d-zoom-out" title="缩小">－</button>
+            <button type="button" class="hud-icon-btn" id="btn-3d-reset" title="全景复位">🧭</button>
+            <button type="button" class="hud-icon-btn" id="btn-3d-expand" title="切换全屏探索">⛶</button>
+          </div>
+
+          <!-- 底部操作提示 / 选中关卡悬浮卡片 -->
+          <div class="map3d-hint" id="map3d-hint">👆 单指拖拽旋转视角 · 点击发光灯塔直接闯关</div>
+          <div class="map3d-pop" id="map3d-pop" hidden>
+            <div class="map3d-pop-head">
+              <div class="map3d-pop-ico" id="pop3d-ico">⚖️</div>
+              <div class="map3d-pop-info">
+                <div class="map3d-pop-kicker" id="pop3d-kicker">第一境 · 第 1 关</div>
+                <div class="map3d-pop-title" id="pop3d-title">认识“比”</div>
+              </div>
+              <button type="button" class="map3d-pop-close" id="btn-pop3d-close" aria-label="关闭">✕</button>
+            </div>
+            <div class="map3d-pop-actions">
+              <button type="button" class="btn-3d btn-green full-btn" id="btn-pop3d-play">进入本关闯关 →</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 单元沉浸式 2D 地形画卷容器（2D 模式显示，或随时切回） -->
+        <div class="path-container" id="path-container" hidden></div>
+      </section>
+
+      <!-- Tab 2: 段位与联赛排行榜 -->
+      <section class="tab-panel" id="tab-league" data-tab="league">
+        <div class="section-head">
+          <h2>段位飞升与联赛榜单</h2>
+          <p>融合竞技排位与境界晋升：通关拿 XP 实时超车，前 3 名进入晋级区！</p>
+        </div>
+
+        <!-- 当前段位飞升阶梯 -->
+        <div class="card rank-ladder-card">
+          <div class="card-title-row">
+            <h3>⚔️ 七阶飞升段位</h3>
+            <span class="pill-tag" id="league-my-tier-tag">当前：青铜</span>
+          </div>
+          <div id="rank-ladder" class="rank-ladder"></div>
+        </div>
+
+        <!-- 本周段位联赛榜 -->
+        <div class="card league-board-card">
+          <div class="league-header">
+            <div>
+              <div class="league-kicker">本周段位排位赛</div>
+              <h3 id="league-title">青铜段位赛 · 学海渡客组</h3>
+            </div>
+            <div class="league-my-rank-box">
+              <div class="league-my-rank-num" id="league-my-rank">#12</div>
+              <div class="league-my-rank-lbl">我的排名</div>
+            </div>
+          </div>
+          <div class="league-tip-bar" id="league-tip-bar">再拿 15 XP 即可超越上一名！</div>
+          <div id="league-list" class="league-list"></div>
+        </div>
+      </section>
+
+      <!-- Tab 2: 错题复盘与每日任务 -->
+      <section class="tab-panel" id="tab-review" data-tab="review">
+        <div class="section-head">
+          <h2>错题回炉与每日任务</h2>
+          <p>攻克错题与新关首通一样拿高额 XP，不靠重复刷简单题凑数</p>
+        </div>
+
+        <div class="card review-hero-card" id="review-hero-card">
+          <div class="review-hero-row">
+            <div class="review-count-box">
+              <div class="review-count-num" id="review-count-num">0</div>
+              <div class="review-count-label">待巩固错题</div>
+            </div>
+            <div class="review-hero-text">
+              <h3 id="review-hero-title">太棒了，目前没有积压错题！</h3>
+              <p id="review-hero-sub">继续推进新关卡，做错的知识点会自动收进这里，随时可换新数重练。</p>
+            </div>
+          </div>
+          <button type="button" class="btn-3d btn-blue" id="btn-start-review" disabled>
+            开始错题特训 (+15 XP)
+          </button>
+        </div>
+
+        <div class="card">
+          <div class="card-title-row">
+            <h3>🎯 今日小任务</h3>
+            <span class="pill-tag" id="daily-date-label">今日</span>
+          </div>
+          <div id="daily-quests-list" class="quest-list"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-title-row">
+            <h3>📌 错题记录本</h3>
+            <button type="button" class="text-btn" id="btn-clear-mistakes">清空已掌握</button>
+          </div>
+          <div id="mistake-list" class="mistake-list"></div>
+        </div>
+      </section>
+
+      <!-- Tab 3: 可汗初高中完整大纲 -->
+      <section class="tab-panel" id="tab-syllabus" data-tab="syllabus">
+        <div class="section-head">
+          <h2>可汗学院初高中数学路线图</h2>
+          <p>严格参照 Khan Academy 6年级→预备微积分的官方递进顺序；原创中文闯关题，可随时直达可汗原课看视频</p>
+        </div>
+        <div id="syllabus-container" class="syllabus-list"></div>
+        <div class="attribution-note">
+          💡 <strong>内容说明</strong>：本模块课程主题顺序参考
+          <a href="https://www.khanacademy.org/math" target="_blank" rel="noopener noreferrer">Khan Academy 数学课程</a>，
+          所有闯关讲解、互动题模板和游戏界面均为原创实现；如需系统观看原版视频课程，可点击各阶段右上角直达 Khan Academy 官方页面。
+        </div>
+      </section>
+
+      <!-- Tab 4: 成就与设置 -->
+      <section class="tab-panel" id="tab-profile" data-tab="profile">
+        <div class="section-head">
+          <h2>学习档案与徽章</h2>
+          <p>所有进度存在本机浏览器，支持一键导出/导入存档码，换手机也能接着玩</p>
+        </div>
+
+        <div class="profile-stats-grid">
+          <div class="pstat-card">
+            <div class="pstat-ico">🔥</div>
+            <div class="pstat-val" id="prof-streak">0</div>
+            <div class="pstat-lbl">连续学习(天)</div>
+          </div>
+          <div class="pstat-card">
+            <div class="pstat-ico">⚡</div>
+            <div class="pstat-val" id="prof-xp">0</div>
+            <div class="pstat-lbl">总经验 XP</div>
+          </div>
+          <div class="pstat-card">
+            <div class="pstat-ico">⭐</div>
+            <div class="pstat-val" id="prof-cleared">0</div>
+            <div class="pstat-lbl">已通关数</div>
+          </div>
+          <div class="pstat-card">
+            <div class="pstat-ico">👑</div>
+            <div class="pstat-val" id="prof-perfect">0</div>
+            <div class="pstat-lbl">满分皇冠</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>🏅 章节徽章</h3>
+          <div id="badges-grid" class="badges-grid"></div>
+        </div>
+
+        <div class="card">
+          <h3>⚙️ 学习偏好</h3>
+          <div class="setting-row">
+            <div>
+              <div class="setting-name">闯关音效</div>
+              <div class="setting-desc">答对叮咚、连击升调与通关提示音</div>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="toggle-sound" checked>
+              <span class="slider"></span>
+            </label>
+          </div>
+          <div class="setting-row">
+            <div>
+              <div class="setting-name">无限生命（自习模式）</div>
+              <div class="setting-desc">开启后答错不扣红心，更适合放松自学</div>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="toggle-unlimited-hearts">
+              <span class="slider"></span>
+            </label>
+          </div>
+          <div class="setting-row">
+            <div>
+              <div class="setting-name">自动跳过已读微课卡</div>
+              <div class="setting-desc">重玩已通关关卡时直接进入答题</div>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="toggle-skip-lesson">
+              <span class="slider"></span>
+            </label>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>💾 进度备份与迁移</h3>
+          <p class="backup-tip">免登录零服务器，复制下面这段存档码发给自己，在另一台手机或电脑粘贴导入即可同步进度。</p>
+          <div class="backup-actions">
+            <button type="button" class="btn-3d btn-outline" id="btn-export-save">复制存档码</button>
+            <button type="button" class="btn-3d btn-outline" id="btn-import-save">导入存档码</button>
+          </div>
+          <div class="backup-danger">
+            <button type="button" class="text-btn danger" id="btn-reset-save">重置全部进度</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- 底部导航栏（手机单手拇指操作区 · 5 Tab） -->
+    <nav class="bottom-nav" id="bottom-nav" aria-label="主导航">
+      <button type="button" class="nav-item active" data-target="map">
+        <span class="nav-ico">🗺️</span>
+        <span class="nav-txt">地图</span>
+      </button>
+      <button type="button" class="nav-item" data-target="league">
+        <span class="nav-ico">🏆</span>
+        <span class="nav-txt">榜单</span>
+      </button>
+      <button type="button" class="nav-item" data-target="review">
+        <span class="nav-ico">🔁</span>
+        <span class="nav-txt">错题</span>
+        <span class="nav-dot" id="nav-mistake-dot" hidden>0</span>
+      </button>
+      <button type="button" class="nav-item" data-target="syllabus">
+        <span class="nav-ico">📚</span>
+        <span class="nav-txt">星图</span>
+      </button>
+      <button type="button" class="nav-item" data-target="profile">
+        <span class="nav-ico">👤</span>
+        <span class="nav-txt">档案</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- 关卡游戏全屏覆盖层（微课卡 + 答题 + 结算） -->
+  <div id="play-overlay" class="play-overlay" hidden>
+    <div class="play-header">
+      <button type="button" class="play-close" id="btn-play-close" aria-label="退出本关">✕</button>
+      <div class="play-progress-track">
+        <div class="play-progress-fill" id="play-progress-fill" style="width: 0%"></div>
+      </div>
+      <div class="play-hearts" id="play-hearts-box">
+        <span>❤️</span><span id="play-hearts-num">5</span>
+      </div>
+    </div>
+
+    <!-- 阶段 A：知识微课卡 -->
+    <div class="play-stage" id="stage-lesson" hidden>
+      <div class="lesson-card-scroll">
+        <div class="lesson-kicker" id="lesson-kicker">第 1 单元 · 第 1 关</div>
+        <h2 class="lesson-title" id="lesson-title">认识“比”</h2>
+        <div class="lesson-mascot-row">
+          <div class="lesson-mascot" id="lesson-mascot"></div>
+          <div class="lesson-bubble" id="lesson-intro">核心直觉说明</div>
+        </div>
+        <div class="lesson-formula-box" id="lesson-formula"></div>
+        <div class="lesson-example-box" id="lesson-example"></div>
+        <div class="lesson-tip-box" id="lesson-tip"></div>
+      </div>
+      <div class="play-footer">
+        <button type="button" class="btn-3d btn-green full-btn" id="btn-start-quiz">
+          明白了，开始闯关！
+        </button>
+      </div>
+    </div>
+
+    <!-- 阶段 B：互动答题区 -->
+    <div class="play-stage" id="stage-quiz" hidden>
+      <div class="quiz-scroll" id="quiz-scroll">
+        <div class="quiz-meta-row">
+          <span class="quiz-type-tag" id="quiz-type-tag">选择题</span>
+          <span class="quiz-combo-tag" id="quiz-combo-tag" hidden>🔥 2 连击</span>
+          <button type="button" class="quiz-hint-btn" id="btn-quiz-hint">💡 看提示</button>
+        </div>
+
+        <h3 class="quiz-prompt" id="quiz-prompt"></h3>
+        <div class="quiz-visual" id="quiz-visual" hidden></div>
+        <div class="quiz-hint-box" id="quiz-hint-box" hidden></div>
+        <div class="quiz-interact" id="quiz-interact"></div>
+      </div>
+
+      <!-- 专属手机数学小键盘（仅 keypad 题型显示） -->
+      <div class="math-keypad" id="math-keypad" hidden>
+        <div class="keypad-row">
+          <button type="button" class="k-btn" data-key="1">1</button>
+          <button type="button" class="k-btn" data-key="2">2</button>
+          <button type="button" class="k-btn" data-key="3">3</button>
+          <button type="button" class="k-btn k-op" data-key="-">−</button>
+          <button type="button" class="k-btn k-del" data-key="BACK">⌫</button>
+        </div>
+        <div class="keypad-row">
+          <button type="button" class="k-btn" data-key="4">4</button>
+          <button type="button" class="k-btn" data-key="5">5</button>
+          <button type="button" class="k-btn" data-key="6">6</button>
+          <button type="button" class="k-btn k-op" data-key="/">/</button>
+          <button type="button" class="k-btn k-op" data-key=":">:</button>
+        </div>
+        <div class="keypad-row">
+          <button type="button" class="k-btn" data-key="7">7</button>
+          <button type="button" class="k-btn" data-key="8">8</button>
+          <button type="button" class="k-btn" data-key="9">9</button>
+          <button type="button" class="k-btn k-op" data-key=".">.</button>
+          <button type="button" class="k-btn k-op" data-key="%">%</button>
+        </div>
+        <div class="keypad-row">
+          <button type="button" class="k-btn k-wide" data-key="0">0</button>
+          <button type="button" class="k-btn k-clear" data-key="CLEAR">清空</button>
+        </div>
+      </div>
+
+      <div class="play-footer" id="quiz-footer">
+        <button type="button" class="btn-3d btn-green full-btn" id="btn-check-answer" disabled>
+          检查答案
+        </button>
+      </div>
+
+      <!-- 多邻国风格底部即时反馈抽屉 -->
+      <div class="feedback-drawer" id="feedback-drawer" hidden>
+        <div class="feedback-head">
+          <span class="feedback-ico" id="feedback-ico">✓</span>
+          <span class="feedback-title" id="feedback-title">太棒了！</span>
+        </div>
+        <div class="feedback-detail" id="feedback-detail"></div>
+        <button type="button" class="btn-3d full-btn" id="btn-next-question">继续</button>
+      </div>
+    </div>
+
+    <!-- 阶段 C：通关庆祝页 -->
+    <div class="play-stage" id="stage-complete" hidden>
+      <div class="complete-body">
+        <div class="confetti-layer" id="confetti-layer" aria-hidden="true"></div>
+        <div class="complete-mascot" id="complete-mascot"></div>
+        <h2 class="complete-title" id="complete-title">关卡完成！</h2>
+        <p class="complete-sub" id="complete-sub">知识已装进大脑，下一关已解锁</p>
+        <div class="complete-stats">
+          <div class="cstat cstat-xp">
+            <div class="cstat-lbl">本次经验</div>
+            <div class="cstat-val" id="comp-xp">+25 XP</div>
+          </div>
+          <div class="cstat cstat-acc">
+            <div class="cstat-lbl">正确率</div>
+            <div class="cstat-val" id="comp-acc">100%</div>
+          </div>
+          <div class="cstat cstat-time">
+            <div class="cstat-lbl">用时</div>
+            <div class="cstat-val" id="comp-time">1:12</div>
+          </div>
+        </div>
+        <div class="complete-rankup" id="complete-rankup" hidden></div>
+        <div class="complete-badge-unlock" id="complete-badge-unlock" hidden></div>
+        <p class="complete-xp-note" id="complete-xp-note" hidden></p>
+      </div>
+      <div class="play-footer">
+        <button type="button" class="btn-3d btn-green full-btn" id="btn-complete-done">
+          返回闯关地图
+        </button>
+      </div>
+    </div>
+
+    <!-- 阶段 D：红心耗尽提示 -->
+    <div class="play-stage" id="stage-out-of-hearts" hidden>
+      <div class="complete-body">
+        <div class="complete-mascot" id="hearts-mascot"></div>
+        <h2 class="complete-title">红心用完啦，先喘口气！</h2>
+        <p class="complete-sub">数学本来就是在试错里变强的。你可以立刻免费恢复红心，或者开启「无限生命自习模式」继续练。</p>
+        <div class="hearts-actions">
+          <button type="button" class="btn-3d btn-blue full-btn" id="btn-refill-hearts">
+            ❤️ 免费补满红心继续
+          </button>
+          <button type="button" class="btn-3d btn-outline full-btn" id="btn-enable-unlimited-now">
+            开启无限生命自习模式
+          </button>
+          <button type="button" class="text-btn" id="btn-hearts-exit">先回地图</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 单元概念速览弹窗（Guidebook） -->
+  <div id="modal-backdrop" class="modal-backdrop" hidden>
+    <div class="modal-sheet" id="modal-sheet" role="dialog" aria-modal="true">
+      <div class="modal-head">
+        <h3 id="modal-title">单元速览</h3>
+        <button type="button" class="modal-close" id="btn-modal-close" aria-label="关闭">✕</button>
+      </div>
+      <div class="modal-body" id="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Toast 轻提示 -->
+  <div id="toast" class="toast" hidden></div>
+
+  <script src="js/sound.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/curriculum.js"></script>
+  <script src="js/world.js"></script>
+  <script src="js/map3d.js"></script>
+  <script src="js/map2d.js"></script>
+  <script src="js/engine.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

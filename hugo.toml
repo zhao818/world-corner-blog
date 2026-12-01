@@ -13,12 +13,18 @@ defaultContentLanguage = 'zh'
 [markup.goldmark.renderer]
   unsafe = true
 
-# ---- 沉浸式顶部导航（静室 + 搜索 + 知识星图）----
+# ---- 沉浸式顶部导航（静室 + 数学闯关 + 星图 + 搜索）----
 [[menu.main]]
   name = "静室"
   url = "/inner/"
   weight = 85
   identifier = "menu-inner"
+
+[[menu.main]]
+  name = "数学闯关"
+  url = "/math/"
+  weight = 88
+  identifier = "menu-math"
 
 [[menu.main]]
   name = "星图"
@@ -60,6 +66,12 @@ defaultContentLanguage = 'zh'
     url = "/en/inner/"
     weight = 85
     identifier = "menu-inner"
+
+  [[languages.en.menu.main]]
+    name = "Math Quest"
+    url = "/math/"
+    weight = 88
+    identifier = "menu-math"
 
   [[languages.en.menu.main]]
     name = "Graph"
