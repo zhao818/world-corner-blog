@@ -1,0 +1,23 @@
+{
+  "name": "数学冒险 · Math Quest",
+  "short_name": "数学冒险",
+  "description": "按可汗学院初高中顺序编排的多邻国风手机数学闯关游戏",
+  "start_url": "/math/",
+  "scope": "/math/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#58CC02",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/favicon-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
