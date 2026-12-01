@@ -1,17 +1,17 @@
 {
-  "updatedAt": "2026-12-01T17:50:00+08:00",
+  "updatedAt": "2026-12-01T21:12:30+08:00",
   "apps": {
     "welder": {
       "appId": "xyz.worldcorner.welder",
       "appName": "电熔焊机",
-      "versionCode": 3,
-      "versionName": "1.0.2",
-      "fileName": "welder-v1.0.2.apk",
-      "sizeBytes": 3335860,
+      "versionCode": 4,
+      "versionName": "1.0.3",
+      "fileName": "welder-v1.0.3.apk",
+      "sizeBytes": 3335732,
       "sizeMB": 3.18,
-      "sha256": "1aae1d1cf2dc97fa3729796e317342878abbc23285b78ba61fd4b846fda977eb",
+      "sha256": "e3acaca77565a4cffe90bb5eeab7ae2c0c52d4692e363104f7c0b0c34be605c",
       "forceUpdate": false,
-      "changelog": "修复加入工程项目跳转 pm.worldcorner.xyz / site.worldcorner.xyz 后原生蓝牙插件未就绪问题"
+      "changelog": "支持 Android 12+ 一键授权精确位置服务，优化本地化技术支持体验"
     },
     "worldcorner": {
       "appId": "xyz.worldcorner.audio",
