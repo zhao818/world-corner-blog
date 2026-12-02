@@ -1106,6 +1106,7 @@
     }
 
     renderPartyInteract(q);
+    $('party-quiz-area').scrollTop = 0;
 
     if (race.seq === 7) {
       var myScore = sumScore(race.myTeam === 'blue' ? race.blue : race.red);
