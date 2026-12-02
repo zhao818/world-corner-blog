@@ -239,8 +239,10 @@
       <section class="tab-panel" id="tab-profile" data-tab="profile">
         <div class="section-head">
           <h2>学习档案与徽章</h2>
-          <p>所有进度存在本机浏览器，支持一键导出/导入存档码，换手机也能接着玩</p>
+          <p>支持邮箱登录云同步，也可导出存档码离线备份</p>
         </div>
+
+        <div class="card" id="math-cloud-card"></div>
 
         <div class="profile-stats-grid">
           <div class="pstat-card">
@@ -548,6 +550,7 @@
   <!-- Toast 轻提示 -->
   <div id="toast" class="toast" hidden></div>
 
+  <script src="/js/wc-auth.js"></script>
   <script src="js/sound.js"></script>
   <script src="js/storage.js"></script>
   <script src="js/curriculum.js"></script>

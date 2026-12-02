@@ -13,7 +13,13 @@
     <span>←</span>
     <span>{{ if $isEn }}Back to Scenery &amp; Reading Plaza{{ else }}返回「风景 × 读书角落」公共广场{{ end }}</span>
   </a>
-  <span style="font-size:12.5px;color:var(--zen-ink-muted);">{{ if $isEn }}Inner Sanctuary · Deep Archive{{ else }}静室 · 深入世界一隅{{ end }}</span>
+  <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+    <button type="button" id="zen-account-pill" style="display:inline-flex;align-items:center;gap:5px;padding:5px 12px;border-radius:999px;background:var(--zen-bg-card);border:1px solid var(--zen-border);color:var(--zen-pine);font-size:12.5px;font-weight:600;cursor:pointer;">
+      <span>✉️</span>
+      <span id="zen-account-label">{{ if $isEn }}Email Sync{{ else }}登录云同步{{ end }}</span>
+    </button>
+    <span style="font-size:12.5px;color:var(--zen-ink-muted);">{{ if $isEn }}Inner Sanctuary · Deep Archive{{ else }}静室 · 深入世界一隅{{ end }}</span>
+  </div>
 </div>
 
 {{- /* 1. 统一入口 · 主视觉 Hero */ -}}

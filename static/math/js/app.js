@@ -682,7 +682,130 @@
         '</div>';
     });
     $('badges-grid').innerHTML = bHtml;
+    renderCloudCard();
     renderFeedbackHistory();
+  }
+
+  /* ====== V5: 全平台统一邮箱账号云同步 ====== */
+  var cloudSyncState = {
+    version: null,
+    syncing: false,
+    lastSyncText: ''
+  };
+
+  function renderCloudCard() {
+    var box = $('math-cloud-card');
+    if (!box) return;
+    var Auth = global.WorldCornerAuth;
+    if (!Auth) {
+      box.hidden = true;
+      return;
+    }
+    box.hidden = false;
+    var user = Auth.getCurrentUser();
+    if (user && user.email) {
+      box.innerHTML =
+        '<h3>☁️ 统一账号云同步</h3>' +
+        '<p class="backup-tip" style="margin-bottom:10px;">已登录：<strong>' + escapeHtml(user.email) + '</strong>' +
+          (cloudSyncState.lastSyncText ? (' · ' + escapeHtml(cloudSyncState.lastSyncText)) : ' · 通关后自动云端备份') +
+        '</p>' +
+        '<div class="backup-btns">' +
+          '<button type="button" class="btn-outline" id="btn-cloud-sync-now"' + (cloudSyncState.syncing ? ' disabled' : '') + '>' +
+            (cloudSyncState.syncing ? '正在同步…' : '🔄 立即同步') +
+          '</button>' +
+          '<button type="button" class="btn-outline" id="btn-cloud-logout">退出账号</button>' +
+        '</div>';
+      var syncBtn = $('btn-cloud-sync-now');
+      if (syncBtn) {
+        syncBtn.addEventListener('click', function () {
+          Sound.tap();
+          syncMathWithCloud(true);
+        });
+      }
+      var logoutBtn = $('btn-cloud-logout');
+      if (logoutBtn) {
+        logoutBtn.addEventListener('click', function () {
+          Sound.tap();
+          Auth.logout().then(function () {
+            cloudSyncState.version = null;
+            cloudSyncState.lastSyncText = '';
+            renderCloudCard();
+            showToast('已退出账号，本地进度仍保留');
+          });
+        });
+      }
+    } else {
+      box.innerHTML =
+        '<h3>☁️ 邮箱登录 · 跨端云同步</h3>' +
+        '<p class="backup-tip">用邮箱收 6 位验证码即可登录（自动注册），网页、安卓 App 与 iPhone 之间自动同步关卡进度，不登录也能正常闯关。</p>' +
+        '<button type="button" class="btn-3d btn-green full-btn" id="btn-cloud-login">✉️ 邮箱验证码登录 / 同步进度</button>';
+      var loginBtn = $('btn-cloud-login');
+      if (loginBtn) {
+        loginBtn.addEventListener('click', function () {
+          Sound.tap();
+          Auth.openModal({
+            app: 'math',
+            title: '数学冒险 · 邮箱云同步',
+            subtitle: '输入常用邮箱收 6 位验证码，与世界一隅全平台账号互通',
+            onSuccess: function () {
+              syncMathWithCloud(true);
+            }
+          });
+        });
+      }
+    }
+  }
+
+  async function pushMathToCloud(silent) {
+    var Auth = global.WorldCornerAuth;
+    if (!Auth || !Auth.getCurrentUser()) return;
+    try {
+      var res = await Auth.pushSync('math', Storage.get(), cloudSyncState.version);
+      if (res && typeof res.version === 'number') cloudSyncState.version = res.version;
+      cloudSyncState.lastSyncText = '刚刚已同步';
+      renderCloudCard();
+      if (!silent) showToast('☁️ 进度已同步到云端！');
+    } catch (err) {
+      if (err && err.status === 409 && err.serverState) {
+        Storage.mergeFromCloud(err.serverState);
+        cloudSyncState.version = typeof err.serverVersion === 'number' ? err.serverVersion : null;
+        try {
+          var retry = await Auth.pushSync('math', Storage.get(), cloudSyncState.version);
+          if (retry && typeof retry.version === 'number') cloudSyncState.version = retry.version;
+          cloudSyncState.lastSyncText = '刚刚已合并同步';
+          syncTopbar();
+          renderMapTab();
+          renderCloudCard();
+          if (!silent) showToast('☁️ 已合并云端与本地进度！');
+        } catch (_) {}
+      } else if (!silent) {
+        showToast('云同步暂未完成：' + ((err && err.message) || '网络异常'));
+      }
+    }
+  }
+
+  async function syncMathWithCloud(showFeedback) {
+    var Auth = global.WorldCornerAuth;
+    if (!Auth || !Auth.getCurrentUser() || cloudSyncState.syncing) return;
+    cloudSyncState.syncing = true;
+    renderCloudCard();
+    try {
+      var pulled = await Auth.pullSync('math');
+      if (pulled && pulled.state) {
+        Storage.mergeFromCloud(pulled.state);
+        syncTopbar();
+        renderMapTab();
+      }
+      cloudSyncState.version = pulled && typeof pulled.version === 'number' ? pulled.version : 0;
+      await pushMathToCloud(!showFeedback);
+    } catch (err) {
+      if (showFeedback) {
+        showToast('云同步失败：' + ((err && err.message) || '请稍后重试'));
+      }
+    } finally {
+      cloudSyncState.syncing = false;
+      renderCloudCard();
+    }
   }
 
   /* ====== V4.1: 用户反馈与题目纠错 ====== */
@@ -1417,6 +1540,7 @@
       $('complete-title').textContent = acc === 100 ? '👑 满分通关！' : '🎉 关卡完成！';
       $('complete-sub').textContent = '「' + session.level.title + '」已掌握，继续向更高境界飞升！';
     }
+    pushMathToCloud(true);
 
     var afterRank = W ? W.getRankInfo(Storage.get().xp).current : null;
     var afterPos = W ? W.getLeagueStandings(Storage.get()).myRank : null;
@@ -1816,7 +1940,17 @@
     }
     syncTopbar();
     renderMapTab();
+    renderCloudCard();
     trackMathEvent('pv', {});
+    if (global.WorldCornerAuth) {
+      global.addEventListener('wc-auth-change', function () {
+        renderCloudCard();
+      });
+      global.WorldCornerAuth.getSession().then(function (u) {
+        renderCloudCard();
+        if (u) syncMathWithCloud(false);
+      });
+    }
   }
 
   if (document.readyState === 'loading') {
