@@ -6,11 +6,11 @@
   var APPS_BASE_URL = 'https://worldcorner.xyz/downloads/apps/';
   var ALL_APPS_URL = 'https://worldcorner.xyz/downloads/apps/';
   var FALLBACK_LATEST = {
-    versionCode: 4,
-    versionName: '1.0.3',
-    fileName: 'math-v1.0.3.apk',
+    versionCode: 5,
+    versionName: '1.0.4',
+    fileName: 'math-v1.0.4.apk',
     sizeMB: 3.06,
-    changelog: '升级系统浏览器统一账号中心，支持跨应用免后台一键同步登录'
+    changelog: '修复数学派对方程步骤块空白和换题后题干被遮挡，改进应用内更新检查提示'
   };
 
   var state = { checked: false, current: null, latest: FALLBACK_LATEST, hasUpdate: false };
@@ -226,9 +226,11 @@
     if (profileTip) {
       if (state.current) {
         var curStr = 'v' + state.current.versionName + ' (Build ' + state.current.versionCode + ')';
-        profileTip.textContent = state.hasUpdate
-          ? ('当前版本：' + curStr + ' · 发现新版 ' + verLabel + ' 可更新')
-          : ('当前版本：' + curStr + ' · 已是最新版');
+        var versionStatus = '暂未确认最新版本';
+        if (state.checked) {
+          versionStatus = state.hasUpdate ? '发现新版 ' + verLabel + ' 可更新' : '已是最新版';
+        }
+        profileTip.textContent = '当前版本：' + curStr + ' · ' + versionStatus;
       } else if (inShellFallback) {
         profileTip.textContent = '当前为旧版安卓壳 · 请点击下方下载新版 ' + verLabel + sizeLabel;
       } else {
@@ -244,7 +246,7 @@
         : (inShellFallback ? '旧版安卓壳（请点击下方下载新版覆盖安装）' : '网页端 / 浏览器访问');
       var lines = [
         '当前版本：' + currentText,
-        '最新版本：' + verLabel + buildLabel + sizeLabel
+        (state.checked ? '最新版本：' : '可下载安装包：') + verLabel + buildLabel + sizeLabel
       ];
       if (latest.changelog) lines.push('更新内容：' + latest.changelog);
       lines.forEach(function (line, idx) {
@@ -261,7 +263,10 @@
 
     var statusEl = document.getElementById('math-app-update-status');
     if (showModalStatus && statusEl) {
-      if (state.hasUpdate) {
+      if (!state.checked) {
+        statusEl.style.color = '#64748b';
+        statusEl.textContent = '暂未确认最新版本。';
+      } else if (state.hasUpdate) {
         statusEl.style.color = '#b45309';
         statusEl.textContent = '发现新版本 ' + verLabel + '，建议立即下载覆盖安装。';
       } else if (state.current) {
@@ -295,19 +300,24 @@
       var latest = state.latest || FALLBACK_LATEST;
       if (force || !state.checked) {
         var res = await fetch(VERSION_URL + '?t=' + Date.now(), { cache: 'no-store' });
-        if (res.ok) {
-          var json = await res.json();
-          if (json && json.apps && json.apps.math) latest = json.apps.math;
+        if (!res.ok) throw new Error('Could not load the version manifest');
+        var json = await res.json();
+        var mathRelease = json && json.apps && json.apps.math;
+        var code = Number(mathRelease && mathRelease.versionCode);
+        if (!Number.isInteger(code) || code <= 0 || !mathRelease.versionName || !mathRelease.fileName) {
+          throw new Error('Invalid Math Adventure release metadata');
         }
+        latest = mathRelease;
       }
       var hasUpdate = Boolean(current && current.versionCode && latest && Number(latest.versionCode) > Number(current.versionCode));
       state = { checked: true, current: current, latest: latest, hasUpdate: hasUpdate };
       renderUI(showModalStatus);
     } catch (_) {
+      state.checked = false;
       renderUI(false);
       if (showModalStatus && statusEl) {
         statusEl.style.color = '#b45309';
-        statusEl.textContent = '版本检查暂时超时，已为您准备最新安装包直链，可直接点击下载。';
+        statusEl.textContent = '暂时无法确认最新版本。可以重新检查，或下载下方安装包。';
       }
     } finally {
       if (recheckBtn) recheckBtn.disabled = false;
