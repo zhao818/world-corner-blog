@@ -8,6 +8,7 @@
   var TOKEN_KEY = 'wc_user_token_v1';
   var SSO_TS_KEY = 'wc_sso_seen_ts_v1';
   var cachedUser = null;
+  var cachedIsDeveloper = false;
   var sessionChecked = false;
   var inflightSession = null;
   var sessionSeq = 0;
@@ -58,7 +59,9 @@
 
   function emitChange() {
     try {
-      global.dispatchEvent(new CustomEvent('wc-auth-change', { detail: { user: cachedUser } }));
+      global.dispatchEvent(new CustomEvent('wc-auth-change', {
+        detail: { user: cachedUser, isDeveloper: Boolean(cachedUser && cachedIsDeveloper) }
+      }));
     } catch (_) {}
   }
 
@@ -126,12 +129,14 @@
             if (bootRes.ok && bootRes.data && bootRes.data.ok && bootRes.data.user) {
               if (bootRes.data.token) writeToken(bootRes.data.token);
               cachedUser = bootRes.data.user;
+              cachedIsDeveloper = Boolean(bootRes.data.isDeveloper);
               return cachedUser;
             }
             if (bootRes.status === 401 || bootRes.status === 403) {
               writeToken('');
               syncNativeClear();
               cachedUser = null;
+              cachedIsDeveloper = false;
               return null;
             }
           } else if (!nativeToken && nativeTs > seenTs) {
@@ -140,6 +145,7 @@
             try { await apiFetch('/api/user-auth/logout', { method: 'POST', body: {} }); } catch (_) {}
             if (mySeq !== sessionSeq) return cachedUser;
             cachedUser = null;
+            cachedIsDeveloper = false;
             return null;
           }
         }
@@ -148,6 +154,7 @@
         if (mySeq !== sessionSeq) return cachedUser;
         if (r.ok && r.data && r.data.loggedIn && r.data.user) {
           cachedUser = r.data.user;
+          cachedIsDeveloper = Boolean(r.data.isDeveloper);
           var curNative = bridge ? readNativeRecord(bridge).token : '';
           if (bridge && !curNative && readToken()) {
             syncNativeSave(readToken());
@@ -159,6 +166,7 @@
               if (mySeq !== sessionSeq) return cachedUser;
               if (healRes.ok && healRes.data && healRes.data.ok) {
                 if (healRes.data.user) cachedUser = healRes.data.user;
+                cachedIsDeveloper = Boolean(healRes.data.isDeveloper);
                 if (healRes.data.token) {
                   writeToken(healRes.data.token);
                   if (bridge && !curNative) syncNativeSave(healRes.data.token);
@@ -168,6 +176,7 @@
           }
         } else {
           cachedUser = null;
+          cachedIsDeveloper = false;
           if (r.status === 401) writeToken('');
         }
       } catch (_) {
@@ -217,6 +226,7 @@
       syncNativeSave(r.data.token);
     }
     cachedUser = r.data.user || null;
+    cachedIsDeveloper = Boolean(r.data.isDeveloper);
     sessionChecked = true;
     emitChange();
     return r.data;
@@ -231,6 +241,7 @@
     writeToken('');
     syncNativeClear();
     cachedUser = null;
+    cachedIsDeveloper = false;
     sessionChecked = true;
     emitChange();
   }
@@ -468,6 +479,7 @@
 
   global.WorldCornerAuth = {
     getCurrentUser: function () { return cachedUser; },
+    isDeveloper: function () { return Boolean(cachedUser && cachedIsDeveloper); },
     getSession: getSession,
     sendCode: sendCode,
     verifyCode: verifyCode,
