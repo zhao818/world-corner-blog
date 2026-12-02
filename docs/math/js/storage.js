@@ -282,6 +282,63 @@
       save();
       return state;
     },
+    mergeFromCloud: function (rawRemote) {
+      if (!rawRemote || typeof rawRemote !== 'object') return state;
+      var remote = normalize(rawRemote);
+      var local = state;
+
+      // XP 取更高值；连击取有效最新日期与更高连击
+      local.xp = Math.max(Number(local.xp) || 0, Number(remote.xp) || 0);
+      if (remote.lastStudyDate && (!local.lastStudyDate || remote.lastStudyDate > local.lastStudyDate)) {
+        local.lastStudyDate = remote.lastStudyDate;
+        local.streak = Math.max(Number(local.streak) || 0, Number(remote.streak) || 0);
+      } else if (remote.lastStudyDate === local.lastStudyDate) {
+        local.streak = Math.max(Number(local.streak) || 0, Number(remote.streak) || 0);
+      }
+
+      // 合并已通关关卡（保留最高星级、最高正确率、满分记录）
+      Object.keys(remote.completed || {}).forEach(function (lid) {
+        var r = remote.completed[lid];
+        var l = local.completed[lid];
+        if (!l) {
+          local.completed[lid] = r;
+        } else {
+          local.completed[lid] = {
+            stars: Math.max(Number(l.stars) || 0, Number(r.stars) || 0),
+            perfect: Boolean(l.perfect || r.perfect),
+            plays: Math.max(Number(l.plays) || 0, Number(r.plays) || 0),
+            bestAcc: Math.max(Number(l.bestAcc) || 0, Number(r.bestAcc) || 0),
+            lastAt: Math.max(Number(l.lastAt) || 0, Number(r.lastAt) || 0)
+          };
+        }
+      });
+
+      // 合并徽章（去重并集）
+      (remote.badges || []).forEach(function (b) {
+        if (local.badges.indexOf(b) === -1) local.badges.push(b);
+      });
+
+      // 合并错题（按 skillId 去重）
+      var seenSkills = {};
+      local.mistakes.forEach(function (m) { if (m && m.skillId) seenSkills[m.skillId] = true; });
+      (remote.mistakes || []).forEach(function (m) {
+        if (m && m.skillId && !seenSkills[m.skillId]) {
+          seenSkills[m.skillId] = true;
+          local.mistakes.push(m);
+        }
+      });
+
+      // 今日统计若同天取较大值
+      if (remote.daily && local.daily && remote.daily.date === local.daily.date) {
+        local.daily.xpToday = Math.max(local.daily.xpToday || 0, remote.daily.xpToday || 0);
+        local.daily.levelsToday = Math.max(local.daily.levelsToday || 0, remote.daily.levelsToday || 0);
+        local.daily.perfectToday = Math.max(local.daily.perfectToday || 0, remote.daily.perfectToday || 0);
+        local.daily.reviewsToday = Math.max(local.daily.reviewsToday || 0, remote.daily.reviewsToday || 0);
+      }
+
+      save();
+      return state;
+    },
     reset: function () {
       state = defaultState();
       save();

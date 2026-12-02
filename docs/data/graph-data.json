@@ -4151,12 +4151,6 @@
     },
     {
       "source": "/en/posts/era-observation/2026-09-02-trust-ethics/",
-      "target": "/posts/era-observation/2026-08-31-trust-crisis-group-side/",
-      "type": "link",
-      "weight": 2.0
-    },
-    {
-      "source": "/en/posts/era-observation/2026-09-02-trust-ethics/",
       "target": "/posts/era-observation/2026-09-03-trust-ethics-addendum/",
       "type": "link",
       "weight": 2.0
@@ -4164,6 +4158,12 @@
     {
       "source": "/en/posts/era-observation/2026-09-02-trust-ethics/",
       "target": "/posts/era-observation/2026-09-02-trust-origin/",
+      "type": "link",
+      "weight": 2.0
+    },
+    {
+      "source": "/en/posts/era-observation/2026-09-02-trust-ethics/",
+      "target": "/posts/era-observation/2026-08-31-trust-crisis-group-side/",
       "type": "link",
       "weight": 2.0
     },
@@ -4295,7 +4295,7 @@
     },
     {
       "source": "/en/posts/era-observation/2026-09-03-trust-ethics-addendum/",
-      "target": "/posts/era-observation/2026-08-31-trust-crisis-group-side/",
+      "target": "/posts/era-observation/2026-09-02-trust-ethics/",
       "type": "link",
       "weight": 2.0
     },
@@ -4307,7 +4307,7 @@
     },
     {
       "source": "/en/posts/era-observation/2026-09-03-trust-ethics-addendum/",
-      "target": "/posts/era-observation/2026-09-02-trust-ethics/",
+      "target": "/posts/era-observation/2026-08-31-trust-crisis-group-side/",
       "type": "link",
       "weight": 2.0
     },
@@ -4463,7 +4463,7 @@
     },
     {
       "source": "/posts/era-observation/2026-09-02-trust-ethics/",
-      "target": "/posts/era-observation/2026-09-03-trust-ethics-addendum/",
+      "target": "/posts/era-observation/2026-09-02-trust-origin/",
       "type": "link",
       "weight": 2.0
     },
@@ -4475,7 +4475,7 @@
     },
     {
       "source": "/posts/era-observation/2026-09-02-trust-ethics/",
-      "target": "/posts/era-observation/2026-09-02-trust-origin/",
+      "target": "/posts/era-observation/2026-09-03-trust-ethics-addendum/",
       "type": "link",
       "weight": 2.0
     },
@@ -4517,59 +4517,25 @@
     },
     {
       "source": "/downloads/",
-      "target": "/downloads/apps/",
+      "target": "/downloads/android-drop/",
       "type": "link",
       "weight": 2.0
     },
     {
       "source": "/downloads/",
-      "target": "/downloads/android-drop/",
+      "target": "/downloads/apps/",
       "type": "link",
       "weight": 2.0
     }
   ],
   "backlinks": {
-    "/posts/era-observation/2026-08-31-trust-crisis-group-side/": [
-      {
-        "sourceUrl": "/en/posts/era-observation/2026-09-02-trust-ethics/",
-        "sourceTitle": "Ethics Is Not Moral Preaching; It Is Trust's Water Supply: Trust · On Ethics",
-        "sourceSection": "posts",
-        "sourceDate": "2026-09-02",
-        "excerpt": "…oiding, riding\n- The group mirror: [Trust Crisis · Group-Side Observation](/posts/era-observation/2026-08-31-trust-crisis-group-side/…",
-        "type": "link"
-      },
-      {
-        "sourceUrl": "/en/posts/era-observation/2026-09-03-trust-ethics-addendum/",
-        "sourceTitle": "Ethics Is Always Late, and Society Keeps Rebuilding It: Trust · On Ethics, Addendum",
-        "sourceSection": "posts",
-        "sourceDate": "2026-09-03",
-        "excerpt": "…gh the vacuum.\n- The group mirror: [Trust Crisis · Group-Side Observation](/posts/era-observation/2026-08-31-trust-crisis-group-side/…",
-        "type": "link"
-      },
-      {
-        "sourceUrl": "/posts/era-observation/2026-09-03-trust-ethics-addendum/",
-        "sourceTitle": "伦理总在迟到，社会总在重造它：信任·伦理篇补遗",
-        "sourceSection": "posts",
-        "sourceDate": "2026-09-03",
-        "excerpt": "…xinqian/)——六坑五势，空窗期里个体怎么走。\n- 群体侧镜像：[《信任危机·群体侧观察》](/posts/era-observation/2026-08-31-trust-crisis-group-side/…",
-        "type": "link"
-      },
-      {
-        "sourceUrl": "/posts/era-observation/2026-09-02-trust-ethics/",
-        "sourceTitle": "伦理不是道德说教,是信任的水源:信任·伦理篇",
-        "sourceSection": "posts",
-        "sourceDate": "2026-09-02",
-        "excerpt": "…——空窗期里人怎么走:六坑五势,辨利弊、避坑、借势\n- 群体侧镜像: [《信任危机·群体侧观察》](/posts/era-observation/2026-08-31-trust-crisis-group-side/…",
-        "type": "link"
-      }
-    ],
     "/posts/era-observation/2026-09-03-trust-ethics-addendum/": [
       {
         "sourceUrl": "/en/posts/era-observation/2026-09-02-trust-ethics/",
         "sourceTitle": "Ethics Is Not Moral Preaching; It Is Trust's Water Supply: Trust · On Ethics",
         "sourceSection": "posts",
         "sourceDate": "2026-09-02",
-        "excerpt": "…le inside the vacuum period act?\n 👉 Read the system's final chapter: On Ethics · Addendum — Ethics Is Always Late, and Society Keeps Rebuilding It →…",
+        "excerpt": "…👉 [Read the system's final chapter: On Ethics · Addendum — Ethics Is Always Late, and Society Keeps Rebuilding It →](/posts/era-observation/2026-09-03-trust-ethics-addendum/…",
         "type": "link"
       },
       {
@@ -4593,7 +4559,7 @@
         "sourceTitle": "伦理不是道德说教,是信任的水源:信任·伦理篇",
         "sourceSection": "posts",
         "sourceDate": "2026-09-02",
-        "excerpt": "…善”激烈争吵？处于真空期里的普通人该怎么行动？  \n 👉 阅读体系终章：《伦理篇·补遗——伦理总在迟到，社会总在重造它》→…",
+        "excerpt": "…人为什么会为“善”激烈争吵？处于真空期里的普通人该怎么行动？  \n 👉 阅读体系终章：《伦理篇·补遗——伦理总在迟到，社会总在重造它》→…",
         "type": "link"
       }
     ],
@@ -4647,6 +4613,40 @@
         "type": "link"
       }
     ],
+    "/posts/era-observation/2026-08-31-trust-crisis-group-side/": [
+      {
+        "sourceUrl": "/en/posts/era-observation/2026-09-02-trust-ethics/",
+        "sourceTitle": "Ethics Is Not Moral Preaching; It Is Trust's Water Supply: Trust · On Ethics",
+        "sourceSection": "posts",
+        "sourceDate": "2026-09-02",
+        "excerpt": "…oiding, riding\n- The group mirror: [Trust Crisis · Group-Side Observation](/posts/era-observation/2026-08-31-trust-crisis-group-side/…",
+        "type": "link"
+      },
+      {
+        "sourceUrl": "/en/posts/era-observation/2026-09-03-trust-ethics-addendum/",
+        "sourceTitle": "Ethics Is Always Late, and Society Keeps Rebuilding It: Trust · On Ethics, Addendum",
+        "sourceSection": "posts",
+        "sourceDate": "2026-09-03",
+        "excerpt": "…gh the vacuum.\n- The group mirror: [Trust Crisis · Group-Side Observation](/posts/era-observation/2026-08-31-trust-crisis-group-side/…",
+        "type": "link"
+      },
+      {
+        "sourceUrl": "/posts/era-observation/2026-09-03-trust-ethics-addendum/",
+        "sourceTitle": "伦理总在迟到，社会总在重造它：信任·伦理篇补遗",
+        "sourceSection": "posts",
+        "sourceDate": "2026-09-03",
+        "excerpt": "…xinqian/)——六坑五势，空窗期里个体怎么走。\n- 群体侧镜像：[《信任危机·群体侧观察》](/posts/era-observation/2026-08-31-trust-crisis-group-side/…",
+        "type": "link"
+      },
+      {
+        "sourceUrl": "/posts/era-observation/2026-09-02-trust-ethics/",
+        "sourceTitle": "伦理不是道德说教,是信任的水源:信任·伦理篇",
+        "sourceSection": "posts",
+        "sourceDate": "2026-09-02",
+        "excerpt": "…——空窗期里人怎么走:六坑五势,辨利弊、避坑、借势\n- 群体侧镜像: [《信任危机·群体侧观察》](/posts/era-observation/2026-08-31-trust-crisis-group-side/…",
+        "type": "link"
+      }
+    ],
     "/posts/era-observation/2026-09-02-trust-ethics/": [
       {
         "sourceUrl": "/en/posts/era-observation/2026-09-03-trust-ethics-addendum/",
@@ -4675,16 +4675,6 @@
         "type": "link"
       }
     ],
-    "/downloads/apps/": [
-      {
-        "sourceUrl": "/downloads/",
-        "sourceTitle": "软件下载",
-        "sourceSection": "软件下载",
-        "sourceDate": "",
-        "excerpt": "安卓应用下载 · 世界一隅、工程填报、电熔焊机\n\n[安卓拖拽传文件（Windows 版）](/…",
-        "type": "link"
-      }
-    ],
     "/downloads/android-drop/": [
       {
         "sourceUrl": "/downloads/",
@@ -4692,6 +4682,16 @@
         "sourceSection": "软件下载",
         "sourceDate": "",
         "excerpt": "…载](/downloads/apps/) · 世界一隅、工程填报、电熔焊机\n\n安卓拖拽传文件（Windows 版） · 从电脑发送文件到安卓手机\n\n[下载天正建筑 9.0（ZIP，…",
+        "type": "link"
+      }
+    ],
+    "/downloads/apps/": [
+      {
+        "sourceUrl": "/downloads/",
+        "sourceTitle": "软件下载",
+        "sourceSection": "软件下载",
+        "sourceDate": "",
+        "excerpt": "安卓应用下载 · 世界一隅、工程填报、电熔焊机\n\n[安卓拖拽传文件（Windows 版）](/…",
         "type": "link"
       }
     ]
