@@ -21,10 +21,10 @@ build:
 </style>
 
 <div class="app-downloads">
-<article><div><strong>世界一隅</strong><p>阅读文章，收听有声书。</p><small>1.0.2 · 6.19 MiB</small></div><a href="/downloads/apps/worldcorner-v1.0.2.apk" download aria-label="下载世界一隅 APK">下载 APK</a></article>
-<article><div><strong>工程填报</strong><p>在工地用手机填写、提交工程记录。</p><small>1.0.0 · 3.38 MiB</small></div><a href="/downloads/apps/collect-v1.0.0.apk" download aria-label="下载工程填报 APK">下载 APK</a></article>
-<article><div><strong>电熔焊机</strong><p>通过蓝牙连接配套焊机，查看设备状态。</p><small>1.0.3 · 3.18 MiB</small></div><a href="/downloads/apps/welder-v1.0.3.apk" download aria-label="下载电熔焊机 APK">下载 APK</a></article>
-<article><div><strong>数学冒险</strong><p>按可汗学院顺序闯关学数学，含 3D 地图与 AI 助教。</p><small>1.0.0 · 3.06 MiB</small></div><a href="/downloads/apps/math-v1.0.0.apk" download aria-label="下载数学冒险 APK">下载 APK</a></article>
+<article><div><strong>世界一隅</strong><p>阅读文章，收听有声书。</p><small>1.0.3 · 6.19 MiB</small></div><a href="/downloads/apps/worldcorner-v1.0.3.apk" download aria-label="下载世界一隅 APK">下载 APK</a></article>
+<article><div><strong>工程填报</strong><p>在工地用手机填写、提交工程记录。</p><small>1.0.1 · 3.38 MiB</small></div><a href="/downloads/apps/collect-v1.0.1.apk" download aria-label="下载工程填报 APK">下载 APK</a></article>
+<article><div><strong>电熔焊机</strong><p>通过蓝牙连接配套焊机，查看设备状态。</p><small>1.0.4 · 3.18 MiB</small></div><a href="/downloads/apps/welder-v1.0.4.apk" download aria-label="下载电熔焊机 APK">下载 APK</a></article>
+<article><div><strong>数学冒险</strong><p>按可汗学院顺序闯关学数学，含 3D 地图与 AI 助教。</p><small>1.0.1 · 3.06 MiB</small></div><a href="/downloads/apps/math-v1.0.1.apk" download aria-label="下载数学冒险 APK">下载 APK</a></article>
 </div>
 
 如果微信里点下载没有反应，点右上角「…」，选择「在浏览器打开」。

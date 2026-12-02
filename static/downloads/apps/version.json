@@ -1,53 +1,53 @@
 {
-  "updatedAt": "2026-12-02T06:40:00+08:00",
+  "updatedAt": "2026-12-02T15:23:00+08:00",
   "apps": {
     "welder": {
       "appId": "xyz.worldcorner.welder",
       "appName": "电熔焊机",
-      "versionCode": 4,
-      "versionName": "1.0.3",
-      "fileName": "welder-v1.0.3.apk",
-      "sizeBytes": 3335732,
+      "versionCode": 5,
+      "versionName": "1.0.4",
+      "fileName": "welder-v1.0.4.apk",
+      "sizeBytes": 3338488,
       "sizeMB": 3.18,
-      "sha256": "e3acaca77565a4cffe90bb5eeab7ae2c0c52d4692e363104f7c0b0c34be605c",
+      "sha256": "099d60f425e757b003b6b49753a622fc3f41130a862427b0341b3bc7ff93e7d1",
       "forceUpdate": false,
-      "changelog": "支持 Android 12+ 一键授权精确位置服务，优化本地化技术支持体验"
+      "changelog": "支持跨应用统一邮箱账号自动登录（含开发者账号同步）"
     },
     "worldcorner": {
       "appId": "xyz.worldcorner.audio",
       "appName": "世界一隅",
-      "versionCode": 3,
-      "versionName": "1.0.2",
-      "fileName": "worldcorner-v1.0.2.apk",
-      "sizeBytes": 6489485,
+      "versionCode": 4,
+      "versionName": "1.0.3",
+      "fileName": "worldcorner-v1.0.3.apk",
+      "sizeBytes": 6492109,
       "sizeMB": 6.19,
-      "sha256": "e42f42a94dbb1152d79aeb9ab173e0e40242d063c5d266f9658fc7b5fe3d1dbd",
+      "sha256": "d9baec7e90457e584778d82c8a73297b63405e3eb3d00102921b628f9e53b2a1",
       "forceUpdate": false,
-      "changelog": "优化桌面图标与启动微光动效，同步应用内更新检测与下载体验"
+      "changelog": "支持跨应用统一邮箱账号自动登录，一次登录全系列 App 自动互通"
     },
     "collect": {
       "appId": "xyz.worldcorner.collect",
       "appName": "工程填报",
-      "versionCode": 1,
-      "versionName": "1.0.0",
-      "fileName": "collect-v1.0.0.apk",
-      "sizeBytes": 3546157,
+      "versionCode": 2,
+      "versionName": "1.0.1",
+      "fileName": "collect-v1.0.1.apk",
+      "sizeBytes": 3549289,
       "sizeMB": 3.38,
-      "sha256": "586a1254793fb31bf1e6fab4addda1214d6531fb8c1333c94ade85551e8b450e",
+      "sha256": "2335338809b2d07c899d11b419e37760ee140403544050d20be79bcab3d75f9a",
       "forceUpdate": false,
-      "changelog": "首个独立 Android 版本，接入现有工程填报平台"
+      "changelog": "支持跨应用统一邮箱账号自动登录（含开发者账号同步）"
     },
     "math": {
       "appId": "xyz.worldcorner.math",
       "appName": "数学冒险",
-      "versionCode": 1,
-      "versionName": "1.0.0",
-      "fileName": "math-v1.0.0.apk",
-      "sizeBytes": 3207865,
+      "versionCode": 2,
+      "versionName": "1.0.1",
+      "fileName": "math-v1.0.1.apk",
+      "sizeBytes": 3210573,
       "sizeMB": 3.06,
-      "sha256": "84daa8a00bbd4b567ad5435e052d65ba869dada98e580511d0fea25188b49c52",
+      "sha256": "f65ecd0cb8fd040b3fa36cfd97b00fdcd0dc288e95a894dc78c01bd4e7b475de",
       "forceUpdate": false,
-      "changelog": "首个独立 Android 版本：可汗学院顺序数学闯关，含 3D/2D 世界地图与 AI 数学助教"
+      "changelog": "支持跨应用统一邮箱账号自动登录与云同步，一次登录全系列 App 互通"
     }
   }
 }
