@@ -640,11 +640,11 @@ document.addEventListener('click', function (e) {
   var VERSION_URL = 'https://worldcorner.xyz/downloads/apps/version.json';
   var APPS_BASE_URL = 'https://worldcorner.xyz/downloads/apps/';
   var FALLBACK_LATEST = {
-    versionCode: 4,
-    versionName: '1.0.3',
-    fileName: 'worldcorner-v1.0.3.apk',
+    versionCode: 5,
+    versionName: '1.0.4',
+    fileName: 'worldcorner-v1.0.4.apk',
     sizeMB: 6.19,
-    changelog: '支持跨应用统一邮箱账号自动登录，一次登录全系列 App 自动互通'
+    changelog: '强化跨应用统一邮箱自动登录与会话修复，支持全系列 App 无感同步'
   };
   var DOWNLOAD_EXT_RE = /\.(?:apk|exe|zip|rar|7z|msi|dmg|pdf)$/i;
 
@@ -1007,7 +1007,7 @@ document.addEventListener('click', function (e) {
     boot();
   }
 })();
-</script><script src="/js/wc-auth.js" defer></script>
+</script><script src="/js/wc-auth.js?v=20261202c" defer></script>
 <script>
 (function () {
   var syncVer = null;
