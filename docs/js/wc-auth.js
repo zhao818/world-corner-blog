@@ -6,6 +6,7 @@
 
   var API_BASE = 'https://site.worldcorner.xyz';
   var TOKEN_KEY = 'wc_user_token_v1';
+  var SSO_TS_KEY = 'wc_sso_seen_ts_v1';
   var cachedUser = null;
   var sessionChecked = false;
   var inflightSession = null;
@@ -19,6 +20,38 @@
     try {
       if (tok) global.localStorage.setItem(TOKEN_KEY, tok);
       else global.localStorage.removeItem(TOKEN_KEY);
+    } catch (_) {}
+  }
+
+  function readSeenTs() {
+    try { return Number(global.localStorage.getItem(SSO_TS_KEY) || '0') || 0; } catch (_) { return 0; }
+  }
+
+  function writeSeenTs(ts) {
+    try { global.localStorage.setItem(SSO_TS_KEY, String(Number(ts) || 0)); } catch (_) {}
+  }
+
+  function getNativeBridge() {
+    var b = global.WorldCornerNativeSso;
+    if (!b || typeof b.getToken !== 'function') return null;
+    return b;
+  }
+
+  function syncNativeSave(tok) {
+    var b = getNativeBridge();
+    if (!b || !tok) return;
+    try {
+      b.saveToken(String(tok));
+      if (typeof b.getUpdatedAt === 'function') writeSeenTs(b.getUpdatedAt());
+    } catch (_) {}
+  }
+
+  function syncNativeClear() {
+    var b = getNativeBridge();
+    if (!b) return;
+    try {
+      b.clearToken();
+      if (typeof b.getUpdatedAt === 'function') writeSeenTs(b.getUpdatedAt());
     } catch (_) {}
   }
 
@@ -52,9 +85,47 @@
     if (inflightSession && !force) return inflightSession;
     inflightSession = (async function () {
       try {
+        var bridge = getNativeBridge();
+        if (bridge) {
+          var nativeToken = '';
+          var nativeTs = 0;
+          try {
+            nativeToken = String(bridge.getToken() || '');
+            nativeTs = typeof bridge.getUpdatedAt === 'function' ? (Number(bridge.getUpdatedAt()) || 0) : 0;
+          } catch (_) {}
+          var seenTs = readSeenTs();
+
+          if (nativeToken && (nativeTs > seenTs || !readToken())) {
+            writeToken(nativeToken);
+            if (nativeTs > 0) writeSeenTs(nativeTs);
+            var bootRes = await apiFetch('/api/user-auth/bootstrap', { method: 'POST', body: {} });
+            if (bootRes.ok && bootRes.data && bootRes.data.ok && bootRes.data.user) {
+              cachedUser = bootRes.data.user;
+              return cachedUser;
+            }
+            if (bootRes.status === 401 || bootRes.status === 403) {
+              writeToken('');
+              syncNativeClear();
+              cachedUser = null;
+              return null;
+            }
+          } else if (!nativeToken && nativeTs > seenTs) {
+            writeToken('');
+            writeSeenTs(nativeTs);
+            try { await apiFetch('/api/user-auth/logout', { method: 'POST', body: {} }); } catch (_) {}
+            cachedUser = null;
+            return null;
+          }
+        }
+
         var r = await apiFetch('/api/user-auth/me', { cache: 'no-store' });
         if (r.ok && r.data && r.data.loggedIn && r.data.user) {
           cachedUser = r.data.user;
+          if (bridge && readToken()) {
+            try {
+              if (!bridge.getToken()) syncNativeSave(readToken());
+            } catch (_) {}
+          }
         } else {
           cachedUser = null;
           if (r.status === 401) writeToken('');
@@ -97,7 +168,10 @@
     if (!r.ok || !r.data || !r.data.ok) {
       throw new Error((r.data && r.data.error) || ('验证失败 (HTTP ' + r.status + ')'));
     }
-    if (r.data.token) writeToken(r.data.token);
+    if (r.data.token) {
+      writeToken(r.data.token);
+      syncNativeSave(r.data.token);
+    }
     cachedUser = r.data.user || null;
     sessionChecked = true;
     emitChange();
@@ -109,6 +183,7 @@
       await apiFetch('/api/user-auth/logout', { method: 'POST', body: {} });
     } catch (_) {}
     writeToken('');
+    syncNativeClear();
     cachedUser = null;
     sessionChecked = true;
     emitChange();
@@ -331,6 +406,18 @@
     });
 
     setTimeout(function () { emailInput.focus(); }, 30);
+  }
+
+  if (global.document && typeof global.document.addEventListener === 'function') {
+    global.document.addEventListener('visibilitychange', function () {
+      if (global.document.visibilityState !== 'visible') return;
+      var bridge = getNativeBridge();
+      if (!bridge || typeof bridge.getUpdatedAt !== 'function') return;
+      try {
+        var ts = Number(bridge.getUpdatedAt()) || 0;
+        if (ts !== readSeenTs()) void getSession(true);
+      } catch (_) {}
+    });
   }
 
   global.WorldCornerAuth = {
