@@ -127,9 +127,17 @@
 /* ====== 大厅视图 ====== */
 .party-body {
   flex: 1;
+  min-height: 0;
   overflow-y: auto;
   padding: 12px 14px 24px;
   -webkit-overflow-scrolling: touch;
+}
+
+.party-body.in-race {
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  padding: 0 !important;
 }
 
 .party-subtabs {
@@ -416,9 +424,9 @@
 }
 
 .party-track {
-  height: 15vh;
-  min-height: 92px;
-  max-height: 138px;
+  height: 11.5vh;
+  min-height: 76px;
+  max-height: 108px;
   border-radius: 14px;
   position: relative;
   overflow: hidden;
@@ -517,8 +525,8 @@
   position: absolute;
   left: 50%;
   bottom: 6px;
-  width: 58px;
-  height: 58px;
+  width: 52px;
+  height: 52px;
   transform: translateX(-50%);
   transition: bottom 0.3s cubic-bezier(0.22, 1.28, 0.36, 1);
   z-index: 4;
@@ -586,7 +594,7 @@
 /* 配音字幕气泡 & 反超横幅 */
 .party-vo-bubble {
   position: fixed;
-  top: calc(env(safe-area-inset-top) + 56px);
+  top: calc(env(safe-area-inset-top) + 102px);
   left: 50%;
   transform: translateX(-50%);
   z-index: 1250;
@@ -622,16 +630,42 @@
 /* 赛中题卡区 */
 .party-quiz-area {
   flex: 1;
+  min-height: 0;
   overflow-y: auto;
-  padding: 10px 14px 14px;
+  padding: 8px 14px;
   background: #fff;
   display: flex;
   flex-direction: column;
 }
 
+.party-quiz-area .quiz-prompt {
+  margin: 4px 0 8px;
+  font-size: 16px;
+}
+
+.party-quiz-area .quiz-visual {
+  padding: 8px;
+  margin-bottom: 8px;
+}
+
+.party-quiz-area .choice-btn {
+  padding: 10px;
+}
+
+.party-race-footer {
+  flex-shrink: 0;
+  padding: 6px 14px 10px;
+  background: #fff;
+  border-top: 2px solid #e2e8f0;
+}
+
+.party-race-footer .math-keypad {
+  margin-bottom: 6px;
+}
+
 .party-quiz-actions {
-  margin-top: auto;
-  padding-top: 8px;
+  margin-top: 0;
+  padding-top: 0;
 }
 
 .party-mistake-flash {
