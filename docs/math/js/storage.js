@@ -38,12 +38,57 @@
       },
       settings: {
         sound: true,
+        voiceOver: true,
+        screenShake: true,
         unlimitedHearts: false,
         skipLessonOnReplay: false,
         mapSkin: 'ascend',
         mapView: '3d'
+      },
+      party: {
+        costumeId: 'S0',
+        hiddenUnlocked: [],
+        trials: {},
+        candyStars: 0,
+        candyPending: 0,
+        candyDate: todayStr(),
+        candyWinsToday: 0,
+        xpDate: todayStr(),
+        xpToday: 0,
+        xpCounts: {},
+        ghosts: []
       }
     };
+  }
+
+  function normalizeParty(rawParty) {
+    var today = todayStr();
+    var p = rawParty && typeof rawParty === 'object' ? Object.assign({}, rawParty) : {};
+    if (typeof p.costumeId !== 'string' || !p.costumeId) p.costumeId = 'S0';
+    p.hiddenUnlocked = Array.isArray(p.hiddenUnlocked) ? p.hiddenUnlocked.slice() : [];
+    p.trials = p.trials && typeof p.trials === 'object' ? Object.assign({}, p.trials) : {};
+    var now = Date.now();
+    Object.keys(p.trials).forEach(function (k) {
+      if (!(Number(p.trials[k]) > now)) delete p.trials[k];
+    });
+    p.candyStars = Math.max(0, Number(p.candyStars) || 0);
+    p.candyPending = Math.max(0, Number(p.candyPending) || 0);
+    if (p.candyDate !== today) {
+      p.candyDate = today;
+      p.candyWinsToday = 0;
+    } else {
+      p.candyWinsToday = Math.max(0, Number(p.candyWinsToday) || 0);
+    }
+    if (p.xpDate !== today) {
+      p.xpDate = today;
+      p.xpToday = 0;
+      p.xpCounts = {};
+    } else {
+      p.xpToday = Math.max(0, Number(p.xpToday) || 0);
+      p.xpCounts = p.xpCounts && typeof p.xpCounts === 'object' ? Object.assign({}, p.xpCounts) : {};
+    }
+    p.ghosts = Array.isArray(p.ghosts) ? p.ghosts.slice(0, 20) : [];
+    return p;
   }
 
   function normalize(raw) {
@@ -54,6 +99,7 @@
     merged.badges = Array.isArray(raw.badges) ? raw.badges : [];
     merged.mistakes = Array.isArray(raw.mistakes) ? raw.mistakes : [];
     merged.settings = Object.assign(base.settings, raw.settings || {});
+    merged.party = normalizeParty(raw.party);
     var today = todayStr();
     if (!raw.daily || raw.daily.date !== today) {
       merged.daily = {
@@ -336,8 +382,141 @@
         local.daily.reviewsToday = Math.max(local.daily.reviewsToday || 0, remote.daily.reviewsToday || 0);
       }
 
+      // 合并数学派对存档（皮肤解锁、星星糖、幽灵记录）
+      local.party = normalizeParty(local.party);
+      if (remote.party) {
+        var rp = normalizeParty(remote.party);
+        rp.hiddenUnlocked.forEach(function (cid) {
+          if (local.party.hiddenUnlocked.indexOf(cid) === -1) local.party.hiddenUnlocked.push(cid);
+        });
+        local.party.candyStars = Math.max(local.party.candyStars, rp.candyStars);
+        local.party.candyPending = Math.max(local.party.candyPending, rp.candyPending);
+        Object.keys(rp.trials).forEach(function (cid) {
+          local.party.trials[cid] = Math.max(Number(local.party.trials[cid]) || 0, Number(rp.trials[cid]) || 0);
+        });
+        var seenGhosts = {};
+        local.party.ghosts.forEach(function (g) { if (g && g.ghostId) seenGhosts[g.ghostId] = true; });
+        rp.ghosts.forEach(function (g) {
+          if (g && g.ghostId && !seenGhosts[g.ghostId] && local.party.ghosts.length < 20) {
+            seenGhosts[g.ghostId] = true;
+            local.party.ghosts.push(g);
+          }
+        });
+      }
+
       save();
       return state;
+    },
+    getParty: function () {
+      ensureTodayDaily();
+      state.party = normalizeParty(state.party);
+      return state.party;
+    },
+    setPartyCostume: function (costumeId) {
+      state.party = normalizeParty(state.party);
+      state.party.costumeId = String(costumeId || 'S0');
+      save();
+      return state.party.costumeId;
+    },
+    saveLocalGhost: function (ghost) {
+      if (!ghost || !ghost.ghostId) return;
+      state.party = normalizeParty(state.party);
+      state.party.ghosts = state.party.ghosts.filter(function (g) { return g.ghostId !== ghost.ghostId; });
+      state.party.ghosts.unshift(ghost);
+      if (state.party.ghosts.length > 20) state.party.ghosts = state.party.ghosts.slice(0, 20);
+      save();
+    },
+    recordPartyResult: function (opts) {
+      opts = opts || {};
+      ensureTodayDaily();
+      state.party = normalizeParty(state.party);
+      var mode = opts.mode || 'ai'; // 'pvp1v1' | 'pvp2v2' | 'ai' | 'ghost'
+      var result = opts.result || 'lose'; // 'win' | 'lose' | 'draw' | 'abort'
+      var correctCount = Number(opts.correctCount) || 0;
+      var totalQuestions = Number(opts.totalQuestions) || 8;
+      var suspicious = Boolean(opts.suspicious);
+      var isOwnGhost = Boolean(opts.isOwnGhost);
+      var isPvp = mode === 'pvp1v1' || mode === 'pvp2v2';
+
+      touchStreak();
+      var xpTable = {
+        pvp_win: { xp: 15, cap: 2 },
+        pvp_lose: { xp: 3, cap: 5 },
+        pvp_draw: { xp: 2, cap: 5 },
+        ai_win: { xp: 5, cap: 2 },
+        ai_lose: { xp: 1, cap: 5 },
+        ghost_win: { xp: 5, cap: 2 }
+      };
+
+      var bucket = '';
+      if (!suspicious && result !== 'abort') {
+        if (isPvp) {
+          bucket = result === 'win' ? 'pvp_win' : (result === 'draw' ? 'pvp_draw' : 'pvp_lose');
+        } else if (mode === 'ai') {
+          if (result === 'win') bucket = 'ai_win';
+          else if (result === 'lose') bucket = 'ai_lose';
+        } else if (mode === 'ghost' && result === 'win' && !isOwnGhost) {
+          bucket = 'ghost_win';
+        }
+      }
+
+      var xpEarned = 0;
+      if (bucket && xpTable[bucket]) {
+        var rule = xpTable[bucket];
+        var usedCount = Number(state.party.xpCounts[bucket]) || 0;
+        var remainDaily = Math.max(0, 30 - state.party.xpToday);
+        if (usedCount < rule.cap && remainDaily > 0) {
+          xpEarned = Math.min(rule.xp, remainDaily);
+          state.party.xpCounts[bucket] = usedCount + 1;
+          state.party.xpToday += xpEarned;
+          state.xp += xpEarned;
+          state.daily.xpToday += xpEarned;
+        }
+      }
+
+      var candyEarned = 0;
+      if (!suspicious && result === 'win' && (isPvp || mode === 'ai')) {
+        if (state.party.candyWinsToday < 3) {
+          state.party.candyWinsToday += 1;
+          state.party.candyPending += 1;
+          candyEarned = 1;
+        }
+      }
+
+      var unlockedHidden = false;
+      if (!suspicious && result === 'win' && correctCount >= totalQuestions && totalQuestions >= 8) {
+        if (state.party.hiddenUnlocked.indexOf('S7') === -1) {
+          state.party.hiddenUnlocked.push('S7');
+          unlockedHidden = true;
+        }
+      }
+
+      save();
+      return {
+        xpEarned: xpEarned,
+        candyEarned: candyEarned,
+        candyPending: state.party.candyPending,
+        unlockedHidden: unlockedHidden,
+        partyXpToday: state.party.xpToday
+      };
+    },
+    openCandyBox: function (lockedCostumeIds) {
+      state.party = normalizeParty(state.party);
+      if (state.party.candyPending <= 0) return null;
+      state.party.candyPending -= 1;
+      var roll = Math.random();
+      var candidates = Array.isArray(lockedCostumeIds) ? lockedCostumeIds : [];
+      if (roll < 0.2 && candidates.length > 0) {
+        var picked = candidates[Math.floor(Math.random() * candidates.length)];
+        var until = Date.now() + 24 * 3600 * 1000;
+        state.party.trials[picked] = until;
+        save();
+        return { kind: 'trial', costumeId: picked, expiresAt: until };
+      }
+      var stars = 1 + Math.floor(Math.random() * 3);
+      state.party.candyStars += stars;
+      save();
+      return { kind: 'stars', stars: stars, totalStars: state.party.candyStars };
     },
     reset: function () {
       state = defaultState();

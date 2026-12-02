@@ -1,0 +1,162 @@
+[
+  {
+    "id": "VO-K01",
+    "category": "start",
+    "plain": "预备——数学蛋，冲呀！",
+    "file": "vo_k01.mp3",
+    "durationMs": 1888,
+    "bytes": 15716
+  },
+  {
+    "id": "VO-K02",
+    "category": "start",
+    "plain": "对手就位，比比谁快！",
+    "file": "vo_k02.mp3",
+    "durationMs": 1388,
+    "bytes": 11745
+  },
+  {
+    "id": "VO-K03",
+    "category": "start",
+    "plain": "幽灵蛋出发，追上它！",
+    "file": "vo_k03.mp3",
+    "durationMs": 1444,
+    "bytes": 12163
+  },
+  {
+    "id": "VO-C01",
+    "category": "combo",
+    "plain": "手感来了，继续冲！",
+    "file": "vo_c01.mp3",
+    "durationMs": 1364,
+    "bytes": 11536
+  },
+  {
+    "id": "VO-C02",
+    "category": "combo",
+    "plain": "三连击，滚滚向前！",
+    "file": "vo_c02.mp3",
+    "durationMs": 1573,
+    "bytes": 13208
+  },
+  {
+    "id": "VO-C03",
+    "category": "combo",
+    "plain": "五连击，势不可挡！",
+    "file": "vo_c03.mp3",
+    "durationMs": 1401,
+    "bytes": 11745
+  },
+  {
+    "id": "VO-C04",
+    "category": "combo",
+    "plain": "算得又快，冲得更远！",
+    "file": "vo_c04.mp3",
+    "durationMs": 1425,
+    "bytes": 11954
+  },
+  {
+    "id": "VO-O01",
+    "category": "overtake",
+    "plain": "反超成功，冲上第一！",
+    "file": "vo_o01.mp3",
+    "durationMs": 1450,
+    "bytes": 12163
+  },
+  {
+    "id": "VO-O02",
+    "category": "overtake",
+    "plain": "被超啦，快追回来！",
+    "file": "vo_o02.mp3",
+    "durationMs": 1196,
+    "bytes": 10074
+  },
+  {
+    "id": "VO-O03",
+    "category": "overtake",
+    "plain": "终点就在眼前！",
+    "file": "vo_o03.mp3",
+    "durationMs": 962,
+    "bytes": 8193
+  },
+  {
+    "id": "VO-E01",
+    "category": "error",
+    "plain": "没关系，下一题稳住！",
+    "file": "vo_e01.mp3",
+    "durationMs": 1688,
+    "bytes": 14044
+  },
+  {
+    "id": "VO-E02",
+    "category": "error",
+    "plain": "连击断了，马上接上！",
+    "file": "vo_e02.mp3",
+    "durationMs": 1520,
+    "bytes": 12790
+  },
+  {
+    "id": "VO-E03",
+    "category": "error",
+    "plain": "别着急，一题一题追！",
+    "file": "vo_e03.mp3",
+    "durationMs": 1648,
+    "bytes": 13835
+  },
+  {
+    "id": "VO-E04",
+    "category": "error",
+    "plain": "还有机会，稳稳算对！",
+    "file": "vo_e04.mp3",
+    "durationMs": 1605,
+    "bytes": 13417
+  },
+  {
+    "id": "VO-T01",
+    "category": "team",
+    "plain": "团队狂飙，全队加速！",
+    "file": "vo_t01.mp3",
+    "durationMs": 1427,
+    "bytes": 11954
+  },
+  {
+    "id": "VO-T02",
+    "category": "team",
+    "plain": "队友得分，跟上节奏！",
+    "file": "vo_t02.mp3",
+    "durationMs": 1440,
+    "bytes": 12163
+  },
+  {
+    "id": "VO-T03",
+    "category": "team",
+    "plain": "队友兜底，稳住阵脚！",
+    "file": "vo_t03.mp3",
+    "durationMs": 1596,
+    "bytes": 13417
+  },
+  {
+    "id": "VO-W01",
+    "category": "podium",
+    "plain": "我们赢啦，冲线第一！",
+    "file": "vo_w01.mp3",
+    "durationMs": 1294,
+    "bytes": 10909
+  },
+  {
+    "id": "VO-W02",
+    "category": "podium",
+    "plain": "配合满分，团队夺冠！",
+    "file": "vo_w02.mp3",
+    "durationMs": 1642,
+    "bytes": 13626
+  },
+  {
+    "id": "VO-L01",
+    "category": "podium",
+    "plain": "就差一点，再来一局！",
+    "file": "vo_l01.mp3",
+    "durationMs": 1508,
+    "bytes": 12581
+  }
+]

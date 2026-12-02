@@ -223,6 +223,12 @@
       startLevel(nextLevel.id);
     };
 
+    var partyEggEl = $('party-map-egg-ico');
+    if (partyEggEl && global.MathPartyCostumes) {
+      var pCostumeId = (st.party && st.party.costumeId) || 'S0';
+      partyEggEl.innerHTML = global.MathPartyCostumes.renderEggSvg(pCostumeId, 'happy');
+    }
+
     // 今日小任务简条
     var dailyTarget = 25;
     var xpToday = st.daily.xpToday || 0;
@@ -668,6 +674,7 @@
     $('prof-perfect').textContent = perfect;
 
     $('toggle-sound').checked = !!st.settings.sound;
+    if ($('toggle-voiceover')) $('toggle-voiceover').checked = st.settings.voiceOver !== false;
     $('toggle-unlimited-hearts').checked = !!st.settings.unlimitedHearts;
     $('toggle-skip-lesson').checked = !!st.settings.skipLessonOnReplay;
 
@@ -1851,6 +1858,21 @@
       if (e.target.checked) Sound.tap();
     });
 
+    if ($('toggle-voiceover')) {
+      $('toggle-voiceover').addEventListener('change', function (e) {
+        Storage.setSetting('voiceOver', e.target.checked);
+        if (global.MathPartyVO) global.MathPartyVO.setEnabled(e.target.checked);
+      });
+    }
+
+    var openPartyBtn = $('btn-open-party');
+    if (openPartyBtn) {
+      openPartyBtn.addEventListener('click', function () {
+        Sound.tap();
+        if (global.MathPartyApp) global.MathPartyApp.open({});
+      });
+    }
+
     $('toggle-unlimited-hearts').addEventListener('change', function (e) {
       Storage.setSetting('unlimitedHearts', e.target.checked);
       syncTopbar();
@@ -1942,6 +1964,19 @@
     renderMapTab();
     renderCloudCard();
     trackMathEvent('pv', {});
+    global.MathAppBridge = {
+      syncTopbar: syncTopbar,
+      showToast: showToast,
+      trackEvent: trackMathEvent,
+      getCurrentUnitId: function () {
+        var nextLvl = getNextPlayableLevel();
+        var u = nextLvl && global.MathCurriculum ? global.MathCurriculum.getUnitByLevelId(nextLvl.id) : null;
+        return (u && u.id) || 'u1_ratios';
+      }
+    };
+    if (global.MathPartyApp && typeof global.MathPartyApp.init === 'function') {
+      global.MathPartyApp.init();
+    }
     if (global.WorldCornerAuth) {
       global.addEventListener('wc-auth-change', function () {
         renderCloudCard();
