@@ -7,12 +7,73 @@
   var API_BASE = 'https://site.worldcorner.xyz';
   var TOKEN_KEY = 'wc_user_token_v1';
   var SSO_TS_KEY = 'wc_sso_seen_ts_v1';
+  var PENDING_HANDOFF_KEY = 'wc_sso_pending_v1';
   var cachedUser = null;
   var cachedIsDeveloper = false;
   var sessionChecked = false;
   var inflightSession = null;
   var sessionSeq = 0;
   var styleInjected = false;
+  var pendingOnSuccess = null;
+  var inflightHandoff = null;
+
+  var PKG_TO_APP = {
+    'xyz.worldcorner.audio': 'worldcorner',
+    'xyz.worldcorner.math': 'math',
+    'xyz.worldcorner.collect': 'collect',
+    'xyz.worldcorner.welder': 'welder'
+  };
+
+  function toBase64Url(bytes) {
+    var bin = '';
+    for (var i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+    return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  }
+
+  function randomBase64Url(byteLen) {
+    var arr = new Uint8Array(byteLen || 32);
+    global.crypto.getRandomValues(arr);
+    return toBase64Url(arr);
+  }
+
+  async function sha256Base64Url(text) {
+    var data = new TextEncoder().encode(String(text || ''));
+    var digest = await global.crypto.subtle.digest('SHA-256', data);
+    return toBase64Url(new Uint8Array(digest));
+  }
+
+  function detectAppId(fallbackApp) {
+    var b = getNativeBridge();
+    if (b && typeof b.getAppInfo === 'function') {
+      try {
+        var info = JSON.parse(b.getAppInfo() || '{}');
+        if (info && info.appId && PKG_TO_APP[info.appId]) return PKG_TO_APP[info.appId];
+      } catch (_) {}
+    }
+    if (fallbackApp && /^(?:worldcorner|math|collect|welder)$/.test(fallbackApp)) return fallbackApp;
+    var host = (global.location && global.location.hostname) || '';
+    var path = (global.location && global.location.pathname) || '';
+    if (path.indexOf('/math') === 0) return 'math';
+    if (path.indexOf('/collect') === 0) return 'collect';
+    if (path.indexOf('/welder') === 0 || host.indexOf('api.') === 0) return 'welder';
+    return 'worldcorner';
+  }
+
+  function readPendingHandoff() {
+    try {
+      var raw = global.localStorage.getItem(PENDING_HANDOFF_KEY);
+      return raw ? JSON.parse(raw) : null;
+    } catch (_) {
+      return null;
+    }
+  }
+
+  function writePendingHandoff(obj) {
+    try {
+      if (obj) global.localStorage.setItem(PENDING_HANDOFF_KEY, JSON.stringify(obj));
+      else global.localStorage.removeItem(PENDING_HANDOFF_KEY);
+    } catch (_) {}
+  }
 
   function readToken() {
     try { return global.localStorage.getItem(TOKEN_KEY) || ''; } catch (_) { return ''; }
@@ -108,14 +169,118 @@
     }
   }
 
+  async function startBrowserSso(app, onSuccess) {
+    var bridge = getNativeBridge();
+    if (!bridge || typeof bridge.openSsoBrowser !== 'function') {
+      throw new Error('当前环境不支持系统浏览器统一登录');
+    }
+    if (!global.crypto || !global.crypto.subtle || typeof global.crypto.getRandomValues !== 'function') {
+      throw new Error('当前运行环境不支持安全校验，请改用邮箱验证码登录');
+    }
+    var targetApp = detectAppId(app);
+    var state = randomBase64Url(24);
+    var codeVerifier = randomBase64Url(48);
+    var codeChallenge = await sha256Base64Url(codeVerifier);
+    pendingOnSuccess = typeof onSuccess === 'function' ? onSuccess : null;
+    writePendingHandoff({
+      app: targetApp,
+      state: state,
+      codeVerifier: codeVerifier,
+      ts: Date.now()
+    });
+    var handoffUrl = API_BASE + '/sso/handoff?app=' + encodeURIComponent(targetApp) +
+      '&state=' + encodeURIComponent(state) +
+      '&code_challenge=' + encodeURIComponent(codeChallenge);
+    var opened = bridge.openSsoBrowser(handoffUrl);
+    if (!opened) {
+      writePendingHandoff(null);
+      throw new Error('未能拉起系统浏览器，请改用下方邮箱验证码登录');
+    }
+    return true;
+  }
+
+  function completeNativeHandoff(code, state) {
+    if (!code || !state) return Promise.resolve(false);
+    var pending = readPendingHandoff();
+    if (!pending || pending.state !== state || !pending.codeVerifier || (Date.now() - Number(pending.ts || 0)) > 300000) {
+      return Promise.resolve(false);
+    }
+    if (inflightHandoff) return inflightHandoff;
+    var p = (async function () {
+      try {
+        var mySeq = ++sessionSeq;
+        var res = await apiFetch('/api/user-auth/exchange', {
+          method: 'POST',
+          body: {
+            code: String(code),
+            app: pending.app,
+            codeVerifier: String(pending.codeVerifier)
+          }
+        });
+        if (res && typeof res.status === 'number' && res.status >= 200 && res.status < 500) {
+          writePendingHandoff(null);
+        }
+        if (!res.ok || !res.data || !res.data.ok || !res.data.user) {
+          return false;
+        }
+        if (res.data.token) {
+          writeToken(res.data.token);
+          syncNativeSave(res.data.token);
+        }
+        if (mySeq !== sessionSeq) return true;
+        cachedUser = res.data.user;
+        cachedIsDeveloper = Boolean(res.data.isDeveloper);
+        sessionChecked = true;
+        inflightSession = null;
+        var modal = document.getElementById('wc-sso-backdrop');
+        if (modal) modal.remove();
+        emitChange();
+        var cb = pendingOnSuccess;
+        pendingOnSuccess = null;
+        if (typeof cb === 'function') {
+          try { cb(cachedUser); } catch (_) {}
+        }
+        return true;
+      } catch (_) {
+        return false;
+      } finally {
+        if (inflightHandoff === p) inflightHandoff = null;
+      }
+    })();
+    inflightHandoff = p;
+    return p;
+  }
+
+  function consumeBridgeHandoff(bridge) {
+    if (!bridge || typeof bridge.consumePendingHandoff !== 'function') return null;
+    try {
+      var raw = bridge.consumePendingHandoff();
+      if (!raw) return null;
+      var parsed = JSON.parse(raw);
+      if (parsed && parsed.code && parsed.state) return parsed;
+    } catch (_) {}
+    return null;
+  }
+
   async function getSession(force) {
+    if (inflightHandoff) {
+      try { await inflightHandoff; } catch (_) {}
+      if (cachedUser && !force) return cachedUser;
+    }
     if (sessionChecked && !force) return cachedUser;
     if (inflightSession && !force) return inflightSession;
     var mySeq = ++sessionSeq;
-    inflightSession = (async function () {
+    var thisPromise = (async function () {
       try {
         var bridge = getNativeBridge();
         if (bridge) {
+          var pendingCallback = consumeBridgeHandoff(bridge);
+          if (pendingCallback) {
+            var exchanged = await completeNativeHandoff(pendingCallback.code, pendingCallback.state);
+            if (exchanged && cachedUser) return cachedUser;
+            mySeq = sessionSeq;
+          }
+
           var rec = readNativeRecord(bridge);
           var nativeToken = rec.token;
           var nativeTs = rec.updatedAt;
@@ -182,15 +347,18 @@
       } catch (_) {
         // 离线时保留现状，不清空本地缓存Token
       } finally {
+        if (inflightSession === thisPromise) {
+          inflightSession = null;
+        }
         if (mySeq === sessionSeq) {
           sessionChecked = true;
-          inflightSession = null;
           emitChange();
         }
       }
       return cachedUser;
     })();
-    return inflightSession;
+    inflightSession = thisPromise;
+    return thisPromise;
   }
 
   async function sendCode(email, app) {
@@ -353,6 +521,41 @@
     box.querySelector('#wc-sso-title').textContent = opts.title || '邮箱验证码登录';
     box.querySelector('#wc-sso-sub').textContent = opts.subtitle || '跨设备自动同步学习进度、听书断点与阅读记录';
 
+    var bridge = getNativeBridge();
+    if (bridge && typeof bridge.openSsoBrowser === 'function') {
+      var hubCard = document.createElement('div');
+      hubCard.style.cssText = 'margin:0 0 14px;padding:12px;border-radius:12px;background:#eef6f1;border:1px solid #b8d3c5;';
+      var hubBtn = document.createElement('button');
+      hubBtn.type = 'button';
+      hubBtn.className = 'wc-sso-btn wc-sso-btn-primary';
+      hubBtn.style.marginTop = '0';
+      hubBtn.textContent = '⚡ 一键统一账号登录 / 跨应用同步（推荐）';
+      var hubDesc = document.createElement('div');
+      hubDesc.style.cssText = 'margin-top:8px;font-size:12px;color:#3f594f;line-height:1.45;';
+      hubDesc.textContent = '在系统浏览器验证一次后，本机全部 4 款 App 与浏览器自动互通，不受手机后台拦截，无需重复收验证码。';
+      var divider = document.createElement('div');
+      divider.style.cssText = 'display:flex;align-items:center;gap:8px;margin:0 0 12px;font-size:12px;color:#64748b;';
+      divider.innerHTML = '<span style="flex:1;height:1px;background:#e2e8f0;"></span><span>或在本应用内输入邮箱验证码</span><span style="flex:1;height:1px;background:#e2e8f0;"></span>';
+
+      hubBtn.addEventListener('click', async function () {
+        hubBtn.disabled = true;
+        setStatus('正在拉起系统浏览器统一认证中心…', '');
+        try {
+          await startBrowserSso(app, opts.onSuccess);
+          cleanup();
+        } catch (err) {
+          hubBtn.disabled = false;
+          setStatus((err && err.message) || '未能打开浏览器认证，请使用下方验证码登录', 'err');
+        }
+      });
+
+      hubCard.appendChild(hubBtn);
+      hubCard.appendChild(hubDesc);
+      var formEl = box.querySelector('#wc-sso-form');
+      formEl.parentNode.insertBefore(hubCard, formEl);
+      formEl.parentNode.insertBefore(divider, formEl);
+    }
+
     if (opts.fallbackText && typeof opts.onFallback === 'function') {
       var fbWrap = document.createElement('div');
       fbWrap.style.cssText = 'margin-top:10px;text-align:right;';
@@ -469,7 +672,13 @@
     global.document.addEventListener('visibilitychange', function () {
       if (global.document.visibilityState !== 'visible') return;
       var bridge = getNativeBridge();
-      if (!bridge || typeof bridge.getUpdatedAt !== 'function') return;
+      if (!bridge) return;
+      var pending = consumeBridgeHandoff(bridge);
+      if (pending) {
+        void completeNativeHandoff(pending.code, pending.state);
+        return;
+      }
+      if (typeof bridge.getUpdatedAt !== 'function') return;
       try {
         var ts = Number(bridge.getUpdatedAt()) || 0;
         if (ts !== readSeenTs()) void getSession(true);
@@ -477,10 +686,21 @@
     });
   }
 
+  setTimeout(function () {
+    var bridge = getNativeBridge();
+    if (!bridge) return;
+    var pending = consumeBridgeHandoff(bridge);
+    if (pending) {
+      void completeNativeHandoff(pending.code, pending.state);
+    }
+  }, 0);
+
   global.WorldCornerAuth = {
     getCurrentUser: function () { return cachedUser; },
     isDeveloper: function () { return Boolean(cachedUser && cachedIsDeveloper); },
     getSession: getSession,
+    startBrowserSso: startBrowserSso,
+    _completeNativeHandoff: completeNativeHandoff,
     sendCode: sendCode,
     verifyCode: verifyCode,
     logout: logout,
