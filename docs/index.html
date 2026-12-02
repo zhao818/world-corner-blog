@@ -768,10 +768,12 @@ document.addEventListener('click', function (e) {
     var box = document.getElementById('wc-user-area');
     if (!box) return;
     var ssoUser = (window.WorldCornerAuth && window.WorldCornerAuth.getCurrentUser()) || null;
+    var isDev = Boolean(window.WorldCornerAuth && typeof window.WorldCornerAuth.isDeveloper === 'function' && window.WorldCornerAuth.isDeveloper());
     if (ssoUser || user) {
       var display = ssoUser ? (ssoUser.email || ssoUser.nickname) : user.nickname;
       box.innerHTML =
         '<span class="wc-user-pill" style="cursor:default">👤 ' + esc(display) + '</span>' +
+        (isDev ? '<a class="wc-user-pill" href="https://site.worldcorner.xyz/admin/" style="border-color:rgba(167,139,250,.55);color:#c4b5fd;text-decoration:none;">⚡ ' + (isEn ? 'Admin' : '总后台') + '</a>' : '') +
         '<button type="button" class="wc-user-logout" onclick="wcLogout()">' + (isEn ? 'Log out' : '退出') + '</button>';
     } else {
       box.innerHTML =
@@ -2551,7 +2553,7 @@ document.addEventListener('click', function (e) {
     boot();
   }
 })();
-</script><script src="/js/wc-auth.js?v=20261202c" defer></script>
+</script><script src="/js/wc-auth.js?v=20261202d" defer></script>
 <script>
 (function () {
   var syncVer = null;
