@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-02T17:12:32+08:00",
+  "updatedAt": "2026-12-02T20:43:58+08:00",
   "apps": {
     "welder": {
       "appId": "xyz.worldcorner.welder",
@@ -40,14 +40,14 @@
     "math": {
       "appId": "xyz.worldcorner.math",
       "appName": "数学冒险",
-      "versionCode": 4,
-      "versionName": "1.0.3",
-      "fileName": "math-v1.0.3.apk",
-      "sizeBytes": 3213381,
+      "versionCode": 5,
+      "versionName": "1.0.4",
+      "fileName": "math-v1.0.4.apk",
+      "sizeBytes": 3213385,
       "sizeMB": 3.06,
-      "sha256": "4bbde8705d1c56592d8b6d882aacc14e25e7afff79f47c28469e63f3f9fc776a",
+      "sha256": "f101e20b02b076e87b4d91cb36f70bdf8135cc68729da8879fdebed03d45d9aa",
       "forceUpdate": false,
-      "changelog": "升级系统浏览器统一账号中心，新增应用内更新检测并优化顶栏单行不换行布局"
+      "changelog": "修复数学派对方程步骤块空白和换题后题干被遮挡，改进应用内更新检查提示"
     }
   }
 }
