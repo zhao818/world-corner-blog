@@ -1233,6 +1233,9 @@
         '<div class="blocks-answer-zone" id="pq-blocks-zone"><div class="blocks-placeholder">按顺序点击下方步骤块 👇</div></div>' +
         '<div class="blocks-bank" id="pq-blocks-bank"></div>';
       box.appendChild(sw);
+      var chipLabelHtml = function (chip) {
+        return chip.labelHtml || esc(chip.label);
+      };
       var renderBlocks = function () {
         var zone = $('pq-blocks-zone');
         var bank = $('pq-blocks-bank');
@@ -1243,8 +1246,8 @@
           if (!chip) return;
           var btn = document.createElement('button');
           btn.type = 'button';
-          btn.className = 'block-chip in-answer';
-          btn.textContent = (idx + 1) + '. ' + chip.label;
+          btn.className = 'step-chip in-answer';
+          btn.innerHTML = '<span>' + (idx + 1) + '. ' + chipLabelHtml(chip) + '</span><span aria-hidden="true">✕</span>';
           btn.addEventListener('click', function () {
             if (race.locked) return;
             race.userAnswer = race.userAnswer.filter(function (id) { return id !== cid; });
@@ -1257,8 +1260,8 @@
           var used = picked.indexOf(chip.id) !== -1;
           var btn = document.createElement('button');
           btn.type = 'button';
-          btn.className = 'block-chip';
-          btn.textContent = chip.label;
+          btn.className = 'step-chip' + (used ? ' used' : '');
+          btn.innerHTML = chipLabelHtml(chip);
           btn.disabled = used;
           btn.addEventListener('click', function () {
             if (race.locked || used) return;
