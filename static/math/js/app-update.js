@@ -4,7 +4,7 @@
 
   var VERSION_URL = 'https://worldcorner.xyz/downloads/apps/version.json';
   var APPS_BASE_URL = 'https://worldcorner.xyz/downloads/apps/';
-  var ALL_APPS_URL = 'https://worldcorner.xyz/downloads/apps/';
+  var EXTERNAL_APPS_BASE_URL = 'https://zhao818.github.io/world-corner-blog/downloads/apps/';
   var FALLBACK_LATEST = {
     versionCode: 5,
     versionName: '1.0.4',
@@ -15,19 +15,19 @@
 
   var state = { checked: false, current: null, latest: FALLBACK_LATEST, hasUpdate: false };
 
-  function getApkUrl(latest) {
-    var fileName = latest && latest.fileName ? latest.fileName : FALLBACK_LATEST.fileName;
-    return APPS_BASE_URL + encodeURIComponent(fileName);
+  function isNativeShell() {
+    var capacitor = window.Capacitor;
+    return Boolean(window.WorldCornerNativeSso || (capacitor && capacitor.isNativePlatform && capacitor.isNativePlatform()));
   }
 
-  function openExternalUrl(e, url) {
-    var Browser = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.Browser;
-    if (Browser && typeof Browser.open === 'function') {
-      e.preventDefault();
-      Browser.open({ url: url }).catch(function () {
-        window.open(url, '_blank', 'noopener,noreferrer');
-      });
-    }
+  function getDownloadsBaseUrl() {
+    // The Android shell opens other hosts in the system browser. GitHub Pages then redirects to the same release on the custom domain.
+    return isNativeShell() ? EXTERNAL_APPS_BASE_URL : APPS_BASE_URL;
+  }
+
+  function getApkUrl(latest) {
+    var fileName = latest && latest.fileName ? latest.fileName : FALLBACK_LATEST.fileName;
+    return getDownloadsBaseUrl() + encodeURIComponent(fileName);
   }
 
   async function getInstalledMathAppInfo() {
@@ -82,7 +82,7 @@
   function ensureUI() {
     injectStyles();
 
-    var inNativeShell = Boolean(window.WorldCornerNativeSso || window.Capacitor);
+    var inNativeShell = isNativeShell();
     if (inNativeShell && !document.getElementById('math-app-update-btn')) {
       var topbarInner = document.querySelector('#topbar .topbar-inner');
       var statPills = document.querySelector('#topbar .stat-pills');
@@ -171,10 +171,9 @@
       var dl = document.createElement('a');
       dl.id = 'math-app-update-dl';
       dl.className = 'math-upd-btn math-upd-btn-primary';
-      dl.target = '_blank';
+      dl.target = inNativeShell ? '_self' : '_blank';
       dl.rel = 'noopener noreferrer';
       dl.textContent = '⬇️ 下载安装包';
-      dl.addEventListener('click', function (e) { openExternalUrl(e, dl.href); });
 
       grid.appendChild(recheck);
       grid.appendChild(dl);
@@ -188,11 +187,10 @@
       var links = document.createElement('div');
       links.className = 'math-upd-links';
       var allApps = document.createElement('a');
-      allApps.href = ALL_APPS_URL;
-      allApps.target = '_blank';
+      allApps.href = getDownloadsBaseUrl();
+      allApps.target = inNativeShell ? '_self' : '_blank';
       allApps.rel = 'noopener noreferrer';
       allApps.textContent = '打开全部应用下载页 →';
-      allApps.addEventListener('click', function (e) { openExternalUrl(e, allApps.href); });
       links.appendChild(allApps);
 
       modal.appendChild(title);
@@ -221,7 +219,7 @@
       topBtn.textContent = state.hasUpdate ? ('⬆️ ' + verLabel) : '🔄';
     }
 
-    var inShellFallback = Boolean(window.WorldCornerNativeSso || window.Capacitor);
+    var inShellFallback = isNativeShell();
     var profileTip = document.getElementById('math-profile-update-tip');
     if (profileTip) {
       if (state.current) {
