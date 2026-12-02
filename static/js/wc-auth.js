@@ -221,6 +221,21 @@
     box.querySelector('#wc-sso-title').textContent = opts.title || '邮箱验证码登录';
     box.querySelector('#wc-sso-sub').textContent = opts.subtitle || '跨设备自动同步学习进度、听书断点与阅读记录';
 
+    if (opts.fallbackText && typeof opts.onFallback === 'function') {
+      var fbWrap = document.createElement('div');
+      fbWrap.style.cssText = 'margin-top:10px;text-align:right;';
+      var fbBtn = document.createElement('button');
+      fbBtn.type = 'button';
+      fbBtn.textContent = opts.fallbackText;
+      fbBtn.style.cssText = 'background:none;border:0;padding:0;color:#64748b;font-size:12px;text-decoration:underline;cursor:pointer;';
+      fbBtn.addEventListener('click', function () {
+        cleanup();
+        opts.onFallback();
+      });
+      fbWrap.appendChild(fbBtn);
+      box.querySelector('.wc-sso-foot').appendChild(fbWrap);
+    }
+
     var emailInput = box.querySelector('#wc-sso-email');
     var codeInput = box.querySelector('#wc-sso-code');
     var sendBtn = box.querySelector('#wc-sso-send');

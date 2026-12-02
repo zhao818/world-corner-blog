@@ -644,13 +644,15 @@
   function drawUser() {
     var box = document.getElementById('wc-user-area');
     if (!box) return;
-    if (user) {
+    var ssoUser = (window.WorldCornerAuth && window.WorldCornerAuth.getCurrentUser()) || null;
+    if (ssoUser || user) {
+      var display = ssoUser ? (ssoUser.email || ssoUser.nickname) : user.nickname;
       box.innerHTML =
-        '<span class="wc-user-pill" style="cursor:default">👤 ' + esc(user.nickname) + '</span>' +
+        '<span class="wc-user-pill" style="cursor:default">👤 ' + esc(display) + '</span>' +
         '<button type="button" class="wc-user-logout" onclick="wcLogout()">' + (isEn ? 'Log out' : '退出') + '</button>';
     } else {
       box.innerHTML =
-        '<button type="button" class="wc-user-pill" onclick="wcOpenAuth(\'login\')">' +
+        '<button type="button" class="wc-user-pill" onclick="wcOpenEmailAuth()">' +
           '<span>' + (isEn ? 'Login / Sign up' : '登录 / 免费注册') + '</span>' +
         '</button>';
     }
@@ -675,10 +677,35 @@
     });
   }
 
+  window.addEventListener('wc-auth-change', drawUser);
+
+  window.wcOpenEmailAuth = function() {
+    if (window.WorldCornerAuth && typeof window.WorldCornerAuth.openModal === 'function') {
+      window.WorldCornerAuth.openModal({
+        app: 'worldcorner',
+        title: isEn ? 'World Corner · Email Sign In' : '世界一隅 · 邮箱验证码登录',
+        subtitle: isEn
+          ? 'One account across World Corner, Audiobooks & Math Quest'
+          : '一次登录，全平台（世界一隅、静室听书、数学冒险）统一互通',
+        fallbackText: isEn
+          ? 'Use legacy community password login (for photo uploads)'
+          : '使用旧社区用户名密码登录（广场晒图用）',
+        onFallback: function() { wcOpenAuth('login'); },
+        onSuccess: function() { drawUser(); }
+      });
+      return;
+    }
+    wcOpenAuth('login');
+  };
+
   window.wcLogout = function() {
     apiFetch('/api/logout', { method: 'POST' }).catch(function() {});
     try { localStorage.removeItem('cc_token'); } catch (e) {}
     user = null;
+    if (window.WorldCornerAuth && window.WorldCornerAuth.getCurrentUser()) {
+      window.WorldCornerAuth.logout().then(drawUser);
+      return;
+    }
     drawUser();
   };
 
