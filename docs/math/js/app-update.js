@@ -6,11 +6,11 @@
   var APPS_BASE_URL = 'https://worldcorner.xyz/downloads/apps/';
   var ALL_APPS_URL = 'https://worldcorner.xyz/downloads/apps/';
   var FALLBACK_LATEST = {
-    versionCode: 3,
-    versionName: '1.0.2',
-    fileName: 'math-v1.0.2.apk',
+    versionCode: 4,
+    versionName: '1.0.3',
+    fileName: 'math-v1.0.3.apk',
     sizeMB: 3.06,
-    changelog: '修复顶部栏与系统状态栏重叠，强化跨应用统一邮箱自动登录与云同步'
+    changelog: '升级系统浏览器统一账号中心，支持跨应用免后台一键同步登录'
   };
 
   var state = { checked: false, current: null, latest: FALLBACK_LATEST, hasUpdate: false };
@@ -61,7 +61,7 @@
     var style = document.createElement('style');
     style.id = 'math-app-update-style';
     style.textContent = [
-      '#math-app-update-btn{display:inline-flex;align-items:center;gap:4px;height:32px;padding:0 10px;border-radius:999px;border:1.5px solid #dbe4f0;background:#fff;color:#1e293b;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap;flex-shrink:0;}',
+      '#math-app-update-btn{display:inline-flex;align-items:center;justify-content:center;gap:3px;height:30px;padding:0 8px;border-radius:999px;border:1.5px solid #dbe4f0;background:#fff;color:#1e293b;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap;flex-shrink:0;}',
       '#math-app-update-btn.has-update{background:#f59e0b;border-color:#d97706;color:#111827;}',
       '#math-app-update-modal-bg{position:fixed;inset:0;background:rgba(15,23,42,.55);backdrop-filter:blur(3px);display:none;align-items:center;justify-content:center;padding:16px;z-index:9999;}',
       '#math-app-update-modal-bg.open{display:flex;}',
@@ -90,7 +90,8 @@
         var btn = document.createElement('button');
         btn.type = 'button';
         btn.id = 'math-app-update-btn';
-        btn.textContent = '🔄 更新';
+        btn.textContent = '🔄';
+        btn.title = '检查应用更新';
         btn.setAttribute('aria-label', '检查数学冒险应用更新');
         btn.addEventListener('click', function () { openModal(true); });
         if (statPills) {
@@ -217,9 +218,10 @@
     var topBtn = document.getElementById('math-app-update-btn');
     if (topBtn) {
       topBtn.classList.toggle('has-update', Boolean(state.hasUpdate));
-      topBtn.textContent = state.hasUpdate ? ('⬆️ 新版 ' + verLabel) : '🔄 更新';
+      topBtn.textContent = state.hasUpdate ? ('⬆️ ' + verLabel) : '🔄';
     }
 
+    var inShellFallback = Boolean(window.WorldCornerNativeSso || window.Capacitor);
     var profileTip = document.getElementById('math-profile-update-tip');
     if (profileTip) {
       if (state.current) {
@@ -227,6 +229,8 @@
         profileTip.textContent = state.hasUpdate
           ? ('当前版本：' + curStr + ' · 发现新版 ' + verLabel + ' 可更新')
           : ('当前版本：' + curStr + ' · 已是最新版');
+      } else if (inShellFallback) {
+        profileTip.textContent = '当前为旧版安卓壳 · 请点击下方下载新版 ' + verLabel + sizeLabel;
       } else {
         profileTip.textContent = '当前为网页端 · 最新安卓安装包 ' + verLabel + sizeLabel;
       }
@@ -235,8 +239,11 @@
     var meta = document.getElementById('math-app-update-meta');
     if (meta) {
       meta.textContent = '';
+      var currentText = state.current
+        ? ('v' + state.current.versionName + ' (Build ' + state.current.versionCode + ')')
+        : (inShellFallback ? '旧版安卓壳（请点击下方下载新版覆盖安装）' : '网页端 / 浏览器访问');
       var lines = [
-        '当前版本：' + (state.current ? ('v' + state.current.versionName + ' (Build ' + state.current.versionCode + ')') : '网页端 / 浏览器访问'),
+        '当前版本：' + currentText,
         '最新版本：' + verLabel + buildLabel + sizeLabel
       ];
       if (latest.changelog) lines.push('更新内容：' + latest.changelog);

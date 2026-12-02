@@ -1,53 +1,53 @@
 {
-  "updatedAt": "2026-12-02T16:03:52+08:00",
+  "updatedAt": "2026-12-02T17:12:32+08:00",
   "apps": {
     "welder": {
       "appId": "xyz.worldcorner.welder",
       "appName": "电熔焊机",
-      "versionCode": 6,
-      "versionName": "1.0.5",
-      "fileName": "welder-v1.0.5.apk",
-      "sizeBytes": 3339176,
-      "sizeMB": 3.18,
-      "sha256": "14513e0caf588599415a3f01eeaa753be9512bb5745e9b0e2dbe08667be237ef",
+      "versionCode": 7,
+      "versionName": "1.0.6",
+      "fileName": "welder-v1.0.6.apk",
+      "sizeBytes": 3340836,
+      "sizeMB": 3.19,
+      "sha256": "595137156e461569aec765e6b4e6e1af81b1b1b92b5a4d4fb3d709be5403211c",
       "forceUpdate": false,
-      "changelog": "强化跨应用统一邮箱自动登录与顶部账号状态显示，修复账号切换与退出同步"
+      "changelog": "升级系统浏览器统一账号中心，彻底免疫华为/小米后台拦截，一次登录全端互通"
     },
     "worldcorner": {
       "appId": "xyz.worldcorner.audio",
       "appName": "世界一隅",
-      "versionCode": 5,
-      "versionName": "1.0.4",
-      "fileName": "worldcorner-v1.0.4.apk",
-      "sizeBytes": 6492825,
+      "versionCode": 6,
+      "versionName": "1.0.5",
+      "fileName": "worldcorner-v1.0.5.apk",
+      "sizeBytes": 6494041,
       "sizeMB": 6.19,
-      "sha256": "b87626f204f930c9c4e0c1314f7ed5c2e07c5a205eda1376d5fb518c6a9d5881",
+      "sha256": "19d6ed87ab9dac968c1dd677dacd5a74830502d07d49c77dc5fd0039a0c1b1cc",
       "forceUpdate": false,
-      "changelog": "强化跨应用统一邮箱自动登录与会话修复，一次登录全系列 App 无感同步"
+      "changelog": "升级系统浏览器统一账号中心，彻底免疫华为/小米后台拦截，一次登录全端互通"
     },
     "collect": {
       "appId": "xyz.worldcorner.collect",
       "appName": "工程填报",
-      "versionCode": 3,
-      "versionName": "1.0.2",
-      "fileName": "collect-v1.0.2.apk",
-      "sizeBytes": 3549933,
+      "versionCode": 4,
+      "versionName": "1.0.3",
+      "fileName": "collect-v1.0.3.apk",
+      "sizeBytes": 3551109,
       "sizeMB": 3.39,
-      "sha256": "0bcc312459e7bd637eb8f42651a12c458e2bdeb84519e719f4e22764b550503f",
+      "sha256": "b30b0442ed3da0e4ecb8448abba4266c1300377685c2428d22f71f1b90c4614f",
       "forceUpdate": false,
-      "changelog": "修复当前版本号上报显示，新增统一账号状态条并强化跨应用自动登录"
+      "changelog": "升级系统浏览器统一账号中心，即时上报当前版本号，支持免后台一键跨应用登录"
     },
     "math": {
       "appId": "xyz.worldcorner.math",
       "appName": "数学冒险",
-      "versionCode": 3,
-      "versionName": "1.0.2",
-      "fileName": "math-v1.0.2.apk",
-      "sizeBytes": 3212109,
+      "versionCode": 4,
+      "versionName": "1.0.3",
+      "fileName": "math-v1.0.3.apk",
+      "sizeBytes": 3213381,
       "sizeMB": 3.06,
-      "sha256": "0afb5757d562f767cc7f6f1e551c4c2c1acffa18cad6b8536416dcb0b189e457",
+      "sha256": "4bbde8705d1c56592d8b6d882aacc14e25e7afff79f47c28469e63f3f9fc776a",
       "forceUpdate": false,
-      "changelog": "修复顶部栏与系统状态栏重叠，强化跨应用统一邮箱自动登录与云同步"
+      "changelog": "升级系统浏览器统一账号中心，新增应用内更新检测并优化顶栏单行不换行布局"
     }
   }
 }
