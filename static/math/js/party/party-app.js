@@ -148,6 +148,10 @@
   /* ====== 大厅渲染 ====== */
   function renderLobby() {
     stopRoomPoll();
+    if (bodyEl) {
+      bodyEl.classList.remove('in-race');
+      bodyEl.style.padding = '';
+    }
     updateCandyPill();
     var st = root.MathStorage.get();
     var party = root.MathStorage.getParty();
@@ -832,6 +836,7 @@
     }
 
     bodyEl.innerHTML = '';
+    bodyEl.classList.add('in-race');
     bodyEl.style.padding = '0';
     bodyEl.innerHTML =
       '<div class="party-race-wrap" id="party-race-wrap">' +
@@ -875,6 +880,8 @@
           '<div class="quiz-visual" id="pq-visual" hidden></div>' +
           '<div class="quiz-interact" id="pq-interact"></div>' +
           '<div class="party-mistake-flash" id="pq-mistake" hidden></div>' +
+        '</div>' +
+        '<div class="party-race-footer">' +
           '<div class="math-keypad" id="pq-keypad" hidden>' +
             '<div class="keypad-row">' +
               '<button type="button" class="k-btn" data-pkey="1">1</button>' +
@@ -946,7 +953,7 @@
     var inner = $('runner-inner-' + runner.slot);
     if (el) {
       var trackEl = el.parentElement;
-      var maxBottom = trackEl ? Math.max(12, trackEl.clientHeight - 66) : 56;
+      var maxBottom = trackEl ? Math.max(10, trackEl.clientHeight - 58) : 34;
       var pct = Math.min(1, (runner.progress || 0) / 8);
       el.style.bottom = Math.round(6 + pct * maxBottom) + 'px';
     }
@@ -1509,6 +1516,7 @@
   function renderPodiumPage(resultStr, myScore, oppScore, me, opp, correctCount, durationSec, reward) {
     updateCandyPill();
     syncAppUI();
+    if (bodyEl) bodyEl.classList.remove('in-race');
     var Costumes = root.MathPartyCostumes;
     var firstIsMe = resultStr !== 'lose';
     var firstRunner = firstIsMe ? me : opp;
