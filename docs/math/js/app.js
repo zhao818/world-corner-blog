@@ -687,6 +687,51 @@
 
   /* ====== V4.1: 用户反馈与题目纠错 ====== */
   var FB_KEY = 'wc_math_feedback_v1';
+  var MATH_TELEMETRY_EP = 'https://site.worldcorner.xyz/api/analytics/collect';
+
+  function trackMathEvent(eventName, meta) {
+    try {
+      if (location.protocol === 'file:' || /^(localhost|127\.0\.0\.1)$/i.test(location.hostname)) return;
+      var sid = '';
+      try {
+        sid = sessionStorage.getItem('wc_math_sid');
+        if (!sid) {
+          sid = (Math.random().toString(36).slice(2) + Date.now().toString(36)).slice(0, 24);
+          sessionStorage.setItem('wc_math_sid', sid);
+        }
+      } catch (_) {}
+      var params = new URLSearchParams(location.search);
+      var src = params.get('from') || params.get('utm_source') || params.get('src') || '';
+      var refHost = '';
+      if (document.referrer) {
+        try {
+          var rh = new URL(document.referrer).hostname.toLowerCase();
+          if (rh && !/(^|\.)worldcorner\.xyz$/.test(rh)) refHost = rh;
+        } catch (_) {}
+      }
+      var shell = global.Capacitor ? 'android_apk' : ((global.navigator.standalone || (global.matchMedia && global.matchMedia('(display-mode: standalone)').matches)) ? 'ios_pwa' : 'web');
+      var body = JSON.stringify({
+        app: 'math',
+        event: eventName,
+        path: location.pathname || '/math/',
+        sid: sid,
+        device: global.innerWidth <= 768 ? 'mobile' : 'desktop',
+        shell: shell,
+        lang: 'zh',
+        src: src,
+        ref_host: refHost,
+        meta: meta || {}
+      });
+      if (navigator.sendBeacon && navigator.sendBeacon(MATH_TELEMETRY_EP, new Blob([body], { type: 'text/plain;charset=UTF-8' }))) return;
+      fetch(MATH_TELEMETRY_EP, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
+        body: body,
+        keepalive: true
+      }).catch(function () {});
+    } catch (_) {}
+  }
+  global.wcMathTrack = trackMathEvent;
 
   function loadFeedbackList() {
     try {
@@ -773,10 +818,19 @@
       return { category: activeCat, text: content, time: timeStr, body: body };
     }
 
+    var lastReportedKey = '';
+    function reportFeedbackOnce(data) {
+      var key = data.category + '|' + data.text;
+      if (key === lastReportedKey) return;
+      lastReportedKey = key;
+      trackMathEvent('feedback_submit', { category: data.category, text: data.text.slice(0, 300), context: ctxLine.slice(0, 200) });
+    }
+
     $('btn-fb-save').addEventListener('click', function () {
       var data = buildFormatted();
       if (!data) return;
       saveFeedbackItem({ category: data.category, text: data.text, time: data.time });
+      reportFeedbackOnce(data);
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(data.body).catch(function () {});
       }
@@ -788,6 +842,7 @@
       var data = buildFormatted();
       if (!data) return;
       saveFeedbackItem({ category: data.category, text: data.text, time: data.time });
+      reportFeedbackOnce(data);
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(data.body).then(function () {
           showToast('📋 已复制反馈文本！');
@@ -801,6 +856,7 @@
       var data = buildFormatted();
       if (!data) return;
       saveFeedbackItem({ category: data.category, text: data.text, time: data.time });
+      reportFeedbackOnce(data);
       var title = '[数学冒险] ' + data.category + '：' + data.text.slice(0, 28);
       var url = 'https://github.com/zhao818/world-corner-blog/issues/new?title=' +
         encodeURIComponent(title) + '&body=' + encodeURIComponent(data.body);
@@ -843,6 +899,7 @@
     }
 
     var questions = E.generateLevelQuestions(level);
+    trackMathEvent('lesson_start', { levelId: level.id, title: level.title });
     session = {
       mode: 'level',
       level: level,
@@ -1356,6 +1413,7 @@
         !!session.level.isBoss,
         session.unit ? session.unit.badgeId : null
       );
+      trackMathEvent('lesson_complete', { levelId: session.level.id, title: session.level.title, acc: acc });
       $('complete-title').textContent = acc === 100 ? '👑 满分通关！' : '🎉 关卡完成！';
       $('complete-sub').textContent = '「' + session.level.title + '」已掌握，继续向更高境界飞升！';
     }
@@ -1758,6 +1816,7 @@
     }
     syncTopbar();
     renderMapTab();
+    trackMathEvent('pv', {});
   }
 
   if (document.readyState === 'loading') {

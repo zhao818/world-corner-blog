@@ -273,6 +273,7 @@ document.addEventListener('click', function (e) {
     if (location.protocol === 'file:' || /^(localhost|127\.0\.0\.1)$/i.test(location.hostname)) return;
     if (/^\/(?:en\/)?stats(?:\/|$)/i.test(location.pathname || '')) return;
     var EP = 'https://api.worldcorner.xyz/community/api/pv';
+    var ADMIN_EP = 'https://site.worldcorner.xyz/api/analytics/collect';
     var sid = sessionStorage.getItem('wc_sid');
     if (!sid) {
       sid = (Math.random().toString(36).slice(2) + Date.now().toString(36)).slice(0, 24);
@@ -291,11 +292,17 @@ document.addEventListener('click', function (e) {
       } catch (_) {}
     }
     var device = window.innerWidth <= 768 ? 'mobile' : 'desktop';
+    var shell = window.Capacitor ? 'android_apk' : ((window.navigator.standalone || (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches)) ? 'ios_pwa' : 'web');
     var lang = (document.documentElement.getAttribute('lang') || 'zh').slice(0, 2) === 'en' ? 'en' : 'zh';
     var fired = {};
+    function postBeacon(url, payload) {
+      var body = JSON.stringify(payload);
+      if (navigator.sendBeacon && navigator.sendBeacon(url, new Blob([body], { type: 'text/plain;charset=UTF-8' }))) return;
+      fetch(url, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=UTF-8' }, body: body, keepalive: true }).catch(function () {});
+    }
     function send(ev) {
       try {
-        var body = JSON.stringify({
+        postBeacon(EP, {
           path: location.pathname || '/',
           src: src,
           campaign: camp,
@@ -305,8 +312,18 @@ document.addEventListener('click', function (e) {
           event: ev,
           sid: sid
         });
-        if (navigator.sendBeacon && navigator.sendBeacon(EP, new Blob([body], { type: 'text/plain;charset=UTF-8' }))) return;
-        fetch(EP, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=UTF-8' }, body: body, keepalive: true }).catch(function () {});
+        postBeacon(ADMIN_EP, {
+          app: 'worldcorner',
+          event: ev,
+          path: location.pathname || '/',
+          sid: sid,
+          device: device,
+          shell: shell,
+          lang: lang,
+          src: src,
+          ref_host: refHost,
+          meta: camp ? { campaign: camp } : {}
+        });
       } catch (_) {}
     }
     send('pv');
