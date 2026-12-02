@@ -147,6 +147,14 @@
     if (input) input.value = '';
     var sendBtn = $('btn-tutor-send');
 
+    if (typeof global.wcMathTrack === 'function') {
+      var trackCtx = getCtx();
+      global.wcMathTrack('ai_tutor_ask', {
+        levelTitle: trackCtx.levelTitle || trackCtx.nextLevelTitle || '',
+        qLen: text.length
+      });
+    }
+
     appendMessage('user', escapeHtml(text));
     isBusy = true;
     if (sendBtn) sendBtn.disabled = true;
