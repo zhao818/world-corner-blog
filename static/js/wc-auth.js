@@ -10,6 +10,7 @@
   var cachedUser = null;
   var sessionChecked = false;
   var inflightSession = null;
+  var sessionSeq = 0;
   var styleInjected = false;
 
   function readToken() {
@@ -80,26 +81,50 @@
     return { ok: res.ok, status: res.status, data: data };
   }
 
+  function readNativeRecord(bridge) {
+    if (!bridge) return { token: '', updatedAt: 0 };
+    try {
+      if (typeof bridge.getRecord === 'function') {
+        var raw = bridge.getRecord();
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          return {
+            token: String((parsed && parsed.token) || ''),
+            updatedAt: Number((parsed && parsed.updatedAt) || 0) || 0
+          };
+        }
+      }
+    } catch (_) {}
+    try {
+      return {
+        token: String(bridge.getToken() || ''),
+        updatedAt: typeof bridge.getUpdatedAt === 'function' ? (Number(bridge.getUpdatedAt()) || 0) : 0
+      };
+    } catch (_) {
+      return { token: '', updatedAt: 0 };
+    }
+  }
+
   async function getSession(force) {
     if (sessionChecked && !force) return cachedUser;
     if (inflightSession && !force) return inflightSession;
+    var mySeq = ++sessionSeq;
     inflightSession = (async function () {
       try {
         var bridge = getNativeBridge();
         if (bridge) {
-          var nativeToken = '';
-          var nativeTs = 0;
-          try {
-            nativeToken = String(bridge.getToken() || '');
-            nativeTs = typeof bridge.getUpdatedAt === 'function' ? (Number(bridge.getUpdatedAt()) || 0) : 0;
-          } catch (_) {}
+          var rec = readNativeRecord(bridge);
+          var nativeToken = rec.token;
+          var nativeTs = rec.updatedAt;
           var seenTs = readSeenTs();
 
           if (nativeToken && (nativeTs > seenTs || !readToken())) {
             writeToken(nativeToken);
             if (nativeTs > 0) writeSeenTs(nativeTs);
             var bootRes = await apiFetch('/api/user-auth/bootstrap', { method: 'POST', body: {} });
+            if (mySeq !== sessionSeq) return cachedUser;
             if (bootRes.ok && bootRes.data && bootRes.data.ok && bootRes.data.user) {
+              if (bootRes.data.token) writeToken(bootRes.data.token);
               cachedUser = bootRes.data.user;
               return cachedUser;
             }
@@ -113,17 +138,32 @@
             writeToken('');
             writeSeenTs(nativeTs);
             try { await apiFetch('/api/user-auth/logout', { method: 'POST', body: {} }); } catch (_) {}
+            if (mySeq !== sessionSeq) return cachedUser;
             cachedUser = null;
             return null;
           }
         }
 
         var r = await apiFetch('/api/user-auth/me', { cache: 'no-store' });
+        if (mySeq !== sessionSeq) return cachedUser;
         if (r.ok && r.data && r.data.loggedIn && r.data.user) {
           cachedUser = r.data.user;
-          if (bridge && readToken()) {
+          var curNative = bridge ? readNativeRecord(bridge).token : '';
+          if (bridge && !curNative && readToken()) {
+            syncNativeSave(readToken());
+            curNative = readToken();
+          }
+          if ((bridge && !curNative) || force) {
             try {
-              if (!bridge.getToken()) syncNativeSave(readToken());
+              var healRes = await apiFetch('/api/user-auth/bootstrap', { method: 'POST', body: {} });
+              if (mySeq !== sessionSeq) return cachedUser;
+              if (healRes.ok && healRes.data && healRes.data.ok) {
+                if (healRes.data.user) cachedUser = healRes.data.user;
+                if (healRes.data.token) {
+                  writeToken(healRes.data.token);
+                  if (bridge && !curNative) syncNativeSave(healRes.data.token);
+                }
+              }
             } catch (_) {}
           }
         } else {
@@ -133,9 +173,11 @@
       } catch (_) {
         // 离线时保留现状，不清空本地缓存Token
       } finally {
-        sessionChecked = true;
-        inflightSession = null;
-        emitChange();
+        if (mySeq === sessionSeq) {
+          sessionChecked = true;
+          inflightSession = null;
+          emitChange();
+        }
       }
       return cachedUser;
     })();
@@ -168,6 +210,8 @@
     if (!r.ok || !r.data || !r.data.ok) {
       throw new Error((r.data && r.data.error) || ('验证失败 (HTTP ' + r.status + ')'));
     }
+    sessionSeq++;
+    inflightSession = null;
     if (r.data.token) {
       writeToken(r.data.token);
       syncNativeSave(r.data.token);
@@ -179,6 +223,8 @@
   }
 
   async function logout() {
+    sessionSeq++;
+    inflightSession = null;
     try {
       await apiFetch('/api/user-auth/logout', { method: 'POST', body: {} });
     } catch (_) {}
