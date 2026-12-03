@@ -1,11 +1,11 @@
 {
   "generatedAt": "2026-11-08",
   "stats": {
-    "articlesCount": 79,
+    "articlesCount": 80,
     "tagsCount": 163,
-    "nodesCount": 242,
-    "linksCount": 284,
-    "backlinksArticlesCount": 7
+    "nodesCount": 243,
+    "linksCount": 285,
+    "backlinksArticlesCount": 8
   },
   "nodes": [
     {
@@ -1473,6 +1473,21 @@
       "outgoingCount": 3
     },
     {
+      "id": "/downloads/litecad/",
+      "title": "轻图 CAD",
+      "url": "/downloads/litecad/",
+      "type": "article",
+      "lang": "zh",
+      "section": "软件下载",
+      "sectionKey": "downloads",
+      "tags": [],
+      "date": "",
+      "description": "在浏览器本地查看、测量和编辑二维 CAD 图纸。",
+      "val": 9,
+      "incomingCount": 1,
+      "outgoingCount": 0
+    },
+    {
       "id": "/downloads/android-drop/",
       "title": "安卓拖拽传文件",
       "url": "/downloads/android-drop/",
@@ -1513,9 +1528,9 @@
       "tags": [],
       "date": "",
       "description": "下载安卓应用 APK 和 Windows 软件安装包。",
-      "val": 8,
+      "val": 9,
       "incomingCount": 0,
-      "outgoingCount": 2
+      "outgoingCount": 3
     },
     {
       "id": "tag:社交",
@@ -4247,13 +4262,13 @@
     },
     {
       "source": "/posts/era-observation/2026-09-07-pseudo-demand/",
-      "target": "/posts/era-observation/2026-09-03-trust-ethics-addendum/",
+      "target": "/posts/era-observation/2026-09-02-trust-origin/",
       "type": "link",
       "weight": 2.0
     },
     {
       "source": "/posts/era-observation/2026-09-07-pseudo-demand/",
-      "target": "/posts/era-observation/2026-09-02-trust-origin/",
+      "target": "/posts/era-observation/2026-09-03-trust-ethics-addendum/",
       "type": "link",
       "weight": 2.0
     },
@@ -4295,6 +4310,12 @@
     },
     {
       "source": "/en/posts/era-observation/2026-09-03-trust-ethics-addendum/",
+      "target": "/posts/era-observation/2026-09-02-trust-ethics/",
+      "type": "link",
+      "weight": 2.0
+    },
+    {
+      "source": "/en/posts/era-observation/2026-09-03-trust-ethics-addendum/",
       "target": "/posts/era-observation/2026-09-02-trust-origin/",
       "type": "link",
       "weight": 2.0
@@ -4302,12 +4323,6 @@
     {
       "source": "/en/posts/era-observation/2026-09-03-trust-ethics-addendum/",
       "target": "/posts/era-observation/2026-08-31-trust-crisis-group-side/",
-      "type": "link",
-      "weight": 2.0
-    },
-    {
-      "source": "/en/posts/era-observation/2026-09-03-trust-ethics-addendum/",
-      "target": "/posts/era-observation/2026-09-02-trust-ethics/",
       "type": "link",
       "weight": 2.0
     },
@@ -4343,13 +4358,13 @@
     },
     {
       "source": "/posts/era-observation/2026-09-03-trust-ethics-addendum/",
-      "target": "/posts/era-observation/2026-09-02-trust-ethics/",
+      "target": "/posts/era-observation/2026-09-02-trust-origin/",
       "type": "link",
       "weight": 2.0
     },
     {
       "source": "/posts/era-observation/2026-09-03-trust-ethics-addendum/",
-      "target": "/posts/era-observation/2026-09-02-trust-origin/",
+      "target": "/posts/era-observation/2026-09-02-trust-ethics/",
       "type": "link",
       "weight": 2.0
     },
@@ -4469,13 +4484,13 @@
     },
     {
       "source": "/posts/era-observation/2026-09-02-trust-ethics/",
-      "target": "/posts/era-observation/2026-09-03-trust-ethics-addendum/",
+      "target": "/posts/era-observation/2026-08-31-trust-crisis-group-side/",
       "type": "link",
       "weight": 2.0
     },
     {
       "source": "/posts/era-observation/2026-09-02-trust-ethics/",
-      "target": "/posts/era-observation/2026-08-31-trust-crisis-group-side/",
+      "target": "/posts/era-observation/2026-09-03-trust-ethics-addendum/",
       "type": "link",
       "weight": 2.0
     },
@@ -4512,6 +4527,12 @@
     {
       "source": "/downloads/apps/",
       "target": "/pitfalls/pit-wechat-chinese-garbled-requests-json/",
+      "type": "link",
+      "weight": 2.0
+    },
+    {
+      "source": "/downloads/",
+      "target": "/downloads/litecad/",
       "type": "link",
       "weight": 2.0
     },
@@ -4559,7 +4580,7 @@
         "sourceTitle": "伦理不是道德说教,是信任的水源:信任·伦理篇",
         "sourceSection": "posts",
         "sourceDate": "2026-09-02",
-        "excerpt": "…人为什么会为“善”激烈争吵？处于真空期里的普通人该怎么行动？  \n 👉 阅读体系终章：《伦理篇·补遗——伦理总在迟到，社会总在重造它》→…",
+        "excerpt": "…善”激烈争吵？处于真空期里的普通人该怎么行动？  \n 👉 阅读体系终章：《伦理篇·补遗——伦理总在迟到，社会总在重造它》→…",
         "type": "link"
       }
     ],
@@ -4675,13 +4696,23 @@
         "type": "link"
       }
     ],
+    "/downloads/litecad/": [
+      {
+        "sourceUrl": "/downloads/",
+        "sourceTitle": "软件下载",
+        "sourceSection": "软件下载",
+        "sourceDate": "",
+        "excerpt": "…载](/downloads/apps/) · 世界一隅、工程填报、电熔焊机\n\n轻图 CAD（DXF 网页版与 Windows 安装版） · 本地看图、量测和编辑\n\n[安卓拖拽传文件（Windows 版）](/d…",
+        "type": "link"
+      }
+    ],
     "/downloads/android-drop/": [
       {
         "sourceUrl": "/downloads/",
         "sourceTitle": "软件下载",
         "sourceSection": "软件下载",
         "sourceDate": "",
-        "excerpt": "…载](/downloads/apps/) · 世界一隅、工程填报、电熔焊机\n\n安卓拖拽传文件（Windows 版） · 从电脑发送文件到安卓手机\n\n[下载天正建筑 9.0（ZIP，…",
+        "excerpt": "…版）](/downloads/litecad/) · 本地看图、量测和编辑\n\n安卓拖拽传文件（Windows 版） · 从电脑发送文件到安卓手机\n\n[下载天正建筑 9.0（ZIP，…",
         "type": "link"
       }
     ],
@@ -4691,7 +4722,7 @@
         "sourceTitle": "软件下载",
         "sourceSection": "软件下载",
         "sourceDate": "",
-        "excerpt": "安卓应用下载 · 世界一隅、工程填报、电熔焊机\n\n[安卓拖拽传文件（Windows 版）](/…",
+        "excerpt": "安卓应用下载 · 世界一隅、工程填报、电熔焊机\n\n[轻图 CAD（DXF 网页版与 Windo…",
         "type": "link"
       }
     ]
@@ -7922,7 +7953,37 @@
         ]
       }
     ],
+    "/downloads/litecad/": [
+      {
+        "url": "/downloads/android-drop/",
+        "title": "安卓拖拽传文件",
+        "section": "软件下载",
+        "date": "",
+        "tags": []
+      },
+      {
+        "url": "/downloads/apps/",
+        "title": "安卓应用下载",
+        "section": "软件下载",
+        "date": "",
+        "tags": []
+      },
+      {
+        "url": "/downloads/",
+        "title": "软件下载",
+        "section": "软件下载",
+        "date": "",
+        "tags": []
+      }
+    ],
     "/downloads/android-drop/": [
+      {
+        "url": "/downloads/litecad/",
+        "title": "轻图 CAD",
+        "section": "软件下载",
+        "date": "",
+        "tags": []
+      },
       {
         "url": "/downloads/apps/",
         "title": "安卓应用下载",
@@ -7940,6 +8001,13 @@
     ],
     "/downloads/apps/": [
       {
+        "url": "/downloads/litecad/",
+        "title": "轻图 CAD",
+        "section": "软件下载",
+        "date": "",
+        "tags": []
+      },
+      {
         "url": "/downloads/android-drop/",
         "title": "安卓拖拽传文件",
         "section": "软件下载",
@@ -7955,6 +8023,13 @@
       }
     ],
     "/downloads/": [
+      {
+        "url": "/downloads/litecad/",
+        "title": "轻图 CAD",
+        "section": "软件下载",
+        "date": "",
+        "tags": []
+      },
       {
         "url": "/downloads/android-drop/",
         "title": "安卓拖拽传文件",
