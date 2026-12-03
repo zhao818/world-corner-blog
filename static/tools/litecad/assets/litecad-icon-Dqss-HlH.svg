@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 64 64">
+  <title>轻图 CAD · 世界一隅</title>
+  <rect x="3" y="3" width="58" height="58" rx="13" fill="#1E1B4B" stroke="#C8A03C" stroke-width="3"/>
+  <path d="M18 19h15v13h13v14H18z" fill="#39326D" stroke="#F7E8BA" stroke-width="3.5" stroke-linejoin="round"/>
+  <path d="M46 13l2.4 4.6 4.6 2.4-4.6 2.4L46 27l-2.4-4.6-4.6-2.4 4.6-2.4z" fill="#DDA15E"/>
+  <rect x="14.5" y="15.5" width="7" height="7" rx="1" fill="#1E1B4B" stroke="#F7E8BA" stroke-width="2"/>
+  <rect x="42.5" y="42.5" width="7" height="7" rx="1" fill="#1E1B4B" stroke="#F7E8BA" stroke-width="2"/>
+</svg>

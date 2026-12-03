@@ -7,18 +7,21 @@ ShowToc: false
 comments: false
 ---
 
-**轻图 CAD 是一款轻量二维看图和量测工具。** 可以点封闭区域算面积、连续填充，并把经常用到的图块留在本机。
+<img src="/tools/litecad/assets/litecad-window-CXaMUvFU.png" width="48" height="48" alt="轻图 CAD 图标">
+
+**轻图 CAD 是「世界一隅」发布的轻量二维看图和量测工具。** 可以点封闭区域算面积、连续填充，并把经常用到的图块留在本机。
 
 [打开轻图 CAD 网页版](/tools/litecad/)
 
-<p><strong><a href="/downloads/litecad/LiteCAD-DXF-Setup-0.1.1.exe" download>下载 Windows 安装版</a></strong></p>
+<p><strong><a href="/downloads/litecad/LiteCAD-DXF-Setup-0.1.2.exe" download>下载 Windows 安装版</a></strong></p>
 
-版本 0.1.1 · 0.45 MiB · Windows 10/11，需已安装 Microsoft Edge。开图、量测和保存不需要联网。安装包未签名，Windows 可能显示「未知发布者」；请核对来源与校验值。
+版本 0.1.2 · 0.63 MiB · Windows 10/11，需已安装 Microsoft Edge。开图、量测和保存不需要联网。安装包未签名，Windows 可能显示「未知发布者」；请核对来源与校验值。
 
-<details><summary>安装包 SHA-256</summary><code>3d1c3f0e3ffa56cc95b4fa3e652560042f11af11c9a136818e743b4d3b755ffc</code></details>
+<details><summary>安装包 SHA-256</summary><code>332bcbf5f927a66fe6a33bbc44bcd19a7161f48db89a3631a04cdebe65f80429</code></details>
 
 
 - **文件**：当前公开版打开与另存 DXF；DWG 请先用原 CAD 另存为 DXF。开图和编辑在本机处理，不会自动上传图纸。
+- **重绘边界**：在「算量」勾选封闭区域，点「重绘边界」生成可编辑的闭合多段线，原始边线保留；圆弧边界会作多段线近似。
 - **登录**：看图、测量和编辑不需要登录。发反馈时可用能收到邮件的常用邮箱验证，不限 QQ 邮箱。
 - **反馈与诊断**：底部「发送诊断」可先预览再直接提交。只附版本、近期操作阶段与耗时，不附图纸、路径、坐标、原始报错或密钥。
 - **模型接入**：配置自己的兼容模型后，选中图元右键「问 AI」。只在你点击发送时把问题和可预览的选区摘要交给你选的模型。网页版需 HTTPS；服务商须允许浏览器跨域访问。
@@ -28,7 +31,7 @@ comments: false
 
 ### Windows 怎么更新？
 
-如果你装的是 0.1.0，第一次请从本页下载 0.1.1。保存图纸，关闭轻图 CAD，运行新版安装包覆盖即可，不用卸载。0.1.1 起，软件底部有「检查更新」，发现新版会提示，不会自动下载安装。
+从本页下载最新版，保存图纸、关闭轻图 CAD 后运行安装包覆盖即可，不用卸载。0.1.2 起，底部一直显示当前版本；点「检查更新」可对比官网版本，断网时不会误报为最新版。更新不会自动下载安装。
 
 ### 手上只有 DWG？
 
