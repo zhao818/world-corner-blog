@@ -1,0 +1,4 @@
+static/tools/litecad/assets/** -text -diff
+static/tools/litecad/index.html text eol=lf
+static/downloads/litecad/third-party-notices.txt -text -diff
+static/downloads/litecad/*.exe -text -diff
