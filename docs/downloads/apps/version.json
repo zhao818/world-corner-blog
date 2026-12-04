@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-04T13:59:19+08:00",
+  "updatedAt": "2026-12-04T15:15:50+08:00",
   "apps": {
     "welder": {
       "appId": "xyz.worldcorner.welder",
@@ -52,14 +52,14 @@
     "litecadPreview": {
       "appId": "xyz.worldcorner.litecad.preview",
       "appName": "轻图 CAD 安卓试用",
-      "versionCode": 10,
-      "versionName": "0.1.10",
-      "fileName": "litecad-preview-v0.1.10.apk",
-      "sizeBytes": 2326442,
+      "versionCode": 11,
+      "versionName": "0.1.11",
+      "fileName": "litecad-preview-v0.1.11.apk",
+      "sizeBytes": 2327126,
       "sizeMB": 2.22,
-      "sha256": "8fd5fb29db7a73376df88eb7918aacc569249e45faa111e753e15d12a7b06953",
+      "sha256": "604d6bcc792cfa52daa929ff535c11a371ec40041de1ac582d53ae89215abc10",
       "forceUpdate": false,
-      "changelog": "坐标标注支持重取锚点、近手取点和移文字；面积标注与普通文字也可重新摆放。"
+      "changelog": "已画云线可选中移动；连续测距每段自动记入图纸，切换工具不消失，支持另存 DXF。"
     }
   }
 }
