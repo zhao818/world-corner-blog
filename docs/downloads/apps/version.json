@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-04T13:39:18+08:00",
+  "updatedAt": "2026-12-04T13:59:19+08:00",
   "apps": {
     "welder": {
       "appId": "xyz.worldcorner.welder",
@@ -52,14 +52,14 @@
     "litecadPreview": {
       "appId": "xyz.worldcorner.litecad.preview",
       "appName": "轻图 CAD 安卓试用",
-      "versionCode": 9,
-      "versionName": "0.1.9",
-      "fileName": "litecad-preview-v0.1.9.apk",
-      "sizeBytes": 2325294,
+      "versionCode": 10,
+      "versionName": "0.1.10",
+      "fileName": "litecad-preview-v0.1.10.apk",
+      "sizeBytes": 2326442,
       "sizeMB": 2.22,
-      "sha256": "0f0c867f0348bc6bd931fe4ab7c78d3497b30a55b2e399c402a43a0abe59cf09",
+      "sha256": "8fd5fb29db7a73376df88eb7918aacc569249e45faa111e753e15d12a7b06953",
       "forceUpdate": false,
-      "changelog": "有图纸未保存时检查更新只提醒，不拦截下载。包含手机云线拖动预览和可选固定准星。"
+      "changelog": "坐标标注支持重取锚点、近手取点和移文字；面积标注与普通文字也可重新摆放。"
     }
   }
 }
