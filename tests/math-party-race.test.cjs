@@ -10,6 +10,10 @@ const injected = source.replace('  root.MathPartyApp = {', `
   root.harness = {
     setup(value) { race = value; bodyEl = $('party-body'); },
     showCurrentQuestion, submitPartyAnswer, startOnlineRacePoll, cleanupRace,
+    enterWaiting(room) { bodyEl = root.document.getElementById("party-body"); overlayEl = {hidden:false}; lobbyState.tab = 'room'; lobbyState.room = room; renderLobby(); },
+    refreshLobby() { renderLobby(); },
+    lobbyVersion() { return lobbyState.room.version; },
+    leaveRoomTab() { lobbyState.tab = 'wardrobe'; stopRoomPoll(); },
   };
   root.MathPartyApp = {`);
 
@@ -40,7 +44,7 @@ function harness(opts = {}) {
   function stubNode() {
     return {
       classList: { add: none, remove: none, toggle: none }, style: {},
-      addEventListener: none, querySelector: () => null, appendChild: none,
+      addEventListener: none, querySelector: () => null, querySelectorAll: () => [], appendChild: none,
       innerHTML: '', textContent: '', hidden: false
     };
   }
@@ -69,7 +73,7 @@ function harness(opts = {}) {
       recordMistake: none
     },
     MathPartyAI: { generateNick: () => 'Opponent' },
-    MathPartyCostumes: { renderEggSvg: () => '' },
+    MathPartyCostumes: { renderEggSvg: () => '', getById: () => ({id:'S0',name:'Test'}), isUnlocked: () => true },
     MathWorld: { getRankInfo: () => ({ current: { id: 'rank' } }) },
   };
   vm.runInNewContext(injected, root);
@@ -190,4 +194,35 @@ test('late advancement from an abandoned race cannot replace the current puzzle'
   h.tick(300);
   assert.equal(h.node('pq-prompt').innerHTML, 'Current lobby countdown');
   assert.equal(h.results.length, 0);
+});
+
+test('the waiting-room redraw after ready and after a poll keeps the guest polling',async()=>{
+  const h=harness();
+  const room={roomId:'r1',code:'1234',version:1,state:'waiting',mode:'1v1',capacity:2,
+    mySlot:1,members:[{slot:0,occupied:true,ready:true},{slot:1,occupied:true,ready:true}]};
+  h.enterWaiting(room);
+  h.refreshLobby(); // The local UI rerenders after tapping Ready.
+  h.replies.push({room:{...room,version:2}},{room:{...room,version:3}});
+  h.tick(2000);
+  await flush();
+  assert.equal(h.lobbyVersion(),2);
+  h.tick(2000);
+  await flush();
+  assert.equal(h.lobbyVersion(),3);
+  h.leaveRoomTab();
+});
+
+test('both online players see a shared podium order with no first place on a draw',()=>{
+  const h=harness();
+  const active=makeRace('pvp1v1',8);
+  active.myTeam='blue';
+  active.red=[{slot:0,name:'Red',score:100,isMe:false}];
+  active.blue=[{slot:1,name:'Blue',score:100,isMe:true}];
+  active.serverResult={winnerTeam:'draw',teams:{red:{score:100},blue:{score:100}}};
+  h.setup(active);
+  h.showCurrentQuestion();
+  const html=h.node('party-body').innerHTML;
+  assert.match(html,/平局/);
+  assert.match(html,/并列 Red[\s\S]*并列 Blue/);
+  assert.doesNotMatch(html,/🥇|🥈/);
 });

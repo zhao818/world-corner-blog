@@ -162,7 +162,6 @@
 
   /* ====== 大厅渲染 ====== */
   function renderLobby() {
-    stopRoomPoll();
     if (bodyEl) {
       bodyEl.classList.remove('in-race');
       bodyEl.style.padding = '';
@@ -211,6 +210,12 @@
 
     bodyEl.innerHTML = html;
     bindLobbyEvents();
+    // Redrawing the readiness state must not stop the guest from seeing the host start.
+    if (lobbyState.tab === 'room' && lobbyState.room && lobbyState.room.state === 'waiting') {
+      if (!lobbyState.pollTimer) startRoomLobbyPoll(lobbyState.room.roomId);
+    } else {
+      stopRoomPoll();
+    }
   }
 
   function renderUnitSelectorHtml() {
@@ -586,7 +591,6 @@
       lobbyState.room = Object.assign({ myActorId: res.actorId || (res.room && res.room.myActorId) }, res.room, { code: res.code, roomId: res.roomId });
       track('party_room_create', { mode: lobbyState.roomMode });
       renderLobby();
-      startRoomLobbyPoll(res.roomId);
     }).catch(function (e) { toast('❌ ' + e.message); });
   }
 
@@ -603,7 +607,6 @@
       lobbyState.room = Object.assign({ myActorId: res.actorId || (res.room && res.room.myActorId) }, res.room, { code: code, roomId: res.roomId });
       track('party_room_join', { mode: res.room && res.room.mode, result: 'ok' });
       renderLobby();
-      startRoomLobbyPoll(res.roomId);
     }).catch(function (e) {
       track('party_room_join', { result: e.message });
       toast('❌ ' + e.message);
@@ -616,8 +619,8 @@
       if (!lobbyState.room || (race && !race.ended)) { stopRoomPoll(); return; }
       root.MathPartyAPI.pollState(roomId, lobbyState.room.version).then(function (res) {
         if (res.notModified || !lobbyState.room || roomId !== lobbyState.room.roomId ||
-            !overlayEl || overlayEl.hidden || (race && !race.ended)) return;
-        if (res.room) {
+            lobbyState.tab !== 'room' || !overlayEl || overlayEl.hidden || (race && !race.ended)) return;
+        if (res.room && res.room.version >= lobbyState.room.version) {
           lobbyState.room = Object.assign({}, lobbyState.room, res.room);
           if (res.room.state === 'playing' && res.currentQuestion) {
             stopRoomPoll();
@@ -1594,11 +1597,14 @@
     syncAppUI();
     if (bodyEl) bodyEl.classList.remove('in-race');
     var Costumes = root.MathPartyCostumes;
-    var firstIsMe = resultStr !== 'lose';
+    var isDraw = resultStr === 'draw';
+    var firstIsMe = isDraw && isOnlineRace(race) ? race.myTeam === 'red' : resultStr !== 'lose';
     var firstRunner = firstIsMe ? me : opp;
     var secondRunner = firstIsMe ? opp : me;
     var firstScore = firstIsMe ? myScore : oppScore;
     var secondScore = firstIsMe ? oppScore : myScore;
+    var firstPlace = isDraw ? '🤝 并列 ' : '🥇 ';
+    var secondPlace = isDraw ? '🤝 并列 ' : '🥈 ';
     var titleTxt = resultStr === 'win' ? '🏆 派对冲线夺冠！' : (resultStr === 'draw' ? '🤝 旗鼓相当平局！' : '💨 就差一点，再来冲刺！');
 
     var ghostRecord = {
@@ -1621,11 +1627,11 @@
       '<div class="party-podium-stage">' +
         '<div class="party-podium-col">' +
           '<div class="party-podium-egg first"><div class="party-runner-inner state-podium">' + Costumes.renderEggSvg(firstRunner ? firstRunner.costumeId : 'S0', 'celebrate', { crown: resultStr !== 'draw' }) + '</div></div>' +
-          '<div class="party-podium-step first"><div>🥇 ' + esc(firstRunner ? firstRunner.name : '冠军') + '</div><div style="font-size:18px;">' + firstScore + '</div></div>' +
+          '<div class="party-podium-step first' + (isDraw ? ' tied' : '') + '"><div>' + firstPlace + esc(firstRunner ? firstRunner.name : '选手') + '</div><div style="font-size:18px;">' + firstScore + '</div></div>' +
         '</div>' +
         '<div class="party-podium-col">' +
           '<div class="party-podium-egg"><div class="party-runner-inner state-idle">' + Costumes.renderEggSvg(secondRunner ? secondRunner.costumeId : 'S0', 'idle') + '</div></div>' +
-          '<div class="party-podium-step second"><div>🥈 ' + esc(secondRunner ? secondRunner.name : '亚军') + '</div><div style="font-size:16px;">' + secondScore + '</div></div>' +
+          '<div class="party-podium-step second' + (isDraw ? ' tied' : '') + '"><div>' + secondPlace + esc(secondRunner ? secondRunner.name : '选手') + '</div><div style="font-size:16px;">' + secondScore + '</div></div>' +
         '</div>' +
       '</div>' +
       '<div class="party-card" style="text-align:center;">' +
