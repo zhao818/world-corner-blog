@@ -13,18 +13,18 @@ comments: false
 
 [打开轻图 CAD 网页版](/tools/litecad/)
 
-<p><strong><a href="/downloads/litecad/LiteCAD-DXF-Setup-0.1.3.exe" download>下载 Windows 安装版</a></strong></p>
+<p><strong><a href="/downloads/litecad/LiteCAD-DXF-Setup-0.1.4.exe" download>下载 Windows 安装版</a></strong></p>
 
-版本 0.1.3 · 0.68 MiB · Windows 10/11，需已安装 Microsoft Edge。开图、量测和保存不需要联网。安装包未签名，Windows 可能显示「未知发布者」；请核对来源与校验值。
+版本 0.1.4 · 0.70 MiB · Windows 10/11，需已安装 Microsoft Edge。开图、量测和保存不需要联网。安装包未签名，Windows 可能显示「未知发布者」；请核对来源与校验值。
 
-<details><summary>安装包 SHA-256</summary><code>057c765bdc0702d89c404bafc2a27eb5c192a46b19e9d636593f6d409a234b1d</code></details>
+<details><summary>安装包 SHA-256</summary><code>22a41bda3fb912abca5bbdb92f80480daf3cf761e48fbcdd685e0f7646b4c310</code></details>
 
 
 - **文件**：当前公开版打开与另存 DXF；DWG 请先用原 CAD 另存为 DXF。开图和编辑在本机处理，不会自动上传图纸。
 - **AI 附件和手绘描图**：顶部「问 AI」可添加 PNG、JPG、WebP 或 UTF-8 CSV、TSV、TXT、JSON。支持看图的模型可识别草图上明确标出的总尺寸，核对后落成可编辑多段线；不是精确自动描图，不会自行改图。
 - **GPS 点位与高程**：在本机从 CSV、TSV、TXT 导入，确认列顺序、坐标系和单位后生成点及高程标注。DXF 保留 Z 值，不自动转换经纬度或高程基准。
 - **CAD 参照**：两张同单位、同坐标系的 DXF 可在本机对比模型空间，或选图层合入，整图不上传。仅在你主动发送已添加的匿名比对摘要时，模型才会收到摘要。
-- **工程图编辑**：新增图层管理、绘图特性预设、文字查找替换（Ctrl+F）、可拖动弹窗和参照旋转。多段线回车结束，输入 C 再回车闭合。
+- **工程图编辑**：新增图层管理、绘图特性预设、文字查找替换（Ctrl+F）、可拖动弹窗和参照旋转。多段线回车结束，输入 C 再回车闭合。 工程坐标对齐可用两点定位、独立第三点校核，生成模型副本，原图和布局不变。
 - **保存和算量**：取消另存不会误报已保存，提供本机草稿恢复；支持导出算量明细 CSV，优化大图打开和视口操作。
 - **重绘边界**：在「算量」勾选封闭区域，点「重绘边界」生成可编辑的闭合多段线，原始边线保留；圆弧边界会作多段线近似。
 - **登录**：看图、测量和编辑不需要登录。发反馈时可用能收到邮件的常用邮箱验证，不限 QQ 邮箱。
@@ -36,11 +36,11 @@ comments: false
 
 ### 安卓试用版
 
-[下载轻图 CAD 安卓试用版（构建 12）](/downloads/apps/litecad-preview-v0.1.12.apk)
+[下载轻图 CAD 安卓试用版（构建 13）](/downloads/apps/litecad-preview-v0.1.13.apk)
 
 支持 DXF 开图、面积和连续测距、坐标标注。已安装「轻图 CAD 试用」的用户可点「更多 → 检查更新」，或直接下载后覆盖安装，不用卸载。安装前请保存需要保留的图纸。
 
-<details><summary>安卓安装包 SHA-256</summary><code>a4512053332b06687452b51ccd5222722f10f2342cef6cd0a9eb37ab6d96b0b0</code></details>
+<details><summary>安卓安装包 SHA-256</summary><code>43a79e4fe49dedce2cd017fd27c15163e66bfaab57805e3167f16489bd6b7f4c</code></details>
 
 ### Windows 怎么更新？
 

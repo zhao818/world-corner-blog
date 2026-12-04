@@ -52,14 +52,14 @@
     "litecadPreview": {
       "appId": "xyz.worldcorner.litecad.preview",
       "appName": "轻图 CAD 安卓试用",
-      "versionCode": 12,
-      "versionName": "0.1.12",
-      "fileName": "litecad-preview-v0.1.12.apk",
-      "sizeBytes": 2327954,
+      "versionCode": 13,
+      "versionName": "0.1.13",
+      "fileName": "litecad-preview-v0.1.13.apk",
+      "sizeBytes": 2332194,
       "sizeMB": 2.22,
-      "sha256": "a4512053332b06687452b51ccd5222722f10f2342cef6cd0a9eb37ab6d96b0b0",
+      "sha256": "43a79e4fe49dedce2cd017fd27c15163e66bfaab57805e3167f16489bd6b7f4c",
       "forceUpdate": false,
-      "changelog": "已保存测距可重选起点或终点；捕捉预览后确认，另一端保持不动。"
+      "changelog": "新增工程坐标对齐：捕捉两点、输入目标平面坐标，可等比缩放；独立第三点校核通过后另存副本。"
     }
   }
 }
