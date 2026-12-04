@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-04T13:22:21+08:00",
+  "updatedAt": "2026-12-04T13:38:29+08:00",
   "apps": {
     "welder": {
       "appId": "xyz.worldcorner.welder",
@@ -52,14 +52,14 @@
     "litecadPreview": {
       "appId": "xyz.worldcorner.litecad.preview",
       "appName": "轻图 CAD 安卓试用",
-      "versionCode": 7,
-      "versionName": "0.1.7",
-      "fileName": "litecad-preview-v0.1.7.apk",
-      "sizeBytes": 2325098,
+      "versionCode": 8,
+      "versionName": "0.1.8",
+      "fileName": "litecad-preview-v0.1.8.apk",
+      "sizeBytes": 2325270,
       "sizeMB": 2.22,
-      "sha256": "f1b6033e795e54c04ba7d972e412173eea0f3c862ecc1490610fc91b2bc03e87",
+      "sha256": "6936329113b7f8213f743b5d489e5005745201d088b669707fe1bb7acc341e24",
       "forceUpdate": false,
-      "changelog": "拉大指尖与捕捉十字的间距；连续测距每段显示双箭头和段长，保留累计总长；属性卡片可拖动。"
+      "changelog": "手机云线支持拖动预览，松手再落图；固定准星默认关闭，可手动开启。"
     }
   }
 }
