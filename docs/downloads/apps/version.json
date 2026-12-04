@@ -52,14 +52,14 @@
     "litecadPreview": {
       "appId": "xyz.worldcorner.litecad.preview",
       "appName": "轻图 CAD 安卓试用",
-      "versionCode": 13,
-      "versionName": "0.1.13",
-      "fileName": "litecad-preview-v0.1.13.apk",
-      "sizeBytes": 2332194,
-      "sizeMB": 2.22,
-      "sha256": "43a79e4fe49dedce2cd017fd27c15163e66bfaab57805e3167f16489bd6b7f4c",
+      "versionCode": 14,
+      "versionName": "0.1.14",
+      "fileName": "litecad-preview-v0.1.14.apk",
+      "sizeBytes": 2343482,
+      "sizeMB": 2.23,
+      "sha256": "112ef9e04418817392de24d4543163449fab902ee828938e3e69632e57a5e589",
       "forceUpdate": false,
-      "changelog": "新增工程坐标对齐：捕捉两点、输入目标平面坐标，可等比缩放；独立第三点校核通过后另存副本。"
+      "changelog": "修复手机端面积查询：内置办公图可直接点房间算面积；导入 DXF 遇到门窗干扰时，可一键按墙线重算。同步改善大图上的测距和坐标标注响应。"
     }
   }
 }
