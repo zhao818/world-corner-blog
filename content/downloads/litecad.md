@@ -49,11 +49,13 @@ comments: false
 
 ### 安卓试用版
 
-[下载轻图 CAD 安卓试用版（构建 13）](/downloads/apps/litecad-preview-v0.1.13.apk)
+0.1.14 修复手机端面积查询：内置办公图可直接点房间算面积；导入 DXF 遇到门窗干扰时，可点「按墙线重算」。
+
+[下载轻图 CAD 安卓试用版（构建 14）](/downloads/apps/litecad-preview-v0.1.14.apk)
 
 支持 DXF 开图、面积和连续测距、坐标标注。已安装「轻图 CAD 试用」的用户可点「更多 → 检查更新」，或直接下载后覆盖安装，不用卸载。安装前请保存需要保留的图纸。
 
-<details><summary>安卓安装包 SHA-256</summary><code>43a79e4fe49dedce2cd017fd27c15163e66bfaab57805e3167f16489bd6b7f4c</code></details>
+<details><summary>安卓安装包 SHA-256</summary><code>112ef9e04418817392de24d4543163449fab902ee828938e3e69632e57a5e589</code></details>
 
 ### Windows 怎么更新？
 
