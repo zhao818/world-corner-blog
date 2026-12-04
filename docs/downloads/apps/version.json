@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-02T20:43:58+08:00",
+  "updatedAt": "2026-12-04T13:22:21+08:00",
   "apps": {
     "welder": {
       "appId": "xyz.worldcorner.welder",
@@ -48,6 +48,18 @@
       "sha256": "f101e20b02b076e87b4d91cb36f70bdf8135cc68729da8879fdebed03d45d9aa",
       "forceUpdate": false,
       "changelog": "修复数学派对方程步骤块空白和换题后题干被遮挡，改进应用内更新检查提示"
+    },
+    "litecadPreview": {
+      "appId": "xyz.worldcorner.litecad.preview",
+      "appName": "轻图 CAD 安卓试用",
+      "versionCode": 7,
+      "versionName": "0.1.7",
+      "fileName": "litecad-preview-v0.1.7.apk",
+      "sizeBytes": 2325098,
+      "sizeMB": 2.22,
+      "sha256": "f1b6033e795e54c04ba7d972e412173eea0f3c862ecc1490610fc91b2bc03e87",
+      "forceUpdate": false,
+      "changelog": "拉大指尖与捕捉十字的间距；连续测距每段显示双箭头和段长，保留累计总长；属性卡片可拖动。"
     }
   }
 }
