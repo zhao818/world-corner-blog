@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-04T13:38:29+08:00",
+  "updatedAt": "2026-12-04T13:39:18+08:00",
   "apps": {
     "welder": {
       "appId": "xyz.worldcorner.welder",
@@ -52,14 +52,14 @@
     "litecadPreview": {
       "appId": "xyz.worldcorner.litecad.preview",
       "appName": "轻图 CAD 安卓试用",
-      "versionCode": 8,
-      "versionName": "0.1.8",
-      "fileName": "litecad-preview-v0.1.8.apk",
-      "sizeBytes": 2325270,
+      "versionCode": 9,
+      "versionName": "0.1.9",
+      "fileName": "litecad-preview-v0.1.9.apk",
+      "sizeBytes": 2325294,
       "sizeMB": 2.22,
-      "sha256": "6936329113b7f8213f743b5d489e5005745201d088b669707fe1bb7acc341e24",
+      "sha256": "0f0c867f0348bc6bd931fe4ab7c78d3497b30a55b2e399c402a43a0abe59cf09",
       "forceUpdate": false,
-      "changelog": "手机云线支持拖动预览，松手再落图；固定准星默认关闭，可手动开启。"
+      "changelog": "有图纸未保存时检查更新只提醒，不拦截下载。包含手机云线拖动预览和可选固定准星。"
     }
   }
 }
