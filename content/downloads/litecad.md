@@ -13,11 +13,11 @@ comments: false
 
 [打开轻图 CAD 网页版](/tools/litecad/)
 
-<p><strong><a href="/downloads/litecad/LiteCAD-DXF-Setup-0.1.4.exe" download>下载 Windows 安装版</a></strong></p>
+<p><strong><a href="/downloads/litecad/LiteCAD-DXF-Setup-0.1.5.exe" download>下载 Windows 安装版</a></strong></p>
 
-版本 0.1.4 · 0.70 MiB · Windows 10/11，需已安装 Microsoft Edge。开图、量测和保存不需要联网。安装包未签名，Windows 可能显示「未知发布者」；请核对来源与校验值。
+版本 0.1.5 · 0.71 MiB · Windows 10/11，需已安装 Microsoft Edge。开图、量测和保存不需要联网。安装包未签名，Windows 可能显示「未知发布者」；请核对来源与校验值。
 
-<details><summary>安装包 SHA-256</summary><code>22a41bda3fb912abca5bbdb92f80480daf3cf761e48fbcdd685e0f7646b4c310</code></details>
+<details><summary>安装包 SHA-256</summary><code>19e1b71cea4c4a94fa0d92242a5ad3aee33e5985043a85731c1d0a87c6db6ac7</code></details>
 
 
 - **文件**：当前公开版打开与另存 DXF；DWG 请先用原 CAD 另存为 DXF。开图和编辑在本机处理，不会自动上传图纸。
@@ -33,6 +33,13 @@ comments: false
 - **访问统计**：统计页面浏览量和匿名会话数，用于改进工具；不把邮箱和访问统计关联。
 - **交付提醒**：少数图元需要近似处理，另存前请阅读兼容性提示。可按纸张、比例与线宽输出 PDF；不能可靠转为矢量的内容会提示使用栅格或预览。正式出图前应复核比例和线宽。
 
+
+### 0.1.5 更新
+
+- 框选或按 Shift 多选后，可编辑图元分别显示夹点；拖动一个夹点不会移动其余图元。
+- 草稿可先预览再恢复为副本。图纸体检只读，不会改图或上传。
+- 在线提交诊断后，只有收到回执编号才显示已发送；本机导出的诊断仍由你决定是否分享。
+- 修正 DXF 进出、封闭区算量和编辑中的多处问题。复杂代理图元、非标准三维和近似曲线仍需核对，保留原工程图。
 
 ### 安卓试用版
 
