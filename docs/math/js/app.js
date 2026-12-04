@@ -1777,24 +1777,34 @@
       handleKeypadPress(btn.getAttribute('data-key'));
     });
 
-    // 电脑键盘快捷支持（方便电脑端调试/自玩）
+    // Physical keyboard shortcuts are scoped to the game, not an open sheet or its text fields.
     document.addEventListener('keydown', function (e) {
-      if ($('play-overlay').hidden || !session) return;
-      if (!$('stage-quiz').hidden) {
-        if (e.key === 'Enter') {
-          if (!$('feedback-drawer').hidden) {
-            proceedAfterFeedback();
-          } else if (!$('btn-check-answer').disabled) {
-            checkCurrentAnswer();
-          }
-          return;
+      if ($('play-overlay').hidden || !session || $('stage-quiz').hidden ||
+          e.defaultPrevented || e.isComposing || e.keyCode === 229 ||
+          e.ctrlKey || e.metaKey || e.altKey ||
+          !$('tutor-backdrop').hidden || !$('modal-backdrop').hidden) return;
+      var target = e.target;
+      if (target && (target.isContentEditable ||
+          (target.closest && target.closest('input, textarea, select, [role="textbox"]')))) return;
+      if (e.key === 'Enter') {
+        // Other focused controls keep native activation (hint, tutor, exit, check, continue).
+        if (target && target.closest && target.closest('button, a[href]') &&
+            !target.closest('.choice-btn, .k-btn')) return;
+        if (!$('feedback-drawer').hidden || !$('btn-check-answer').disabled) {
+          e.preventDefault();
+          if (e.repeat) return;
+          if (!$('feedback-drawer').hidden) proceedAfterFeedback();
+          else checkCurrentAnswer();
         }
-        if (session.currentQ && session.currentQ.type === 'keypad' && !session.checked) {
-          if (/^[0-9\-\/\.:%]$/.test(e.key)) {
-            handleKeypadPress(e.key);
-          } else if (e.key === 'Backspace') {
-            handleKeypadPress('BACK');
-          }
+        return;
+      }
+      if (session.currentQ && session.currentQ.type === 'keypad' && !session.checked) {
+        if (/^[0-9\-\/\.:%]$/.test(e.key)) {
+          e.preventDefault();
+          handleKeypadPress(e.key);
+        } else if (e.key === 'Backspace') {
+          e.preventDefault();
+          handleKeypadPress('BACK');
         }
       }
     });

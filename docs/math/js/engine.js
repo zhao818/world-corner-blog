@@ -396,14 +396,21 @@
       '<rect x="1" y="1" width="238" height="148" rx="12" fill="#f8fafc" stroke="#cbd5e1"/>' + content + '</svg>';
   }
 
-  function triangleSvg(labels, rightAngle) {
-    var angleMark = rightAngle ? '<path d="M42 108 L56 108 L56 122" fill="none" stroke="#0f766e" stroke-width="2.5"/>' :
-      '<path d="M57 109 Q68 112 69 122" fill="none" stroke="#0f766e" stroke-width="2.5"/>';
-    return mathSvg('<path d="M42 122 L42 25 L196 122 Z" fill="#ccfbf1" stroke="#0f766e" stroke-width="3"/>' + angleMark +
-      '<text x="38" y="17" font-size="14" fill="#0f172a">' + escapeHtml(labels.top || '') + '</text>' +
-      '<text x="8" y="139" font-size="14" fill="#0f172a">' + escapeHtml(labels.left || '') + '</text>' +
-      '<text x="158" y="139" font-size="14" fill="#0f172a">' + escapeHtml(labels.bottom || '') + '</text>' +
-      (labels.hyp ? '<text x="126" y="63" font-size="14" fill="#0f172a">' + escapeHtml(labels.hyp) + '</text>' : ''), '三角形示意图');
+  function triangleLabel(value, x, y) {
+    return '<text x="' + x + '" y="' + y + '" text-anchor="middle" font-size="14" fill="#0f172a">' + escapeHtml(value) + '</text>';
+  }
+
+  function rightTriangleSvg(left, bottom, hyp) {
+    return mathSvg('<path d="M42 122 L42 25 L196 122 Z" fill="#ccfbf1" stroke="#0f766e" stroke-width="3"/>' +
+      '<path d="M42 108 L56 108 L56 122" fill="none" stroke="#0f766e" stroke-width="2.5"/>' +
+      triangleLabel(left, 28, 76) + triangleLabel(bottom, 119, 141) +
+      triangleLabel(hyp, 130, 64), '直角三角形，问号标出待求的边');
+  }
+
+  function triangleAnglesSvg(a, b) {
+    return mathSvg('<path d="M37 116 L85 31 L202 116 Z" fill="#ccfbf1" stroke="#0f766e" stroke-width="3"/>' +
+      triangleLabel(a + '°', 58, 107) + triangleLabel(b + '°', 174, 107) +
+      triangleLabel('?', 87, 23), '三角形内角示意图，问号标出待求的角，图形不按比例');
   }
 
   function makeAngleSum() {
@@ -411,7 +418,7 @@
     var b = nextInt('angle_sum_b', 25, 88);
     if (a + b >= 165) b = 164 - a;
     var answer = 180 - a - b;
-    var visual = triangleSvg({ top: answer + '°', left: a + '°', bottom: b + '°' }, false);
+    var visual = triangleAnglesSvg(a, b);
     var prompt = '三角形的两个内角分别是 <strong>' + a + '°</strong> 和 <strong>' + b + '°</strong>。求第三个内角。';
     if (nextPattern('angle_sum_mode', 2) === 0) {
       return keypadQuestion('angle_sum', prompt, answer, {
@@ -483,7 +490,7 @@
   function makePythagoreanHyp() {
     var triple = pythagoreanTriples[nextInt('pythagorean_hyp_triple', 0, pythagoreanTriples.length - 1)];
     var a = triple[0], b = triple[1], c = triple[2];
-    var visual = triangleSvg({ top: '?', left: String(a), bottom: String(b), hyp: String(c) }, true);
+    var visual = rightTriangleSvg(a, b, '?');
     var prompt = '直角三角形的两条直角边分别是 <strong>' + a + '</strong> 和 <strong>' + b + '</strong>。求斜边 c。';
     if (nextPattern('pythagorean_hyp_mode', 2) === 0) {
       return keypadQuestion('pythagorean_hyp', prompt, c, {
@@ -507,7 +514,7 @@
     if (nextPattern('pythagorean_leg_mode', 2) === 0) {
       var knownIndex = nextInt('pythagorean_leg_known', 0, 1);
       var known = triple[knownIndex], answer = triple[1 - knownIndex], hyp = triple[2];
-      var visual = triangleSvg({ top: '?', left: String(known), bottom: String(answer), hyp: String(hyp) }, true);
+      var visual = rightTriangleSvg(known, '?', hyp);
       return keypadQuestion('pythagorean_leg', '直角三角形的斜边是 <strong>' + hyp + '</strong>，一条直角边是 <strong>' + known + '</strong>。求另一条直角边。', answer, {
         numericValue: answer, visualHtml: visual, hint: '用较长边平方减去已知直角边平方，再对结果开平方。',
         explanationHtml: hyp + '² − ' + known + '² = ' + (hyp * hyp - known * known) + '，另一条直角边是 <strong>' + answer + '</strong>。'
@@ -660,8 +667,9 @@
       ['add', 'solve_x', 'substitute', 'solve_y'], '两式相加得 2x = ' + (2 * x) + '，解得 x = ' + x + '；代入 x + y = ' + sum + '，得 y = ' + y + '。', visual);
   }
 
-  function rootLineSvg(rootA, rootB) {
-    return mathSvg('<path d="M35 82 H205 M35 82 l7 -5 v10 z M205 82 l-7 -5 v10 z" fill="#334155" stroke="#334155" stroke-width="2"/><circle cx="' + (120 + rootA * 12) + '" cy="82" r="6" fill="#ef4444"/><circle cx="' + (120 + rootB * 12) + '" cy="82" r="6" fill="#2563eb"/><text x="' + (111 + rootA * 12) + '" y="112" font-size="13" fill="#0f172a">' + rootA + '</text><text x="' + (111 + rootB * 12) + '" y="55" font-size="13" fill="#0f172a">' + rootB + '</text><text x="106" y="137" font-size="12" fill="#475569">方程的两个根</text>', '数轴上的二次方程根');
+  function quadraticFactors(a, b) {
+    function term(n) { return n === 0 ? 'x' : 'x ' + (n < 0 ? '− ' + Math.abs(n) : '+ ' + n); }
+    return '(' + term(a) + ')(' + term(b) + ')';
   }
 
   function makeQuadraticFactor() {
@@ -671,22 +679,22 @@
     if (q === 0 || q === p) q = (p === 5 ? -4 : p + 1);
     if (q === 0 || q === p) q = -3;
     var coefficient = p + q, constant = p * q;
-    var poly = 'x² ' + (coefficient < 0 ? '− ' + Math.abs(coefficient) : '+ ' + coefficient) + 'x ' + (constant < 0 ? '− ' + Math.abs(constant) : '+ ' + constant);
-    var factor = '(x ' + (p < 0 ? '− ' + Math.abs(p) : '+ ' + p) + ')(x ' + (q < 0 ? '− ' + Math.abs(q) : '+ ' + q) + ')';
+    var poly = 'x² ' + (coefficient === 0 ? '' : (coefficient < 0 ? '− ' + Math.abs(coefficient) : '+ ' + coefficient) + 'x ') +
+      (constant < 0 ? '− ' + Math.abs(constant) : '+ ' + constant);
+    var factor = quadraticFactors(p, q);
     var root1 = -p, root2 = -q;
-    var visual = rootLineSvg(root1, root2);
     if (nextPattern('quadratic_factor_mode', 2) === 0) {
-      var wrongA = '(x ' + (p < 0 ? '+ ' + Math.abs(p) : '− ' + p) + ')(x ' + (q < 0 ? '+ ' + Math.abs(q) : '− ' + q) + ')';
-      var wrongB = '(x ' + (p < 0 ? '− ' + Math.abs(p) : '+ ' + p) + ')(x ' + (q < 0 ? '+ ' + Math.abs(q) : '− ' + q) + ')';
-      var wrongC = '(x ' + (p < 0 ? '+ ' + Math.abs(p) : '− ' + p) + ')(x ' + (q < 0 ? '− ' + Math.abs(q) : '+ ' + q) + ')';
+      var wrongA = coefficient === 0 ? quadraticFactors(p, -q + Math.sign(p)) : quadraticFactors(-p, -q);
+      var wrongB = quadraticFactors(p, -q);
+      var wrongC = quadraticFactors(-p, q);
       return choiceQuestion('quadratic_factor', '将 <strong>' + formatMath(poly) + '</strong> 因式分解。', factor, [wrongA, wrongB, wrongC], {
-        visualHtml: visual, hint: '找两个数，它们的和是 x 的系数，积是常数项。',
+        hint: '找两个数，它们的和是 x 的系数，积是常数项。',
         explanationHtml: p + ' + ' + q + ' = ' + coefficient + '，且 ' + p + ' × ' + q + ' = ' + constant + '，所以为 <strong>' + formatMath(factor) + '</strong>。'
       });
     }
     var largerRoot = Math.max(root1, root2);
     return keypadQuestion('quadratic_factor', '解方程 <strong>' + formatMath(poly) + ' = 0</strong>，求较大的根。', largerRoot, {
-      numericValue: largerRoot, visualHtml: visual, hint: '先因式分解，再令每个一次因式分别等于 0。',
+      numericValue: largerRoot, hint: '先因式分解，再令每个一次因式分别等于 0。',
       explanationHtml: formatMath(poly) + ' = ' + formatMath(factor) + ' = 0，所以两根是 ' + root1 + ' 和 ' + root2 + '；较大根为 <strong>' + largerRoot + '</strong>。'
     });
   }

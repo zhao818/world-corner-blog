@@ -731,6 +731,7 @@
 
 .party-podium-step.first { height: 74px; background: linear-gradient(180deg, #f59e0b, #d97706); }
 .party-podium-step.second { height: 52px; background: linear-gradient(180deg, #64748b, #475569); }
+.party-podium-step.tied { height: 62px; background: linear-gradient(180deg, #64748b, #475569); }
 
 @keyframes partyIdleBounce {
   0%, 100% { transform: translateY(0) scale(1.12, 0.88); }
