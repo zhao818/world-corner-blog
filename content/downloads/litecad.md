@@ -36,11 +36,11 @@ comments: false
 
 ### 安卓试用版
 
-[下载轻图 CAD 安卓试用版（构建 11）](/downloads/apps/litecad-preview-v0.1.11.apk)
+[下载轻图 CAD 安卓试用版（构建 12）](/downloads/apps/litecad-preview-v0.1.12.apk)
 
 支持 DXF 开图、面积和连续测距、坐标标注。已安装「轻图 CAD 试用」的用户可点「更多 → 检查更新」，或直接下载后覆盖安装，不用卸载。安装前请保存需要保留的图纸。
 
-<details><summary>安卓安装包 SHA-256</summary><code>604d6bcc792cfa52daa929ff535c11a371ec40041de1ac582d53ae89215abc10</code></details>
+<details><summary>安卓安装包 SHA-256</summary><code>a4512053332b06687452b51ccd5222722f10f2342cef6cd0a9eb37ab6d96b0b0</code></details>
 
 ### Windows 怎么更新？
 

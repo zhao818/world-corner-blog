@@ -52,14 +52,14 @@
     "litecadPreview": {
       "appId": "xyz.worldcorner.litecad.preview",
       "appName": "轻图 CAD 安卓试用",
-      "versionCode": 11,
-      "versionName": "0.1.11",
-      "fileName": "litecad-preview-v0.1.11.apk",
-      "sizeBytes": 2327126,
+      "versionCode": 12,
+      "versionName": "0.1.12",
+      "fileName": "litecad-preview-v0.1.12.apk",
+      "sizeBytes": 2327954,
       "sizeMB": 2.22,
-      "sha256": "604d6bcc792cfa52daa929ff535c11a371ec40041de1ac582d53ae89215abc10",
+      "sha256": "a4512053332b06687452b51ccd5222722f10f2342cef6cd0a9eb37ab6d96b0b0",
       "forceUpdate": false,
-      "changelog": "已画云线可选中移动；连续测距每段自动记入图纸，切换工具不消失，支持另存 DXF。"
+      "changelog": "已保存测距可重选起点或终点；捕捉预览后确认，另一端保持不动。"
     }
   }
 }
