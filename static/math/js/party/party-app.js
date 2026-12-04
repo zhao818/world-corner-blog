@@ -21,6 +21,21 @@
 
   var race = null;
 
+  function isOnlineRace(active) {
+    return active && (active.mode === 'pvp1v1' || active.mode === 'pvp2v2');
+  }
+
+  function isCurrentRace(active) {
+    return race === active && !active.ended;
+  }
+
+  function advanceRaceAfter(delay) {
+    var active = race;
+    active.advanceTimer = setTimeout(function () {
+      if (isCurrentRace(active)) showCurrentQuestion();
+    }, delay);
+  }
+
   function $(id) { return document.getElementById(id); }
 
   function esc(str) {
@@ -598,9 +613,10 @@
   function startRoomLobbyPoll(roomId) {
     stopRoomPoll();
     lobbyState.pollTimer = setInterval(function () {
-      if (!lobbyState.room || race) { stopRoomPoll(); return; }
+      if (!lobbyState.room || (race && !race.ended)) { stopRoomPoll(); return; }
       root.MathPartyAPI.pollState(roomId, lobbyState.room.version).then(function (res) {
-        if (res.notModified) return;
+        if (res.notModified || !lobbyState.room || roomId !== lobbyState.room.roomId ||
+            !overlayEl || overlayEl.hidden || (race && !race.ended)) return;
         if (res.room) {
           lobbyState.room = Object.assign({}, lobbyState.room, res.room);
           if (res.room.state === 'playing' && res.currentQuestion) {
@@ -619,7 +635,7 @@
     var party = root.MathStorage.getParty();
     var seed = Math.floor(Math.random() * 900000) + 100000;
     var questions = root.MathPartyAI.generatePartyQuestions(unitId);
-    var aiSession = root.MathPartyAI.createSession(personaId, seed, root.MathPartyScoring.QUESTION_ORDER);
+    var aiSession = root.MathPartyAI.createSession(personaId, seed, questions.map(function (q) { return q.type; }));
 
     race = {
       mode: 'ai',
@@ -690,7 +706,11 @@
   }
 
   function startOnlineRoomRace(room, firstQuestion) {
+    stopRoomPoll();
     var mySlot = room.mySlot != null ? room.mySlot : (lobbyState.room ? lobbyState.room.mySlot : 0);
+    var firstSeq = firstQuestion && Number.isInteger(firstQuestion.seq) ? firstQuestion.seq : 0;
+    var questions = [];
+    questions[firstSeq] = firstQuestion;
     var red = [];
     var blue = [];
     (room.members || []).forEach(function (m) {
@@ -714,9 +734,8 @@
       roomId: room.roomId,
       roomVersion: room.version || 1,
       unitId: room.unitId || 'u1_ratios',
-      currentQuestion: firstQuestion,
-      questions: [firstQuestion],
-      seq: 0,
+      questions: questions,
+      seq: firstSeq,
       red: red,
       blue: blue,
       myTeam: (red.some(function (r) { return r.isMe; })) ? 'red' : 'blue',
@@ -749,14 +768,15 @@
     mask.textContent = '3';
     root.MathSound.countdown(3);
 
-    var iv = setInterval(function () {
+    var active = race;
+    active.countdownTimer = setInterval(function () {
       count -= 1;
-      if (!race || race.ended) { clearInterval(iv); return; }
+      if (!isCurrentRace(active)) { clearInterval(active.countdownTimer); return; }
       if (count > 0) {
         mask.textContent = String(count);
         root.MathSound.countdown(count);
       } else {
-        clearInterval(iv);
+        clearInterval(active.countdownTimer);
         mask.hidden = true;
         root.MathSound.countdown(0);
         root.MathPartyVO.play(voId, { force: true });
@@ -927,7 +947,7 @@
     if (!kp) return;
     kp.querySelectorAll('[data-pkey]').forEach(function (btn) {
       btn.addEventListener('click', function () {
-        if (!race || race.locked) return;
+        if (!race || race.locked || race.pendingAnswer) return;
         root.MathSound.tap();
         var key = btn.getAttribute('data-pkey');
         var val = String(race.userAnswer || '');
@@ -1075,12 +1095,27 @@
 
   function showCurrentQuestion() {
     if (!race || race.ended) return;
-    if (race.seq >= 8) {
-      finishRace();
+    if (isOnlineRace(race) && race.serverResult) { finishRace(); return; }
+    if (race.seq >= 8 || !race.questions[race.seq]) {
+      if (!isOnlineRace(race)) {
+        finishRace();
+        return;
+      }
+      race.locked = true;
+      race.waitingForQuestion = race.seq < 8;
+      clearInterval(race.qTimerId);
+      $('party-hud-timer').textContent = race.waitingForQuestion ? '等待题目' : '等待结算';
+      $('pq-prompt').textContent = race.waitingForQuestion ? '正在同步下一题…' : '你已答完，等待本局其他选手和结算。';
+      $('pq-visual').hidden = true;
+      $('pq-interact').innerHTML = '';
+      $('pq-mistake').hidden = true;
+      $('pq-keypad').hidden = true;
+      $('btn-pq-submit').disabled = true;
       return;
     }
     var q = race.questions[race.seq];
-    if (!q) { finishRace(); return; }
+    race.waitingForQuestion = false;
+    $('btn-pq-submit').textContent = '冲刺提交！';
 
     var limit = root.MathPartyScoring.TIME_LIMIT[q.type] || 12;
     race.userAnswer = q.type === 'step_blocks' ? [] : (q.type === 'visual_bar' ? 0 : '');
@@ -1142,7 +1177,7 @@
         btn.className = 'choice-btn';
         btn.innerHTML = '<span class="choice-idx">' + letters[idx] + '</span><span>' + opt.labelHtml + '</span>';
         btn.addEventListener('click', function () {
-          if (race.locked) return;
+          if (race.locked || race.pendingAnswer) return;
           root.MathSound.tap();
           grid.querySelectorAll('.choice-btn').forEach(function (b) { b.classList.remove('selected'); });
           btn.classList.add('selected');
@@ -1183,7 +1218,7 @@
           cell.type = 'button';
           cell.className = 'vbar-cell';
           cell.addEventListener('click', function () {
-            if (race.locked) return;
+            if (race.locked || race.pendingAnswer) return;
             root.MathSound.tap();
             var cnt = race.userAnswer === index + 1 ? index : index + 1;
             race.userAnswer = cnt;
@@ -1214,7 +1249,7 @@
           b.className = 'nline-tick-btn';
           b.textContent = String(val);
           b.addEventListener('click', function () {
-            if (race.locked) return;
+            if (race.locked || race.pendingAnswer) return;
             root.MathSound.tap();
             ticks.querySelectorAll('.nline-tick-btn').forEach(function (x) { x.classList.remove('selected'); });
             b.classList.add('selected');
@@ -1250,7 +1285,7 @@
           btn.className = 'step-chip in-answer';
           btn.innerHTML = '<span>' + (idx + 1) + '. ' + chipLabelHtml(chip) + '</span><span aria-hidden="true">✕</span>';
           btn.addEventListener('click', function () {
-            if (race.locked) return;
+            if (race.locked || race.pendingAnswer) return;
             race.userAnswer = race.userAnswer.filter(function (id) { return id !== cid; });
             renderBlocks();
           });
@@ -1265,7 +1300,7 @@
           btn.innerHTML = chipLabelHtml(chip);
           btn.disabled = used;
           btn.addEventListener('click', function () {
-            if (race.locked || used) return;
+            if (race.locked || race.pendingAnswer || used) return;
             root.MathSound.tap();
             race.userAnswer.push(chip.id);
             renderBlocks();
@@ -1286,32 +1321,47 @@
     var q = race.questions[race.seq];
     var elapsedMs = Math.max(50, Date.now() - race.qStartAt);
     var seconds = isTimeout ? (root.MathPartyScoring.TIME_LIMIT[q.type] || 12) : Number((elapsedMs / 1000).toFixed(2));
-    if (!isTimeout && seconds < 0.35) race.suspiciousCount += 1;
+    var active = race;
+    var answeredSeq = active.seq;
+    if (!active.pendingAnswer && !isTimeout && seconds < 0.35) active.suspiciousCount += 1;
 
-    if (race.mode === 'pvp1v1' || race.mode === 'pvp2v2') {
-      var reqId = 'r_' + race.seq + '_' + Date.now();
-      root.MathPartyAPI.submitAnswer(race.roomId, {
-        seq: race.seq,
-        requestId: reqId,
-        answer: isTimeout ? null : race.userAnswer,
-        elapsedMs: isTimeout ? 99999 : elapsedMs
-      }).then(function (res) {
+    if (isOnlineRace(active)) {
+      var pending = active.pendingAnswer || {
+        seconds: seconds,
+        payload: {
+          seq: answeredSeq,
+          requestId: 'r_' + answeredSeq + '_' + Date.now(),
+          answer: isTimeout ? null : active.userAnswer,
+          elapsedMs: isTimeout ? 99999 : elapsedMs
+        },
+      };
+      active.pendingAnswer = pending;
+      active.answerInFlight = true;
+      $('btn-pq-submit').disabled = true;
+      root.MathPartyAPI.submitAnswer(active.roomId, pending.payload).then(function (res) {
+        if (!isCurrentRace(active) || active.seq !== answeredSeq) return;
+        active.answerInFlight = false;
+        active.pendingAnswer = null;
+        if (res.nextQuestion && res.nextQuestion.seq === answeredSeq + 1) {
+          active.questions[answeredSeq + 1] = res.nextQuestion;
+        }
+        if (res.result) active.serverResult = res.result;
         handleGradedStep(q, {
           correct: !!res.correct,
           scoreDelta: res.scoreDelta || 0,
           comboAfter: res.comboAfter || 0,
           surge: (res.surgeBonus || 0) > 0,
           feedbackHtml: res.explanationHtml || ''
-        }, seconds);
-        if (res.nextQuestion) {
-          race.questions[race.seq + 1] = res.nextQuestion;
-        }
-        if (res.result) {
-          race.serverResult = res.result;
-        }
+        }, pending.seconds);
       }).catch(function (e) {
-        toast('⚠️ 上报重试：' + e.message);
-        race.locked = false;
+        if (!isCurrentRace(active) || active.seq !== answeredSeq) return;
+        active.answerInFlight = false;
+        if (active.serverResult) { finishRace(); return; }
+        toast('⚠️ 提交未确认，请点「重试提交」：' + e.message);
+        active.locked = false;
+        var retry = $('btn-pq-submit');
+        retry.textContent = '重试提交';
+        retry.disabled = false;
       });
       return;
     }
@@ -1337,9 +1387,9 @@
     }, seconds);
 
     if (race.mode === 'ai' && race.aiSession.isCoach) {
-      var aiEv = race.aiSession.stepForQuestion(race.seq, q.type, check.correct, seconds);
+      var aiEv = active.aiSession.stepForQuestion(answeredSeq, q.type, check.correct, seconds);
       var tid = setTimeout(function () {
-        if (race && !race.ended) applyOpponentStep(race.blue[0], aiEv, race.seq + 1);
+        if (isCurrentRace(active)) applyOpponentStep(active.blue[0], aiEv, answeredSeq + 1);
       }, 320);
       race.aiTimers.push(tid);
     }
@@ -1398,7 +1448,7 @@
       }
       updateArenaHud();
       race.seq += 1;
-      setTimeout(showCurrentQuestion, 300);
+      advanceRaceAfter(300);
     } else {
       root.MathSound.stun();
       setRunnerAnim(me, 'stun');
@@ -1412,18 +1462,21 @@
       }
       updateArenaHud();
       race.seq += 1;
-      setTimeout(showCurrentQuestion, 1050);
+      advanceRaceAfter(1050);
     }
   }
 
   function startOnlineRacePoll() {
     if (!race || !race.roomId) return;
-    var intervalMs = race.seq >= 6 ? 1500 : 2000;
-    race.pollTimer = setInterval(function () {
-      if (!race || race.ended) { clearInterval(race.pollTimer); return; }
-      root.MathPartyAPI.pollState(race.roomId, race.roomVersion).then(function (res) {
-        if (res.notModified || !race) return;
-        race.roomVersion = res.version || race.roomVersion;
+    var active = race;
+    var intervalMs = active.seq >= 6 ? 1500 : 2000;
+    active.pollTimer = setInterval(function () {
+      if (!isCurrentRace(active)) { clearInterval(active.pollTimer); return; }
+      if (active.pollInFlight) return;
+      active.pollInFlight = true;
+      root.MathPartyAPI.pollState(active.roomId, active.waitingForQuestion ? null : active.roomVersion).then(function (res) {
+        if (res.notModified || !isCurrentRace(active)) return;
+        active.roomVersion = res.version || active.roomVersion;
         if (res.room && Array.isArray(res.room.members)) {
           res.room.members.forEach(function (m) {
             var runner = race.red.concat(race.blue).find(function (r) { return r.slot === m.slot; });
@@ -1439,10 +1492,13 @@
           updateArenaHud();
         }
         if (res.result) {
-          race.serverResult = res.result;
-          finishRace();
+          active.serverResult = res.result;
+          if (!active.answerInFlight) finishRace();
+        } else if (active.waitingForQuestion && res.currentQuestion && res.currentQuestion.seq === active.seq) {
+          active.questions[active.seq] = res.currentQuestion;
+          showCurrentQuestion();
         }
-      }).catch(function () {});
+      }).catch(function () {}).finally(function () { active.pollInFlight = false; });
     }, intervalMs);
   }
 
@@ -1450,6 +1506,8 @@
     if (!race) return;
     clearInterval(race.qTimerId);
     clearInterval(race.pollTimer);
+    clearInterval(race.countdownTimer);
+    clearTimeout(race.advanceTimer);
     (race.aiTimers || []).forEach(clearTimeout);
     if (isAbort && !race.ended) {
       track('party_match_end', { mode: race.mode, result: 'abort' });
@@ -1463,6 +1521,8 @@
     race.ended = true;
     clearInterval(race.qTimerId);
     clearInterval(race.pollTimer);
+    clearInterval(race.countdownTimer);
+    clearTimeout(race.advanceTimer);
     (race.aiTimers || []).forEach(clearTimeout);
 
     // 批量将派对错题写入原有错题本
@@ -1470,20 +1530,32 @@
       root.MathStorage.recordMistake(m.skillId, m.levelTitle, m.promptText, m.tip);
     });
 
-    // 若为陪练或幽灵赛，保证对手终点最终分对齐
+    // Live animations can lag settlement. Compare completed, not partially animated, runs.
     var redScore = sumScore(race.red);
     var blueScore = sumScore(race.blue);
-    if (race.mode === 'ghost' && race.ghost && race.ghost.result) {
-      blueScore = Number(race.ghost.result.score) || blueScore;
-      race.blue[0].score = blueScore;
+    if (race.mode === 'ai') {
+      var events = race.aiSession.events;
+      if (events.length) blueScore = events[events.length - 1].totalScore;
+    } else if (race.mode === 'ghost' && race.ghost && race.ghost.result) {
+      var recordedScore = Number(race.ghost.result.score);
+      if (Number.isFinite(recordedScore)) blueScore = recordedScore;
     }
 
     var myIsRed = race.myTeam !== 'blue';
+    var mySide = myIsRed ? race.red : race.blue;
+    var oppSide = myIsRed ? race.blue : race.red;
+    var me = mySide.find(function (r) { return r.isMe; });
+    var opp = oppSide[0];
+    var serverResult = isOnlineRace(race) && race.serverResult;
+    if (serverResult && serverResult.teams) {
+      redScore = serverResult.teams.red.score;
+      blueScore = serverResult.teams.blue.score;
+    }
     var myScore = myIsRed ? redScore : blueScore;
     var oppScore = myIsRed ? blueScore : redScore;
-    var resultStr = myScore > oppScore ? 'win' : (myScore < oppScore ? 'lose' : 'draw');
-    var me = race.red.concat(race.blue).find(function (r) { return r.isMe; });
-    var opp = race.red.concat(race.blue).find(function (r) { return !r.isMe; });
+    var winner = serverResult ? serverResult.winnerTeam : null;
+    var resultStr = winner ? (winner === 'draw' ? 'draw' : winner === race.myTeam ? 'win' : 'lose') :
+      (myScore > oppScore ? 'win' : (myScore < oppScore ? 'lose' : 'draw'));
 
     var correctCount = race.timeline.filter(function (t) { return t.correct; }).length;
     var durationSec = Math.max(1, Math.round((Date.now() - race.startedAt) / 1000));

@@ -91,11 +91,25 @@
     return p;
   }
 
+  function starsForScore(accuracy) {
+    return accuracy >= 100 ? 3 : (accuracy >= 80 ? 2 : 1);
+  }
+
   function normalize(raw) {
     var base = defaultState();
     if (!raw || typeof raw !== 'object') return base;
     var merged = Object.assign(base, raw);
     merged.completed = raw.completed && typeof raw.completed === 'object' ? raw.completed : {};
+    // Older builds could overwrite stars when replaying a level at a lower score.
+    // Repair them from the saved best result without granting new clears or XP.
+    Object.keys(merged.completed).forEach(function (id) {
+      var record = merged.completed[id];
+      if (!record || typeof record !== 'object') return;
+      var best = Number(record.bestAcc);
+      if (record.perfect || Number.isFinite(best)) {
+        record.stars = Math.max(Number(record.stars) || 0, record.perfect ? 3 : starsForScore(best));
+      }
+    });
     merged.badges = Array.isArray(raw.badges) ? raw.badges : [];
     merged.mistakes = Array.isArray(raw.mistakes) ? raw.mistakes : [];
     merged.settings = Object.assign(base.settings, raw.settings || {});
@@ -168,6 +182,9 @@
         perfectToday: 0,
         reviewsToday: 0
       };
+      state.hearts = 5;
+      if (diffDays(state.lastStudyDate, today) > 1) state.streak = 0;
+      save();
     }
   }
 
@@ -185,6 +202,7 @@
       save();
     },
     loseHeart: function () {
+      ensureTodayDaily();
       if (state.settings.unlimitedHearts) return state.hearts;
       state.hearts = Math.max(0, state.hearts - 1);
       save();
@@ -261,7 +279,7 @@
       if (isPerfect) state.daily.perfectToday += 1;
 
       state.completed[levelId] = {
-        stars: isPerfect ? 3 : (accuracy >= 80 ? 2 : 1),
+        stars: Math.max(starsForScore(accuracy), prev ? Number(prev.stars) || 0 : 0),
         perfect: isPerfect || (prev ? prev.perfect : false),
         plays: (prev ? prev.plays : 0) + 1,
         bestAcc: Math.max(accuracy, prev ? prev.bestAcc : 0),

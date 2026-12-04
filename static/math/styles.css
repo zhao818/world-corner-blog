@@ -1435,6 +1435,44 @@ a {
   color: var(--text-sub);
 }
 
+/* Keep the question and submit visible when a phone is held sideways. */
+@media (pointer: coarse) and (orientation: landscape) and (max-height: 450px) {
+  .play-header { padding-top: 8px; padding-bottom: 6px; }
+
+  /* Older WebViews (or especially short windows) can scroll the entire quiz. */
+  #stage-quiz {
+    overflow-y: auto;
+  }
+  #stage-quiz .quiz-scroll {
+    flex: 1 0 96px;
+  }
+}
+
+@media (pointer: coarse) and (orientation: landscape) and (max-height: 450px) and (min-height: 300px) and (min-width: 520px) {
+  #stage-quiz:not([hidden]):has(.math-keypad:not([hidden])):has(#quiz-footer:not([hidden])) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-rows: minmax(min-content, 1fr) auto;
+  }
+  #stage-quiz:has(.math-keypad:not([hidden])):has(#quiz-footer:not([hidden])) .quiz-scroll {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+    min-height: 0;
+  }
+  #stage-quiz:has(.math-keypad:not([hidden])) #math-keypad {
+    grid-column: 2;
+    grid-row: 1;
+    align-self: end;
+    gap: 4px;
+    padding: 4px 6px;
+  }
+  #stage-quiz:has(.math-keypad:not([hidden])) #quiz-footer {
+    grid-column: 2;
+    grid-row: 2;
+    padding: 6px 8px calc(6px + var(--safe-bottom));
+  }
+}
+
 /* 3. 互动比例/百分数条 */
 .vbar-wrap {
   display: flex;
