@@ -99,6 +99,49 @@
     return row;
   }
 
+  // 把题目的交互结构转成文字，助教才能针对选项、配对项或网格作答
+  function describeQuestion(q) {
+    var extra = [];
+    var letters = ['A', 'B', 'C', 'D', 'E', 'F'];
+    var labelOf = function (list, id, key) {
+      var hit = (list || []).filter(function (x) { return x[key || 'id'] === id; })[0];
+      return hit ? stripHtml(hit.labelHtml) : String(id);
+    };
+    if ((q.type === 'choice' || q.type === 'multi_select') && q.options) {
+      extra.push('【选项】' + q.options.map(function (o, i) { return letters[i] + '. ' + stripHtml(o.labelHtml); }).join('　'));
+    } else if (q.type === 'match' && q.left) {
+      extra.push('【左列】' + q.left.map(function (l) { return stripHtml(l.labelHtml); }).join('、') +
+        '；【右列】' + q.right.map(function (r) { return stripHtml(r.labelHtml); }).join('、'));
+    } else if (q.type === 'point') {
+      extra.push('【网格】x 从 ' + q.xMin + ' 到 ' + q.xMax + '，y 从 ' + q.yMin + ' 到 ' + q.yMax + '，在整数格点上点击');
+      if (q.marks && q.marks.length) extra.push('【图中已标出的点】' + q.marks.map(function (m) { return '(' + m.x + ', ' + m.y + ')' + (m.label || ''); }).join(' '));
+    } else if (q.type === 'number_line') {
+      extra.push('【数轴】刻度范围 ' + q.min + ' 到 ' + q.max);
+    } else if (q.type === 'visual_bar') {
+      extra.push('【涂色条】共 ' + q.totalCells + ' 格，每格表示 ' + q.cellStepValue + (q.unitLabel || ''));
+    } else if (q.type === 'step_blocks' && q.chips) {
+      extra.push('【可选步骤块】' + q.chips.map(function (c) { return stripHtml(c.labelHtml); }).join('｜'));
+    }
+    return extra.length ? '\n' + extra.join('\n') : '';
+  }
+
+  function describeAnswer(q, raw) {
+    if (raw === null || raw === undefined || raw === '') return '';
+    if (q.type === 'point' && raw && typeof raw === 'object') return '(' + raw.x + ', ' + raw.y + ')';
+    if (q.type === 'match' && raw && typeof raw === 'object') {
+      return (q.left || []).filter(function (l) { return raw[l.id]; }).map(function (l) {
+        var right = (q.right || []).filter(function (r) { return r.id === raw[l.id]; })[0];
+        return stripHtml(l.labelHtml) + '→' + (right ? stripHtml(right.labelHtml) : '?');
+      }).join('；');
+    }
+    if (Array.isArray(raw)) {
+      if (q.type === 'step_blocks') return raw.map(function (id) { return labelOf(q.chips, id); }).join(' → ');
+      if (q.type === 'multi_select') return raw.map(function (v) { return labelOf(q.options, v, 'value'); }).join('、');
+      return raw.join('、');
+    }
+    return String(raw);
+  }
+
   function buildPromptPayload(userText) {
     var ctx = getCtx();
     var lines = [
@@ -110,11 +153,10 @@
     if (ctx.levelTitle) lines.push('【当前关卡】' + ctx.levelTitle + (ctx.unitTitle ? ('（' + ctx.unitTitle + '）') : ''));
     if (ctx.lessonFormula) lines.push('【本关核心公式】' + stripHtml(ctx.lessonFormula));
     if (ctx.question) {
-      lines.push('【当前题目】' + stripHtml(ctx.question.promptHtml));
+      lines.push('【当前题目】' + stripHtml(ctx.question.promptHtml) + describeQuestion(ctx.question));
       if (ctx.question.hint) lines.push('【题目提示】' + stripHtml(ctx.question.hint));
-      if (ctx.userAnswer !== null && ctx.userAnswer !== undefined && ctx.userAnswer !== '') {
-        lines.push('【我刚才的作答】' + (Array.isArray(ctx.userAnswer) ? ctx.userAnswer.join(' → ') : String(ctx.userAnswer)) + (ctx.wasWrong ? '（答错了）' : ''));
-      }
+      var answerText = describeAnswer(ctx.question, ctx.userAnswer);
+      if (answerText) lines.push('【我刚才的作答】' + answerText + (ctx.wasWrong ? '（答错了）' : ''));
     }
     lines.push('【我的问题】' + userText);
     return lines.join('\n');

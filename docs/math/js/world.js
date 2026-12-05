@@ -38,6 +38,27 @@
       id: 'mythic', tier: 7, name: '王者神界', realm: '宇宙真解',
       minXp: 950, color: '#f59e0b', dark: '#b45309', bg: '#fffbeb',
       icon: '👑', motto: '万法归一，已登数学神界之巅！'
+    },
+    // 课程扩展后总经验大幅增加（每门课几十关），在神界之上续开四阶
+    {
+      id: 'sage', tier: 8, name: '贤者', realm: '太虚问道',
+      minXp: 1350, color: '#10b981', dark: '#047857', bg: '#ecfdf5',
+      icon: '🧙', motto: '代数与几何之上，仍有大道可问。'
+    },
+    {
+      id: 'grandmaster', tier: 9, name: '宗师', realm: '万象归宗',
+      minXp: 1900, color: '#f43f5e', dark: '#be123c', bg: '#fff1f2',
+      icon: '🗡️', motto: '千题归一，万法由心。'
+    },
+    {
+      id: 'legend', tier: 10, name: '传说', realm: '星河著说',
+      minXp: 2700, color: '#8b5cf6', dark: '#6d28d9', bg: '#f5f3ff',
+      icon: '🔥', motto: '你的解题传说，正在星河间流传。'
+    },
+    {
+      id: 'eternal', tier: 11, name: '永恒', realm: '大道至简',
+      minXp: 3600, color: '#0ea5e9', dark: '#0369a1', bg: '#f0f9ff',
+      icon: '♾️', motto: '学无止境，至此方知至简。'
     }
   ];
 

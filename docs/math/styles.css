@@ -2991,3 +2991,186 @@ a {
 .tutor-send-btn:disabled {
   opacity: 0.5;
 }
+
+/* ====== V5: 多课程内容扩展 ====== */
+/* 课程选择条：按可汗目录顺序横向滑动 */
+.course-rail {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 2px 6px 10px 2px;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-x;
+}
+.course-rail::-webkit-scrollbar { display: none; }
+/* 滚不到头的一侧渐隐：被裁掉的 chip 淡出，看得出后面还有课程（类名由 app.js 在滚动时切换） */
+.course-rail.fade-right {
+  -webkit-mask-image: linear-gradient(90deg, #000 0, #000 calc(100% - 34px), transparent 100%);
+  mask-image: linear-gradient(90deg, #000 0, #000 calc(100% - 34px), transparent 100%);
+}
+.course-rail.fade-left {
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 22px);
+  mask-image: linear-gradient(90deg, transparent 0, #000 22px);
+}
+.course-rail.fade-left.fade-right {
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 22px, #000 calc(100% - 34px), transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0, #000 22px, #000 calc(100% - 34px), transparent 100%);
+}
+.course-chip {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1px;
+  padding: 8px 12px;
+  border-radius: 14px;
+  border: 2px solid var(--border);
+  background: #ffffff;
+  color: var(--text);
+  text-align: left;
+  box-shadow: 0 2px 0 var(--border);
+  cursor: pointer;
+}
+.course-chip.active {
+  border-color: var(--green);
+  background: var(--green-bg);
+  box-shadow: 0 3px 0 var(--green-dark);
+}
+.course-chip.done .course-chip-meta { color: var(--green-dark); font-weight: 800; }
+.course-chip.more { border-style: dashed; color: var(--text-sub); box-shadow: none; }
+.course-chip-name { font-size: 13px; font-weight: 800; white-space: nowrap; }
+.course-chip-meta { font-size: 11px; color: var(--text-sub); white-space: nowrap; }
+
+/* 3D 沙盘的境域飞跃条：单元多的课程改为横向滑动，不遮挡地图 */
+.map3d-zones-hud {
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-x;
+}
+.map3d-zones-hud::-webkit-scrollbar { display: none; }
+/* 单元条后面还有内容时，在它右缘压一层渐变，最后一个 chip 不会被右侧按钮硬切（hud-more 由 app.js 切换） */
+.map3d-shell.hud-more::after {
+  content: '';
+  position: absolute;
+  top: 12px;
+  left: calc(100% - 86px);
+  width: 30px;
+  height: 28px;
+  z-index: 6;
+  pointer-events: none;
+  border-radius: 0 999px 999px 0;
+  background: linear-gradient(90deg, rgba(11, 22, 44, 0), rgba(11, 22, 44, 0.92));
+}
+.hud-chip { white-space: nowrap; flex: 0 0 auto; }
+
+/* 段位阶梯：段位增多时自动换行 */
+.rank-ladder { grid-template-columns: repeat(auto-fit, minmax(44px, 1fr)); }
+
+.stage-tag.partial { background: #fef3c7; color: #92400e; }
+
+/* 多选题：序号圈虚线，选中后实心 */
+.multi-btn .choice-idx { border-style: dashed; border-radius: 50%; }
+.multi-btn.selected .choice-idx { border-style: solid; }
+
+/* 连线配对：先点左项再点右项，用同色序号标出配对 */
+.match-wrap {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  width: 100%;
+}
+.match-col { display: flex; flex-direction: column; gap: 10px; }
+.match-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: 8px 10px;
+  border-radius: 12px;
+  border: 2px solid var(--border);
+  background: #ffffff;
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.12s, border-color 0.12s, background 0.12s;
+}
+.match-item:active { transform: scale(0.97); }
+.match-item.picking {
+  border-color: #1cb0f6;
+  background: #e0f2fe;
+  box-shadow: 0 0 0 3px rgba(27, 176, 246, 0.2);
+}
+.match-item.paired { border-color: var(--pair, var(--border)); background: #f1f5f9; }
+@supports (background: color-mix(in srgb, red 10%, white)) {
+  .match-item.paired { background: color-mix(in srgb, var(--pair, #94a3b8) 12%, #ffffff); }
+}
+.match-badge {
+  position: absolute;
+  top: -9px;
+  left: -6px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--pair, #64748b);
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 900;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid #ffffff;
+}
+.match-readout {
+  grid-column: 1 / -1;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-sub);
+  text-align: center;
+}
+
+/* 坐标打点：可点击的方格纸 */
+.point-wrap { display: flex; flex-direction: column; align-items: center; gap: 6px; width: 100%; }
+.point-svg {
+  width: min(100%, 300px);
+  aspect-ratio: 1 / 1;
+  background: #ffffff;
+  border: 2px solid var(--border);
+  border-radius: 14px;
+  cursor: crosshair;
+  touch-action: manipulation;
+}
+.point-readout { font-size: 12px; font-weight: 700; color: var(--text-sub); }
+
+/* Campaign cosmetics are scoped to the avatar and wardrobe. */
+.outfit-hero { position:relative; flex:0 0 auto; border-radius:50%; isolation:isolate; }
+.outfit-hero[data-skin="jade"] { background:radial-gradient(circle,#ecffdf,#8af0bd 62%,transparent 70%); filter:drop-shadow(0 0 5px #35b481); }
+.outfit-hero[data-skin="nova"] { background:radial-gradient(circle,#fff2ca,#c1b7ff 62%,transparent 70%); filter:drop-shadow(0 0 6px #7162e3); }
+.outfit-hero[data-skin="jade"]::before, .outfit-hero[data-skin="nova"]::before { content:''; position:absolute; pointer-events:none; inset:-3px; border-radius:50%; border:2px solid; z-index:-1; }
+.outfit-hero[data-skin="jade"]::before { border-color:#55d49d; box-shadow:0 0 0 3px #154d4b; }
+.outfit-hero[data-skin="nova"]::before { border-color:#f6d77e; box-shadow:0 0 0 3px #5946a8; }
+.outfit-badge:not([hidden]) { display:grid; place-items:center; position:absolute; bottom:1px; right:-5px; min-width:24px; min-height:24px; padding:2px; border:2px solid #fff; border-radius:50%; background:#fff1bb; font-size:14px; }
+.outfit-title { color:inherit; font-size:13px; font-weight:800; margin:2px 0; }
+.outfit-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,130px),1fr)); gap:8px; margin:8px 0 14px; }
+.outfit-option { padding:8px; min-height:52px; border:2px solid #c3d9e6; border-radius:12px; background:#f7fbff; color:#1a3248; font:inherit; }
+.outfit-option small { display:block; margin-top:3px; font-size:12px; }
+.outfit-option[data-skin="jade"]:not(:disabled) { background:#e1f9e7; }
+.outfit-option[data-skin="nova"]:not(:disabled) { background:#ede6ff; }
+.outfit-option[aria-pressed="true"] { border-color:#227957; box-shadow:inset 0 0 0 1px #227957; }
+.outfit-option:disabled { background:#edf0f2; color:#455564; }
+#complete-outfit > div { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; }
+#complete-outfit > div + div { margin-top:8px; }
+#complete-outfit button { min-height:44px; }
+
+/* Extension skin palettes for later courses. */
+.outfit-hero[data-skin="ember"] { background:radial-gradient(circle,#fff2c5,#efac70 62%,transparent 70%); box-shadow:0 0 0 2px #f8ca75; }
+.outfit-hero[data-skin="tide"] { background:radial-gradient(circle,#ddfcff,#64bddf 62%,transparent 70%); box-shadow:0 0 0 2px #62d2e4; }
+.outfit-hero[data-skin="aurora"] { background:radial-gradient(circle,#e3ffef,#b2abf5 62%,transparent 70%); box-shadow:0 0 0 2px #c0abe9; }
+.outfit-option[data-skin="ember"]:not(:disabled) { background:#ffefd9; }
+.outfit-option[data-skin="tide"]:not(:disabled) { background:#dff7ff; }
+.outfit-option[data-skin="aurora"]:not(:disabled) { background:#eee9ff; }

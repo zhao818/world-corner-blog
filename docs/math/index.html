@@ -13,7 +13,7 @@
   <link rel="manifest" href="manifest.json?v=wc-brand1">
   <link rel="icon" href="/math/icon-192.png?v=wc-brand1" type="image/png" sizes="192x192">
   <link rel="apple-touch-icon" sizes="180x180" href="/math/apple-touch-icon.png?v=wc-brand1">
-  <link rel="stylesheet" href="styles.css?v=20261204qa2">
+  <link rel="stylesheet" href="styles.css?v=math-20261205-release1">
   <link rel="stylesheet" href="party.css?v=20261204qa2">
 </head>
 <body>
@@ -76,16 +76,17 @@
           </div>
 
           <div class="hero-body">
-            <div class="mascot-wrap" id="hero-mascot" aria-hidden="true"></div>
+            <div id="hero-outfit" class="outfit-hero"><div class="mascot-wrap" id="hero-mascot" aria-hidden="true"></div><span class="outfit-badge" id="hero-outfit-badge" aria-hidden="true" hidden></span></div>
             <div class="hero-info">
               <div class="hero-stage-mini" id="hero-stage-badge">阶段 1 · 初中数学基础（可汗顺序）</div>
+              <p class="outfit-title" id="hero-outfit-title" hidden></p>
               <h1 class="hero-title" id="hero-next-title">准备出发：认识“比”</h1>
               <p class="hero-sub" id="hero-next-sub">按可汗学院初高中顺序 · 每关 3–5 分钟</p>
               <div class="hero-progress-wrap">
                 <div class="hero-progress-track">
                   <div class="hero-progress-fill" id="hero-progress-fill" style="width: 0%"></div>
                 </div>
-                <span class="hero-progress-text" id="hero-progress-text">0 / 22 关</span>
+                <span class="hero-progress-text" id="hero-progress-text">0 / 34 关</span>
               </div>
             </div>
           </div>
@@ -111,6 +112,9 @@
             🎉 开跑
           </button>
         </div>
+
+        <!-- 课程选择条：按可汗学院目录顺序排列的课程世界 -->
+        <div class="course-rail" id="course-rail" role="group" aria-label="课程选择"></div>
 
         <!-- V3: 3D/2D 视图切换与三维交互世界沙盘 -->
         <div class="map-mode-bar">
@@ -174,7 +178,7 @@
         <!-- 当前段位飞升阶梯 -->
         <div class="card rank-ladder-card">
           <div class="card-title-row">
-            <h3>⚔️ 七阶飞升段位</h3>
+            <h3>⚔️ 十一阶飞升段位</h3>
             <span class="pill-tag" id="league-my-tier-tag">当前：青铜</span>
           </div>
           <div id="rank-ladder" class="rank-ladder"></div>
@@ -261,6 +265,7 @@
         </div>
 
         <div class="card" id="math-cloud-card"></div>
+        <section class="card" id="math-outfit-card" aria-labelledby="outfit-heading"><h3 id="outfit-heading">🎨 我的装扮</h3><p>单元试炼送称号和角标，大阶段送永久皮肤。不影响答题和对战。</p><div id="outfit-options"></div></section>
 
         <div class="profile-stats-grid">
           <div class="pstat-card">
@@ -504,6 +509,7 @@
         </div>
         <div class="complete-rankup" id="complete-rankup" hidden></div>
         <div class="complete-badge-unlock" id="complete-badge-unlock" hidden></div>
+        <div id="complete-outfit" class="complete-badge-unlock" hidden></div>
         <p class="complete-xp-note" id="complete-xp-note" hidden></p>
       </div>
       <div class="play-footer">
@@ -580,21 +586,24 @@
 
   <script src="/js/wc-auth.js?v=20261202f"></script>
   <script src="js/app-update.js?v=20261202h" defer></script>
-  <script src="js/sound.js"></script>
-  <script src="js/storage.js?v=20261204qa2"></script>
-  <script src="js/curriculum.js"></script>
-  <script src="js/world.js"></script>
-  <script src="js/map3d.js"></script>
-  <script src="js/map2d.js"></script>
-  <script src="js/engine.js?v=20261204qa2"></script>
-  <script src="js/tutor.js"></script>
+  <script src="js/sound.js?v=math-20261205-release1"></script>
+  <script src="js/storage.js?v=math-20261205-release1"></script>
+  <script src="js/content-index.js?v=mxakh823"></script>
+  <script src="js/curriculum.js?v=math-20261205-release1"></script>
+  <script src="js/rewards.js?v=math-20261205-release1"></script>
+  <script src="js/world.js?v=math-20261205-release1"></script>
+  <script src="js/map3d.js?v=math-20261205-release1"></script>
+  <script src="js/map2d.js?v=math-20261205-release1"></script>
+  <script src="js/engine.js?v=math-20261205-release1"></script>
+  <script src="js/content-core.js?v=mxakh823"></script>
+  <script src="js/tutor.js?v=math-20261205-release1"></script>
   <script src="js/party/scoring.js?v=20261202p2"></script>
   <script src="js/party/costumes.js?v=20261202p2"></script>
   <script src="js/party/vo.js?v=20261202p2"></script>
   <script src="js/party/ai-eggs.js?v=20261202p2"></script>
   <script src="js/party/api.js?v=20261202p2"></script>
-  <script src="js/party/party-app.js?v=20261205timing2"></script>
+  <script src="js/party/party-app.js?v=math-20261205-release1"></script>
   <script src="/js/engagement.v1.js"></script>
-  <script src="js/app.js?v=20261205timing2"></script>
+  <script src="js/app.js?v=math-20261205-release1"></script>
 </body>
 </html>

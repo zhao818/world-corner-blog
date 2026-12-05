@@ -18,7 +18,7 @@
     var names = skin === 'galaxy'
       ? ['比率星门', '负数双星', '代数核心', '勾股星环', '函数枢纽']
       : ['比与百分数', '负数试炼', '代数试炼', '几何勾股', '代数 I'];
-    return '🏆 ' + (names[unitIndex] || '终极试炼');
+    return '🏆 ' + (names[unitIndex] || (level.title || '终极试炼').replace(/^单元\s*BOSS[：:]?\s*/, ''));
   }
 
   function artSvg(skin, unitIndex, height) {
@@ -74,7 +74,7 @@
           '<rect x="' + (tx2 - 58) + '" y="' + (ty2 + 40) + '" width="14" height="14" fill="none" stroke="#fde68a" stroke-opacity=".75" stroke-width="1.6"/>';
       }
       out += '<path d="M-10 340 Q195 270 400 340" fill="none" stroke="#99f6e4" stroke-width="8" opacity=".24"/><ellipse cx="110" cy="190" rx="110" ry="24" fill="#ccfbf1" opacity=".16"/><ellipse cx="295" cy="520" rx="125" ry="26" fill="#ccfbf1" opacity=".15"/>';
-    } else if (!galaxy) {
+    } else if (!galaxy && unitIndex === 4) {
       // 第五境：凌霄仙宫（星蓝金阙 + 坐标星格 + 飞檐宫殿剪影）
       out += '<rect width="390" height="' + height + '" fill="#172554" opacity=".76"/>';
       for (var fx = 30; fx < 390; fx += 44) out += '<path d="M' + fx + ' 0 V' + height + '" stroke="#93c5fd" stroke-opacity=".1"/>';
@@ -82,6 +82,18 @@
       out += '<path d="M25 ' + (height - 90) + ' L365 180" stroke="#fcd34d" stroke-width="3" stroke-dasharray="8 6" opacity=".48"/>' +
         '<circle cx="195" cy="96" r="88" fill="url(#' + id + '-glow)"/>' +
         '<path d="M125 220 L195 168 L265 220 H244 V262 H146 V220 Z" fill="#1e3a8a" stroke="#fde68a" stroke-width="2" opacity=".75"/>';
+    } else if (!galaxy) {
+      // 程序化境域（第 6 境起）：按单元序号循环配色的山峦底图
+      var HILLS = [['#12395a', '#2f7f8f', '#a9e8d8'], ['#1d2a5c', '#5b6fc7', '#c9d4ff'], ['#3a1f57', '#8b5fa8', '#e9c8ff'],
+        ['#0c3c4c', '#1f8a7a', '#bdf5e6'], ['#4a1d2e', '#b4546a', '#ffd3dd'], ['#2a2f12', '#7a8f2f', '#e2f3a5'], ['#3b2a12', '#a8742a', '#ffe2a8']];
+      var HP = HILLS[(unitIndex - 5) % HILLS.length];
+      out += '<rect width="390" height="' + height + '" fill="' + HP[0] + '" opacity=".82"/>' +
+        '<circle cx="300" cy="110" r="130" fill="url(#' + id + '-glow)"/>';
+      for (var hk = 0; hk < Math.ceil(height / 150) + 1; hk++) {
+        var hy = 150 + hk * 150, hx = 45 + ((hk * 137 + unitIndex * 53) % 300);
+        out += '<path d="M' + (hx - 115) + ' ' + (hy + 62) + ' L' + hx + ' ' + (hy - 72) + ' L' + (hx + 115) + ' ' + (hy + 62) + 'Z" fill="' + HP[1] + '" opacity=".5"/>' +
+          '<path d="M' + (hx - 25) + ' ' + (hy - 41) + ' L' + hx + ' ' + (hy - 72) + ' L' + (hx + 25) + ' ' + (hy - 41) + 'Z" fill="' + HP[2] + '" opacity=".7"/>';
+      }
     }
     if (galaxy && unitIndex === 0) {
       out += '<circle cx="290" cy="102" r="58" fill="url(#' + id + '-glow)"/><circle cx="290" cy="102" r="26" fill="#4c80cb" stroke="#b3eaff" stroke-width="3"/><ellipse cx="290" cy="102" rx="52" ry="15" transform="rotate(-24 290 102)" fill="none" stroke="#ffd991" stroke-width="7" opacity=".9"/><ellipse cx="290" cy="102" rx="58" ry="19" transform="rotate(-24 290 102)" fill="none" stroke="#ad9df8" stroke-width="2"/><path d="M0 250 Q80 226 160 251 T320 250 T430 267" fill="none" stroke="#71dbff" stroke-width="2" opacity=".32"/>';
@@ -145,10 +157,12 @@
       var previous = index > 0 ? completed[flat[index - 1].level.id] : true;
       var cleared = !!record;
       return { record: record || null, cleared: cleared, perfect: !!(record && record.perfect),
-        unlocked: !!(cleared || previous || level.id === nextLevelId), isCurrent: level.id === nextLevelId && !cleared };
+        unlocked: !!(cleared || previous || level.id === nextLevelId || level.index === 1), isCurrent: level.id === nextLevelId && !cleared };
     }
 
     var html = styles() + '<div class="m2d-root ' + skin + '">';
+    // 只有原来的“书山五境”沿用逐境手绘的名称与地标；其它课程使用单元自带的境域名，或退回单元标题
+    var legacy = units.length === 5 && units[0] && units[0].id === 'u1_ratios';
     units.forEach(function (unit, unitIndex) {
       var levels = Array.isArray(unit.levels) ? unit.levels : [];
       var step = 110;
@@ -158,12 +172,15 @@
         return { x: 195 + Math.sin(index * 1.23 + unitIndex * 0.9) * 59, y: headerSpace + 30 + index * step };
       });
       var clearedCount = levels.filter(function (level) { return !!completed[level.id]; }).length;
-      var realm = (REALMS[skin] || REALMS.ascend)[unitIndex] || unit.title;
-      var hint = skin === 'galaxy'
-        ? (['引力弹弓 · 入港校准', '正负双星 · 轨道稳定', '星云核心 · 能量汇流', '勾股星团 · 几何测绘', '函数星云 · 代数跃迁'][unitIndex] || '高阶星域 · 深度探索')
-        : (['初境 · 百分启航', '中境 · 寒渊破冰', '高境 · 踏阶登峰', '仙境 · 凌霄勾股', '天宫 · 函数初悟'][unitIndex] || '高阶仙域 · 持续飞升');
+      var realm = (unit.realm && unit.realm[skin]) || (legacy ? (REALMS[skin] || REALMS.ascend)[unitIndex] : '') || unit.title;
+      var hints = skin === 'galaxy'
+        ? ['引力弹弓 · 入港校准', '正负双星 · 轨道稳定', '星云核心 · 能量汇流', '勾股星团 · 几何测绘', '函数星云 · 代数跃迁']
+        : ['初境 · 百分启航', '中境 · 寒渊破冰', '高境 · 踏阶登峰', '仙境 · 凌霄勾股', '天宫 · 函数初悟'];
+      var hint = legacy
+        ? (hints[unitIndex] || (skin === 'galaxy' ? '高阶星域 · 深度探索' : '高阶仙域 · 持续飞升'))
+        : ((options.courseRealm || (skin === 'galaxy' ? '高阶星域' : '高阶仙域')) + ' · 第 ' + (unitIndex + 1) + ' / ' + units.length + ' 单元');
       html += '<section class="m2d-unit" data-m2d-unit="' + esc(unit.id) + '" style="height:' + height + 'px">' + artSvg(skin, unitIndex, height) +
-        '<header class="m2d-header"><div class="m2d-head-main"><div class="m2d-realm">' + esc(realm) + ' · 第 ' + (unitIndex + 1) + ' 境</div>' +
+        '<header class="m2d-header"><div class="m2d-head-main"><div class="m2d-realm">' + esc(realm) + ' · 第 ' + (unitIndex + 1) + (legacy ? ' 境' : ' 单元') + '</div>' +
         '<h2 class="m2d-title">' + esc(String(unit.title || '数学单元').replace(/^第\s*\d+\s*单元[：:]\s*/, '')) + '</h2><div class="m2d-meta">' + clearedCount + ' / ' + levels.length + ' 关 · ' + esc(unit.khanRef || '数学探索') + '</div></div>' +
         '<button type="button" class="m2d-guide" data-m2d-guide="' + esc(unit.id) + '" aria-label="打开' + esc(unit.title) + '速览"><span>📖</span><span>速览</span></button></header>' +
         '<div class="m2d-rank">✦ ' + esc(hint) + '</div>';
@@ -196,7 +213,9 @@
           [{ ico: '☁️', text: '凌霄天桥' }, { ico: '🔺', text: '勾股仙峰' }],
           [{ ico: '🏯', text: '函数金阙' }, { ico: '📈', text: '斜率玉阶' }]
         ];
-      var lm = landmarkSets[unitIndex] || landmarkSets[0];
+      var lm = (unit.landmarks && unit.landmarks.length >= 2) ? unit.landmarks
+        : (legacy ? (landmarkSets[unitIndex] || landmarkSets[0])
+          : [{ ico: unit.icon || '📍', text: (unit.title || '').split(/与|、|，/)[0].slice(0, 5) || '数学境域' }, { ico: '🏆', text: 'BOSS 试炼' }]);
       html += '<div class="m2d-landmark" style="--m2d-x:6px;--m2d-y:180px"><b>' + lm[0].ico + '</b>' + esc(lm[0].text) + '</div>' +
         '<div class="m2d-landmark" style="--m2d-x:calc(100% - 54px);--m2d-y:' + Math.min(height - 70, 350 + unitIndex * 10) + 'px"><b>' + lm[1].ico + '</b>' + esc(lm[1].text) + '</div>';
       html += '<div class="m2d-nodes">';
@@ -214,11 +233,17 @@
       });
       html += '</div></section>';
     });
-    var futureTitle = skin === 'galaxy' ? '几何星团 · 微积分神界星系' : '凌霄仙界 · 万象神界';
-    var futureDesc = skin === 'galaxy'
-      ? '新的星域仍在绘制：高中几何、函数、三角、预备微积分与更多星图将逐步开启。'
-      : '新的山海正在绘制：高中几何、函数、三角与预备微积分的高阶山境即将展开。';
-    html += '<section class="m2d-bottom ' + skin + '"><div class="m2d-bottom-kicker">✧ 前方高阶境域预告 ✧</div><h3>' + esc(futureTitle) + '</h3><p>' + esc(futureDesc) + '</p>' +
+    // 书山五境之后是“前方高阶境域”预告；其它课程显示课程世界名与进度
+    var courseDone = units.reduce(function (n, u) { return n + u.levels.filter(function (l) { return !!completed[l.id]; }).length; }, 0);
+    var courseTotal = units.reduce(function (n, u) { return n + u.levels.length; }, 0);
+    var futureTitle = legacy ? (skin === 'galaxy' ? '几何星团 · 微积分神界星系' : '凌霄仙界 · 万象神界')
+      : ((options.courseRealm || (skin === 'galaxy' ? '星际星图' : '书山仙境')) + ' · 已闯过 ' + courseDone + ' / ' + courseTotal + ' 关');
+    var futureDesc = legacy
+      ? (skin === 'galaxy'
+        ? '新的星域仍在绘制：高中几何、函数、三角、预备微积分与更多星图将逐步开启。'
+        : '新的山海正在绘制：高中几何、函数、三角与预备微积分的高阶山境即将展开。')
+      : '每个单元的 BOSS 通关后可获得徽章；切换单元或课程随时可以回来重刷冲满分。';
+    html += '<section class="m2d-bottom ' + skin + '"><div class="m2d-bottom-kicker">' + (legacy ? '✧ 前方高阶境域预告 ✧' : '✧ 本课程进度 ✧') + '</div><h3>' + esc(futureTitle) + '</h3><p>' + esc(futureDesc) + '</p>' +
       '<button type="button" class="m2d-syllabus" data-m2d-syllabus>查看完整初高中可汗星图大纲　→</button></section></div>';
     containerEl.innerHTML = html;
     containerEl.onclick = function (event) {

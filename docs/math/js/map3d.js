@@ -3,6 +3,7 @@
   'use strict';
 
   var TAU = Math.PI * 2;
+  var CONTROLS_BOTTOM = 196; // The current HUD shows four 38px buttons with 7px gaps (12 + 4*38 + 3*7 = 185).
   var clamp = function (v, a, b) { return Math.max(a, Math.min(b, v)); };
   var mix = function (a, b, t) { return a + (b - a) * t; };
   var smooth = function (t) { return t * t * (3 - 2 * t); };
@@ -12,15 +13,113 @@
   var scale = function (a, n) { return vec(a.x * n, a.y * n, a.z * n); };
   var dot = function (a, b) { return a.x * b.x + a.y * b.y + a.z * b.z; };
   var length = function (a) { return Math.sqrt(dot(a, a)); };
+  var distance2D = function (x, y) { return Math.sqrt(x * x + y * y); };
   var norm = function (a) { var n = length(a) || 1; return scale(a, 1 / n); };
   var hash = function (n) { var x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
+  var islandColors = {
+    green: ['#83c998', '#4ba787', '#23747a', '#254663', '#bcffe0'],
+    blue: ['#91d3ec', '#5a99c9', '#3e679c', '#273e69', '#aeeaff'],
+    purple: ['#c1a1e1', '#8b70bc', '#615792', '#3c3d68', '#efd1ff'],
+    teal: ['#73dacd', '#35a9a8', '#287b8c', '#235268', '#afffec'],
+    amber: ['#e5c082', '#bc8f60', '#896477', '#503b61', '#ffe5a9'],
+    pink: ['#e3b0cc', '#bb7da9', '#8e608f', '#533d6a', '#ffd5e9']
+  };
+  var themes = ['teal', 'amber', 'purple', 'green', 'blue', 'pink'];
+
+  function axes(yaw, pitch) {
+    var cp = Math.cos(pitch), sp = Math.sin(pitch);
+    var sy = Math.sin(yaw), cy = Math.cos(yaw);
+    return { right: vec(cy, 0, -sy), up: vec(-sy * sp, cp, -cy * sp), forward: vec(-sy * cp, -sp, -cy * cp) };
+  }
+
+  function worldPoint(center, angle, radius, y, aspect) {
+    return vec(center.x + Math.cos(angle) * radius, center.y + y, center.z + Math.sin(angle) * radius * (aspect || 1));
+  }
+
+  function islandMesh(island, galaxy) {
+    var center = island.center, r = island.radius, pal = island.palette;
+    var rings = [], faces = [], bounds = [], count = 12;
+    var phase = hash(island.index + 62) * TAU;
+    var profile = galaxy
+      ? [[0.94, 0], [1, -0.58], [0.93, -1.62], [0.61, -2.75], [0.14, -3.31]]
+      : [[1, 0], [0.94, -0.40], [0.76, -1.15], [0.44, -2.14], [0.06, -2.91]];
+    function panel(points, color, surface) {
+      var midpoint = vec(0, 0, 0);
+      points.forEach(function (p) { midpoint = add(midpoint, p); });
+      var a = sub(points[1], points[0]), b = sub(points[2], points[0]);
+      var inward = surface ? vec(a.y * b.z - a.z * b.y, a.z * b.x - a.x * b.z, a.x * b.y - a.y * b.x) : null;
+      faces.push({ pts: points, fill: color, center: scale(midpoint, 1 / points.length), inward: inward });
+    }
+    profile.forEach(function (band, row) {
+      var ring = [];
+      for (var i = 0; i < count; i++) {
+        var angle = phase + i * TAU / count + (row > 1 ? row * 0.12 : 0);
+        var uneven = galaxy ? 1 : 0.92 + hash(island.index * 31 + i) * 0.16;
+        var y = band[1] * (galaxy ? r / 4.8 : island.thickness);
+        var p = worldPoint(center, angle, r * band[0] * uneven, y, galaxy ? 1 : 0.94);
+        ring.push(p);
+        bounds.push(p);
+      }
+      rings.push(ring);
+    });
+    for (var j = 0; j < count; j++) {
+      var next = (j + 1) % count;
+      var light = 0.8 + (1 + Math.cos(j * TAU / count + phase + 2)) * 0.13;
+      panel([center, rings[0][j], rings[0][next]], shade(pal[j % 4 ? 1 : 0], light), true);
+      for (var k = 1; k < rings.length; k++) {
+        var upper = rings[k - 1], lower = rings[k];
+        var color = pal[Math.min(k, 3)];
+        panel([upper[j], lower[j], upper[next]], shade(color, light), true);
+        panel([upper[next], lower[j], lower[next]], shade(color, light * (0.72 + hash(j + k * 23) * 0.21)), true);
+      }
+    }
+    if (galaxy && island.index % 3 !== 1) {
+      var orbit = function (a, radius) {
+        return worldPoint(center, a, radius, -1.15 + Math.cos(a + phase) * 0.56, 0.89);
+      };
+      for (var s = 0; s < 24; s++) {
+        var a = s * TAU / 24, b = (s + 1) * TAU / 24;
+        var strip = [orbit(a, r * 1.10), orbit(b, r * 1.10), orbit(b, r * 1.22), orbit(a, r * 1.22)];
+        panel(strip, rgba(pal[4], s % 3 ? 0.38 : 0.56));
+        bounds = bounds.concat(strip);
+      }
+    }
+    if (!galaxy) {
+      for (var t = 0; t < 3; t++) {
+        var direction = phase + t * 0.37;
+        var foot = worldPoint(center, direction, r * 0.81, 0, 0.94);
+        var peak = add(foot, vec(0.08, 0.45 + hash(island.index * 4 + t) * 0.84, -0.14));
+        var left = add(foot, vec(-0.35, 0, 0.12));
+        var right = add(foot, vec(0.32, 0, 0.12));
+        var front = add(foot, vec(0.03, 0, 0.37));
+        panel([left, peak, front], pal[4]);
+        panel([front, peak, right], pal[2]);
+        panel([right, peak, left], pal[1]);
+        bounds.push(left, peak, right, front);
+      }
+    }
+    island.faces = faces;
+    island.bounds = bounds;
+    island.rim = rings[0].concat(rings[0][0]);
+  }
+
+  function shade(hex, amount) {
+    var m = hex.match(/^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i) || [0, '70', '92', 'a2'];
+    var r = clamp(parseInt(m[1], 16) * amount, 0, 255), g = clamp(parseInt(m[2], 16) * amount, 0, 255), b = clamp(parseInt(m[3], 16) * amount, 0, 255);
+    return 'rgb(' + Math.round(r) + ',' + Math.round(g) + ',' + Math.round(b) + ')';
+  }
+
+  function rgba(hex, alpha) {
+    var m = hex.match(/^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i) || [0, '70', '92', 'a2'];
+    return 'rgba(' + parseInt(m[1], 16) + ',' + parseInt(m[2], 16) + ',' + parseInt(m[3], 16) + ',' + alpha + ')';
+  }
 
   function mount(canvas, options) {
     if (!canvas || typeof canvas.getContext !== 'function') throw new TypeError('MathMap3D.mount requires a canvas element');
     options = options || {};
     var ctx = canvas.getContext('2d', { alpha: false, desynchronized: true });
     if (!ctx) throw new Error('Canvas 2D context is unavailable');
-    var units = Array.isArray(options.units) ? options.units : [];
+    var units = Array.isArray(options.units) ? options.units.slice() : [];
     var completed = options.completed || {};
     var nextLevelId = options.nextLevelId || '';
     var skin = options.skin === 'galaxy' ? 'galaxy' : 'ascend';
@@ -38,56 +137,124 @@
     var flight = null;
     var originalTouchAction = canvas.style ? canvas.style.touchAction : '';
     var nodes = [];
-    var unitsById = Object.create(null);
+    var topY = 20;
     var levelById = Object.create(null);
-    var levelOrder = [];
     var projectedNodes = [];
     var labelRects = [];
     var currentBubbleRect = null;
-    var frame = 0;
-    var camera = { tx: 0, ty: 5.4, tz: 0, yaw: 0.28, pitch: 0.66, distance: 23 };
-    var home = { tx: 0, ty: 5.1, tz: 0, yaw: 0.34, pitch: 0.68, distance: 23 };
+    var progressRect = null;
+    var legacyOpening = { tx: 0, ty: 5.4, tz: 0, yaw: 0.28, pitch: 0.66, distance: 23, cx: 0.5, cy: 0.54 };
+    var camera = blendShot(legacyOpening, legacyOpening, 0);
     var camBasis = null;
-    var color = skin === 'galaxy'
-      ? { sky0: '#071226', sky1: '#111d42', sky2: '#321d62', land: '#17264a', path: '#74d9ff', gold: '#ffe59a', glow: '#7df4ff', accent: '#cb8bff', dark: '#101a34' }
-      : { sky0: '#102b50', sky1: '#5c91b7', sky2: '#f4bc78', land: '#247b83', path: '#b2fff1', gold: '#ffe398', glow: '#67f5c7', accent: '#f4d17a', dark: '#10263c' };
 
     if (canvas.style) canvas.style.touchAction = 'none';
 
+    var legacy = false;
+    var islands = [];
+    var routes = [];
+    var overview = null;
+    var view = 'current';
+    var viewedUnit = '';
+    var cacheKey = '';
+    var layer = createLayer();
+    var layerContext = layer && layer.getContext('2d', { alpha: false });
+    if (!layerContext && canvas.ownerDocument) {
+      layer = canvas.ownerDocument.createElement('canvas');
+      layerContext = layer.getContext('2d', { alpha: false });
+    }
+
+    function createLayer() {
+      if (typeof global.OffscreenCanvas === 'function') {
+        try { return new global.OffscreenCanvas(1, 1); } catch (_) {}
+      }
+      var document = canvas.ownerDocument;
+      return document && document.createElement ? document.createElement('canvas') : null;
+    }
+
+    function islandLayout() {
+      return skin === 'galaxy'
+        ? [
+          { x: -7, y: -0.3, z: -3, r: 5.4 },
+          { x: 6, y: 4, z: -4, r: 4.5 },
+          { x: 0, y: 8.6, z: -5, r: 4.8 },
+          { x: -4.2, y: 13.0, z: -2.2, r: 4.4 },
+          { x: 3.6, y: 17.2, z: -1.5, r: 4.2 }
+        ]
+        : [
+          { x: -1, y: -0.8, z: 0, r: 10.7 },
+          { x: 0, y: 4.0, z: -1.5, r: 7.7 },
+          { x: 0.6, y: 8.5, z: -2.4, r: 6.9 },
+          { x: -0.5, y: 12.9, z: -1.2, r: 5.8 },
+          { x: 0.4, y: 17.1, z: -0.6, r: 5.2 }
+        ];
+    }
+
+    function orbWorlds() {
+      return [
+        { c: vec(-5.8, 0.7, -2), r: 1.95, pal: ['#255d8d', '#3c9ba4', '#73d6cf', '#825fb0'], ph: 0.1 },
+        { c: vec(5.4, 4.8, -3), r: 1.65, pal: ['#24518c', '#54b6df', '#9beaff', '#704bba'], ph: 1.2 },
+        { c: vec(0.6, 9.6, -3.2), r: 1.9, pal: ['#553b94', '#9864c4', '#f3cb78', '#be8ce5'], ph: 0.4 },
+        { c: vec(-4.0, 14.0, -2.0), r: 1.75, pal: ['#0f766e', '#2dd4bf', '#99f6e4', '#0284c7'], ph: 2.1 },
+        { c: vec(3.2, 18.2, -1.4), r: 1.95, pal: ['#1d4ed8', '#60a5fa', '#fcd34d', '#c084fc'], ph: 3.2 }
+      ];
+    }
+
+    function makeIsland(unit, index) {
+      var count = units.length;
+      // 单元多的课程上下排不开，就压低层距；层距最小 2.95，最高不超过 5.15
+      var step = clamp(46 / Math.max(1, count - 1), 2.95, 5.15);
+      // 所有单元数都用左右交错的双列：同列相邻两座岛隔两层，左右两列间距 13，
+      // 无论从哪个高度看都不会有岛被挡住（螺旋排布会让背面的岛完全看不见）。
+      var center = vec((index % 2 ? 1 : -1) * 6.5, index * step, Math.sin(index * 0.72) * 1.45);
+      var palette = Object.prototype.hasOwnProperty.call(islandColors, unit.theme)
+        ? islandColors[unit.theme] : islandColors[themes[index % themes.length]];
+      var island = { center: center, index: index, palette: palette, nodes: [],
+        radius: 4.75 + hash(index + 17) * 0.42, thickness: 0.78 + hash(index + 38) * 0.25 };
+      islandMesh(island, skin === 'galaxy');
+      return island;
+    }
+
     function flatten() {
+      legacy = units.length === 5 && units[0].id === 'u1_ratios';
       nodes = [];
-      unitsById = Object.create(null);
+      islands = [];
       levelById = Object.create(null);
-      levelOrder = [];
+      var radii = [4.7, 4.1, 3.55, 3.25, 2.95], base = [0.5, 4.6, 9.0, 13.4, 17.6], lift = [0.7, 1.15, 1.25, 1.25, 1.3];
       units.forEach(function (unit, ui) {
-        if (!unit || !Array.isArray(unit.levels)) return;
-        unitsById[unit.id] = unit;
-        unit.levels.forEach(function (level, li) {
-          if (!level || !level.id) return;
-          var index = nodes.length;
-          var count = unit.levels.length;
-          var t = count <= 1 ? 0.5 : li / (count - 1);
-          var radii = [4.7, 4.1, 3.55, 3.25, 2.95];
-          var unitRadius = radii[ui] || 2.8;
-          var turn = t * Math.PI * 2.12 + ui * 0.88 - 0.95;
-          var rises = [0.5 + t * 0.7, 4.6 + t * 1.15, 9.0 + t * 1.25, 13.4 + t * 1.25, 17.6 + t * 1.3];
-          var rise = rises[ui] != null ? rises[ui] : (17.6 + (ui - 4) * 4.2 + t * 1.2);
-          var wobble = Math.sin(li * 2.15 + ui) * 0.44;
-          var p = vec(Math.cos(turn) * unitRadius + wobble, rise, Math.sin(turn) * unitRadius * 0.82 + (ui - 2) * 0.9);
-          var node = { level: level, unit: unit, unitIndex: ui, localIndex: li, index: index, p: p, radius: level.isBoss ? 0.77 : 0.57 };
+        var island = legacy ? { index: ui, nodes: [], bounds: [] } : makeIsland(unit, ui);
+        islands.push(island);
+        var levels = Array.isArray(unit.levels) ? unit.levels.filter(function (level) { return level && level.id; }) : [];
+        var regular = levels.filter(function (level) { return !level.isBoss; }).length;
+        var ringIndex = 0;
+        levels.forEach(function (level, li) {
+          var p;
+          if (legacy) {
+            var t = levels.length <= 1 ? 0.5 : li / (levels.length - 1);
+            var turn = t * Math.PI * 2.12 + ui * 0.88 - 0.95;
+            var wobble = Math.sin(li * 2.15 + ui) * 0.44;
+            p = vec(Math.cos(turn) * radii[ui] + wobble, base[ui] + t * lift[ui], Math.sin(turn) * radii[ui] * 0.82 + (ui - 2) * 0.9);
+          } else {
+            var angle = -Math.PI * 0.74 + (level.isBoss ? 0 : ringIndex++ / regular * TAU);
+            p = worldPoint(island.center, angle, level.isBoss || levels.length === 1 ? 0 : island.radius * 0.71, 0.07);
+          }
+          var node = { level: level, unit: unit, unitIndex: ui, localIndex: li, index: nodes.length,
+            p: p, crown: add(p, vec(0, level.isBoss ? 1.32 : 0.64, 0)), radius: level.isBoss ? 0.77 : 0.57 };
           nodes.push(node);
+          island.nodes.push(node);
           levelById[level.id] = node;
-          levelOrder.push(level.id);
         });
       });
+      topY = legacy ? 18.9 : (islands.length ? islands[islands.length - 1].center.y + 1.6 : 1);
+      routes = legacy ? routeSegments() : [];
+      cacheKey = '';
     }
-    flatten();
 
     function resize() {
       if (destroyed) return;
       var rect = canvas.getBoundingClientRect ? canvas.getBoundingClientRect() : null;
       var cssW = rect && rect.width ? rect.width : (canvas.clientWidth || canvas.width || 640);
       var cssH = rect && rect.height ? rect.height : (canvas.clientHeight || canvas.height || 480);
+      var oldWidth = width, oldHeight = height, oldDpr = dpr;
       width = Math.max(1, Math.round(cssW));
       height = Math.max(1, Math.round(cssH));
       dpr = Math.min(global.devicePixelRatio || 1, 2);
@@ -95,24 +262,51 @@
       var pixelH = Math.max(1, Math.round(height * dpr));
       if (canvas.width !== pixelW) canvas.width = pixelW;
       if (canvas.height !== pixelH) canvas.height = pixelH;
+      if (oldWidth === width && oldHeight === height && oldDpr === dpr) return;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      draw();
+      if (layerContext) {
+        layer.width = pixelW;
+        layer.height = pixelH;
+        layerContext.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      overview = overviewShot();
+      if (oldWidth === 1 && oldHeight === 1) {
+        var current = levelById[nextLevelId] || nodes[0];
+        var island = current && islands[current.unitIndex];
+        if (legacy && island && legacyOpeningFits(island)) {
+          viewedUnit = units[island.index].id;
+          invalidate();
+        } else {
+          camera = blendShot(overview, overview, 0);
+          showView(!!current);
+        }
+        return;
+      }
+      if (view === 'manual') {
+        invalidate();
+      } else {
+        showView(false);
+      }
     }
 
     function basis() {
-      var cp = Math.cos(camera.pitch), sp = Math.sin(camera.pitch);
-      var sy = Math.sin(camera.yaw), cy = Math.cos(camera.yaw);
+      var orientation = axes(camera.yaw, camera.pitch);
       var target = vec(camera.tx, camera.ty, camera.tz);
-      var pos = add(target, vec(sy * cp * camera.distance, sp * camera.distance, cy * cp * camera.distance));
-      var forward = norm(sub(target, pos));
-      var right = norm(vec(cy, 0, -sy));
-      var up = norm(vec(-sy * sp, cp, -cy * sp));
-      var focal = Math.min(width, height) * 0.91;
-      camBasis = { pos: pos, right: right, up: up, forward: forward, focal: focal, cx: width * 0.5, cy: height * 0.54 };
+      camBasis = orientation;
+      camBasis.target = target;
+      camBasis.pos = add(target, scale(orientation.forward, -camera.distance));
+      camBasis.focal = focalLength();
+      camBasis.cx = width * camera.cx;
+      camBasis.cy = height * camera.cy;
     }
 
     function project(p) {
-      if (!camBasis) basis();
+      if (!legacy) {
+        var relative = sub(p, camBasis.target);
+        var pixels = camBasis.focal / camera.distance;
+        return { x: camBasis.cx + dot(relative, camBasis.right) * pixels,
+          y: camBasis.cy - dot(relative, camBasis.up) * pixels, depth: dot(relative, camBasis.forward), scale: pixels };
+      }
       var rel = sub(p, camBasis.pos);
       var depth = dot(rel, camBasis.forward);
       if (depth < 0.25) return null;
@@ -168,21 +362,7 @@
 
     function terrainFaces(list, time) {
       // Floating archipelago foundations, with faceted shores and layered cliffs.
-      var islands = skin === 'galaxy'
-        ? [
-          { x: -7, y: -0.3, z: -3, r: 5.4 },
-          { x: 6, y: 4, z: -4, r: 4.5 },
-          { x: 0, y: 8.6, z: -5, r: 4.8 },
-          { x: -4.2, y: 13.0, z: -2.2, r: 4.4 },
-          { x: 3.6, y: 17.2, z: -1.5, r: 4.2 }
-        ]
-        : [
-          { x: -1, y: -0.8, z: 0, r: 10.7 },
-          { x: 0, y: 4.0, z: -1.5, r: 7.7 },
-          { x: 0.6, y: 8.5, z: -2.4, r: 6.9 },
-          { x: -0.5, y: 12.9, z: -1.2, r: 5.8 },
-          { x: 0.4, y: 17.1, z: -0.6, r: 5.2 }
-        ];
+      var islands = islandLayout();
       islands.forEach(function (island, ii) {
         var seg = 12;
         var ring = [];
@@ -194,13 +374,14 @@
         for (var q = 0; q < seg; q++) {
           var next = (q + 1) % seg;
           var mid = vec(island.x, island.y - 0.42, island.z);
-          var landFill = skin === 'galaxy'
-            ? (q % 3 === 0 ? '#263b69' : '#1a2b51')
-            : (ii === 0 ? (q % 3 === 0 ? '#28a7a0' : '#187985')
-              : (ii === 1 ? (q % 3 === 0 ? '#a5e7f3' : '#78bfd7')
-                : (ii === 2 ? (q % 3 === 0 ? '#b18ac8' : '#8063ad')
-                  : (ii === 3 ? (q % 3 === 0 ? '#5eead4' : '#0f766e')
-                    : (q % 3 === 0 ? '#93c5fd' : '#1d4ed8')))));
+          var landFill = (function () {
+            // 岛体配色按单元序号循环；书山五岛保持原先逐岛调好的颜色
+            var LAND = skin === 'galaxy'
+              ? [['#263b69', '#1a2b51'], ['#3a2a72', '#241c52'], ['#1d4f66', '#123548'], ['#4a2370', '#2c1548'], ['#233d7a', '#152450'], ['#2d5a5a', '#173434']]
+              : [['#28a7a0', '#187985'], ['#a5e7f3', '#78bfd7'], ['#b18ac8', '#8063ad'], ['#5eead4', '#0f766e'], ['#93c5fd', '#1d4ed8'], ['#fcd34d', '#b45309'], ['#f9a8d4', '#be185d'], ['#86efac', '#15803d'], ['#c4b5fd', '#6d28d9']];
+            var landPal = skin === 'galaxy' ? LAND[0] : LAND[ii];
+            return q % 3 === 0 ? landPal[0] : landPal[1];
+          })();
           face(list, [ring[q], ring[next], mid], landFill);
         }
         // Warm summit plate over the elevated islands.
@@ -245,12 +426,8 @@
           var cy = 2 + (n % 5) * 4.0;
           coneFaces(list, cx, cy, cz, 0.18 + hash(n) * 0.4, 0.35 + hash(n + 5) * 0.8, 5, ['#443c8c', '#354f94', '#712f87', '#3788a3'], n + 0.3);
         }
-        // Five orbital worlds matching Units 1-5.
-        sphereFaces(list, vec(-5.8, 0.7, -2), 1.95, ['#255d8d', '#3c9ba4', '#73d6cf', '#825fb0'], 0.1);
-        sphereFaces(list, vec(5.4, 4.8, -3), 1.65, ['#24518c', '#54b6df', '#9beaff', '#704bba'], 1.2);
-        sphereFaces(list, vec(0.6, 9.6, -3.2), 1.9, ['#553b94', '#9864c4', '#f3cb78', '#be8ce5'], 0.4);
-        sphereFaces(list, vec(-4.0, 14.0, -2.0), 1.75, ['#0f766e', '#2dd4bf', '#99f6e4', '#0284c7'], 2.1);
-        sphereFaces(list, vec(3.2, 18.2, -1.4), 1.95, ['#1d4ed8', '#60a5fa', '#fcd34d', '#c084fc'], 3.2);
+        // Orbital worlds, one per unit (hand-tuned positions for the five legacy units).
+        orbWorlds().forEach(function (w) { sphereFaces(list, w.c, w.r, w.pal, w.ph); });
       }
     }
 
@@ -336,7 +513,7 @@
         var p3 = nodes[Math.min(nodes.length - 1, i + 2)].p;
         var pts = [];
         for (var j = 0; j <= 14; j++) {
-          var t = j / 14, u = 1 - t;
+          var t = j / 14;
           var t2 = t * t, t3 = t2 * t;
           var sample = vec(
             0.5 * ((2 * p1.x) + (-p0.x + p2.x) * t + (2 * p0.x - 5 * p1.x + 4 * p2.x - p3.x) * t2 + (-p0.x + 3 * p1.x - 3 * p2.x + p3.x) * t3),
@@ -353,13 +530,12 @@
     function stateFor(node) {
       var record = completed && completed[node.level.id];
       var cleared = !!record;
-      var previous = node.index > 0 ? completed && completed[nodes[node.index - 1].level.id] : true;
-      var unlocked = !!(cleared || previous || node.level.id === nextLevelId);
+      var previous = node.index > 0 && completed && completed[nodes[node.index - 1].level.id];
+      var unlocked = !!(cleared || previous || node.level.id === nextLevelId || node.level.index === 1);
       return { record: record || null, cleared: cleared, unlocked: unlocked, perfect: !!(record && record.perfect), isCurrent: node.level.id === nextLevelId };
     }
 
     function drawRoads() {
-      var routes = routeSegments();
       routes.forEach(function (segment) {
         var start = nodes[segment.index], end = nodes[segment.index + 1];
         var active = !!(completed && completed[start.level.id]);
@@ -476,43 +652,273 @@
       ctx.fillStyle = '#fff'; ctx.shadowColor = '#07111f'; ctx.shadowBlur = 3;
       var symbol = state.perfect ? '✦' : (cleared ? '✓' : (boss ? '♛' : (state.unlocked ? '•' : '⌑')));
       ctx.fillText(symbol, pp.x, coreY + r * 0.02); ctx.restore();
-      if (current) {
-        pill(pp.x, pp.y - shaftH - r * 0.1, '出 发', '#103b36', '#9affc9', r);
-        // 把「出发」气泡登记为已占用矩形，避免后续 BOSS/其它标签压在它上面
-        ctx.save(); ctx.font = '800 10px system-ui, sans-serif';
-        var goW = ctx.measureText('出 发').width + 15, goH = 20, goR = Math.max(12, r * 0.94);
-        var goY = (pp.y - shaftH - r * 0.1) - goH - goR * 0.12;
-        ctx.restore();
-        currentBubbleRect = { x: pp.x - goW / 2, y: goY, w: goW, h: goH, priority: 5 };
-      }
-      projectedNodes.push({ node: node, state: state, x: pp.x, y: coreY, groundY: pp.y + r * 0.22, radius: Math.max(12, r * (boss ? 1.12 : 0.94)), scale: pp.scale });
+      projectedNodes.push({ node: node, state: state, x: pp.x, y: coreY, groundY: pp.y + r * 0.22,
+        radius: Math.max(23, r * (boss ? 1.12 : 0.94) + 8), scale: pp.scale,
+        bubbleY: pp.y - shaftH - r * 0.22 - 20 });
     }
 
-    function shade(hex, amount) {
-      var m = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex) || [0, '70', '92', 'a2'];
-      var r = clamp(parseInt(m[1], 16) * amount, 0, 255), g = clamp(parseInt(m[2], 16) * amount, 0, 255), b = clamp(parseInt(m[3], 16) * amount, 0, 255);
-      return 'rgb(' + Math.round(r) + ',' + Math.round(g) + ',' + Math.round(b) + ')';
-    }
-    function rgba(hex, alpha) {
-      var m = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex) || [0, '70', '92', 'a2'];
-      return 'rgba(' + parseInt(m[1], 16) + ',' + parseInt(m[2], 16) + ',' + parseInt(m[3], 16) + ',' + alpha + ')';
-    }
-    function pill(x, y, text, fill, ink, radius) {
-      ctx.save(); ctx.font = '800 10px system-ui, sans-serif';
-      var w = ctx.measureText(text).width + 15, h = 20, px = x - w / 2, py = y - h - radius * 0.12;
-      roundRect(px, py, w, h, 10); ctx.fillStyle = fill; ctx.fill(); ctx.strokeStyle = rgba(ink, 0.55); ctx.lineWidth = 1; ctx.stroke();
-      ctx.fillStyle = ink; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(text, x, py + h / 2 + 0.5); ctx.restore();
-    }
     function roundRect(x, y, w, h, r) {
       ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath();
     }
 
+    function drawBackdrop() {
+      var galaxy = skin === 'galaxy';
+      var sky = ctx.createLinearGradient(0, 0, 0, height);
+      sky.addColorStop(0, galaxy ? '#080e26' : '#132747');
+      sky.addColorStop(0.63, galaxy ? '#171d46' : '#225775');
+      sky.addColorStop(1, galaxy ? '#35295c' : '#927777');
+      ctx.fillStyle = sky;
+      ctx.fillRect(0, 0, width, height);
+      var mist = ctx.createRadialGradient(width * 0.68, height * 0.68, 1,
+        width * 0.68, height * 0.68, Math.max(width, height) * 0.72);
+      mist.addColorStop(0, galaxy ? 'rgba(155,109,249,.28)' : 'rgba(255,202,146,.29)');
+      mist.addColorStop(1, 'rgba(255,217,182,0)');
+      ctx.fillStyle = mist;
+      ctx.fillRect(0, 0, width, height);
+      ctx.save();
+      for (var i = 0; i < (galaxy ? 90 : 36); i++) {
+        var x = hash(i * 2 + 30) * width, y = hash(i * 2 + 91) * height;
+        ctx.globalAlpha = 0.12 + hash(i + 7) * (galaxy ? 0.55 : 0.28);
+        ctx.fillStyle = i % 8 ? '#c5edff' : '#ffe6af';
+        ctx.fillRect(x, y, i % 8 ? 1 : 2, i % 8 ? 1 : 2);
+        if (galaxy && i % 16 === 0) {
+          ctx.fillRect(x - 2, y + 0.5, 6, 1);
+          ctx.fillRect(x + 0.5, y - 2, 1, 6);
+        }
+      }
+      ctx.restore();
+    }
+
+    function drawIslands() {
+      var active = levelById[nextLevelId];
+      var focus = viewedUnit && islandFor(viewedUnit);
+      var flightColor = skin === 'galaxy' ? '#abbbff' : '#bdfff0';
+      for (var i = 1; i < islands.length; i++) {
+        var from = islands[i - 1].center, to = islands[i].center;
+        var points = [];
+        for (var j = 0; j <= 12; j++) {
+          var t = j / 12, bend = Math.sin(t * Math.PI);
+          points.push(vec(mix(from.x, to.x, t), mix(from.y, to.y, t) + 0.20 + bend * 0.45,
+            mix(from.z, to.z, t) + bend * 1.4));
+        }
+        var nearby = !focus || focus.index === i || focus.index === i - 1;
+        projectPath(points, flightColor, 6, nearby ? 0.11 : 0.035);
+        projectPath(points, flightColor, 1.65, nearby ? 0.83 : 0.22, [5, 5]);
+      }
+      var visible = islands.map(function (island) {
+        return { island: island, p: project(island.center) };
+      }).filter(function (item) {
+        var pad = item.p.scale * (item.island.radius * 1.25 + 1.5);
+        return item.p.x + pad > 0 && item.p.x - pad < width && item.p.y + pad > 0 && item.p.y - pad < height;
+      });
+      visible.sort(function (a, b) {
+        return (a.island === focus ? 1 : 0) - (b.island === focus ? 1 : 0) || b.p.depth - a.p.depth;
+      });
+      visible.forEach(function (item) {
+        var island = item.island;
+        var alpha = focus && island !== focus ? 0.26 : 1;
+        var faces = [];
+        island.faces.forEach(function (face) {
+          if (!face.inward || dot(face.inward, camBasis.forward) > 0) {
+            faces.push({ geometry: face, depth: dot(face.center, camBasis.forward) });
+          }
+        });
+        faces.sort(function (a, b) { return b.depth - a.depth; });
+        faces.forEach(function (face) {
+          screenPoly(face.geometry.pts, face.geometry.fill, alpha);
+        });
+        var current = active && active.unitIndex === island.index;
+        var edge = current ? '#b5ffdd' : island.palette[4];
+        projectPath(island.rim, edge, current ? 2 : 1, alpha * (current ? 0.95 : 0.67));
+        if (focus === island && island.nodes.length > 1) {
+          var track = [];
+          for (var k = 0; k <= 36; k++) {
+            track.push(worldPoint(island.center, k * TAU / 36, island.radius * 0.71, 0.09));
+          }
+          projectPath(track, '#243c58', 5, 0.33);
+          projectPath(track, '#e1ffff', 1.3, 0.75, [3, 5]);
+        }
+        if (!focus && islands.length > 1) drawLayerNumber(item, current);
+      });
+    }
+
+    function drawLayerNumber(item, current) {
+      var island = item.island;
+      var left = item.p.x <= width * 0.5;
+      var x = item.p.x + (left ? -1 : 1) * island.radius * item.p.scale * 0.78;
+      var y = item.p.y + 3;
+      var rect = { x: x - 9, y: y - 8, w: 18, h: 16 };
+      if (!safeRect(rect)) return;
+      ctx.save();
+      roundRect(rect.x, rect.y, rect.w, rect.h, 6);
+      ctx.fillStyle = current ? '#a9ffd0' : '#182c49';
+      ctx.fill();
+      ctx.fillStyle = current ? '#12443e' : '#ebf5ff';
+      ctx.font = '800 9px system-ui, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(String(island.index + 1), x, y + 0.5);
+      ctx.restore();
+    }
+
+    function projectBeacons() {
+      var focus = viewedUnit && islandFor(viewedUnit);
+      var current = levelById[nextLevelId];
+      nodes.forEach(function (node) {
+        var local = focus && focus.index === node.unitIndex;
+        if (focus && !local && current !== node) return;
+        var ground = project(node.p), crown = project(node.crown);
+        if (crown.x < -24 || crown.x > width + 24 || crown.y < -24 || ground.y > height + 24) return;
+        projectedNodes.push({ node: node, state: stateFor(node), x: crown.x, y: crown.y, groundY: ground.y,
+          bubbleY: crown.y - 39, radius: local ? 22 : clamp(crown.scale * 0.37, 7, 14),
+          scale: crown.scale, depth: crown.depth, local: local });
+      });
+      projectedNodes.sort(function (a, b) {
+        return Number(a.local) - Number(b.local) || b.depth - a.depth;
+      });
+      projectedNodes.forEach(function (item) {
+        if (!item.local) return;
+        ctx.fillStyle = item.state.isCurrent ? 'rgba(172,255,206,.23)' : 'rgba(28,50,74,.13)';
+        ctx.beginPath();
+        ctx.arc(item.x, item.y, item.radius, 0, TAU);
+        ctx.fill();
+      });
+      projectedNodes.forEach(drawBeacon);
+    }
+
+    function drawBeacon(item) {
+      var state = item.state, boss = item.node.level.isBoss;
+      var accent = state.isCurrent ? '#a9ffd0' : (state.cleared || boss ? '#ffe0a1' : (state.unlocked ? '#e3fbff' : '#a3bad4'));
+      var r = clamp(item.scale * (boss ? 0.38 : 0.26), 1.6, boss ? 13 : 12);
+      var x = item.x, y = item.y, foot = item.groundY;
+      ctx.fillStyle = rgba(accent, state.isCurrent ? 0.35 : 0.15);
+      ctx.beginPath();
+      ctx.arc(x, y, r * 1.72, 0, TAU);
+      ctx.fill();
+      ctx.beginPath();
+      ctx.moveTo(x - r * 0.38, y);
+      ctx.lineTo(x + r * 0.38, y);
+      ctx.lineTo(x + r * 0.75, foot);
+      ctx.lineTo(x, foot + r * 0.37);
+      ctx.lineTo(x - r * 0.75, foot);
+      ctx.closePath();
+      ctx.fillStyle = '#1b3651';
+      ctx.fill();
+      ctx.beginPath();
+      ctx.moveTo(x, y);
+      ctx.lineTo(x, foot + r * 0.37);
+      ctx.lineTo(x - r * 0.75, foot);
+      ctx.closePath();
+      ctx.fillStyle = rgba(accent, 0.52);
+      ctx.fill();
+      ctx.beginPath();
+      ctx.moveTo(x, y - r);
+      ctx.lineTo(x + r * 0.93, y);
+      ctx.lineTo(x, y + r * 0.72);
+      ctx.lineTo(x - r * 0.93, y);
+      ctx.closePath();
+      ctx.fillStyle = accent;
+      ctx.fill();
+      if (item.local && (boss || state.cleared || state.isCurrent)) {
+        ctx.fillStyle = '#16364b';
+        ctx.font = '800 ' + Math.max(8, Math.round(r)) + 'px system-ui, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(state.perfect ? '✦' : (boss ? '♛' : (state.cleared ? '✓' : '›')), x, y);
+      }
+    }
+
+    function safeRect(rect) {
+      return rect.x >= 4 && rect.x + rect.w <= width - 4 && rect.y >= 44 &&
+        rect.y + rect.h <= height - 38 && (rect.y >= CONTROLS_BOTTOM || rect.x + rect.w <= width - 50);
+    }
+
+    function drawCurrentBubble() {
+      var current = levelById[nextLevelId];
+      if (!current) return;
+      var item = projectedNodes.filter(function (node) { return node.state.isCurrent; })[0];
+      var anchor = item || project(legacy ? current.p : current.crown);
+      if (!anchor) anchor = { x: width / 2, y: height / 2 };
+      ctx.save();
+      ctx.font = legacy ? '800 10px system-ui, sans-serif' : '900 12px system-ui, sans-serif';
+      var w = ctx.measureText('出 发').width + (legacy ? 15 : 27), h = legacy ? 20 : 26;
+      // 新世界左下角有层数牌，气泡最低停在层数牌上方
+      var yMax = Math.max(47, height - (legacy ? 43 : 72) - h);
+      var y = clamp(item ? item.bubbleY : anchor.y - h - 10, 47, yMax);
+      var maxRight = y < CONTROLS_BOTTOM ? width - 54 : width - 7;
+      var x = clamp(anchor.x - w / 2, 7, Math.max(7, maxRight - w));
+      if (!legacy) {
+        var positions = [
+          { x: x, y: y }, { x: x, y: anchor.y + 24 },
+          { x: anchor.x + 24, y: anchor.y - h / 2 },
+          { x: anchor.x - w - 24, y: anchor.y - h / 2 },
+          { x: width - w - 8, y: height - h - 43 }
+        ];
+        var place = positions.filter(function (p) {
+          var box = { x: p.x, y: p.y, w: w, h: h };
+          var onProgress = progressRect && box.x < progressRect.x + progressRect.w + 4 && box.x + box.w > progressRect.x - 4 &&
+            box.y < progressRect.y + progressRect.h + 4 && box.y + box.h > progressRect.y - 4;
+          return safeRect(box) && !onProgress && !projectedNodes.some(function (beacon) {
+            return beacon.x >= p.x - 10 && beacon.x <= p.x + w + 10 &&
+              beacon.y >= p.y - 10 && beacon.y <= p.y + h + 10;
+          });
+        })[0];
+        if (place) { x = place.x; y = place.y; }
+      }
+      currentBubbleRect = { x: x, y: y, w: w, h: h, item: item, node: current };
+      var centerX = x + w / 2;
+      if (!legacy && item && safeRect({ x: item.x, y: item.y, w: 0, h: 0 })) {
+        ctx.beginPath();
+        ctx.moveTo(centerX, y + h);
+        ctx.lineTo(item.x, item.y - 7);
+        ctx.strokeStyle = '#a9ffd0';
+        ctx.lineWidth = 1.3;
+        ctx.stroke();
+      }
+      roundRect(x, y, w, h, h / 2);
+      ctx.fillStyle = legacy ? '#103b36' : '#b6ffda';
+      ctx.fill();
+      ctx.strokeStyle = legacy ? 'rgba(154,255,201,.55)' : '#effff4';
+      ctx.lineWidth = 1;
+      ctx.stroke();
+      ctx.fillStyle = legacy ? '#9affc9' : '#104336';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('出 发', centerX, y + h / 2 + 0.5);
+      ctx.restore();
+    }
+
+    function drawProgress() {
+      if (islands.length < 2) return;
+      var current = levelById[nextLevelId];
+      var index = current ? current.unitIndex : 0;
+      ctx.save();
+      ctx.font = '700 11px system-ui, sans-serif';
+      var text = '第 ' + (index + 1) + ' 层 / 共 ' + islands.length + ' 层';
+      var w = ctx.measureText(text).width + 20, y = height - 66;
+      progressRect = { x: 11, y: y, w: w, h: 22, priority: 4 };
+      roundRect(11, y, w, 22, 7);
+      ctx.fillStyle = 'rgba(11,24,45,.86)';
+      ctx.fill();
+      ctx.fillStyle = '#e6f5ff';
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(text, 21, y + 11.5);
+      ctx.restore();
+    }
+
     function drawLabels() {
       labelRects = [];
-      // 当前关上方的「出发」气泡优先级最高，先占用其屏幕矩形
+      // 当前关上方的「出发」气泡优先级最高，先占用其屏幕矩形；左下角的层数牌也不能被标签压住
       if (currentBubbleRect) labelRects.push(currentBubbleRect);
+      if (progressRect) labelRects.push(progressRect);
+      var currentNode = levelById[nextLevelId];
+      var currentUnit = currentNode ? currentNode.unitIndex : -1;
+      var focusedIsland = !legacy && viewedUnit && islandFor(viewedUnit);
+      var bossUnit = focusedIsland ? focusedIsland.index : currentUnit;
       var priorities = projectedNodes.slice().sort(function (a, b) {
         function priority(item) {
+          if (!legacy && item.node.level.isBoss && item.node.unitIndex === bossUnit) return 5;
           return item.state.isCurrent ? 4 : (item.node.level === hoverLevel ? 3 : (item.node.level.isBoss ? 2 : 1));
         }
         return priority(b) - priority(a) || b.scale - a.scale;
@@ -522,11 +928,17 @@
         var current = item.state.isCurrent;
         var hovered = node.level === hoverLevel;
         var boss = !!node.level.isBoss;
-        if (!current && !hovered && !boss && item.scale < 18) return;
+        var currentBoss = boss && node.unitIndex === bossUnit;
+        if (legacy) {
+          if (!current && !hovered && !boss && item.scale < 18) return;
+        } else {
+          // 单岛取景时每个灯塔都要带名字（和老世界一致）；只有缩得很远时才收起普通关的名字
+          if (!currentBoss && (boss ? !item.local || !hovered : !item.local || item.scale < (hovered ? 16 : 20))) return;
+        }
         var text = node.level.title || ('第 ' + (node.localIndex + 1) + ' 关');
         if (boss) {
           var bossNames = { u1_ratios: '比与百分数', u2_negatives: '负数试炼', u3_equations: '代数试炼', u4_geometry: '几何勾股', u5_algebra1: '代数 I' };
-          text = '🏆 ' + (bossNames[node.unit.id] || text.replace(/^单元\s*BOSS[：:]?\s*/, '').replace(/综合|终极|启蒙/g, '').replace(/试炼$/, '试炼'));
+          text = '🏆 ' + ((legacy && bossNames[node.unit.id]) || node.unit.title || text.replace(/^单元\s*BOSS[：:]?\s*/, ''));
         }
         var priority = current ? 4 : (hovered ? 3 : (boss ? 2 : 1));
         ctx.save(); ctx.font = '700 ' + (current || hovered || boss ? '10' : '9') + 'px system-ui, sans-serif';
@@ -537,11 +949,22 @@
         var x = clamp(item.x - w / 2, 6, Math.max(6, width - w - 6));
         var y = item.groundY + 9;
         if (y + h > height - 4) y = item.groundY - h - 9;
+        function free(rect) {
+          return (legacy || safeRect(rect)) && !labelRects.some(function (r) {
+            return !(rect.x + rect.w + 2 <= r.x || rect.x >= r.x + r.w + 2 || rect.y + rect.h + 2 <= r.y || rect.y >= r.y + r.h + 2);
+          });
+        }
         var rect = { x: x, y: y, w: w, h: h, priority: priority };
-        var collision = labelRects.some(function (r) {
-          return !(rect.x + rect.w + 2 <= r.x || rect.x >= r.x + r.w + 2 || rect.y + rect.h + 2 <= r.y || rect.y >= r.y + r.h + 2);
-        });
-        if (collision) { ctx.restore(); return; }
+        if (!legacy && !free(rect)) {
+          var positions = [
+            { x: x, y: item.y - h - 16, w: w, h: h },
+            { x: item.x + 14, y: item.y + 9, w: w, h: h },
+            { x: item.x - w - 14, y: item.y + 9, w: w, h: h }
+          ];
+          rect = positions.filter(free)[0];
+        }
+        if (!rect || !free(rect)) { ctx.restore(); return; }
+        x = rect.x; y = rect.y;
         ctx.globalAlpha = current || hovered || boss ? 0.96 : clamp(item.scale / 25, 0.45, 0.84);
         roundRect(x, y, w, h, 8); ctx.fillStyle = current ? '#143c37' : (item.state.cleared ? '#49381f' : 'rgba(12,24,45,.87)'); ctx.fill();
         ctx.strokeStyle = current ? '#7bffc1' : (boss ? '#f3d98d' : 'rgba(210,235,255,.36)'); ctx.lineWidth = current || boss ? 1.25 : 0.7; ctx.stroke();
@@ -557,64 +980,136 @@
       v.addColorStop(0, 'rgba(2,8,24,0)'); v.addColorStop(1, 'rgba(4,8,20,.32)'); ctx.fillStyle = v; ctx.fillRect(0, 0, width, height);
     }
 
-    function draw() {
-      if (destroyed || width <= 1 || height <= 1) return;
-      basis(); projectedNodes = []; currentBubbleRect = null;
+    function drawStatic() {
+      if (!legacy) {
+        drawBackdrop();
+        drawIslands();
+        return;
+      }
       drawSky(now);
-      var faces = []; terrainFaces(faces, now);
+      var faces = [];
+      terrainFaces(faces, now);
       faces.sort(function (a, b) { return b.depth - a.depth; });
       faces.forEach(function (f) { screenPoly(f.pts, f.fill, 1, f.stroke, 0.45); });
-      drawLandmarks(); drawRoads();
-      var sortedNodes = nodes.slice().sort(function (a, b) {
-        var pa = project(a.p), pb = project(b.p); return (pb ? pb.depth : 0) - (pa ? pa.depth : 0);
-      });
-      sortedNodes.forEach(drawNode);
-      drawLabels(); drawHud(); frame++;
+      drawLandmarks();
     }
 
-    function easeFlight(dt) {
-      if (flight) {
-        var f = 1 - Math.exp(-dt * 0.0048);
-        camera.tx = mix(camera.tx, flight.tx, f); camera.ty = mix(camera.ty, flight.ty, f); camera.tz = mix(camera.tz, flight.tz, f);
-        camera.distance = mix(camera.distance, flight.distance, f);
-        camera.yaw += angleDelta(camera.yaw, flight.yaw) * f;
-        camera.pitch = clamp(mix(camera.pitch, flight.pitch, f), 0.32, 1.18);
-        if (Math.abs(camera.tx - flight.tx) + Math.abs(camera.ty - flight.ty) + Math.abs(camera.tz - flight.tz) < 0.025 && Math.abs(camera.distance - flight.distance) < 0.04) flight = null;
+    function draw() {
+      if (destroyed || width <= 1 || height <= 1) return;
+      basis();
+      projectedNodes = [];
+      currentBubbleRect = null;
+      progressRect = null;
+      if (layerContext) {
+        var key = [width, height, dpr, skin, viewedUnit, camera.tx, camera.ty, camera.tz,
+          camera.yaw, camera.pitch, camera.distance, camera.cx, camera.cy].join('|');
+        if (key !== cacheKey) {
+          var mainContext = ctx;
+          ctx = layerContext;
+          try { drawStatic(); } finally { ctx = mainContext; }
+          cacheKey = key;
+        }
+        ctx.drawImage(layer, 0, 0, width, height);
+      } else {
+        drawStatic();
       }
-      camera.yaw += movement.yaw; movement.yaw *= 0.88;
-      camera.ty = clamp(camera.ty + movement.rise, -2.5, 16.5); movement.rise *= 0.88;
-      if (Math.abs(movement.yaw) < 0.00002) movement.yaw = 0;
-      if (Math.abs(movement.rise) < 0.0005) movement.rise = 0;
+      if (legacy) {
+        drawRoads();
+        var ordered = nodes.map(function (node) {
+          var point = project(node.p);
+          return { node: node, depth: point ? point.depth : 0 };
+        });
+        ordered.sort(function (a, b) { return b.depth - a.depth; });
+        ordered.forEach(function (item) { drawNode(item.node); });
+      } else {
+        projectBeacons();
+        drawProgress();
+      }
+      drawCurrentBubble();
+      drawLabels();
+      if (legacy) drawHud();
     }
-    function angleDelta(a, b) { var d = (b - a + Math.PI) % TAU - Math.PI; return d < -Math.PI ? d + TAU : d; }
+
+    function angleDelta(a, b) {
+      return ((b - a + Math.PI) % TAU + TAU) % TAU - Math.PI;
+    }
+
+    function blendShot(from, to, t) {
+      return { tx: mix(from.tx, to.tx, t), ty: mix(from.ty, to.ty, t), tz: mix(from.tz, to.tz, t),
+        yaw: from.yaw + angleDelta(from.yaw, to.yaw) * t, pitch: mix(from.pitch, to.pitch, t),
+        distance: mix(from.distance, to.distance, t), cx: mix(from.cx, to.cx, t), cy: mix(from.cy, to.cy, t) };
+    }
+
+    function invalidate() {
+      if (!destroyed && !rafId) rafId = requestFrame(tick);
+    }
 
     function tick(timestamp) {
+      rafId = 0;
       if (destroyed) return;
-      rafId = requestFrame(tick);
-      now = timestamp || Date.now();
-      var dt = lastFrame ? clamp(now - lastFrame, 0, 40) : 16; lastFrame = now;
-      easeFlight(dt); draw();
+      now = typeof timestamp === 'number' ? timestamp : Date.now();
+      var dt = lastFrame ? clamp(now - lastFrame, 0, 44) : 16;
+      lastFrame = now;
+      if (flight) {
+        flight.elapsed += dt;
+        if (flight.elapsed >= flight.duration) {
+          camera = blendShot(flight.target, flight.target, 0);
+          flight = null;
+        } else {
+          camera = blendShot(flight.start, flight.target, smooth(flight.elapsed / flight.duration));
+        }
+      } else if (movement.yaw || movement.rise) {
+        camera.yaw += movement.yaw;
+        camera.ty = clamp(camera.ty + movement.rise, -2.5, topY + 6);
+        movement.yaw = Math.abs(movement.yaw) > 0.0002 ? movement.yaw * 0.84 : 0;
+        movement.rise = Math.abs(movement.rise) > 0.001 ? movement.rise * 0.84 : 0;
+      }
+      draw();
+      if (flight || movement.yaw || movement.rise) invalidate();
+      else lastFrame = 0;
     }
+
     function requestFrame(fn) { return global.requestAnimationFrame ? global.requestAnimationFrame(fn) : global.setTimeout(function () { fn(Date.now()); }, 16); }
     function cancelFrame(id) { if (global.cancelAnimationFrame) global.cancelAnimationFrame(id); else global.clearTimeout(id); }
 
-    function nodeAt(x, y) {
-      var best = null, bestD = Infinity;
-      for (var i = projectedNodes.length - 1; i >= 0; i--) {
-        var p = projectedNodes[i], d = Math.hypot(x - p.x, y - p.y);
-        if (d <= p.radius + 8 && d < bestD) { best = p; bestD = d; }
+    // allowNear：全景里远处的灯塔很小，手指点到附近（24px 内）也算点到，由调用方决定飞过去还是直接打开
+    function nodeAt(x, y, allowNear) {
+      var bubble = currentBubbleRect;
+      if (bubble && x >= bubble.x && x <= bubble.x + bubble.w && y >= bubble.y && y <= bubble.y + bubble.h) {
+        return bubble.item || { node: bubble.node, state: stateFor(bubble.node) };
       }
-      return best;
+      var best = null, bestD = Infinity, bestLocal = false;
+      var near = null, nearD = 24 * 24;
+      for (var i = projectedNodes.length - 1; i >= 0; i--) {
+        var p = projectedNodes[i], d = distance2D(x - p.x, y - p.y);
+        var local = p.node.unit.id === viewedUnit;
+        if (d <= p.radius && ((local && !bestLocal) || (local === bestLocal && d < bestD))) {
+          best = p;
+          bestD = d;
+          bestLocal = local;
+        }
+        if (allowNear && !legacy && !local && d < nearD) {
+          nearD = d;
+          near = p;
+        }
+      }
+      if (best) return best;
+      return near ? { node: near.node, state: near.state, near: true } : null;
     }
     function hitTest(x, y) { var h = nodeAt(x, y); return h ? h.node.level : null; }
     function updateHover(x, y) {
       var hit = nodeAt(x, y), level = hit ? hit.node.level : null;
-      if (level !== hoverLevel) { hoverLevel = level; canvas.style && (canvas.style.cursor = level ? 'pointer' : 'grab'); onHover(level); }
+      if (level !== hoverLevel) {
+        hoverLevel = level;
+        if (canvas.style) canvas.style.cursor = level ? 'pointer' : 'grab';
+        onHover(level);
+        invalidate();
+      }
     }
     function select(hit, x, y) {
       if (!hit) return;
       var node = hit.node, state = hit.state;
-      onSelect(node.level, { unit: node.unit, unlocked: state.unlocked, cleared: state.cleared, perfect: state.perfect,
+      onSelect(node.level, { unit: node.unit, record: state.record, unlocked: state.unlocked, cleared: state.cleared, perfect: state.perfect,
         isCurrent: state.isCurrent, screenX: x, screenY: y });
     }
 
@@ -622,37 +1117,38 @@
       if (destroyed) return;
       if (canvas.setPointerCapture && e.pointerId != null) { try { canvas.setPointerCapture(e.pointerId); } catch (_) {} }
       pointerMap[e.pointerId == null ? 1 : e.pointerId] = { x: e.clientX, y: e.clientY };
-      var rect = canvas.getBoundingClientRect ? canvas.getBoundingClientRect() : { left: 0, top: 0 };
       if (Object.keys(pointerMap).length >= 2) {
         var ps = Object.keys(pointerMap).map(function (id) { return pointerMap[id]; });
-        pinch = { distance: Math.hypot(ps[0].x - ps[1].x, ps[0].y - ps[1].y), centerY: (ps[0].y + ps[1].y) * 0.5 };
+        pinch = { distance: distance2D(ps[0].x - ps[1].x, ps[0].y - ps[1].y) };
         drag = null; return;
       }
-      drag = { id: e.pointerId == null ? 1 : e.pointerId, x: e.clientX, y: e.clientY, sx: e.clientX, sy: e.clientY, moved: false,
-        localX: e.clientX - rect.left, localY: e.clientY - rect.top, last: Date.now() };
-      flight = null;
+      drag = { id: e.pointerId == null ? 1 : e.pointerId, x: e.clientX, y: e.clientY, sx: e.clientX, sy: e.clientY, moved: false };
     }
     function pointerMove(e) {
       var id = e.pointerId == null ? 1 : e.pointerId;
       if (pointerMap[id]) pointerMap[id] = { x: e.clientX, y: e.clientY };
       var ids = Object.keys(pointerMap);
       if (ids.length >= 2 && pinch) {
-        var p1 = pointerMap[ids[0]], p2 = pointerMap[ids[1]], distance = Math.hypot(p1.x - p2.x, p1.y - p2.y);
-        if (pinch.distance > 0) zoomBy((pinch.distance - distance) / Math.max(80, height) * 1.5);
+        var p1 = pointerMap[ids[0]], p2 = pointerMap[ids[1]], distance = distance2D(p1.x - p2.x, p1.y - p2.y);
+        if (pinch.distance > 0 && distance > 0) zoomBy(Math.log(distance / pinch.distance) / 1.45);
         pinch.distance = distance; return;
       }
       if (drag && drag.id === id) {
         var dx = e.clientX - drag.x, dy = e.clientY - drag.y;
-        if (Math.hypot(e.clientX - drag.sx, e.clientY - drag.sy) >= 8) drag.moved = true;
+        if (distance2D(e.clientX - drag.sx, e.clientY - drag.sy) >= 8) drag.moved = true;
         if (drag.moved) {
+          flight = null;
+          view = 'manual';
+          viewedUnit = '';
           var sensitivity = 0.0053;
           camera.yaw -= dx * sensitivity;
           movement.yaw = -dx * sensitivity * 0.28;
           // One-finger vertical travel follows the ascending world axis while adding a subtle orbit tilt.
-          camera.ty = clamp(camera.ty + dy * 0.025, -2.5, 23.5);
-          camera.pitch = clamp(camera.pitch + dy * 0.0007, 0.32, 1.18);
+          camera.ty = clamp(camera.ty + dy * 0.025, -2.5, topY + 6);
+          camera.pitch = clamp(camera.pitch + dy * 0.0007, legacy ? 0.32 : 0.12, 1.18);
           movement.rise = dy * 0.0022;
-          drag.x = e.clientX; drag.y = e.clientY; drag.last = Date.now();
+          drag.x = e.clientX; drag.y = e.clientY;
+          invalidate();
         }
       } else {
         var rect = canvas.getBoundingClientRect ? canvas.getBoundingClientRect() : { left: 0, top: 0 };
@@ -667,13 +1163,18 @@
       if (wasDrag) {
         var rect = canvas.getBoundingClientRect ? canvas.getBoundingClientRect() : { left: 0, top: 0 };
         var x = e.clientX - rect.left, y = e.clientY - rect.top;
-        if (!wasDrag.moved) select(nodeAt(x, y), x, y);
+        if (!wasDrag.moved) {
+          var hit = nodeAt(x, y, true);
+          // 全景里点到远处岛上的灯塔：先飞到那座岛，再在近景里挑关卡
+          if (hit && hit.near) focusUnit(hit.node.unit.id);
+          else select(hit, x, y);
+        }
         drag = null;
       }
       updateHover(e.clientX - ((canvas.getBoundingClientRect && canvas.getBoundingClientRect().left) || 0), e.clientY - ((canvas.getBoundingClientRect && canvas.getBoundingClientRect().top) || 0));
     }
-    function pointerCancel(e) { delete pointerMap[e.pointerId]; drag = null; pinch = null; }
-    function wheel(e) { if (e.preventDefault) e.preventDefault(); zoomBy((e.deltaY > 0 ? 1 : -1) * 0.13); }
+    function pointerCancel(e) { delete pointerMap[e.pointerId == null ? 1 : e.pointerId]; drag = null; pinch = null; }
+    function wheel(e) { if (e.preventDefault) e.preventDefault(); if (e.deltaY) zoomBy((e.deltaY > 0 ? -1 : 1) * 0.13); }
     function onResize() { resize(); }
     function onBlur() { drag = null; pointerMap = Object.create(null); pinch = null; }
 
@@ -689,43 +1190,190 @@
     addListener(global, 'blur', onBlur);
     function preventContext(e) { if (e.preventDefault) e.preventDefault(); }
 
-    function setSkin(id) {
-      skin = id === 'galaxy' ? 'galaxy' : 'ascend';
-      color = skin === 'galaxy'
-        ? { sky0: '#071226', sky1: '#111d42', sky2: '#321d62', land: '#17264a', path: '#74d9ff', gold: '#ffe59a', glow: '#7df4ff', accent: '#cb8bff', dark: '#101a34' }
-        : { sky0: '#102b50', sky1: '#5c91b7', sky2: '#f4bc78', land: '#247b83', path: '#b2fff1', gold: '#ffe398', glow: '#67f5c7', accent: '#f4d17a', dark: '#10263c' };
-      draw();
+    function focalLength() { return Math.min(width, height) * 0.91; }
+
+    function islandFor(unitId) {
+      for (var i = 0; i < units.length; i++) {
+        if (units[i].id === unitId) return islands[i];
+      }
+      return null;
     }
+
+    function fitShot(points, yaw, pitch, close) {
+      var orientation = axes(yaw, pitch);
+      var minU = Infinity, minV = Infinity, minD = Infinity;
+      var maxU = -Infinity, maxV = -Infinity, maxD = -Infinity;
+      var coords = points.map(function (p) {
+        var u = dot(p, orientation.right), v = dot(p, orientation.up), d = dot(p, orientation.forward);
+        minU = Math.min(minU, u); maxU = Math.max(maxU, u);
+        minV = Math.min(minV, v); maxV = Math.max(maxV, v);
+        minD = Math.min(minD, d); maxD = Math.max(maxD, d);
+        return { u: u, v: v, d: d };
+      });
+      if (!points.length) return blendShot(legacyOpening, legacyOpening, 0);
+      var u = (minU + maxU) / 2, v = (minV + maxV) / 2, d = (minD + maxD) / 2;
+      var center = add(add(scale(orientation.right, u), scale(orientation.up, v)), scale(orientation.forward, d));
+      // Reserve room for both the start bubble and the entire vertical control strip.
+      var left = 13, right = width - 58, top = close ? 82 : 102, bottom = height - 72;
+      if (width < 190) { left = 8; right = width - 14; }
+      if (height < 260) { top = height * 0.24; bottom = height * 0.80; }
+      var halfW = Math.max(1, (right - left) / 2), halfH = Math.max(1, (bottom - top) / 2);
+      var focal = focalLength(), distance = legacy ? 10 : 5;
+      coords.forEach(function (p) {
+        var needed = Math.max(Math.abs(p.u - u) * focal / halfW, Math.abs(p.v - v) * focal / halfH);
+        distance = Math.max(distance, needed + (legacy ? d - p.d : 0));
+      });
+      return { tx: center.x, ty: center.y, tz: center.z, yaw: yaw, pitch: pitch,
+        distance: distance * (legacy ? 1.16 : 1.02), cx: (left + right) / (2 * width), cy: (top + bottom) / (2 * height) };
+    }
+
+    function islandPoints(island) {
+      var points = island.bounds.slice();
+      island.nodes.forEach(function (node) {
+        points.push(node.p, node.crown);
+        if (legacy) points.push(add(node.p, vec(0, -0.6, 0)));
+      });
+      return points;
+    }
+
+    function overviewShot() {
+      var points = [];
+      islands.forEach(function (island) { points = points.concat(islandPoints(island)); });
+      if (legacy) {
+        islandLayout().forEach(function (island) {
+          for (var i = 0; i < 8; i++) {
+            points.push(worldPoint(island, i * TAU / 8, island.r, -0.42, 0.67));
+          }
+        });
+        points.push(vec(0.3, 14.6, -4.3), vec(0.2, 22.1, -1.6));
+      }
+      return fitShot(points, legacy ? 0.34 : 0,
+        legacy ? 0.68 : (units.length >= 10 ? 0.2 : 0.3), false);
+    }
+
+    function unitShot(island, closer) {
+      if (!island.shot || island.shotWidth !== width || island.shotHeight !== height) {
+        island.shot = fitShot(islandPoints(island), legacy ? 0.28 : 0.06, legacy ? 0.84 : 0.99, true);
+        island.shotWidth = width;
+        island.shotHeight = height;
+      }
+      if (!closer) return island.shot;
+      var shot = blendShot(island.shot, island.shot, 0);
+      shot.distance *= legacy ? 0.975 : 0.96;
+      return shot;
+    }
+
+    function legacyOpeningFits(island) {
+      if (island.index !== 0) return false;
+      basis();
+      return island.nodes.every(function (node) {
+        var point = project(node.p);
+        return point && safeRect({ x: point.x - 24, y: point.y - 58, w: 48, h: 78 });
+      });
+    }
+
+    function flyTo(shot, animate) {
+      if (destroyed) return;
+      movement.yaw = 0;
+      movement.rise = 0;
+      lastFrame = 0;
+      if (animate) {
+        flight = { start: camera, target: shot, elapsed: 0, duration: 580 };
+      } else {
+        flight = null;
+        camera = blendShot(shot, shot, 0);
+      }
+      invalidate();
+    }
+
+    function showView(animate, closer) {
+      var current = levelById[nextLevelId] || nodes[0];
+      var island = view === 'unit' ? islandFor(viewedUnit) : (current && islands[current.unitIndex]);
+      if (!island || view === 'overview') {
+        viewedUnit = '';
+        flyTo(overview, animate);
+      } else {
+        viewedUnit = units[island.index].id;
+        flyTo(unitShot(island, closer), animate);
+      }
+    }
+
+    function setSkin(id) {
+      if (destroyed) return;
+      var next = id === 'galaxy' ? 'galaxy' : 'ascend';
+      if (next === skin) return;
+      skin = next;
+      flatten();
+      overview = overviewShot();
+      if (view === 'manual' || (legacy && view !== 'overview')) invalidate();
+      else showView(false);
+    }
+
     function updateData(data) {
+      if (destroyed) return;
       data = data || {};
-      if (Array.isArray(data.units)) units = data.units;
+      var changed = false, oldNext = nextLevelId;
+      if (Array.isArray(data.units)) {
+        changed = units.length !== data.units.length || units.some(function (unit, i) { return unit.id !== data.units[i].id; });
+        if (changed || units.some(function (unit, i) { return unit !== data.units[i]; })) {
+          units = data.units.slice();
+          flatten();
+          overview = overviewShot();
+          projectedNodes = [];
+          currentBubbleRect = null;
+        }
+      }
       if (data.completed && typeof data.completed === 'object') completed = data.completed;
       if (typeof data.nextLevelId === 'string') nextLevelId = data.nextLevelId;
-      flatten(); draw();
+      if (changed || oldNext !== nextLevelId) {
+        hoverLevel = null;
+        if (canvas.style) canvas.style.cursor = '';
+        cacheKey = '';
+        view = 'current';
+        showView(true);
+      }
+      invalidate();
     }
-    function flyTo(target, distance, yaw, pitch) {
-      flight = { tx: target.x, ty: target.y, tz: target.z, distance: clamp(distance, 10, 56),
-        yaw: yaw == null ? camera.yaw : yaw, pitch: clamp(pitch == null ? camera.pitch : pitch, 0.32, 1.18) };
-      movement.yaw = 0; movement.rise = 0;
-    }
+
     function focusCurrent() {
-      var node = levelById[nextLevelId] || nodes[0];
-      if (node) flyTo(node.p, 14.5, camera.yaw, 0.92);
+      view = 'current';
+      showView(true, true);
     }
+
     function focusUnit(unitId) {
-      var group = nodes.filter(function (n) { return n.unit.id === unitId; });
-      if (!group.length) return;
-      var center = group.reduce(function (acc, n) { return add(acc, n.p); }, vec(0, 0, 0));
-      flyTo(scale(center, 1 / group.length), 21.5, camera.yaw, 0.84);
+      var island = islandFor(unitId);
+      if (!island || !island.nodes.length) return;
+      viewedUnit = unitId;
+      view = 'unit';
+      showView(true);
     }
-    function resetCamera() { flyTo(vec(home.tx, home.ty, home.tz), home.distance, home.yaw, home.pitch); }
+
+    function resetCamera() {
+      view = 'overview';
+      showView(true);
+    }
+
     function zoomBy(delta) {
-      if (destroyed || !isFinite(delta)) return;
-      var base = flight ? flight.distance : camera.distance;
-      var next = clamp(base * Math.exp(-delta * 1.45), 10, 56);
-      if (flight) flight.distance = next; else camera.distance = next;
-      draw();
+      if (destroyed || !isFinite(delta) || delta === 0) return;
+      var base = flight ? flight.target.distance : camera.distance;
+      var focus = islandFor(viewedUnit);
+      var near = legacy ? 9 : (focus ? unitShot(focus, false).distance * 0.78 : 7);
+      var far = Math.max(near * 1.35, overview.distance);
+      var next = clamp(base * Math.exp(-delta * 1.45), near, far);
+      if (delta < 0 && next >= far) {
+        if (view !== 'overview') resetCamera();
+        return;
+      }
+      if (!flight && next === camera.distance) return;
+      if (flight) {
+        if (!flight.elapsed) camera = blendShot(flight.target, flight.target, 0);
+        flight = null;
+      }
+      view = 'manual';
+      camera.distance = next;
+      invalidate();
     }
+
     function destroy() {
       if (destroyed) return;
       destroyed = true;
@@ -744,8 +1392,8 @@
 
     var controller = { setSkin: setSkin, updateData: updateData, focusCurrent: focusCurrent, focusUnit: focusUnit,
       resetCamera: resetCamera, zoomBy: zoomBy, resize: resize, destroy: destroy, hitTest: hitTest };
+    flatten();
     resize();
-    rafId = requestFrame(tick);
     return controller;
   }
 

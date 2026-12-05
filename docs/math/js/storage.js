@@ -28,6 +28,7 @@
       lastStudyDate: null,
       completed: {},
       badges: [],
+      outfit: normalizeOutfit(null),
       mistakes: [],
       daily: {
         date: todayStr(),
@@ -95,6 +96,15 @@
     return accuracy >= 100 ? 3 : (accuracy >= 80 ? 2 : 1);
   }
 
+  function normalizeOutfit(raw) {
+    function slot(key) {
+      var p = raw && raw[key];
+      return p && typeof p.id === 'string' && /^[a-z0-9_-]{0,64}$/.test(p.id) &&
+        Number.isSafeInteger(p.at) && p.at > 0 ? { id:p.id, at:p.at } : { id:'', at:0 };
+    }
+    return { badge:slot('badge'), skin:slot('skin') };
+  }
+
   function normalize(raw) {
     var base = defaultState();
     if (!raw || typeof raw !== 'object') return base;
@@ -114,6 +124,7 @@
     merged.mistakes = Array.isArray(raw.mistakes) ? raw.mistakes : [];
     merged.settings = Object.assign(base.settings, raw.settings || {});
     merged.party = normalizeParty(raw.party);
+    merged.outfit = normalizeOutfit(raw.outfit);
     var today = todayStr();
     if (!raw.daily || raw.daily.date !== today) {
       merged.daily = {
@@ -253,6 +264,17 @@
       state.mistakes = [];
       save();
     },
+    equipReward: function (slot, id) {
+      if ((slot !== 'badge' && slot !== 'skin') || typeof id !== 'string') return false;
+      if (id && (!global.MathRewards || !global.MathRewards.catalog(state, slot).some(function (item) {
+        return item.id === id && item.unlocked;
+      }))) return false;
+      var previous = state.outfit[slot];
+      if (previous.id === id) return true;
+      state.outfit[slot] = { id:id, at:Math.max(Date.now(), previous.at + 1) };
+      save();
+      return true;
+    },
     completeLevel: function (levelId, accuracy, isBoss, unitBadgeId) {
       ensureTodayDaily();
       touchStreak();
@@ -380,6 +402,12 @@
       // 合并徽章（去重并集）
       (remote.badges || []).forEach(function (b) {
         if (local.badges.indexOf(b) === -1) local.badges.push(b);
+      });
+
+      // A legacy save has no outfit preference, not an explicit reset.
+      ['badge', 'skin'].forEach(function (slot) {
+        var r = remote.outfit[slot], l = local.outfit[slot];
+        if (r.at > l.at || (r.at === l.at && r.id > l.id)) local.outfit[slot] = r;
       });
 
       // 合并错题（按 skillId 去重）
