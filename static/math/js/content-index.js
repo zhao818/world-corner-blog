@@ -3,6 +3,4778 @@ window.MathContentIndex = {
  "generatedAt": "2026-12-05",
  "courses": [
   {
+   "id": "g1",
+   "slug": "zh-grade-1",
+   "title": "一年级",
+   "khanRef": "可汗中文版 · 一年级",
+   "khanUrl": "https://zh.khanacademy.org/math/zh-grade-1",
+   "order": 1,
+   "realm": {
+    "ascend": "童数仙境",
+    "galaxy": "童数星域"
+   },
+   "levelCount": 30,
+   "units": [
+    {
+     "id": "g1_u1",
+     "khan": "x5448e77ecc4e60dc:zh-v2-zhun-bei-ke-he-ren-shi-wei-zhi",
+     "khanTitle": "准备课和认识位置",
+     "icon": "🐾",
+     "title": "准备课与位置",
+     "subtitle": "数一数有几个，说一说在哪里。",
+     "theme": "",
+     "realm": {
+      "ascend": "点数山径",
+      "galaxy": "方位星港"
+     },
+     "landmarks": [
+      {
+       "ico": "🌳",
+       "text": "点数林"
+      },
+      {
+       "ico": "🚩",
+       "text": "队头旗"
+      }
+     ],
+     "badgeName": "",
+     "levelCount": 3,
+     "levels": [
+      {
+       "id": "g1_u1_l1",
+       "index": 1,
+       "title": "看图数一数",
+       "icon": "🔵",
+       "isBoss": false,
+       "skills": [
+        "g1_scene",
+        "g1_row_count",
+        "g1_rows_count"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "g1_u1_l2",
+       "index": 2,
+       "title": "找位置和第几",
+       "icon": "🚩",
+       "isBoss": false,
+       "skills": [
+        "g1_position",
+        "g1_ordinal"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "g1_u1_boss",
+       "index": 3,
+       "title": "点数小队试炼",
+       "icon": "🏆",
+       "isBoss": true,
+       "skills": [
+        "g1_scene",
+        "g1_row_count",
+        "g1_rows_count",
+        "g1_position",
+        "g1_ordinal"
+       ],
+       "questionCount": 6
+      }
+     ]
+    },
+    {
+     "id": "g1_u2",
+     "khan": "x5448e77ecc4e60dc:zh-v2-10-yi-nei-shu-de-ren-shi-ji-jia-jian-fa",
+     "khanTitle": "10以内数的认识及加减法",
+     "icon": "🔟",
+     "title": "10以内数的认识及加减法",
+     "subtitle": "比较数量，学会凑五、凑十，用加减法讲小故事。",
+     "theme": "",
+     "realm": {
+      "ascend": "十格青谷",
+      "galaxy": "凑十星环"
+     },
+     "landmarks": [
+      {
+       "ico": "🪵",
+       "text": "分合桥"
+      },
+      {
+       "ico": "🔷",
+       "text": "十格台"
+      }
+     ],
+     "badgeName": "",
+     "levelCount": 7,
+     "levels": [
+      {
+       "id": "g1_u2_l1",
+       "index": 1,
+       "title": "数数和排顺序",
+       "icon": "🎨",
+       "isBoss": false,
+       "skills": [
+        "g1_count_out",
+        "g1_count_order"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "g1_u2_l2",
+       "index": 2,
+       "title": "比多少与比大小",
+       "icon": "⚖️",
+       "isBoss": false,
+       "skills": [
+        "g1_compare_groups",
+        "g1_compare_small",
+        "g1_sort_groups"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "g1_u2_l3",
+       "index": 3,
+       "title": "加一加减一减",
+       "icon": "➕",
+       "isBoss": false,
+       "skills": [
+        "g1_add_small",
+        "g1_subtract_small"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "g1_u2_l4",
+       "index": 4,
+       "title": "凑五凑十",
+       "icon": "🧩",
+       "isBoss": false,
+       "skills": [
+        "g1_make_ten",
+        "g1_ten_sums",
+        "g1_make_five"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "g1_u2_l5",
+       "index": 5,
+       "title": "一图四式",
+       "icon": "🧮",
+       "isBoss": false,
+       "skills": [
+        "g1_split_total",
+        "g1_fact_family"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "g1_u2_l6",
+       "index": 6,
+       "title": "十以内的小故事",
+       "icon": "🍪",
+       "isBoss": false,
+       "skills": [
+        "g1_put_together",
+        "g1_take_apart",
+        "g1_story_add_small",
+        "g1_story_sub_small"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "g1_u2_boss",
+       "index": 7,
+       "title": "十格谷试炼",
+       "icon": "🏆",
+       "isBoss": true,
+       "skills": [
+        "g1_compare_groups",
+        "g1_make_five",
+        "g1_make_ten",
+        "g1_fact_family",
+        "g1_story_add_small",
+        "g1_story_sub_small"
+       ],
+       "questionCount": 6
+      }
+     ]
+    },
+    {
+     "id": "g1_u3",
+     "khan": "x5448e77ecc4e60dc:zh-v2-20-yi-nei-shu-de-ren-shi-ji-jia-jian-fa",
+     "khanTitle": "20以内数的认识及加减法",
+     "icon": "🧮",
+     "title": "20以内数的认识及加减法",
+     "subtitle": "认识十几，用凑十法进位，用破十法退位。",
+     "theme": "",
+     "realm": {
+      "ascend": "盈十山居",
+      "galaxy": "进退星门"
+     },
+     "landmarks": [
+      {
+       "ico": "⛰️",
+       "text": "凑十坡"
+      },
+      {
+       "ico": "🪜",
+       "text": "破十梯"
+      }
+     ],
+     "badgeName": "",
+     "levelCount": 7,
+     "levels": [
+      {
+       "id": "g1_u3_l1",
+       "index": 1,
+       "title": "数到二十",
+       "icon": "🔢",
+       "isBoss": false,
+       "skills": [
+        "g1_neighbor",
+        "g1_teen",
+        "g1_count_middle"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "g1_u3_l2",
+       "index": 2,
+       "title": "凑十再相加",
+       "icon": "➕",
+       "isBoss": false,
+       "skills": [
+        "g1_add_bridge",
+        "g1_add_bridge_steps"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "g1_u3_l3",
+       "index": 3,
+       "title": "破十与填空",
+       "icon": "➖",
+       "isBoss": false,
+       "skills": [
+        "g1_subtract_bridge",
+        "g1_subtract_bridge_steps",
+        "g1_missing_part"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "g1_u3_l4",
+       "index": 4,
+       "title": "求总数和剩余",
+       "icon": "🧺",
+       "isBoss": false,
+       "skills": [
+        "g1_story_total",
+        "g1_story_left"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "g1_u3_l5",
+       "index": 5,
+       "title": "找一份和比多少",
+       "icon": "⚖️",
+       "isBoss": false,
+       "skills": [
+        "g1_story_part",
+        "g1_story_difference"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "g1_u3_l6",
+       "index": 6,
+       "title": "三个数一起加",
+       "icon": "🎲",
+       "isBoss": false,
+       "skills": [
+        "g1_triple_add",
+        "g1_add_bridge"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "g1_u3_boss",
+       "index": 7,
+       "title": "盈十山试炼",
+       "icon": "🏆",
+       "isBoss": true,
+       "skills": [
+        "g1_teen",
+        "g1_add_bridge_steps",
+        "g1_subtract_bridge_steps",
+        "g1_missing_part",
+        "g1_story_difference",
+        "g1_triple_add"
+       ],
+       "questionCount": 6
+      }
+     ]
+    },
+    {
+     "id": "g1_u4",
+     "khan": "x5448e77ecc4e60dc:zh-v2-100-yi-nei-shu-de-ren-shi-ji-jia-jian-fa-yi",
+     "khanTitle": "100以内数的认识及加法和减法（一）",
+     "icon": "🪵",
+     "title": "100以内数与加减法（一）",
+     "subtitle": "会读数位，会比较大小，会口算两位数加减。",
+     "theme": "",
+     "realm": {
+      "ascend": "整十竹海",
+      "galaxy": "数位星阶"
+     },
+     "landmarks": [
+      {
+       "ico": "🎋",
+       "text": "整捆坡"
+      },
+      {
+       "ico": "🌉",
+       "text": "进退桥"
+      }
+     ],
+     "badgeName": "",
+     "levelCount": 6,
+     "levels": [
+      {
+       "id": "g1_u4_l1",
+       "index": 1,
+       "title": "接着数到一百二十",
+       "icon": "🔢",
+       "isBoss": false,
+       "skills": [
+        "g1_count_hundred",
+        "g1_order_120",
+        "g1_count_tens"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "g1_u4_l2",
+       "index": 2,
+       "title": "几个十和几个一",
+       "icon": "🎋",
+       "isBoss": false,
+       "skills": [
+        "g1_tens_only",
+        "g1_place_digit",
+        "g1_build_number"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "g1_u4_l3",
+       "index": 3,
+       "title": "等号和大小比较",
+       "icon": "⚖️",
+       "isBoss": false,
+       "skills": [
+        "g1_equal_sign",
+        "g1_compare_whole",
+        "g1_compare_ones"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "g1_u4_l4",
+       "index": 4,
+       "title": "口算两位数加法",
+       "icon": "➕",
+       "isBoss": false,
+       "skills": [
+        "g1_add_one_or_ten",
+        "g1_add_without_carry",
+        "g1_add_carry_steps"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "g1_u4_l5",
+       "index": 5,
+       "title": "口算两位数减法",
+       "icon": "➖",
+       "isBoss": false,
+       "skills": [
+        "g1_subtract_one_or_ten",
+        "g1_subtract_without_borrow",
+        "g1_subtract_borrow_steps"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "g1_u4_boss",
+       "index": 6,
+       "title": "数位竹海试炼",
+       "icon": "🏆",
+       "isBoss": true,
+       "skills": [
+        "g1_order_120",
+        "g1_build_number",
+        "g1_equal_sign",
+        "g1_compare_whole",
+        "g1_add_carry_steps",
+        "g1_subtract_borrow_steps"
+       ],
+       "questionCount": 6
+      }
+     ]
+    },
+    {
+     "id": "g1_u5",
+     "khan": "x5448e77ecc4e60dc:zh-v2-ren-shi-tu-xing",
+     "khanTitle": "认识图形",
+     "icon": "🔶",
+     "title": "认识图形",
+     "subtitle": "看边和角认图形，再试试用纸片拼图。",
+     "theme": "",
+     "realm": {
+      "ascend": "纸形画苑",
+      "galaxy": "图形星廊"
+     },
+     "landmarks": [
+      {
+       "ico": "🎨",
+       "text": "轮廓墙"
+      },
+      {
+       "ico": "✂️",
+       "text": "纸片坊"
+      }
+     ],
+     "badgeName": "",
+     "levelCount": 3,
+     "levels": [
+      {
+       "id": "g1_u5_l1",
+       "index": 1,
+       "title": "看边角认图形",
+       "icon": "📐",
+       "isBoss": false,
+       "skills": [
+        "g1_compare_shapes",
+        "g1_name_shape",
+        "g1_pick_shape"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "g1_u5_l2",
+       "index": 2,
+       "title": "剪一剪拼一拼",
+       "icon": "✂️",
+       "isBoss": false,
+       "skills": [
+        "g1_join_squares",
+        "g1_half_square"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "g1_u5_boss",
+       "index": 3,
+       "title": "纸片工坊试炼",
+       "icon": "🏆",
+       "isBoss": true,
+       "skills": [
+        "g1_name_shape",
+        "g1_pick_shape",
+        "g1_compare_shapes",
+        "g1_join_squares",
+        "g1_half_square"
+       ],
+       "questionCount": 6
+      }
+     ]
+    },
+    {
+     "id": "g1_u6",
+     "khan": "x5448e77ecc4e60dc:zh-v2-ren-shi-huo-bi",
+     "khanTitle": "认识货币",
+     "icon": "🪙",
+     "title": "认识货币",
+     "subtitle": "认识人民币的元、角和分，练习换钱与购物。",
+     "theme": "",
+     "realm": {
+      "ascend": "零钱街市",
+      "galaxy": "钱币星站"
+     },
+     "landmarks": [
+      {
+       "ico": "🧺",
+       "text": "购物摊"
+      },
+      {
+       "ico": "🏪",
+       "text": "换钱铺"
+      }
+     ],
+     "badgeName": "",
+     "levelCount": 4,
+     "levels": [
+      {
+       "id": "g1_u6_l1",
+       "index": 1,
+       "title": "元角分换一换",
+       "icon": "🪙",
+       "isBoss": false,
+       "skills": [
+        "g1_yuan_jiao",
+        "g1_jiao_fen"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "g1_u6_l2",
+       "index": 2,
+       "title": "看面值数钱",
+       "icon": "💰",
+       "isBoss": false,
+       "skills": [
+        "g1_mixed_money",
+        "g1_face_total"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "g1_u6_l3",
+       "index": 3,
+       "title": "算总价和找零",
+       "icon": "🧺",
+       "isBoss": false,
+       "skills": [
+        "g1_shop_total",
+        "g1_shop_change"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "g1_u6_boss",
+       "index": 4,
+       "title": "零钱街市试炼",
+       "icon": "🏆",
+       "isBoss": true,
+       "skills": [
+        "g1_yuan_jiao",
+        "g1_jiao_fen",
+        "g1_mixed_money",
+        "g1_face_total",
+        "g1_shop_total",
+        "g1_shop_change"
+       ],
+       "questionCount": 6
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "g2",
+   "slug": "zh-grade-2",
+   "title": "二年级",
+   "khanRef": "可汗中文版 · 二年级",
+   "khanUrl": "https://zh.khanacademy.org/math/zh-grade-2",
+   "order": 2,
+   "realm": {
+    "ascend": "童算云庭",
+    "galaxy": "启算星域"
+   },
+   "levelCount": 52,
+   "units": [
+    {
+     "id": "g2_u1",
+     "khan": "xbc84a0ecd1012b5c:zh-v2-chang-du-dan-wei",
+     "khanTitle": "长度单位",
+     "icon": "📏",
+     "title": "长度单位",
+     "subtitle": "比一比，量一量，认识厘米和米。",
+     "theme": "",
+     "realm": {
+      "ascend": "量尺竹径",
+      "galaxy": "刻度星湾"
+     },
+     "landmarks": [
+      {
+       "ico": "🎋",
+       "text": "小棒桥"
+      },
+      {
+       "ico": "🧵",
+       "text": "绳尺台"
+      }
+     ],
+     "badgeName": "",
+     "levelCount": 4,
+     "levels": [
+      {
+       "id": "g2_u1_l1",
+       "index": 1,
+       "title": "比一比排一排",
+       "icon": "📏",
+       "isBoss": false,
+       "skills": [
+        "g2_more_dots",
+        "g2_compare_length",
+        "g2_length_order"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "g2_u1_l2",
+       "index": 2,
+       "title": "用小棒和尺量",
+       "icon": "📏",
+       "isBoss": false,
+       "skills": [
+        "g2_same_stick",
+        "g2_ruler_zero",
+        "g2_ruler_offset"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "g2_u1_l3",
+       "index": 3,
+       "title": "选对长度单位",
+       "icon": "📏",
+       "isBoss": false,
+       "skills": [
+        "g2_length_estimate",
+        "g2_meters"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "g2_u1_boss",
+       "index": 4,
+       "title": "长度测量挑战",
+       "icon": "🏆",
+       "isBoss": true,
+       "skills": [
+        "g2_compare_length",
+        "g2_length_order",
+        "g2_same_stick",
+        "g2_ruler_offset",
+        "g2_length_estimate",
+        "g2_meters"
+       ],
+       "questionCount": 6
+      }
+     ]
+    },
+    {
+     "id": "g2_u2",
+     "khan": "xbc84a0ecd1012b5c:zh-v2-100-yi-nei-de-jia-fa-he-jian-fa-er",
+     "khanTitle": "100以内的加法和减法（二）",
+     "icon": "🧮",
+     "title": "百以内加减法（二）",
+     "subtitle": "学会进位、退位和灵活的加减方法。",
+     "theme": "",
+     "realm": {
+      "ascend": "筹算书院",
+      "galaxy": "进退星台"
+     },
+     "landmarks": [
+      {
+       "ico": "📚",
+       "text": "十位阁"
+      },
+      {
+       "ico": "🪜",
+       "text": "数轴梯"
+      }
+     ],
+     "badgeName": "",
+     "levelCount": 7,
+     "levels": [
+      {
+       "id": "g2_u2_l1",
+       "index": 1,
+       "title": "进位加与拆数",
+       "icon": "🧮",
+       "isBoss": false,
+       "skills": [
+        "g2_carry_add",
+        "g2_split_add"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "g2_u2_l2",
+       "index": 2,
+       "title": "凑整十和一百",
+       "icon": "🧮",
+       "isBoss": false,
+       "skills": [
+        "g2_next_ten",
+        "g2_make_hundred",
+        "g2_near_hundred",
+        "g2_add_strategy"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "g2_u2_l3",
+       "index": 3,
+       "title": "数轴与不退位减",
+       "icon": "🧮",
+       "isBoss": false,
+       "skills": [
+        "g2_axis_add_sub",
+        "g2_subtract_plain"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "g2_u2_l4",
+       "index": 4,
+       "title": "退位和找未知数",
+       "icon": "🧮",
+       "isBoss": false,
+       "skills": [
+        "g2_subtract_borrow",
+        "g2_missing_add_sub"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "g2_u2_l5",
+       "index": 5,
+       "title": "一步加减应用",
+       "icon": "🧮",
+       "isBoss": false,
+       "skills": [
+        "g2_axis_story",
+        "g2_story_add",
+        "g2_story_sub",
+        "g2_length_story"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "g2_u2_l6",
+       "index": 6,
+       "title": "两步加减应用",
+       "icon": "🧮",
+       "isBoss": false,
+       "skills": [
+        "g2_story_add_twice",
+        "g2_story_sub_twice"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "g2_u2_boss",
+       "index": 7,
+       "title": "百以内加减挑战",
+       "icon": "🏆",
+       "isBoss": true,
+       "skills": [
+        "g2_carry_add",
+        "g2_add_strategy",
+        "g2_axis_add_sub",
+        "g2_subtract_borrow",
+        "g2_story_sub_twice",
+        "g2_length_story"
+       ],
+       "questionCount": 6
+      }
+     ]
+    },
+    {
+     "id": "g2_u3",
+     "khan": "xbc84a0ecd1012b5c:zh-v2-jiao-de-chu-bu-ren-shi",
+     "khanTitle": "角的初步认识",
+     "icon": "📐",
+     "title": "角的初步认识",
+     "subtitle": "看顶点和边，认识直角、锐角和钝角。",
+     "theme": "",
+     "realm": {
+      "ascend": "角尺云阁",
+      "galaxy": "折角星岭"
+     },
+     "landmarks": [
+      {
+       "ico": "📍",
+       "text": "顶点台"
+      },
+      {
+       "ico": "🪟",
+       "text": "直角窗"
+      }
+     ],
+     "badgeName": "",
+     "levelCount": 4,
+     "levels": [
+      {
+       "id": "g2_u3_l1",
+       "index": 1,
+       "title": "认识顶点和边",
+       "icon": "📐",
+       "isBoss": false,
+       "skills": [
+        "g2_recognize_angle",
+        "g2_vertex"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "g2_u3_l2",
+       "index": 2,
+       "title": "和直角比较",
+       "icon": "📐",
+       "isBoss": false,
+       "skills": [
+        "g2_angle_type",
+        "g2_compare_right"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "g2_u3_l3",
+       "index": 3,
+       "title": "画出不同的角",
+       "icon": "📐",
+       "isBoss": false,
+       "skills": [
+        "g2_draw_angle",
+        "g2_angle_edge"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "g2_u3_boss",
+       "index": 4,
+       "title": "角尺挑战",
+       "icon": "🏆",
+       "isBoss": true,
+       "skills": [
+        "g2_recognize_angle",
+        "g2_vertex",
+        "g2_angle_type",
+        "g2_draw_angle",
+        "g2_angle_edge"
+       ],
+       "questionCount": 6
+      }
+     ]
+    },
+    {
+     "id": "g2_u4",
+     "khan": "xbc84a0ecd1012b5c:zh-v2-biao-nei-cheng-fa",
+     "khanTitle": "表内乘法",
+     "icon": "✖️",
+     "title": "表内乘法",
+     "subtitle": "用相同的加数、点子图和口诀学乘法。",
+     "theme": "",
+     "realm": {
+      "ascend": "口诀松林",
+      "galaxy": "乘阵星港"
+     },
+     "landmarks": [
+      {
+       "ico": "🟦",
+       "text": "点子阵"
+      },
+      {
+       "ico": "🎵",
+       "text": "口诀亭"
+      }
+     ],
+     "badgeName": "",
+     "levelCount": 8,
+     "levels": [
+      {
+       "id": "g2_u4_l1",
+       "index": 1,
+       "title": "几个几相加",
+       "icon": "✖️",
+       "isBoss": false,
+       "skills": [
+        "g2_repeated_sum",
+        "g2_equal_groups",
+        "g2_array_product"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "g2_u4_l2",
+       "index": 2,
+       "title": "算乘法与跳格",
+       "icon": "✖️",
+       "isBoss": false,
+       "skills": [
+        "g2_basic_product",
+        "g2_multiply_jump"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "g2_u4_l3",
+       "index": 3,
+       "title": "2 和 3 的乘法口诀",
+       "icon": "✖️",
+       "isBoss": false,
+       "skills": [
+        "g2_times_2",
+        "g2_times_neighbor_2",
+        "g2_times_3",
+        "g2_times_neighbor_3"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "g2_u4_l4",
+       "index": 4,
+       "title": "4 和 5 的乘法口诀",
+       "icon": "✖️",
+       "isBoss": false,
+       "skills": [
+        "g2_times_4",
+        "g2_times_neighbor_4",
+        "g2_times_5",
+        "g2_times_neighbor_5"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "g2_u4_l5",
+       "index": 5,
+       "title": "6 和 7 的乘法口诀",
+       "icon": "✖️",
+       "isBoss": false,
+       "skills": [
+        "g2_times_6",
+        "g2_times_neighbor_6",
+        "g2_times_7",
+        "g2_times_neighbor_7"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "g2_u4_l6",
+       "index": 6,
+       "title": "8 和 9 的乘法口诀",
+       "icon": "✖️",
+       "isBoss": false,
+       "skills": [
+        "g2_times_8",
+        "g2_times_neighbor_8",
+        "g2_times_9",
+        "g2_times_neighbor_9"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "g2_u4_l7",
+       "index": 7,
+       "title": "乘零乘一和规律",
+       "icon": "✖️",
+       "isBoss": false,
+       "skills": [
+        "g2_times_zero_one",
+        "g2_times_pattern"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "g2_u4_boss",
+       "index": 8,
+       "title": "乘法口诀挑战",
+       "icon": "🏆",
+       "isBoss": true,
+       "skills": [
+        "g2_equal_groups",
+        "g2_array_product",
+        "g2_times_neighbor_4",
+        "g2_times_7",
+        "g2_times_neighbor_9",
+        "g2_times_pattern"
+       ],
+       "questionCount": 6
+      }
+     ]
+    },
+    {
+     "id": "g2_u5",
+     "khan": "xbc84a0ecd1012b5c:zh-v2-ren-shi-zhong-biao",
+     "khanTitle": "认识钟表",
+     "icon": "🕰️",
+     "title": "认识钟表",
+     "subtitle": "看懂两根指针，算算事情经过了多久。",
+     "theme": "",
+     "realm": {
+      "ascend": "时针竹楼",
+      "galaxy": "分秒星钟"
+     },
+     "landmarks": [
+      {
+       "ico": "⌚",
+       "text": "整时桥"
+      },
+      {
+       "ico": "🔔",
+       "text": "报时塔"
+      }
+     ],
+     "badgeName": "",
+     "levelCount": 5,
+     "levels": [
+      {
+       "id": "g2_u5_l1",
+       "index": 1,
+       "title": "整时半时和五分",
+       "icon": "🕰️",
+       "isBoss": false,
+       "skills": [
+        "g2_time_half",
+        "g2_time_fives"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "g2_u5_l2",
+       "index": 2,
+       "title": "精确读到分",
+       "icon": "🕰️",
+       "isBoss": false,
+       "skills": [
+        "g2_time_read",
+        "g2_time_exact"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "g2_u5_l3",
+       "index": 3,
+       "title": "时间轴与经过时间",
+       "icon": "🕰️",
+       "isBoss": false,
+       "skills": [
+        "g2_elapsed_minutes",
+        "g2_time_axis_point",
+        "g2_time_axis_story"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "g2_u5_l4",
+       "index": 4,
+       "title": "出发和到达",
+       "icon": "🕰️",
+       "isBoss": false,
+       "skills": [
+        "g2_arrival_time",
+        "g2_departure_time",
+        "g2_whole_hours"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "g2_u5_boss",
+       "index": 5,
+       "title": "钟表时间挑战",
+       "icon": "🏆",
+       "isBoss": true,
+       "skills": [
+        "g2_time_half",
+        "g2_time_exact",
+        "g2_elapsed_minutes",
+        "g2_time_axis_point",
+        "g2_arrival_time",
+        "g2_departure_time"
+       ],
+       "questionCount": 6
+      }
+     ]
+    },
+    {
+     "id": "g2_u6",
+     "khan": "xbc84a0ecd1012b5c:zh-v2-biao-nei-chu-fa-he-you-yu-shu-de-chu-fa",
+     "khanTitle": "表内除法和有余数的除法",
+     "icon": "➗",
+     "title": "表内除法和有余数的除法",
+     "subtitle": "把东西平均分，用乘法口诀求商。",
+     "theme": "",
+     "realm": {
+      "ascend": "均分水榭",
+      "galaxy": "余数星环"
+     },
+     "landmarks": [
+      {
+       "ico": "🎒",
+       "text": "分物台"
+      },
+      {
+       "ico": "🍎",
+       "text": "余果园"
+      }
+     ],
+     "badgeName": "",
+     "levelCount": 7,
+     "levels": [
+      {
+       "id": "g2_u6_l1",
+       "index": 1,
+       "title": "看图学平均分",
+       "icon": "➗",
+       "isBoss": false,
+       "skills": [
+        "g2_share_each",
+        "g2_share_groups",
+        "g2_division_picture",
+        "g2_basic_division"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "g2_u6_l2",
+       "index": 2,
+       "title": "除以一二三四",
+       "icon": "➗",
+       "isBoss": false,
+       "skills": [
+        "g2_divide_1",
+        "g2_divide_2",
+        "g2_divide_3",
+        "g2_divide_4"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "g2_u6_l3",
+       "index": 3,
+       "title": "除以五六七",
+       "icon": "➗",
+       "isBoss": false,
+       "skills": [
+        "g2_divide_5",
+        "g2_divide_6",
+        "g2_divide_7"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "g2_u6_l4",
+       "index": 4,
+       "title": "除以八和九",
+       "icon": "➗",
+       "isBoss": false,
+       "skills": [
+        "g2_divide_8",
+        "g2_divide_9"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "g2_u6_l5",
+       "index": 5,
+       "title": "乘除互算和应用",
+       "icon": "➗",
+       "isBoss": false,
+       "skills": [
+        "g2_inverse_fact",
+        "g2_inverse_story",
+        "g2_division_unknown",
+        "g2_mul_div_story"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "g2_u6_l6",
+       "index": 6,
+       "title": "商和余数",
+       "icon": "➗",
+       "isBoss": false,
+       "skills": [
+        "g2_remainder_quotient",
+        "g2_remainder_left",
+        "g2_remainder_pair"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "g2_u6_boss",
+       "index": 7,
+       "title": "平均分挑战",
+       "icon": "🏆",
+       "isBoss": true,
+       "skills": [
+        "g2_share_each",
+        "g2_division_picture",
+        "g2_divide_7",
+        "g2_inverse_fact",
+        "g2_division_unknown",
+        "g2_remainder_pair"
+       ],
+       "questionCount": 6
+      }
+     ]
+    },
+    {
+     "id": "g2_u7",
+     "khan": "xbc84a0ecd1012b5c:zh-v2-hun-he-yun-suan",
+     "khanTitle": "混合运算",
+     "icon": "🧩",
+     "title": "混合运算",
+     "subtitle": "按顺序算混合算式，分两步解决问题。",
+     "theme": "",
+     "realm": {
+      "ascend": "算序石阶",
+      "galaxy": "括弧星门"
+     },
+     "landmarks": [
+      {
+       "ico": "🧱",
+       "text": "算式阶"
+      },
+      {
+       "ico": "🛤️",
+       "text": "两步径"
+      }
+     ],
+     "badgeName": "",
+     "levelCount": 4,
+     "levels": [
+      {
+       "id": "g2_u7_l1",
+       "index": 1,
+       "title": "先乘除后加减",
+       "icon": "🧩",
+       "isBoss": false,
+       "skills": [
+        "g2_order_steps",
+        "g2_divide_first"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "g2_u7_l2",
+       "index": 2,
+       "title": "括号和同级运算",
+       "icon": "🧩",
+       "isBoss": false,
+       "skills": [
+        "g2_bracket_steps",
+        "g2_left_to_right"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "g2_u7_l3",
+       "index": 3,
+       "title": "两步解决问题",
+       "icon": "🧩",
+       "isBoss": false,
+       "skills": [
+        "g2_story_two_first",
+        "g2_story_two_div"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "g2_u7_boss",
+       "index": 4,
+       "title": "两步运算挑战",
+       "icon": "🏆",
+       "isBoss": true,
+       "skills": [
+        "g2_order_steps",
+        "g2_divide_first",
+        "g2_bracket_steps",
+        "g2_story_two_first",
+        "g2_story_two_div"
+       ],
+       "questionCount": 6
+      }
+     ]
+    },
+    {
+     "id": "g2_u8",
+     "khan": "xbc84a0ecd1012b5c:zh-v2-tu-xing-de-yun-dong-yi",
+     "khanTitle": "图形的运动（一）",
+     "icon": "🦋",
+     "title": "图形的运动（一）",
+     "subtitle": "从对折认识轴对称图形和对称轴。",
+     "theme": "",
+     "realm": {
+      "ascend": "对折花谷",
+      "galaxy": "镜影星桥"
+     },
+     "landmarks": [
+      {
+       "ico": "🪞",
+       "text": "照影台"
+      },
+      {
+       "ico": "✂️",
+       "text": "剪纸室"
+      }
+     ],
+     "badgeName": "",
+     "levelCount": 4,
+     "levels": [
+      {
+       "id": "g2_u8_l1",
+       "index": 1,
+       "title": "对折能重合吗",
+       "icon": "🦋",
+       "isBoss": false,
+       "skills": [
+        "g2_is_symmetric",
+        "g2_fold_check"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "g2_u8_l2",
+       "index": 2,
+       "title": "找图形的对称轴",
+       "icon": "🦋",
+       "isBoss": false,
+       "skills": [
+        "g2_symmetry_axis",
+        "g2_axis_count"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "g2_u8_l3",
+       "index": 3,
+       "title": "补画图形的另一半",
+       "icon": "🦋",
+       "isBoss": false,
+       "skills": [
+        "g2_mirror_half",
+        "g2_mirror_distance"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "g2_u8_boss",
+       "index": 4,
+       "title": "折纸图形挑战",
+       "icon": "🏆",
+       "isBoss": true,
+       "skills": [
+        "g2_is_symmetric",
+        "g2_symmetry_axis",
+        "g2_axis_count",
+        "g2_mirror_half",
+        "g2_mirror_distance"
+       ],
+       "questionCount": 6
+      }
+     ]
+    },
+    {
+     "id": "g2_u9",
+     "khan": "xbc84a0ecd1012b5c:zh-v2-wan-yi-nei-shu-de-ren-shi",
+     "khanTitle": "万以内数的认识",
+     "icon": "🔢",
+     "title": "万以内数的认识",
+     "subtitle": "跳着数，看懂数位，读写和比较大数。",
+     "theme": "",
+     "realm": {
+      "ascend": "万数云原",
+      "galaxy": "千位星野"
+     },
+     "landmarks": [
+      {
+       "ico": "🧊",
+       "text": "方块坪"
+      },
+      {
+       "ico": "🏔️",
+       "text": "万数峰"
+      }
+     ],
+     "badgeName": "",
+     "levelCount": 5,
+     "levels": [
+      {
+       "id": "g2_u9_l1",
+       "index": 1,
+       "title": "跳着数更快",
+       "icon": "🔢",
+       "isBoss": false,
+       "skills": [
+        "g2_skip_fives",
+        "g2_skip_tens",
+        "g2_skip_hundreds"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "g2_u9_l2",
+       "index": 2,
+       "title": "用方块认识数位",
+       "icon": "🔢",
+       "isBoss": false,
+       "skills": [
+        "g2_hundreds_tens_ones",
+        "g2_place_blocks",
+        "g2_thousands_place"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "g2_u9_l3",
+       "index": 3,
+       "title": "读数写数到一万",
+       "icon": "🔢",
+       "isBoss": false,
+       "skills": [
+        "g2_write_number",
+        "g2_read_number",
+        "g2_make_ten_thousand"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "g2_u9_l4",
+       "index": 4,
+       "title": "从高位开始比",
+       "icon": "🔢",
+       "isBoss": false,
+       "skills": [
+        "g2_compare_place",
+        "g2_thousands_place"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "g2_u9_boss",
+       "index": 5,
+       "title": "大数数位挑战",
+       "icon": "🏆",
+       "isBoss": true,
+       "skills": [
+        "g2_skip_hundreds",
+        "g2_place_blocks",
+        "g2_write_number",
+        "g2_read_number",
+        "g2_make_ten_thousand",
+        "g2_compare_place"
+       ],
+       "questionCount": 6
+      }
+     ]
+    },
+    {
+     "id": "g2_u10",
+     "khan": "xbc84a0ecd1012b5c:zh-v2-ke-he-qian-ke",
+     "khanTitle": "克和千克",
+     "icon": "⚖️",
+     "title": "克和千克",
+     "subtitle": "估一估物体的质量，用砝码称一称。",
+     "theme": "",
+     "realm": {
+      "ascend": "衡石竹院",
+      "galaxy": "质量星秤"
+     },
+     "landmarks": [
+      {
+       "ico": "🍐",
+       "text": "鲜果铺"
+      },
+      {
+       "ico": "🪙",
+       "text": "砝码台"
+      }
+     ],
+     "badgeName": "",
+     "levelCount": 4,
+     "levels": [
+      {
+       "id": "g2_u10_l1",
+       "index": 1,
+       "title": "估一估有多重",
+       "icon": "⚖️",
+       "isBoss": false,
+       "skills": [
+        "g2_mass_estimate",
+        "g2_mass_pair"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "g2_u10_l2",
+       "index": 2,
+       "title": "看天平称质量",
+       "icon": "⚖️",
+       "isBoss": false,
+       "skills": [
+        "g2_mass_scale",
+        "g2_mass_pair"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "g2_u10_l3",
+       "index": 3,
+       "title": "千克换算成克",
+       "icon": "⚖️",
+       "isBoss": false,
+       "skills": [
+        "g2_kilo_to_grams",
+        "g2_mass_mixed"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "g2_u10_boss",
+       "index": 4,
+       "title": "称重换算挑战",
+       "icon": "🏆",
+       "isBoss": true,
+       "skills": [
+        "g2_mass_estimate",
+        "g2_mass_scale",
+        "g2_mass_pair",
+        "g2_kilo_to_grams",
+        "g2_mass_mixed"
+       ],
+       "questionCount": 6
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "g3",
+   "slug": "zh-grade-3",
+   "title": "三年级",
+   "khanRef": "可汗中文版 · 三年级",
+   "khanUrl": "https://zh.khanacademy.org/math/zh-grade-3",
+   "order": 3,
+   "realm": {
+    "ascend": "数理学宫",
+    "galaxy": "数理星河"
+   },
+   "levelCount": 53,
+   "units": [
+    {
+     "id": "g3_u1",
+     "khan": "xf2f7ddeeb5caa97a:zh-v2-shi-fen-miao",
+     "khanTitle": "时、分、秒",
+     "icon": "⏰",
+     "title": "时、分、秒",
+     "subtitle": "读钟面、换时间单位，沿时间轴解决作息问题。",
+     "theme": "",
+     "realm": {
+      "ascend": "晨钟山谷",
+      "galaxy": "时刻星港"
+     },
+     "landmarks": [
+      {
+       "ico": "🔔",
+       "text": "报时钟楼"
+      },
+      {
+       "ico": "🚉",
+       "text": "分秒站台"
+      }
+     ],
+     "badgeName": "",
+     "levelCount": 4,
+     "levels": [
+      {
+       "id": "g3_u1_l1",
+       "index": 1,
+       "title": "时间有多长",
+       "icon": "⏱️",
+       "isBoss": false,
+       "skills": [
+        "g3_time_unit",
+        "g3_time_convert",
+        "g3_time_seconds_story"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "g3_u1_l2",
+       "index": 2,
+       "title": "钟面和时间轴",
+       "icon": "🕰️",
+       "isBoss": false,
+       "skills": [
+        "g3_time_clock",
+        "g3_time_mark",
+        "g3_time_line_story"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "g3_u1_l3",
+       "index": 3,
+       "title": "整点前后",
+       "icon": "🚏",
+       "isBoss": false,
+       "skills": [
+        "g3_time_cross",
+        "g3_time_start"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "g3_u1_boss",
+       "index": 4,
+       "title": "校钟挑战",
+       "icon": "🏆",
+       "isBoss": true,
+       "skills": [
+        "g3_time_unit",
+        "g3_time_convert",
+        "g3_time_clock",
+        "g3_time_cross",
+        "g3_time_line_story",
+        "g3_time_start"
+       ],
+       "questionCount": 6
+      }
+     ]
+    },
+    {
+     "id": "g3_u2",
+     "khan": "xf2f7ddeeb5caa97a:zh-v2-wan-yi-nei-jia-jian-fa",
+     "khanTitle": "万以内的加法和减法",
+     "icon": "🧮",
+     "title": "万以内的加法和减法",
+     "subtitle": "练习凑整口算、进退位笔算和加减法验算。",
+     "theme": "",
+     "realm": {
+      "ascend": "进退云台",
+      "galaxy": "数位星岛"
+     },
+     "landmarks": [
+      {
+       "ico": "🪜",
+       "text": "进位阶梯"
+      },
+      {
+       "ico": "🧱",
+       "text": "积木工坊"
+      }
+     ],
+     "badgeName": "",
+     "levelCount": 6,
+     "levels": [
+      {
+       "id": "g3_u2_l1",
+       "index": 1,
+       "title": "口算走整十",
+       "icon": "🔢",
+       "isBoss": false,
+       "skills": [
+        "g3_add_bridge",
+        "g3_add_strategy",
+        "g3_add_line"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "g3_u2_l2",
+       "index": 2,
+       "title": "加法与进位",
+       "icon": "⬆️",
+       "isBoss": false,
+       "skills": [
+        "g3_add_place",
+        "g3_add_blocks",
+        "g3_add_carry",
+        "g3_add_written"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "g3_u2_l3",
+       "index": 3,
+       "title": "减法与退位",
+       "icon": "⬇️",
+       "isBoss": false,
+       "skills": [
+        "g3_sub_place",
+        "g3_sub_blocks",
+        "g3_sub_borrow",
+        "g3_sub_written"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "g3_u2_l4",
+       "index": 4,
+       "title": "填空和验算",
+       "icon": "🔍",
+       "isBoss": false,
+       "skills": [
+        "g3_missing_add",
+        "g3_verify_sub"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "g3_u2_l5",
+       "index": 5,
+       "title": "凑整百和整千",
+       "icon": "🎯",
+       "isBoss": false,
+       "skills": [
+        "g3_add_round",
+        "g3_add_make_thousand",
+        "g3_add_large_line"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "g3_u2_boss",
+       "index": 6,
+       "title": "数位工坊挑战",
+       "icon": "🏆",
+       "isBoss": true,
+       "skills": [
+        "g3_add_strategy",
+        "g3_add_carry",
+        "g3_sub_borrow",
+        "g3_verify_sub",
+        "g3_add_round",
+        "g3_add_large_line"
+       ],
+       "questionCount": 6
+      }
+     ]
+    },
+    {
+     "id": "g3_u3",
+     "khan": "xf2f7ddeeb5caa97a:zh-v2-ce-liang",
+     "khanTitle": "测量",
+     "icon": "📏",
+     "title": "测量",
+     "subtitle": "用毫米、分米、米和千米估计、换算和比较长度。",
+     "theme": "",
+     "realm": {
+      "ascend": "尺量石径",
+      "galaxy": "量程星站"
+     },
+     "landmarks": [
+      {
+       "ico": "📐",
+       "text": "直尺驿站"
+      },
+      {
+       "ico": "🛣️",
+       "text": "千米路牌"
+      }
+     ],
+     "badgeName": "",
+     "levelCount": 4,
+     "levels": [
+      {
+       "id": "g3_u3_l1",
+       "index": 1,
+       "title": "给长度选单位",
+       "icon": "✏️",
+       "isBoss": false,
+       "skills": [
+        "g3_length_estimate",
+        "g3_length_reference"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "g3_u3_l2",
+       "index": 2,
+       "title": "直尺上的换算",
+       "icon": "📏",
+       "isBoss": false,
+       "skills": [
+        "g3_length_small",
+        "g3_length_metre"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "g3_u3_l3",
+       "index": 3,
+       "title": "比较与路程",
+       "icon": "🛤️",
+       "isBoss": false,
+       "skills": [
+        "g3_length_route",
+        "g3_length_compare"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "g3_u3_boss",
+       "index": 4,
+       "title": "测量巡游挑战",
+       "icon": "🏆",
+       "isBoss": true,
+       "skills": [
+        "g3_length_estimate",
+        "g3_length_small",
+        "g3_length_metre",
+        "g3_length_route",
+        "g3_length_compare"
+       ],
+       "questionCount": 6
+      }
+     ]
+    },
+    {
+     "id": "g3_u4",
+     "khan": "xf2f7ddeeb5caa97a:zh-v2-bei-de-ren-shi",
+     "khanTitle": "倍的认识",
+     "icon": "🎗️",
+     "title": "倍的认识",
+     "subtitle": "用线段图看清一份、几份和总量。",
+     "theme": "",
+     "realm": {
+      "ascend": "同份竹林",
+      "galaxy": "倍数星原"
+     },
+     "landmarks": [
+      {
+       "ico": "🎋",
+       "text": "分组竹园"
+      },
+      {
+       "ico": "🪢",
+       "text": "线段绳桥"
+      }
+     ],
+     "badgeName": "",
+     "levelCount": 4,
+     "levels": [
+      {
+       "id": "g3_u4_l1",
+       "index": 1,
+       "title": "把数量看成几份",
+       "icon": "🎋",
+       "isBoss": false,
+       "skills": [
+        "g3_times_groups",
+        "g3_times_compare"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "g3_u4_l2",
+       "index": 2,
+       "title": "求一个数的几倍",
+       "icon": "🎨",
+       "isBoss": false,
+       "skills": [
+        "g3_times_quantity",
+        "g3_times_equation"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "g3_u4_l3",
+       "index": 3,
+       "title": "倒推一份",
+       "icon": "🪢",
+       "isBoss": false,
+       "skills": [
+        "g3_times_base",
+        "g3_times_compare"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "g3_u4_boss",
+       "index": 4,
+       "title": "线段图挑战",
+       "icon": "🏆",
+       "isBoss": true,
+       "skills": [
+        "g3_times_groups",
+        "g3_times_quantity",
+        "g3_times_compare",
+        "g3_times_base",
+        "g3_times_equation"
+       ],
+       "questionCount": 6
+      }
+     ]
+    },
+    {
+     "id": "g3_u5",
+     "khan": "xf2f7ddeeb5caa97a:zh-v2-duo-wei-shu-cheng-yi-wei-shu",
+     "khanTitle": "多位数乘一位数",
+     "icon": "✖️",
+     "title": "多位数乘一位数",
+     "subtitle": "先按数位口算，再用竖式处理进位和零。",
+     "theme": "",
+     "realm": {
+      "ascend": "叠乘石堡",
+      "galaxy": "乘积星环"
+     },
+     "landmarks": [
+      {
+       "ico": "🎒",
+       "text": "整十仓库"
+      },
+      {
+       "ico": "🏗️",
+       "text": "竖式塔台"
+      }
+     ],
+     "badgeName": "",
+     "levelCount": 4,
+     "levels": [
+      {
+       "id": "g3_u5_l1",
+       "index": 1,
+       "title": "整十整百口算",
+       "icon": "🎒",
+       "isBoss": false,
+       "skills": [
+        "g3_mul_tens",
+        "g3_mul_tens_story",
+        "g3_mul_power"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "g3_u5_l2",
+       "index": 2,
+       "title": "把乘数按位拆开",
+       "icon": "🧰",
+       "isBoss": false,
+       "skills": [
+        "g3_mul_thousands",
+        "g3_mul_split"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "g3_u5_l3",
+       "index": 3,
+       "title": "乘法竖式进位",
+       "icon": "🏗️",
+       "isBoss": false,
+       "skills": [
+        "g3_mul_no_carry",
+        "g3_mul_carry_steps",
+        "g3_mul_zero"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "g3_u5_boss",
+       "index": 4,
+       "title": "乘积工坊挑战",
+       "icon": "🏆",
+       "isBoss": true,
+       "skills": [
+        "g3_mul_tens_story",
+        "g3_mul_power",
+        "g3_mul_split",
+        "g3_mul_carry_steps",
+        "g3_mul_zero"
+       ],
+       "questionCount": 6
+      }
+     ]
+    },
+    {
+     "id": "g3_u6",
+     "khan": "xf2f7ddeeb5caa97a:zh-v2-chang-fang-xing-de-zhou-chang-he-mian-ji",
+     "khanTitle": "长方形和正方形的周长和面积",
+     "icon": "📐",
+     "title": "长方形和正方形的周长和面积",
+     "subtitle": "识别四边形，量外圈、数方格，再把复杂图形拆开算。",
+     "theme": "",
+     "realm": {
+      "ascend": "方田古城",
+      "galaxy": "几何星湾"
+     },
+     "landmarks": [
+      {
+       "ico": "🧩",
+       "text": "拼图广场"
+      },
+      {
+       "ico": "🏡",
+       "text": "篱笆小院"
+      }
+     ],
+     "badgeName": "",
+     "levelCount": 8,
+     "levels": [
+      {
+       "id": "g3_u6_l1",
+       "index": 1,
+       "title": "认识四边形",
+       "icon": "🔶",
+       "isBoss": false,
+       "skills": [
+        "g3_quad_identify",
+        "g3_quad_rectangles",
+        "g3_quad_square"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "g3_u6_l2",
+       "index": 2,
+       "title": "绕图形一周",
+       "icon": "🚶",
+       "isBoss": false,
+       "skills": [
+        "g3_perim_grid",
+        "g3_perim_measure",
+        "g3_perim_sides",
+        "g3_perim_missing"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "g3_u6_l3",
+       "index": 3,
+       "title": "用小方格量面积",
+       "icon": "🟦",
+       "isBoss": false,
+       "skills": [
+        "g3_area_meaning",
+        "g3_area_units",
+        "g3_area_half",
+        "g3_area_draw"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "g3_u6_l4",
+       "index": 4,
+       "title": "从数格到面积公式",
+       "icon": "📏",
+       "isBoss": false,
+       "skills": [
+        "g3_area_rectangle",
+        "g3_area_square",
+        "g3_area_measure"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "g3_u6_l5",
+       "index": 5,
+       "title": "找边长比面积",
+       "icon": "🧠",
+       "isBoss": false,
+       "skills": [
+        "g3_area_missing",
+        "g3_area_compare"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "g3_u6_l6",
+       "index": 6,
+       "title": "折角图形的面积",
+       "icon": "🧩",
+       "isBoss": false,
+       "skills": [
+        "g3_area_split_shape",
+        "g3_area_cut_shape"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "g3_u6_l7",
+       "index": 7,
+       "title": "围起来与铺满",
+       "icon": "🏡",
+       "isBoss": false,
+       "skills": [
+        "g3_area_same_perim",
+        "g3_perim_story",
+        "g3_area_perim_story"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "g3_u6_boss",
+       "index": 8,
+       "title": "方田丈量挑战",
+       "icon": "🏆",
+       "isBoss": true,
+       "skills": [
+        "g3_quad_rectangles",
+        "g3_perim_missing",
+        "g3_area_half",
+        "g3_area_rectangle",
+        "g3_area_split_shape",
+        "g3_area_perim_story"
+       ],
+       "questionCount": 6
+      }
+     ]
+    },
+    {
+     "id": "g3_u7",
+     "khan": "xf2f7ddeeb5caa97a:zh-v2-fen-shu-chu-bu-ren-shi-2",
+     "khanTitle": "分数的初步认识",
+     "icon": "🍕",
+     "title": "分数的初步认识",
+     "subtitle": "从平均分出发，认识分数并做简单的同分母加减。",
+     "theme": "",
+     "realm": {
+      "ascend": "均分花园",
+      "galaxy": "分数星盘"
+     },
+     "landmarks": [
+      {
+       "ico": "🥧",
+       "text": "圆饼餐桌"
+      },
+      {
+       "ico": "🖍️",
+       "text": "涂色画廊"
+      }
+     ],
+     "badgeName": "",
+     "levelCount": 4,
+     "levels": [
+      {
+       "id": "g3_u7_l1",
+       "index": 1,
+       "title": "公平分圆饼",
+       "icon": "🥧",
+       "isBoss": false,
+       "skills": [
+        "g3_frac_fair",
+        "g3_frac_halves",
+        "g3_frac_equal",
+        "g3_frac_unit_part"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "g3_u7_l2",
+       "index": 2,
+       "title": "读写分数比大小",
+       "icon": "🖍️",
+       "isBoss": false,
+       "skills": [
+        "g3_frac_shaded",
+        "g3_frac_compare"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "g3_u7_l3",
+       "index": 3,
+       "title": "同分母加减",
+       "icon": "➕",
+       "isBoss": false,
+       "skills": [
+        "g3_frac_add",
+        "g3_frac_subtract",
+        "g3_frac_one",
+        "g3_frac_story"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "g3_u7_boss",
+       "index": 4,
+       "title": "分数餐桌挑战",
+       "icon": "🏆",
+       "isBoss": true,
+       "skills": [
+        "g3_frac_fair",
+        "g3_frac_shaded",
+        "g3_frac_compare",
+        "g3_frac_subtract",
+        "g3_frac_one",
+        "g3_frac_story"
+       ],
+       "questionCount": 6
+      }
+     ]
+    },
+    {
+     "id": "g3_u8",
+     "khan": "xf2f7ddeeb5caa97a:zh-v2-chu-shu-shi-yi-wei-shu-de-chu-fa",
+     "khanTitle": "除数是一位数的除法",
+     "icon": "➗",
+     "title": "除数是一位数的除法",
+     "subtitle": "用口诀、位值和竖式做除法，处理有余数和商中有零的情况。",
+     "theme": "",
+     "realm": {
+      "ascend": "均分石渠",
+      "galaxy": "商数星河"
+     },
+     "landmarks": [
+      {
+       "ico": "📦",
+       "text": "分装货屋"
+      },
+      {
+       "ico": "💧",
+       "text": "余数水闸"
+      }
+     ],
+     "badgeName": "",
+     "levelCount": 5,
+     "levels": [
+      {
+       "id": "g3_u8_l1",
+       "index": 1,
+       "title": "口诀和整十口算",
+       "icon": "🔢",
+       "isBoss": false,
+       "skills": [
+        "g3_div_ten",
+        "g3_div_basic",
+        "g3_div_round"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "g3_u8_l2",
+       "index": 2,
+       "title": "把十和一分开",
+       "icon": "🧱",
+       "isBoss": false,
+       "skills": [
+        "g3_div_place",
+        "g3_div_model"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "g3_u8_l3",
+       "index": 3,
+       "title": "竖式与余数",
+       "icon": "📝",
+       "isBoss": false,
+       "skills": [
+        "g3_div_steps",
+        "g3_div_remainder",
+        "g3_div_quotient_rest"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "g3_u8_l4",
+       "index": 4,
+       "title": "竖式中零的位置",
+       "icon": "0️⃣",
+       "isBoss": false,
+       "skills": [
+        "g3_div_zero_dividend",
+        "g3_div_zero_quotient"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "g3_u8_boss",
+       "index": 5,
+       "title": "分装工坊挑战",
+       "icon": "🏆",
+       "isBoss": true,
+       "skills": [
+        "g3_div_round",
+        "g3_div_model",
+        "g3_div_steps",
+        "g3_div_quotient_rest",
+        "g3_div_zero_dividend",
+        "g3_div_zero_quotient"
+       ],
+       "questionCount": 6
+      }
+     ]
+    },
+    {
+     "id": "g3_u9",
+     "khan": "xf2f7ddeeb5caa97a:zh-v2-fu-shi-tong-ji-biao-2",
+     "khanTitle": "复式统计表",
+     "icon": "📊",
+     "title": "复式统计表",
+     "subtitle": "从行和列读取数据，整理班级人数并检查合计。",
+     "theme": "",
+     "realm": {
+      "ascend": "数据书阁",
+      "galaxy": "表格星列"
+     },
+     "landmarks": [
+      {
+       "ico": "📋",
+       "text": "登记窗口"
+      },
+      {
+       "ico": "📚",
+       "text": "统计书架"
+      }
+     ],
+     "badgeName": "",
+     "levelCount": 4,
+     "levels": [
+      {
+       "id": "g3_u9_l1",
+       "index": 1,
+       "title": "按行列找数据",
+       "icon": "📋",
+       "isBoss": false,
+       "skills": [
+        "g3_table_find",
+        "g3_table_sum"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "g3_u9_l2",
+       "index": 2,
+       "title": "看合计再比较",
+       "icon": "🔍",
+       "isBoss": false,
+       "skills": [
+        "g3_table_sum",
+        "g3_table_compare"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "g3_u9_l3",
+       "index": 3,
+       "title": "把资料填进表",
+       "icon": "✍️",
+       "isBoss": false,
+       "skills": [
+        "g3_table_fill",
+        "g3_table_infer"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "g3_u9_boss",
+       "index": 4,
+       "title": "班级数据挑战",
+       "icon": "🏆",
+       "isBoss": true,
+       "skills": [
+        "g3_table_find",
+        "g3_table_sum",
+        "g3_table_compare",
+        "g3_table_fill",
+        "g3_table_infer"
+       ],
+       "questionCount": 6
+      }
+     ]
+    },
+    {
+     "id": "g3_u10",
+     "khan": "xf2f7ddeeb5caa97a:zh-v2-liang-wei-shu-cheng-fa",
+     "khanTitle": "两位数乘两位数",
+     "icon": "✖️",
+     "title": "两位数乘两位数",
+     "subtitle": "用整十口算和分部乘法理解两位数乘法竖式。",
+     "theme": "",
+     "realm": {
+      "ascend": "双乘木坊",
+      "galaxy": "双位星舱"
+     },
+     "landmarks": [
+      {
+       "ico": "🪑",
+       "text": "排座剧场"
+      },
+      {
+       "ico": "⚙️",
+       "text": "乘法齿轮"
+      }
+     ],
+     "badgeName": "",
+     "levelCount": 4,
+     "levels": [
+      {
+       "id": "g3_u10_l1",
+       "index": 1,
+       "title": "两个整十数口算",
+       "icon": "🪑",
+       "isBoss": false,
+       "skills": [
+        "g3_mul_two_tens",
+        "g3_mul_two_story"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "g3_u10_l2",
+       "index": 2,
+       "title": "把两位数拆开乘",
+       "icon": "🧰",
+       "isBoss": false,
+       "skills": [
+        "g3_mul_two_parts",
+        "g3_mul_two_place"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "g3_u10_l3",
+       "index": 3,
+       "title": "竖式的两行积",
+       "icon": "📝",
+       "isBoss": false,
+       "skills": [
+        "g3_mul_two_steps",
+        "g3_mul_two_parts"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "g3_u10_boss",
+       "index": 4,
+       "title": "双位乘法挑战",
+       "icon": "🏆",
+       "isBoss": true,
+       "skills": [
+        "g3_mul_two_tens",
+        "g3_mul_two_story",
+        "g3_mul_two_parts",
+        "g3_mul_two_steps",
+        "g3_mul_two_place"
+       ],
+       "questionCount": 6
+      }
+     ]
+    },
+    {
+     "id": "g3_u11",
+     "khan": "xf2f7ddeeb5caa97a:zh-v2-xiao-shu-chu-bu-ren-shi",
+     "khanTitle": "小数的初步认识",
+     "icon": "🪙",
+     "title": "小数的初步认识",
+     "subtitle": "看百格图、读数轴，用元角和米制长度理解一位小数加减。",
+     "theme": "",
+     "realm": {
+      "ascend": "零钱集市",
+      "galaxy": "小数星轨"
+     },
+     "landmarks": [
+      {
+       "ico": "🏪",
+       "text": "零钱商店"
+      },
+      {
+       "ico": "📍",
+       "text": "刻度月台"
+      }
+     ],
+     "badgeName": "",
+     "levelCount": 6,
+     "levels": [
+      {
+       "id": "g3_u11_l1",
+       "index": 1,
+       "title": "百格图和小数读写",
+       "icon": "🪙",
+       "isBoss": false,
+       "skills": [
+        "g3_dec_grid",
+        "g3_dec_words",
+        "g3_dec_write",
+        "g3_dec_money"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "g3_u11_l2",
+       "index": 2,
+       "title": "数轴上的十分之一",
+       "icon": "📍",
+       "isBoss": false,
+       "skills": [
+        "g3_dec_line",
+        "g3_dec_line_parts"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "g3_u11_l3",
+       "index": 3,
+       "title": "一位小数相加",
+       "icon": "➕",
+       "isBoss": false,
+       "skills": [
+        "g3_dec_add_tenths",
+        "g3_dec_add_bridge",
+        "g3_dec_add_integer"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "g3_u11_l4",
+       "index": 4,
+       "title": "一位小数相减",
+       "icon": "➖",
+       "isBoss": false,
+       "skills": [
+        "g3_dec_sub_tenths",
+        "g3_dec_sub_small",
+        "g3_dec_sub_cross"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "g3_u11_l5",
+       "index": 5,
+       "title": "小数减法的退位",
+       "icon": "📝",
+       "isBoss": false,
+       "skills": [
+        "g3_dec_sub_integer",
+        "g3_dec_sub_borrow"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "g3_u11_boss",
+       "index": 6,
+       "title": "零钱集市挑战",
+       "icon": "🏆",
+       "isBoss": true,
+       "skills": [
+        "g3_dec_money",
+        "g3_dec_grid",
+        "g3_dec_line_parts",
+        "g3_dec_add_bridge",
+        "g3_dec_sub_cross",
+        "g3_dec_sub_borrow"
+       ],
+       "questionCount": 6
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "g4",
+   "slug": "zh-grade-4",
+   "title": "四年级",
+   "khanRef": "可汗中文版 · 四年级",
+   "khanUrl": "https://zh.khanacademy.org/math/zh-grade-4",
+   "order": 4,
+   "realm": {
+    "ascend": "四年书院",
+    "galaxy": "四年星域"
+   },
+   "levelCount": 62,
+   "units": [
+    {
+     "id": "g4_u1",
+     "khan": "x4d57c45ad7c8710d:zh-v2-da-shu-de-ren-shi",
+     "khanTitle": "大数的认识",
+     "icon": "🔢",
+     "title": "大数的认识",
+     "subtitle": "按数级读写大数，用数位比较大小和求近似数。",
+     "theme": "",
+     "realm": {
+      "ascend": "万数书岭",
+      "galaxy": "亿数星海"
+     },
+     "landmarks": [
+      {
+       "ico": "🏯",
+       "text": "数位楼"
+      },
+      {
+       "ico": "🌉",
+       "text": "亿万桥"
+      }
+     ],
+     "badgeName": "",
+     "levelCount": 4,
+     "levels": [
+      {
+       "id": "g4_u1_l1",
+       "index": 1,
+       "title": "分级读写",
+       "icon": "🔢",
+       "isBoss": false,
+       "skills": [
+        "g4_written_large",
+        "g4_large_digit"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "g4_u1_l2",
+       "index": 2,
+       "title": "大数排大小",
+       "icon": "🔢",
+       "isBoss": false,
+       "skills": [
+        "g4_large_compare",
+        "g4_large_story"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "g4_u1_l3",
+       "index": 3,
+       "title": "大数近似值",
+       "icon": "🔢",
+       "isBoss": false,
+       "skills": [
+        "g4_round_wan",
+        "g4_round_yi",
+        "g4_round_people"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "g4_u1_boss",
+       "index": 4,
+       "title": "大数挑战",
+       "icon": "🏆",
+       "isBoss": true,
+       "skills": [
+        "g4_written_large",
+        "g4_large_digit",
+        "g4_large_story",
+        "g4_round_wan",
+        "g4_round_yi"
+       ],
+       "questionCount": 6
+      }
+     ]
+    },
+    {
+     "id": "g4_u2",
+     "khan": "x4d57c45ad7c8710d:zh-v2-jiao-de-du-liang",
+     "khanTitle": "角的度量",
+     "icon": "📐",
+     "title": "角的度量",
+     "subtitle": "认识三种线，用量角器量角、画角并判断角的类别。",
+     "theme": "",
+     "realm": {
+      "ascend": "量角云台",
+      "galaxy": "度量星港"
+     },
+     "landmarks": [
+      {
+       "ico": "🧭",
+       "text": "量角台"
+      },
+      {
+       "ico": "📍",
+       "text": "射线亭"
+      }
+     ],
+     "badgeName": "",
+     "levelCount": 5,
+     "levels": [
+      {
+       "id": "g4_u2_l1",
+       "index": 1,
+       "title": "直线射线线段",
+       "icon": "📐",
+       "isBoss": false,
+       "skills": [
+        "g4_line_kind",
+        "g4_draw_line"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "g4_u2_l2",
+       "index": 2,
+       "title": "角的各部分",
+       "icon": "📐",
+       "isBoss": false,
+       "skills": [
+        "g4_vertex",
+        "g4_name_angle"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "g4_u2_l3",
+       "index": 3,
+       "title": "量角与画角",
+       "icon": "📐",
+       "isBoss": false,
+       "skills": [
+        "g4_measure_angle",
+        "g4_draw_angle"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "g4_u2_l4",
+       "index": 4,
+       "title": "给角归类",
+       "icon": "📐",
+       "isBoss": false,
+       "skills": [
+        "g4_angle_class",
+        "g4_measure_angle"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "g4_u2_boss",
+       "index": 5,
+       "title": "量角挑战",
+       "icon": "🏆",
+       "isBoss": true,
+       "skills": [
+        "g4_line_kind",
+        "g4_name_angle",
+        "g4_measure_angle",
+        "g4_draw_angle",
+        "g4_angle_class"
+       ],
+       "questionCount": 6
+      }
+     ]
+    },
+    {
+     "id": "g4_u3",
+     "khan": "x4d57c45ad7c8710d:zh-v2-san-wei-shu-cheng-liang-wei-shu",
+     "khanTitle": "三位数乘两位数",
+     "icon": "✖️",
+     "title": "三位数乘两位数",
+     "subtitle": "从两个部分积理解竖式，学会处理零并估算。",
+     "theme": "",
+     "realm": {
+      "ascend": "乘积双峰",
+      "galaxy": "竖式星城"
+     },
+     "landmarks": [
+      {
+       "ico": "🧮",
+       "text": "算珠台"
+      },
+      {
+       "ico": "🏔️",
+       "text": "整百峰"
+      }
+     ],
+     "badgeName": "",
+     "levelCount": 4,
+     "levels": [
+      {
+       "id": "g4_u3_l1",
+       "index": 1,
+       "title": "拆出两个部分积",
+       "icon": "✖️",
+       "isBoss": false,
+       "skills": [
+        "g4_multiply_parts",
+        "g4_multiply_tens"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "g4_u3_l2",
+       "index": 2,
+       "title": "竖式与中间的零",
+       "icon": "✖️",
+       "isBoss": false,
+       "skills": [
+        "g4_multiply_steps",
+        "g4_multiply_zero_middle"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "g4_u3_l3",
+       "index": 3,
+       "title": "末尾的零与估算",
+       "icon": "✖️",
+       "isBoss": false,
+       "skills": [
+        "g4_multiply_zero_end",
+        "g4_multiply_estimate"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "g4_u3_boss",
+       "index": 4,
+       "title": "笔算乘法挑战",
+       "icon": "🏆",
+       "isBoss": true,
+       "skills": [
+        "g4_multiply_parts",
+        "g4_multiply_steps",
+        "g4_multiply_zero_middle",
+        "g4_multiply_zero_end",
+        "g4_multiply_estimate"
+       ],
+       "questionCount": 6
+      }
+     ]
+    },
+    {
+     "id": "g4_u4",
+     "khan": "x4d57c45ad7c8710d:zh-v2-ping-xing-si-bian-xing-he-ti-xing-2",
+     "khanTitle": "平行四边形和梯形",
+     "icon": "🔶",
+     "title": "平行四边形和梯形",
+     "subtitle": "识别平行与垂直，用平行的对边给四边形分类。",
+     "theme": "",
+     "realm": {
+      "ascend": "双线书峡",
+      "galaxy": "四边星岛"
+     },
+     "landmarks": [
+      {
+       "ico": "🌁",
+       "text": "平行桥"
+      },
+      {
+       "ico": "🪜",
+       "text": "梯形台"
+      }
+     ],
+     "badgeName": "",
+     "levelCount": 3,
+     "levels": [
+      {
+       "id": "g4_u4_l1",
+       "index": 1,
+       "title": "平行与垂直",
+       "icon": "🔶",
+       "isBoss": false,
+       "skills": [
+        "g4_line_relation",
+        "g4_draw_parallel",
+        "g4_draw_perpendicular"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "g4_u4_l2",
+       "index": 2,
+       "title": "四边形的亲缘",
+       "icon": "🔶",
+       "isBoss": false,
+       "skills": [
+        "g4_trapezoid",
+        "g4_quadrilateral_family"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "g4_u4_boss",
+       "index": 3,
+       "title": "四边形挑战",
+       "icon": "🏆",
+       "isBoss": true,
+       "skills": [
+        "g4_line_relation",
+        "g4_draw_parallel",
+        "g4_draw_perpendicular",
+        "g4_trapezoid",
+        "g4_quadrilateral_family"
+       ],
+       "questionCount": 6
+      }
+     ]
+    },
+    {
+     "id": "g4_u5",
+     "khan": "x4d57c45ad7c8710d:zh-v2-chu-shu-shi-liang-wei-shu",
+     "khanTitle": "除数是两位数的除法",
+     "icon": "➗",
+     "title": "除数是两位数的除法",
+     "subtitle": "用商不变的规律口算，试商后用乘法检验。",
+     "theme": "",
+     "realm": {
+      "ascend": "试商书关",
+      "galaxy": "余数星原"
+     },
+     "landmarks": [
+      {
+       "ico": "🚪",
+       "text": "试商门"
+      },
+      {
+       "ico": "🎒",
+       "text": "分组站"
+      }
+     ],
+     "badgeName": "",
+     "levelCount": 4,
+     "levels": [
+      {
+       "id": "g4_u5_l1",
+       "index": 1,
+       "title": "整十口算",
+       "icon": "➗",
+       "isBoss": false,
+       "skills": [
+        "g4_divide_ten",
+        "g4_divide_factor",
+        "g4_divide_easy",
+        "g4_divide_zeros"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "g4_u5_l2",
+       "index": 2,
+       "title": "试商和调整",
+       "icon": "➗",
+       "isBoss": false,
+       "skills": [
+        "g4_divide_exact",
+        "g4_divide_trial"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "g4_u5_l3",
+       "index": 3,
+       "title": "商乘减落与余数",
+       "icon": "➗",
+       "isBoss": false,
+       "skills": [
+        "g4_divide_steps",
+        "g4_divide_quotient",
+        "g4_divide_remainder"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "g4_u5_boss",
+       "index": 4,
+       "title": "两位数除法挑战",
+       "icon": "🏆",
+       "isBoss": true,
+       "skills": [
+        "g4_divide_factor",
+        "g4_divide_zeros",
+        "g4_divide_trial",
+        "g4_divide_steps",
+        "g4_divide_quotient",
+        "g4_divide_remainder"
+       ],
+       "questionCount": 6
+      }
+     ]
+    },
+    {
+     "id": "g4_u6",
+     "khan": "x4d57c45ad7c8710d:zh-v2-tiao-xing-tong-ji-tu",
+     "khanTitle": "条形统计图",
+     "icon": "📊",
+     "title": "条形统计图",
+     "subtitle": "读懂条形统计图的刻度，选择合适的比例并用图解题。",
+     "theme": "",
+     "realm": {
+      "ascend": "直条书谷",
+      "galaxy": "刻度星塔"
+     },
+     "landmarks": [
+      {
+       "ico": "📚",
+       "text": "图书角"
+      },
+      {
+       "ico": "🗼",
+       "text": "柱形塔"
+      }
+     ],
+     "badgeName": "",
+     "levelCount": 4,
+     "levels": [
+      {
+       "id": "g4_u6_l1",
+       "index": 1,
+       "title": "读图例与刻度",
+       "icon": "📊",
+       "isBoss": false,
+       "skills": [
+        "g4_chart_read",
+        "g4_chart_smallest"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "g4_u6_l2",
+       "index": 2,
+       "title": "选比例画条形",
+       "icon": "📊",
+       "isBoss": false,
+       "skills": [
+        "g4_chart_scale",
+        "g4_chart_height"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "g4_u6_l3",
+       "index": 3,
+       "title": "条形图里找答案",
+       "icon": "📊",
+       "isBoss": false,
+       "skills": [
+        "g4_chart_sum",
+        "g4_chart_difference"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "g4_u6_boss",
+       "index": 4,
+       "title": "统计图挑战",
+       "icon": "🏆",
+       "isBoss": true,
+       "skills": [
+        "g4_chart_read",
+        "g4_chart_scale",
+        "g4_chart_height",
+        "g4_chart_sum",
+        "g4_chart_difference"
+       ],
+       "questionCount": 6
+      }
+     ]
+    },
+    {
+     "id": "g4_u7",
+     "khan": "x4d57c45ad7c8710d:zh-v2-si-ze-yun-suan-2",
+     "khanTitle": "四则运算",
+     "icon": "🧩",
+     "title": "四则运算",
+     "subtitle": "根据算式中各部分的关系填空，按运算顺序列式和计算。",
+     "theme": "",
+     "realm": {
+      "ascend": "四则书门",
+      "galaxy": "运算星链"
+     },
+     "landmarks": [
+      {
+       "ico": "🗝️",
+       "text": "未知门"
+      },
+      {
+       "ico": "📦",
+       "text": "括号屋"
+      }
+     ],
+     "badgeName": "",
+     "levelCount": 6,
+     "levels": [
+      {
+       "id": "g4_u7_l1",
+       "index": 1,
+       "title": "加减法里的未知数",
+       "icon": "🧩",
+       "isBoss": false,
+       "skills": [
+        "g4_missing_large_add",
+        "g4_missing_small_add",
+        "g4_missing_sub"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "g4_u7_l2",
+       "index": 2,
+       "title": "乘除法里的未知数",
+       "icon": "🧩",
+       "isBoss": false,
+       "skills": [
+        "g4_missing_factor",
+        "g4_missing_division"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "g4_u7_l3",
+       "index": 3,
+       "title": "找长方形的边",
+       "icon": "🧩",
+       "isBoss": false,
+       "skills": [
+        "g4_rectangle_area_side",
+        "g4_rectangle_perimeter_side"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "g4_u7_l4",
+       "index": 4,
+       "title": "怎样排计算顺序",
+       "icon": "🧩",
+       "isBoss": false,
+       "skills": [
+        "g4_operations_order",
+        "g4_parenthesis_steps"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "g4_u7_l5",
+       "index": 5,
+       "title": "按要求补括号",
+       "icon": "🧩",
+       "isBoss": false,
+       "skills": [
+        "g4_parenthesis_add",
+        "g4_parenthesis_story"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "g4_u7_boss",
+       "index": 6,
+       "title": "四则运算挑战",
+       "icon": "🏆",
+       "isBoss": true,
+       "skills": [
+        "g4_missing_large_add",
+        "g4_missing_division",
+        "g4_rectangle_perimeter_side",
+        "g4_operations_order",
+        "g4_parenthesis_steps",
+        "g4_parenthesis_story"
+       ],
+       "questionCount": 6
+      }
+     ]
+    },
+    {
+     "id": "g4_u8",
+     "khan": "x4d57c45ad7c8710d:zh-v2-yun-suan-ding-lv",
+     "khanTitle": "运算定律",
+     "icon": "🔀",
+     "title": "运算定律",
+     "subtitle": "用乘法交换律、结合律和分配律简算。",
+     "theme": "",
+     "realm": {
+      "ascend": "巧算书峰",
+      "galaxy": "分配星桥"
+     },
+     "landmarks": [
+      {
+       "ico": "🔄",
+       "text": "换位门"
+      },
+      {
+       "ico": "🧱",
+       "text": "分块墙"
+      }
+     ],
+     "badgeName": "",
+     "levelCount": 3,
+     "levels": [
+      {
+       "id": "g4_u8_l1",
+       "index": 1,
+       "title": "换位置与改括号",
+       "icon": "🔀",
+       "isBoss": false,
+       "skills": [
+        "g4_multiply_commute",
+        "g4_multiply_associate",
+        "g4_multiply_round"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "g4_u8_l2",
+       "index": 2,
+       "title": "用面积看分配律",
+       "icon": "🔀",
+       "isBoss": false,
+       "skills": [
+        "g4_multiply_distribute",
+        "g4_distribute_area",
+        "g4_multiply_area_digits"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "g4_u8_boss",
+       "index": 3,
+       "title": "乘法定律挑战",
+       "icon": "🏆",
+       "isBoss": true,
+       "skills": [
+        "g4_multiply_commute",
+        "g4_multiply_associate",
+        "g4_multiply_round",
+        "g4_multiply_distribute",
+        "g4_multiply_area_digits"
+       ],
+       "questionCount": 6
+      }
+     ]
+    },
+    {
+     "id": "g4_u9",
+     "khan": "x4d57c45ad7c8710d:zh-v2-xiao-shu-de-yi-yi-he-xing-zhi",
+     "khanTitle": "小数的意义和性质",
+     "icon": "🔍",
+     "title": "小数的意义和性质",
+     "subtitle": "认识十分位和百分位，用数轴比较、移动小数点并取近似数。",
+     "theme": "",
+     "realm": {
+      "ascend": "小数书泉",
+      "galaxy": "点位星湾"
+     },
+     "landmarks": [
+      {
+       "ico": "💧",
+       "text": "百分泉"
+      },
+      {
+       "ico": "🔭",
+       "text": "数轴台"
+      }
+     ],
+     "badgeName": "",
+     "levelCount": 10,
+     "levels": [
+      {
+       "id": "g4_u9_l1",
+       "index": 1,
+       "title": "十分位和百分位",
+       "icon": "🔍",
+       "isBoss": false,
+       "skills": [
+        "g4_decimal_place",
+        "g4_decimal_value",
+        "g4_decimal_digit_compare",
+        "g4_decimal_grid"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "g4_u9_l2",
+       "index": 2,
+       "title": "小数的读法写法",
+       "icon": "🔍",
+       "isBoss": false,
+       "skills": [
+        "g4_decimal_words",
+        "g4_decimal_units_words",
+        "g4_decimal_written"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "g4_u9_l3",
+       "index": 3,
+       "title": "小数在数轴上",
+       "icon": "🔍",
+       "isBoss": false,
+       "skills": [
+        "g4_axis_tenth",
+        "g4_axis_move_tenth",
+        "g4_axis_hundredth",
+        "g4_axis_move_hundredth"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "g4_u9_l4",
+       "index": 4,
+       "title": "拆分并合并数位",
+       "icon": "🔍",
+       "isBoss": false,
+       "skills": [
+        "g4_decimal_regroup",
+        "g4_decimal_regroup_units",
+        "g4_decimal_end_zero"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "g4_u9_l5",
+       "index": 5,
+       "title": "用图比较小数",
+       "icon": "🔍",
+       "isBoss": false,
+       "skills": [
+        "g4_decimal_grid_compare",
+        "g4_decimal_more_one",
+        "g4_decimal_same_whole"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "g4_u9_l6",
+       "index": 6,
+       "title": "小数排序和应用",
+       "icon": "🔍",
+       "isBoss": false,
+       "skills": [
+        "g4_decimal_challenge_compare",
+        "g4_decimal_order",
+        "g4_decimal_story_compare"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "g4_u9_l7",
+       "index": 7,
+       "title": "小数点搬家",
+       "icon": "🔍",
+       "isBoss": false,
+       "skills": [
+        "g4_decimal_times_ten",
+        "g4_decimal_scale_power",
+        "g4_decimal_scale_down",
+        "g4_decimal_direction"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "g4_u9_l8",
+       "index": 8,
+       "title": "按要求保留小数",
+       "icon": "🔍",
+       "isBoss": false,
+       "skills": [
+        "g4_decimal_round_one",
+        "g4_decimal_round_two",
+        "g4_decimal_round_axis",
+        "g4_decimal_round_story"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "g4_u9_l9",
+       "index": 9,
+       "title": "近似数的用处",
+       "icon": "🔍",
+       "isBoss": false,
+       "skills": [
+        "g4_decimal_why_estimate",
+        "g4_decimal_round_story"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "g4_u9_boss",
+       "index": 10,
+       "title": "小数意义挑战",
+       "icon": "🏆",
+       "isBoss": true,
+       "skills": [
+        "g4_decimal_grid",
+        "g4_axis_move_hundredth",
+        "g4_decimal_end_zero",
+        "g4_decimal_order",
+        "g4_decimal_scale_power",
+        "g4_decimal_round_two"
+       ],
+       "questionCount": 6
+      }
+     ]
+    },
+    {
+     "id": "g4_u10",
+     "khan": "x4d57c45ad7c8710d:zh-v2-san-jiao-xing",
+     "khanTitle": "三角形",
+     "icon": "🔺",
+     "title": "三角形",
+     "subtitle": "根据三边和三个内角认识并分类三角形。",
+     "theme": "",
+     "realm": {
+      "ascend": "三边书岭",
+      "galaxy": "三角星礁"
+     },
+     "landmarks": [
+      {
+       "ico": "⛺",
+       "text": "三角营"
+      },
+      {
+       "ico": "⛰️",
+       "text": "内角峰"
+      }
+     ],
+     "badgeName": "",
+     "levelCount": 3,
+     "levels": [
+      {
+       "id": "g4_u10_l1",
+       "index": 1,
+       "title": "三边能围起来吗",
+       "icon": "🔺",
+       "isBoss": false,
+       "skills": [
+        "g4_triangle_inequality",
+        "g4_triangle_construct"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "g4_u10_l2",
+       "index": 2,
+       "title": "按角与边分类",
+       "icon": "🔺",
+       "isBoss": false,
+       "skills": [
+        "g4_triangle_angles",
+        "g4_triangle_sides",
+        "g4_triangle_missing_angle"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "g4_u10_boss",
+       "index": 3,
+       "title": "三角形挑战",
+       "icon": "🏆",
+       "isBoss": true,
+       "skills": [
+        "g4_triangle_inequality",
+        "g4_triangle_construct",
+        "g4_triangle_angles",
+        "g4_triangle_sides",
+        "g4_triangle_missing_angle"
+       ],
+       "questionCount": 6
+      }
+     ]
+    },
+    {
+     "id": "g4_u11",
+     "khan": "x4d57c45ad7c8710d:zh-v2-xiao-shu-jia-jian-fa-2",
+     "khanTitle": "小数的加法和减法",
+     "icon": "🧮",
+     "title": "小数的加法和减法",
+     "subtitle": "让相同数位对齐，用进退位、凑整和估算处理小数加减。",
+     "theme": "",
+     "realm": {
+      "ascend": "小数算阁",
+      "galaxy": "进退星桥"
+     },
+     "landmarks": [
+      {
+       "ico": "🪙",
+       "text": "零钱铺"
+      },
+      {
+       "ico": "➕",
+       "text": "对齐台"
+      }
+     ],
+     "badgeName": "",
+     "levelCount": 8,
+     "levels": [
+      {
+       "id": "g4_u11_l1",
+       "index": 1,
+       "title": "加法的位值模型",
+       "icon": "🧮",
+       "isBoss": false,
+       "skills": [
+        "g4_decimal_add_visual",
+        "g4_decimal_add_tenths",
+        "g4_decimal_add_hundredths",
+        "g4_decimal_add_match"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "g4_u11_l2",
+       "index": 2,
+       "title": "拆分凑整与估和",
+       "icon": "🧮",
+       "isBoss": false,
+       "skills": [
+        "g4_decimal_add_split",
+        "g4_decimal_add_make_one",
+        "g4_decimal_add_compensate",
+        "g4_decimal_estimate_add"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "g4_u11_l3",
+       "index": 3,
+       "title": "小数加法的竖式",
+       "icon": "🧮",
+       "isBoss": false,
+       "skills": [
+        "g4_decimal_add_carry",
+        "g4_decimal_add_align",
+        "g4_decimal_sum_zero"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "g4_u11_l4",
+       "index": 4,
+       "title": "减法的位值模型",
+       "icon": "🧮",
+       "isBoss": false,
+       "skills": [
+        "g4_decimal_sub_visual",
+        "g4_decimal_sub_tenths",
+        "g4_decimal_sub_count_up",
+        "g4_decimal_sub_units"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "g4_u11_l5",
+       "index": 5,
+       "title": "拆分凑整与估差",
+       "icon": "🧮",
+       "isBoss": false,
+       "skills": [
+        "g4_decimal_sub_split",
+        "g4_decimal_sub_compensate",
+        "g4_decimal_sub_equal_shift",
+        "g4_decimal_estimate_sub"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "g4_u11_l6",
+       "index": 6,
+       "title": "退位和整数减小数",
+       "icon": "🧮",
+       "isBoss": false,
+       "skills": [
+        "g4_decimal_sub_borrow",
+        "g4_decimal_sub_integer",
+        "g4_decimal_sub_align",
+        "g4_decimal_sub_remove_zero"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "g4_u11_l7",
+       "index": 7,
+       "title": "加减相连解问题",
+       "icon": "🧮",
+       "isBoss": false,
+       "skills": [
+        "g4_decimal_sub_missing",
+        "g4_decimal_add_sub_story"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "g4_u11_boss",
+       "index": 8,
+       "title": "小数加减挑战",
+       "icon": "🏆",
+       "isBoss": true,
+       "skills": [
+        "g4_decimal_add_visual",
+        "g4_decimal_add_align",
+        "g4_decimal_estimate_add",
+        "g4_decimal_sub_borrow",
+        "g4_decimal_sub_integer",
+        "g4_decimal_add_sub_story"
+       ],
+       "questionCount": 6
+      }
+     ]
+    },
+    {
+     "id": "g4_u12",
+     "khan": "x4d57c45ad7c8710d:zh-v2-tu-xing-de-yun-dong-2",
+     "khanTitle": "图形的运动（二）",
+     "icon": "🦋",
+     "title": "图形的运动（二）",
+     "subtitle": "用对折找轴对称图形的对称轴，并在方格纸上补画。",
+     "theme": "",
+     "realm": {
+      "ascend": "对称书庭",
+      "galaxy": "镜像星廊"
+     },
+     "landmarks": [
+      {
+       "ico": "🪞",
+       "text": "镜面墙"
+      },
+      {
+       "ico": "🦋",
+       "text": "蝶翼亭"
+      }
+     ],
+     "badgeName": "",
+     "levelCount": 4,
+     "levels": [
+      {
+       "id": "g4_u12_l1",
+       "index": 1,
+       "title": "对折找对称轴",
+       "icon": "🦋",
+       "isBoss": false,
+       "skills": [
+        "g4_symmetry_axis",
+        "g4_symmetry_count_rect"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "g4_u12_l2",
+       "index": 2,
+       "title": "在格纸上补画",
+       "icon": "🦋",
+       "isBoss": false,
+       "skills": [
+        "g4_symmetry_point",
+        "g4_symmetry_finish"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "g4_u12_l3",
+       "index": 3,
+       "title": "多条轴与重合检验",
+       "icon": "🦋",
+       "isBoss": false,
+       "skills": [
+        "g4_symmetry_count_square",
+        "g4_symmetry_check"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "g4_u12_boss",
+       "index": 4,
+       "title": "轴对称挑战",
+       "icon": "🏆",
+       "isBoss": true,
+       "skills": [
+        "g4_symmetry_axis",
+        "g4_symmetry_count_square",
+        "g4_symmetry_point",
+        "g4_symmetry_finish",
+        "g4_symmetry_check"
+       ],
+       "questionCount": 6
+      }
+     ]
+    },
+    {
+     "id": "g4_u13",
+     "khan": "x4d57c45ad7c8710d:zh-v2-ping-jun-shu-yu-tiao-xing-tong-ji-tu",
+     "khanTitle": "平均数与条形统计图",
+     "icon": "⚖️",
+     "title": "平均数与条形统计图",
+     "subtitle": "从一组数据或统计图求平均数，也能由平均数找回缺失的数据。",
+     "theme": "",
+     "realm": {
+      "ascend": "均分书台",
+      "galaxy": "均衡星池"
+     },
+     "landmarks": [
+      {
+       "ico": "🏺",
+       "text": "均分池"
+      },
+      {
+       "ico": "⚖️",
+       "text": "平衡台"
+      }
+     ],
+     "badgeName": "",
+     "levelCount": 4,
+     "levels": [
+      {
+       "id": "g4_u13_l1",
+       "index": 1,
+       "title": "求平均数",
+       "icon": "⚖️",
+       "isBoss": false,
+       "skills": [
+        "g4_mean_list",
+        "g4_mean_balance"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "g4_u13_l2",
+       "index": 2,
+       "title": "从图表读平均数",
+       "icon": "⚖️",
+       "isBoss": false,
+       "skills": [
+        "g4_mean_chart",
+        "g4_mean_table"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "g4_u13_l3",
+       "index": 3,
+       "title": "平均数反推数据",
+       "icon": "⚖️",
+       "isBoss": false,
+       "skills": [
+        "g4_mean_missing",
+        "g4_mean_list"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "g4_u13_boss",
+       "index": 4,
+       "title": "平均数挑战",
+       "icon": "🏆",
+       "isBoss": true,
+       "skills": [
+        "g4_mean_list",
+        "g4_mean_balance",
+        "g4_mean_chart",
+        "g4_mean_table",
+        "g4_mean_missing"
+       ],
+       "questionCount": 6
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "g5",
+   "slug": "zh-grade-5",
+   "title": "五年级",
+   "khanRef": "可汗中文版 · 五年级",
+   "khanUrl": "https://zh.khanacademy.org/math/zh-grade-5",
+   "order": 5,
+   "realm": {
+    "ascend": "五载书山",
+    "galaxy": "五阶星海"
+   },
+   "levelCount": 57,
+   "units": [
+    {
+     "id": "g5_u1",
+     "khan": "xb919e602d1d01526:xiao-shu-cheng-fa",
+     "khanTitle": "小数乘法",
+     "icon": "🧮",
+     "title": "小数乘法",
+     "subtitle": "用百格图理解乘积，再练习笔算、估算和取近似数。",
+     "theme": "",
+     "realm": {
+      "ascend": "微数云台",
+      "galaxy": "小数星港"
+     },
+     "landmarks": [
+      {
+       "ico": "🌸",
+       "text": "百格园"
+      },
+      {
+       "ico": "🪜",
+       "text": "位值梯"
+      }
+     ],
+     "badgeName": "",
+     "levelCount": 4,
+     "levels": [
+      {
+       "id": "g5_u1_l1",
+       "index": 1,
+       "title": "小数乘整数",
+       "icon": "🧮",
+       "isBoss": false,
+       "skills": [
+        "g5_grid_product",
+        "g5_repeat_decimal",
+        "g5_integer_product"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "g5_u1_l2",
+       "index": 2,
+       "title": "小数乘小数",
+       "icon": "🧮",
+       "isBoss": false,
+       "skills": [
+        "g5_tenths_product",
+        "g5_hundredths_product",
+        "g5_standard_product",
+        "g5_long_product"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "g5_u1_l3",
+       "index": 3,
+       "title": "估算与近似积",
+       "icon": "🧮",
+       "isBoss": false,
+       "skills": [
+        "g5_estimate_product",
+        "g5_round_product"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "g5_u1_boss",
+       "index": 4,
+       "title": "小数乘法挑战",
+       "icon": "🏆",
+       "isBoss": true,
+       "skills": [
+        "g5_grid_product",
+        "g5_integer_product",
+        "g5_standard_product",
+        "g5_estimate_product",
+        "g5_round_product"
+       ],
+       "questionCount": 6
+      }
+     ]
+    },
+    {
+     "id": "g5_u2",
+     "khan": "xb919e602d1d01526:xiao-shu-chu-fa",
+     "khanTitle": "小数除法",
+     "icon": "➗",
+     "title": "小数除法",
+     "subtitle": "练习添零、移动小数点和求商的近似数。",
+     "theme": "",
+     "realm": {
+      "ascend": "商泉秘径",
+      "galaxy": "除法星桥"
+     },
+     "landmarks": [
+      {
+       "ico": "💧",
+       "text": "添零泉"
+      },
+      {
+       "ico": "🚪",
+       "text": "移点门"
+      }
+     ],
+     "badgeName": "",
+     "levelCount": 6,
+     "levels": [
+      {
+       "id": "g5_u2_l1",
+       "index": 1,
+       "title": "除到小数部分",
+       "icon": "➗",
+       "isBoss": false,
+       "skills": [
+        "g5_divide_integer",
+        "g5_append_zero",
+        "g5_two_digit_divisor"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "g5_u2_l2",
+       "index": 2,
+       "title": "商的零与分步除",
+       "icon": "➗",
+       "isBoss": false,
+       "skills": [
+        "g5_large_divisor",
+        "g5_hundredths_division",
+        "g5_factor_ten_division"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "g5_u2_l3",
+       "index": 3,
+       "title": "除数化成整数",
+       "icon": "➗",
+       "isBoss": false,
+       "skills": [
+        "g5_move_one",
+        "g5_move_and_continue",
+        "g5_move_two",
+        "g5_move_three"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "g5_u2_l4",
+       "index": 4,
+       "title": "整数与小数相除",
+       "icon": "➗",
+       "isBoss": false,
+       "skills": [
+        "g5_integer_by_decimal",
+        "g5_divide_by_place",
+        "g5_mixed_places"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "g5_u2_l5",
+       "index": 5,
+       "title": "估商与循环小数",
+       "icon": "➗",
+       "isBoss": false,
+       "skills": [
+        "g5_estimate_quotient",
+        "g5_round_quotient"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "g5_u2_boss",
+       "index": 6,
+       "title": "小数除法挑战",
+       "icon": "🏆",
+       "isBoss": true,
+       "skills": [
+        "g5_append_zero",
+        "g5_factor_ten_division",
+        "g5_move_three",
+        "g5_integer_by_decimal",
+        "g5_round_quotient"
+       ],
+       "questionCount": 6
+      }
+     ]
+    },
+    {
+     "id": "g5_u3",
+     "khan": "xb919e602d1d01526:jian-yi-fang-cheng-2",
+     "khanTitle": "简易方程",
+     "icon": "⚖️",
+     "title": "简易方程",
+     "subtitle": "用字母表示数量，用等式的性质求出并检验未知数。",
+     "theme": "",
+     "realm": {
+      "ascend": "等衡仙庭",
+      "galaxy": "方程星盟"
+     },
+     "landmarks": [
+      {
+       "ico": "📜",
+       "text": "代数卷"
+      },
+      {
+       "ico": "🗝️",
+       "text": "解谜门"
+      }
+     ],
+     "badgeName": "",
+     "levelCount": 8,
+     "levels": [
+      {
+       "id": "g5_u3_l1",
+       "index": 1,
+       "title": "用字母列式",
+       "icon": "⚖️",
+       "isBoss": false,
+       "skills": [
+        "g5_expression_product",
+        "g5_expression_total",
+        "g5_expression_order",
+        "g5_expression_remainder"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "g5_u3_l2",
+       "index": 2,
+       "title": "化简含字母的式子",
+       "icon": "⚖️",
+       "isBoss": false,
+       "skills": [
+        "g5_distribute_x",
+        "g5_combine_x",
+        "g5_equivalent_x"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "g5_u3_l3",
+       "index": 3,
+       "title": "等式与乘除关系",
+       "icon": "⚖️",
+       "isBoss": false,
+       "skills": [
+        "g5_test_solution",
+        "g5_missing_factor",
+        "g5_one_digit_division",
+        "g5_missing_divisor"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "g5_u3_l4",
+       "index": 4,
+       "title": "加减方程与建模",
+       "icon": "⚖️",
+       "isBoss": false,
+       "skills": [
+        "g5_add_equation",
+        "g5_fraction_equation",
+        "g5_decimal_add_equation",
+        "g5_model_one"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "g5_u3_l5",
+       "index": 5,
+       "title": "乘除方程与纠错",
+       "icon": "⚖️",
+       "isBoss": false,
+       "skills": [
+        "g5_multiply_equation",
+        "g5_decimal_equation",
+        "g5_mistake_one"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "g5_u3_l6",
+       "index": 6,
+       "title": "解两步方程",
+       "icon": "⚖️",
+       "isBoss": false,
+       "skills": [
+        "g5_mistake_two",
+        "g5_two_steps",
+        "g5_decimal_two_steps",
+        "g5_half_equation"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "g5_u3_l7",
+       "index": 7,
+       "title": "列方程解决问题",
+       "icon": "⚖️",
+       "isBoss": false,
+       "skills": [
+        "g5_model_one",
+        "g5_model_two"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "g5_u3_boss",
+       "index": 8,
+       "title": "简易方程挑战",
+       "icon": "🏆",
+       "isBoss": true,
+       "skills": [
+        "g5_expression_total",
+        "g5_test_solution",
+        "g5_fraction_equation",
+        "g5_two_steps",
+        "g5_model_two"
+       ],
+       "questionCount": 6
+      }
+     ]
+    },
+    {
+     "id": "g5_u4",
+     "khan": "xb919e602d1d01526:duo-bian-xing-mian-ji",
+     "khanTitle": "多边形的面积",
+     "icon": "📐",
+     "title": "多边形的面积",
+     "subtitle": "用割补、拼接和分割求面积，明确底与高的对应关系。",
+     "theme": "",
+     "realm": {
+      "ascend": "割补云岭",
+      "galaxy": "多边星原"
+     },
+     "landmarks": [
+      {
+       "ico": "✂️",
+       "text": "割补坊"
+      },
+      {
+       "ico": "🔻",
+       "text": "三角坡"
+      }
+     ],
+     "badgeName": "",
+     "levelCount": 6,
+     "levels": [
+      {
+       "id": "g5_u4_l1",
+       "index": 1,
+       "title": "平行四边形割补",
+       "icon": "📐",
+       "isBoss": false,
+       "skills": [
+        "g5_parallelogram_area",
+        "g5_parallelogram_height"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "g5_u4_l2",
+       "index": 2,
+       "title": "三角形的底与高",
+       "icon": "📐",
+       "isBoss": false,
+       "skills": [
+        "g5_triangle_altitude",
+        "g5_right_triangle_area",
+        "g5_triangle_area",
+        "g5_triangle_missing"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "g5_u4_l3",
+       "index": 3,
+       "title": "梯形菱形和筝形",
+       "icon": "📐",
+       "isBoss": false,
+       "skills": [
+        "g5_trapezoid_area",
+        "g5_diagonal_area"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "g5_u4_l4",
+       "index": 4,
+       "title": "分割与拼接",
+       "icon": "📐",
+       "isBoss": false,
+       "skills": [
+        "g5_compose_area",
+        "g5_quadrilateral_area",
+        "g5_grid_triangle"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "g5_u4_l5",
+       "index": 5,
+       "title": "组合面积与单位",
+       "icon": "📐",
+       "isBoss": false,
+       "skills": [
+        "g5_irregular_area",
+        "g5_roof_area",
+        "g5_hectares"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "g5_u4_boss",
+       "index": 6,
+       "title": "多边形面积挑战",
+       "icon": "🏆",
+       "isBoss": true,
+       "skills": [
+        "g5_parallelogram_area",
+        "g5_triangle_altitude",
+        "g5_triangle_missing",
+        "g5_trapezoid_area",
+        "g5_compose_area",
+        "g5_hectares"
+       ],
+       "questionCount": 6
+      }
+     ]
+    },
+    {
+     "id": "g5_u5",
+     "khan": "xb919e602d1d01526:yin-shu-he-bei-shu",
+     "khanTitle": "因数与倍数",
+     "icon": "🧩",
+     "title": "因数与倍数",
+     "subtitle": "从乘法等式认识因数对、倍数、质数和合数。",
+     "theme": "",
+     "realm": {
+      "ascend": "因数竹径",
+      "galaxy": "倍数星阵"
+     },
+     "landmarks": [
+      {
+       "ico": "🎋",
+       "text": "因数林"
+      },
+      {
+       "ico": "💎",
+       "text": "质数石"
+      }
+     ],
+     "badgeName": "",
+     "levelCount": 3,
+     "levels": [
+      {
+       "id": "g5_u5_l1",
+       "index": 1,
+       "title": "因数对与整十乘法",
+       "icon": "🧩",
+       "isBoss": false,
+       "skills": [
+        "g5_factor_ten_product",
+        "g5_factor_pair",
+        "g5_factor_multiple"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "g5_u5_l2",
+       "index": 2,
+       "title": "质数合数与整除",
+       "icon": "🧩",
+       "isBoss": false,
+       "skills": [
+        "g5_composite_pick",
+        "g5_prime_pick",
+        "g5_multiple_three"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "g5_u5_boss",
+       "index": 3,
+       "title": "因数倍数挑战",
+       "icon": "🏆",
+       "isBoss": true,
+       "skills": [
+        "g5_factor_ten_product",
+        "g5_factor_pair",
+        "g5_factor_multiple",
+        "g5_prime_pick",
+        "g5_multiple_three"
+       ],
+       "questionCount": 6
+      }
+     ]
+    },
+    {
+     "id": "g5_u6",
+     "khan": "xb919e602d1d01526:li-fang-ti",
+     "khanTitle": "长方体和正方体",
+     "icon": "📦",
+     "title": "长方体和正方体",
+     "subtitle": "认识展开图，计算表面积、体积和容积。",
+     "theme": "",
+     "realm": {
+      "ascend": "立方仙阁",
+      "galaxy": "方盒星舱"
+     },
+     "landmarks": [
+      {
+       "ico": "🧱",
+       "text": "积木台"
+      },
+      {
+       "ico": "🫗",
+       "text": "量杯池"
+      }
+     ],
+     "badgeName": "",
+     "levelCount": 5,
+     "levels": [
+      {
+       "id": "g5_u6_l1",
+       "index": 1,
+       "title": "展开图与表面积",
+       "icon": "📦",
+       "isBoss": false,
+       "skills": [
+        "g5_surface_net",
+        "g5_cube_surface",
+        "g5_check_net",
+        "g5_sum_faces"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "g5_u6_l2",
+       "index": 2,
+       "title": "单位立方体与体积",
+       "icon": "📦",
+       "isBoss": false,
+       "skills": [
+        "g5_count_cubes",
+        "g5_box_volume",
+        "g5_cube_volume"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "g5_u6_l3",
+       "index": 3,
+       "title": "组合立体与应用",
+       "icon": "📦",
+       "isBoss": false,
+       "skills": [
+        "g5_stack_cubes",
+        "g5_joined_volume",
+        "g5_volume_height",
+        "g5_compare_cubes"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "g5_u6_l4",
+       "index": 4,
+       "title": "容积与换算",
+       "icon": "📦",
+       "isBoss": false,
+       "skills": [
+        "g5_capacity_estimate",
+        "g5_capacity_story",
+        "g5_liters_to_ml"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "g5_u6_boss",
+       "index": 5,
+       "title": "长方体与正方体挑战",
+       "icon": "🏆",
+       "isBoss": true,
+       "skills": [
+        "g5_surface_net",
+        "g5_check_net",
+        "g5_box_volume",
+        "g5_joined_volume",
+        "g5_capacity_story"
+       ],
+       "questionCount": 6
+      }
+     ]
+    },
+    {
+     "id": "g5_u7",
+     "khan": "xb919e602d1d01526:fen-shu",
+     "khanTitle": "分数的意义和性质",
+     "icon": "🍰",
+     "title": "分数的意义和性质",
+     "subtitle": "从等分和数轴认识分数，再学习约分、通分、比较和小数互化。",
+     "theme": "",
+     "realm": {
+      "ascend": "分数云海",
+      "galaxy": "分数星环"
+     },
+     "landmarks": [
+      {
+       "ico": "🍊",
+       "text": "等分园"
+      },
+      {
+       "ico": "📏",
+       "text": "数轴桥"
+      }
+     ],
+     "badgeName": "",
+     "levelCount": 14,
+     "levels": [
+      {
+       "id": "g5_u7_l1",
+       "index": 1,
+       "title": "平均分与分数",
+       "icon": "🍰",
+       "isBoss": false,
+       "skills": [
+        "g5_equal_division",
+        "g5_read_shaded",
+        "g5_fraction_parts",
+        "g5_half_quarter"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "g5_u7_l2",
+       "index": 2,
+       "title": "分数与单位区间",
+       "icon": "🍰",
+       "isBoss": false,
+       "skills": [
+        "g5_axis_fraction",
+        "g5_axis_unit_fraction",
+        "g5_axis_find_one",
+        "g5_name_unit_fraction"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "g5_u7_l3",
+       "index": 3,
+       "title": "分数与除法",
+       "icon": "🍰",
+       "isBoss": false,
+       "skills": [
+        "g5_more_than_one",
+        "g5_fraction_integer",
+        "g5_division_fraction"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "g5_u7_l4",
+       "index": 4,
+       "title": "真分数假分数与带分数",
+       "icon": "🍰",
+       "isBoss": false,
+       "skills": [
+        "g5_mixed_to_improper",
+        "g5_improper_to_mixed"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "g5_u7_l5",
+       "index": 5,
+       "title": "等值分数",
+       "icon": "🍰",
+       "isBoss": false,
+       "skills": [
+        "g5_equivalence_visual",
+        "g5_equivalence_symbol",
+        "g5_whole_portion",
+        "g5_equivalent_axis"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "g5_u7_l6",
+       "index": 6,
+       "title": "找公因数和质因数",
+       "icon": "🍰",
+       "isBoss": false,
+       "skills": [
+        "g5_greatest_factor",
+        "g5_factor_distribute",
+        "g5_prime_factor_product"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "g5_u7_l7",
+       "index": 7,
+       "title": "约分与最小公倍数",
+       "icon": "🍰",
+       "isBoss": false,
+       "skills": [
+        "g5_simplify_model",
+        "g5_simplify_fraction",
+        "g5_least_multiple",
+        "g5_meeting_or_grouping"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "g5_u7_l8",
+       "index": 8,
+       "title": "通分与百分之一",
+       "icon": "🍰",
+       "isBoss": false,
+       "skills": [
+        "g5_common_denominator",
+        "g5_tenths_to_hundredths",
+        "g5_hundred_grid_fraction"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "g5_u7_l9",
+       "index": 9,
+       "title": "同分母或同分子比较",
+       "icon": "🍰",
+       "isBoss": false,
+       "skills": [
+        "g5_compare_same",
+        "g5_compare_same_model",
+        "g5_compare_denominator",
+        "g5_compare_numerator"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "g5_u7_l10",
+       "index": 10,
+       "title": "异分母比较与排序",
+       "icon": "🍰",
+       "isBoss": false,
+       "skills": [
+        "g5_compare_unlike",
+        "g5_order_fractions",
+        "g5_compare_unlike_model",
+        "g5_compare_mixed"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "g5_u7_l11",
+       "index": 11,
+       "title": "比较不同整体",
+       "icon": "🍰",
+       "isBoss": false,
+       "skills": [
+        "g5_whole_portion",
+        "g5_different_whole_compare"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "g5_u7_l12",
+       "index": 12,
+       "title": "把小数写成分数",
+       "icon": "🍰",
+       "isBoss": false,
+       "skills": [
+        "g5_axis_decimal_fraction",
+        "g5_decimal_fraction",
+        "g5_tiny_decimal_fraction",
+        "g5_decimal_fraction_compare"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "g5_u7_l13",
+       "index": 13,
+       "title": "把分数写成小数",
+       "icon": "🍰",
+       "isBoss": false,
+       "skills": [
+        "g5_common_fraction_decimal",
+        "g5_ten_fraction_decimal",
+        "g5_multiple_ten_decimal",
+        "g5_repeating_decimal"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "g5_u7_boss",
+       "index": 14,
+       "title": "分数性质挑战",
+       "icon": "🏆",
+       "isBoss": true,
+       "skills": [
+        "g5_axis_fraction",
+        "g5_mixed_to_improper",
+        "g5_greatest_factor",
+        "g5_simplify_fraction",
+        "g5_compare_unlike",
+        "g5_decimal_fraction"
+       ],
+       "questionCount": 6
+      }
+     ]
+    },
+    {
+     "id": "g5_u8",
+     "khan": "xb919e602d1d01526:fen-shu-jia-jian-fa",
+     "khanTitle": "分数的加法和减法",
+     "icon": "➕",
+     "title": "分数的加法和减法",
+     "subtitle": "统一分数单位，计算分数、带分数和括号里的加减法。",
+     "theme": "",
+     "realm": {
+      "ascend": "合分书塔",
+      "galaxy": "加减星轨"
+     },
+     "landmarks": [
+      {
+       "ico": "🧺",
+       "text": "通分篮"
+      },
+      {
+       "ico": "🪢",
+       "text": "分数结"
+      }
+     ],
+     "badgeName": "",
+     "levelCount": 7,
+     "levels": [
+      {
+       "id": "g5_u8_l1",
+       "index": 1,
+       "title": "同分母加减与拆分",
+       "icon": "➕",
+       "isBoss": false,
+       "skills": [
+        "g5_same_add",
+        "g5_same_subtract",
+        "g5_split_fraction"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "g5_u8_l2",
+       "index": 2,
+       "title": "同分母带分数",
+       "icon": "➕",
+       "isBoss": false,
+       "skills": [
+        "g5_mixed_same_simple",
+        "g5_mixed_same_carry",
+        "g5_fraction_equation_add"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "g5_u8_l3",
+       "index": 3,
+       "title": "看图通分再加减",
+       "icon": "➕",
+       "isBoss": false,
+       "skills": [
+        "g5_hundred_add",
+        "g5_visual_unlike",
+        "g5_unlike_add",
+        "g5_unlike_subtract"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "g5_u8_l4",
+       "index": 4,
+       "title": "异分母带分数",
+       "icon": "➕",
+       "isBoss": false,
+       "skills": [
+        "g5_mixed_unlike_simple",
+        "g5_mixed_unlike_borrow"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "g5_u8_l5",
+       "index": 5,
+       "title": "分数混合运算",
+       "icon": "➕",
+       "isBoss": false,
+       "skills": [
+        "g5_split_hundred",
+        "g5_mixed_operations"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "g5_u8_l6",
+       "index": 6,
+       "title": "分数加减应用",
+       "icon": "➕",
+       "isBoss": false,
+       "skills": [
+        "g5_same_word_problem",
+        "g5_unlike_word_problem"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "g5_u8_boss",
+       "index": 7,
+       "title": "分数加减挑战",
+       "icon": "🏆",
+       "isBoss": true,
+       "skills": [
+        "g5_same_subtract",
+        "g5_fraction_equation_add",
+        "g5_unlike_add",
+        "g5_mixed_unlike_borrow",
+        "g5_mixed_operations",
+        "g5_unlike_word_problem"
+       ],
+       "questionCount": 6
+      }
+     ]
+    },
+    {
+     "id": "g5_u9",
+     "khan": "xb919e602d1d01526:zhe-xian-tong-ji-tu",
+     "khanTitle": "折线统计图",
+     "icon": "📈",
+     "title": "折线统计图",
+     "subtitle": "读懂点与线段，用网格描点，并按用途选统计图。",
+     "theme": "",
+     "realm": {
+      "ascend": "折线观峰",
+      "galaxy": "趋势星图"
+     },
+     "landmarks": [
+      {
+       "ico": "🗓️",
+       "text": "日期台"
+      },
+      {
+       "ico": "🔭",
+       "text": "趋势塔"
+      }
+     ],
+     "badgeName": "",
+     "levelCount": 4,
+     "levels": [
+      {
+       "id": "g5_u9_l1",
+       "index": 1,
+       "title": "认识折线统计图",
+       "icon": "📈",
+       "isBoss": false,
+       "skills": [
+        "g5_chart_read",
+        "g5_chart_scale"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "g5_u9_l2",
+       "index": 2,
+       "title": "看变化与最高点",
+       "icon": "📈",
+       "isBoss": false,
+       "skills": [
+        "g5_chart_jump",
+        "g5_chart_peak",
+        "g5_chart_trend"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "g5_u9_l3",
+       "index": 3,
+       "title": "描点标数与选图",
+       "icon": "📈",
+       "isBoss": false,
+       "skills": [
+        "g5_chart_draw_order",
+        "g5_chart_draw_point",
+        "g5_chart_type"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "g5_u9_boss",
+       "index": 4,
+       "title": "折线统计图挑战",
+       "icon": "🏆",
+       "isBoss": true,
+       "skills": [
+        "g5_chart_read",
+        "g5_chart_jump",
+        "g5_chart_peak",
+        "g5_chart_trend",
+        "g5_chart_draw_order",
+        "g5_chart_type"
+       ],
+       "questionCount": 6
+      }
+     ]
+    }
+   ]
+  },
+  {
    "id": "g6",
    "slug": "zh-grade-6",
    "title": "六年级",
@@ -2789,6 +7561,1228 @@ window.MathContentIndex = {
         "g8_u10_l2_s2",
         "g8_u10_l1_s3",
         "g8_u10_l2_s3"
+       ],
+       "questionCount": 6
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "arith",
+   "slug": "arithmetic-home",
+   "title": "算术",
+   "khanRef": "可汗中文版 · 算术（所有内容）",
+   "khanUrl": "https://zh.khanacademy.org/math/arithmetic-home",
+   "order": 9.5,
+   "realm": {
+    "ascend": "算术书山",
+    "galaxy": "算术星域"
+   },
+   "levelCount": 80,
+   "units": [
+    {
+     "id": "arith_u1",
+     "khan": "xb3517320:arith-place-value",
+     "khanTitle": "数位",
+     "icon": "🔢",
+     "title": "数位",
+     "subtitle": "用十进制位值解释整数的读写、比较和舍入。",
+     "theme": "",
+     "realm": {
+      "ascend": "十进书岭",
+      "galaxy": "位值星环"
+     },
+     "landmarks": [
+      {
+       "ico": "🏛️",
+       "text": "百位台"
+      },
+      {
+       "ico": "🗼",
+       "text": "舍入桥"
+      }
+     ],
+     "badgeName": "",
+     "levelCount": 14,
+     "levels": [
+      {
+       "id": "arith_u1_l1",
+       "index": 1,
+       "title": "数数与整十",
+       "icon": "🔢",
+       "isBoss": false,
+       "skills": [
+        "arith_u1_l1_s1",
+        "arith_u1_l1_s2"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "arith_u1_l2",
+       "index": 2,
+       "title": "组成两位数",
+       "icon": "🔢",
+       "isBoss": false,
+       "skills": [
+        "arith_u1_l2_s1",
+        "arith_u1_l2_s2"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "arith_u1_l3",
+       "index": 3,
+       "title": "比较两位数",
+       "icon": "🔢",
+       "isBoss": false,
+       "skills": [
+        "arith_u1_l3_s1",
+        "arith_u1_l3_s2"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "arith_u1_l4",
+       "index": 4,
+       "title": "百十个与比较",
+       "icon": "🔢",
+       "isBoss": false,
+       "skills": [
+        "arith_u1_l4_s1",
+        "arith_u1_l4_s2",
+        "arith_u1_l4_s3"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "arith_u1_l5",
+       "index": 5,
+       "title": "舍入到十或百",
+       "icon": "🔢",
+       "isBoss": false,
+       "skills": [
+        "arith_u1_l5_s1",
+        "arith_u1_l5_s2",
+        "arith_u1_l5_s3"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "arith_u1_l6",
+       "index": 6,
+       "title": "读数位模型",
+       "icon": "🔢",
+       "isBoss": false,
+       "skills": [
+        "arith_u1_l6_s1",
+        "arith_u1_l6_s2",
+        "arith_u1_l6_s3",
+        "arith_u1_l6_s4"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "arith_u1_l7",
+       "index": 7,
+       "title": "数字卡片排数",
+       "icon": "🔢",
+       "isBoss": false,
+       "skills": [
+        "arith_u1_l7_s1",
+        "arith_u1_l7_s2"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "arith_u1_l8",
+       "index": 8,
+       "title": "乘除十与位值",
+       "icon": "🔢",
+       "isBoss": false,
+       "skills": [
+        "arith_u1_l8_s1",
+        "arith_u1_l8_s2",
+        "arith_u1_l8_s3",
+        "arith_u1_l8_s4"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "arith_u1_l9",
+       "index": 9,
+       "title": "展开式与数字",
+       "icon": "🔢",
+       "isBoss": false,
+       "skills": [
+        "arith_u1_l9_s1",
+        "arith_u1_l9_s2"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "arith_u1_l10",
+       "index": 10,
+       "title": "整数的中文写法",
+       "icon": "🔢",
+       "isBoss": false,
+       "skills": [
+        "arith_u1_l10_s1",
+        "arith_u1_l10_s2",
+        "arith_u1_l10_s3"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "arith_u1_l11",
+       "index": 11,
+       "title": "重组与多位比较",
+       "icon": "🔢",
+       "isBoss": false,
+       "skills": [
+        "arith_u1_l11_s1",
+        "arith_u1_l11_s2",
+        "arith_u1_l11_s3",
+        "arith_u1_l11_s4"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "arith_u1_l12",
+       "index": 12,
+       "title": "整数近似值",
+       "icon": "🔢",
+       "isBoss": false,
+       "skills": [
+        "arith_u1_l12_s1",
+        "arith_u1_l12_s2",
+        "arith_u1_l12_s3"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "arith_u1_l13",
+       "index": 13,
+       "title": "读写罗马数字",
+       "icon": "🔢",
+       "isBoss": false,
+       "skills": [
+        "arith_u1_l13_s1",
+        "arith_u1_l13_s2"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "arith_u1_boss",
+       "index": 14,
+       "title": "BOSS 数位",
+       "icon": "👑",
+       "isBoss": true,
+       "skills": [
+        "arith_u1_l2_s1",
+        "arith_u1_l5_s2",
+        "arith_u1_l7_s2",
+        "arith_u1_l9_s2",
+        "arith_u1_l10_s1",
+        "arith_u1_l12_s1"
+       ],
+       "questionCount": 6
+      }
+     ]
+    },
+    {
+     "id": "arith_u2",
+     "khan": "addition-subtraction",
+     "khanTitle": "加法和减法",
+     "icon": "➕",
+     "title": "加法和减法",
+     "subtitle": "用组成关系、位值和数轴串起整数加减法。",
+     "theme": "",
+     "realm": {
+      "ascend": "进退书台",
+      "galaxy": "加减星桥"
+     },
+     "landmarks": [
+      {
+       "ico": "🏛️",
+       "text": "凑整岸"
+      },
+      {
+       "ico": "🗼",
+       "text": "进位塔"
+      }
+     ],
+     "badgeName": "",
+     "levelCount": 15,
+     "levels": [
+      {
+       "id": "arith_u2_l1",
+       "index": 1,
+       "title": "十以内的分合",
+       "icon": "➕",
+       "isBoss": false,
+       "skills": [
+        "arith_u2_l1_s1",
+        "arith_u2_l1_s2",
+        "arith_u2_l1_s3",
+        "arith_u2_l1_s4"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "arith_u2_l2",
+       "index": 2,
+       "title": "逆运算与凑十",
+       "icon": "➕",
+       "isBoss": false,
+       "skills": [
+        "arith_u2_l2_s1",
+        "arith_u2_l2_s2",
+        "arith_u2_l2_s3"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "arith_u2_l3",
+       "index": 3,
+       "title": "看图加与减",
+       "icon": "➕",
+       "isBoss": false,
+       "skills": [
+        "arith_u2_l3_s1",
+        "arith_u2_l3_s2",
+        "arith_u2_l3_s3"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "arith_u2_l4",
+       "index": 4,
+       "title": "二十以内进退位",
+       "icon": "➕",
+       "isBoss": false,
+       "skills": [
+        "arith_u2_l4_s1",
+        "arith_u2_l4_s2",
+        "arith_u2_l4_s3"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "arith_u2_l5",
+       "index": 5,
+       "title": "读懂二十内应用题",
+       "icon": "➕",
+       "isBoss": false,
+       "skills": [
+        "arith_u2_l5_s1",
+        "arith_u2_l5_s2",
+        "arith_u2_l5_s3",
+        "arith_u2_l5_s4"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "arith_u2_l6",
+       "index": 6,
+       "title": "拆开两位数加法",
+       "icon": "➕",
+       "isBoss": false,
+       "skills": [
+        "arith_u2_l6_s1",
+        "arith_u2_l6_s2",
+        "arith_u2_l6_s3"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "arith_u2_l7",
+       "index": 7,
+       "title": "两位数退位与数轴",
+       "icon": "➕",
+       "isBoss": false,
+       "skills": [
+        "arith_u2_l7_s1",
+        "arith_u2_l7_s2",
+        "arith_u2_l7_s3"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "arith_u2_l8",
+       "index": 8,
+       "title": "凑整与补偿",
+       "icon": "➕",
+       "isBoss": false,
+       "skills": [
+        "arith_u2_l8_s1",
+        "arith_u2_l8_s2",
+        "arith_u2_l8_s3",
+        "arith_u2_l8_s4"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "arith_u2_l9",
+       "index": 9,
+       "title": "位值加法与移动",
+       "icon": "➕",
+       "isBoss": false,
+       "skills": [
+        "arith_u2_l9_s1",
+        "arith_u2_l9_s2"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "arith_u2_l10",
+       "index": 10,
+       "title": "百以内应用题",
+       "icon": "➕",
+       "isBoss": false,
+       "skills": [
+        "arith_u2_l10_s1",
+        "arith_u2_l10_s2",
+        "arith_u2_l10_s3",
+        "arith_u2_l10_s4"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "arith_u2_l11",
+       "index": 11,
+       "title": "千以内按位相加",
+       "icon": "➕",
+       "isBoss": false,
+       "skills": [
+        "arith_u2_l11_s1",
+        "arith_u2_l11_s2"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "arith_u2_l12",
+       "index": 12,
+       "title": "千以内按位相减",
+       "icon": "➕",
+       "isBoss": false,
+       "skills": [
+        "arith_u2_l12_s1",
+        "arith_u2_l12_s2"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "arith_u2_l13",
+       "index": 13,
+       "title": "千以内巧算",
+       "icon": "➕",
+       "isBoss": false,
+       "skills": [
+        "arith_u2_l13_s1",
+        "arith_u2_l13_s2",
+        "arith_u2_l13_s3",
+        "arith_u2_l13_s4"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "arith_u2_l14",
+       "index": 14,
+       "title": "加减填空",
+       "icon": "➕",
+       "isBoss": false,
+       "skills": [
+        "arith_u2_l14_s1",
+        "arith_u2_l14_s2"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "arith_u2_boss",
+       "index": 15,
+       "title": "BOSS 加法和减法",
+       "icon": "👑",
+       "isBoss": true,
+       "skills": [
+        "arith_u2_l4_s1",
+        "arith_u2_l5_s4",
+        "arith_u2_l7_s3",
+        "arith_u2_l9_s1",
+        "arith_u2_l12_s2",
+        "arith_u2_l14_s2"
+       ],
+       "questionCount": 6
+      }
+     ]
+    },
+    {
+     "id": "arith_u3",
+     "khan": "multiply-divide",
+     "khanTitle": "乘法和除法",
+     "icon": "✖️",
+     "title": "乘法和除法",
+     "subtitle": "从等量分组到位值拆分，理解乘法、整除和余数怎样互相检验。",
+     "theme": "",
+     "realm": {
+      "ascend": "乘除书城",
+      "galaxy": "倍数星港"
+     },
+     "landmarks": [
+      {
+       "ico": "🏛️",
+       "text": "方阵坪"
+      },
+      {
+       "ico": "🗼",
+       "text": "余数关"
+      }
+     ],
+     "badgeName": "",
+     "levelCount": 17,
+     "levels": [
+      {
+       "id": "arith_u3_l1",
+       "index": 1,
+       "title": "乘法表示等量分组",
+       "icon": "✖️",
+       "isBoss": false,
+       "skills": [
+        "arith_u3_l1_s1",
+        "arith_u3_l1_s2",
+        "arith_u3_l1_s3"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "arith_u3_l2",
+       "index": 2,
+       "title": "零一二三的乘法",
+       "icon": "✖️",
+       "isBoss": false,
+       "skills": [
+        "arith_u3_l2_s1",
+        "arith_u3_l2_s2",
+        "arith_u3_l2_s3"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "arith_u3_l3",
+       "index": 3,
+       "title": "四五六的乘法",
+       "icon": "✖️",
+       "isBoss": false,
+       "skills": [
+        "arith_u3_l3_s1",
+        "arith_u3_l3_s2",
+        "arith_u3_l3_s3"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "arith_u3_l4",
+       "index": 4,
+       "title": "七八九与口诀",
+       "icon": "✖️",
+       "isBoss": false,
+       "skills": [
+        "arith_u3_l4_s1",
+        "arith_u3_l4_s2",
+        "arith_u3_l4_s3",
+        "arith_u3_l4_s4"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "arith_u3_l5",
+       "index": 5,
+       "title": "乘法三条运算律",
+       "icon": "✖️",
+       "isBoss": false,
+       "skills": [
+        "arith_u3_l5_s1",
+        "arith_u3_l5_s2",
+        "arith_u3_l5_s3"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "arith_u3_l6",
+       "index": 6,
+       "title": "整十整百数相乘",
+       "icon": "✖️",
+       "isBoss": false,
+       "skills": [
+        "arith_u3_l6_s1",
+        "arith_u3_l6_s2",
+        "arith_u3_l6_s3",
+        "arith_u3_l6_s4"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "arith_u3_l7",
+       "index": 7,
+       "title": "位值与面积模型",
+       "icon": "✖️",
+       "isBoss": false,
+       "skills": [
+        "arith_u3_l7_s1",
+        "arith_u3_l7_s2",
+        "arith_u3_l7_s3",
+        "arith_u3_l7_s4"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "arith_u3_l8",
+       "index": 8,
+       "title": "乘法竖式的部分积",
+       "icon": "✖️",
+       "isBoss": false,
+       "skills": [
+        "arith_u3_l8_s1",
+        "arith_u3_l8_s2",
+        "arith_u3_l8_s3"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "arith_u3_l9",
+       "index": 9,
+       "title": "乘除互逆与平均分",
+       "icon": "✖️",
+       "isBoss": false,
+       "skills": [
+        "arith_u3_l9_s1",
+        "arith_u3_l9_s2",
+        "arith_u3_l9_s3",
+        "arith_u3_l9_s4"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "arith_u3_l10",
+       "index": 10,
+       "title": "除以一二三四",
+       "icon": "✖️",
+       "isBoss": false,
+       "skills": [
+        "arith_u3_l10_s1",
+        "arith_u3_l10_s2",
+        "arith_u3_l10_s3",
+        "arith_u3_l10_s4"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "arith_u3_l11",
+       "index": 11,
+       "title": "除以五六七八",
+       "icon": "✖️",
+       "isBoss": false,
+       "skills": [
+        "arith_u3_l11_s1",
+        "arith_u3_l11_s2",
+        "arith_u3_l11_s3",
+        "arith_u3_l11_s4"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "arith_u3_l12",
+       "index": 12,
+       "title": "除以九十与口诀",
+       "icon": "✖️",
+       "isBoss": false,
+       "skills": [
+        "arith_u3_l12_s1",
+        "arith_u3_l12_s2",
+        "arith_u3_l12_s3"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "arith_u3_l13",
+       "index": 13,
+       "title": "除法模型与零占位",
+       "icon": "✖️",
+       "isBoss": false,
+       "skills": [
+        "arith_u3_l13_s1",
+        "arith_u3_l13_s2",
+        "arith_u3_l13_s3",
+        "arith_u3_l13_s4"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "arith_u3_l14",
+       "index": 14,
+       "title": "余数与试商",
+       "icon": "✖️",
+       "isBoss": false,
+       "skills": [
+        "arith_u3_l14_s1",
+        "arith_u3_l14_s2",
+        "arith_u3_l14_s3",
+        "arith_u3_l14_s4"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "arith_u3_l15",
+       "index": 15,
+       "title": "多位数除法的检验",
+       "icon": "✖️",
+       "isBoss": false,
+       "skills": [
+        "arith_u3_l15_s1",
+        "arith_u3_l15_s2",
+        "arith_u3_l15_s3"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "arith_u3_l16",
+       "index": 16,
+       "title": "乘除法应用",
+       "icon": "✖️",
+       "isBoss": false,
+       "skills": [
+        "arith_u3_l16_s1",
+        "arith_u3_l16_s2"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "arith_u3_boss",
+       "index": 17,
+       "title": "BOSS 乘法和除法",
+       "icon": "👑",
+       "isBoss": true,
+       "skills": [
+        "arith_u3_l1_s2",
+        "arith_u3_l5_s3",
+        "arith_u3_l8_s3",
+        "arith_u3_l13_s4",
+        "arith_u3_l15_s3",
+        "arith_u3_l16_s2"
+       ],
+       "questionCount": 6
+      }
+     ]
+    },
+    {
+     "id": "arith_u4",
+     "khan": "negative-numbers",
+     "khanTitle": "负数",
+     "icon": "🧭",
+     "title": "负数",
+     "subtitle": "在数轴上连接方向、距离、相反数和带符号运算。",
+     "theme": "",
+     "realm": {
+      "ascend": "正负书谷",
+      "galaxy": "双向星轨"
+     },
+     "landmarks": [
+      {
+       "ico": "🏛️",
+       "text": "原点碑"
+      },
+      {
+       "ico": "🗼",
+       "text": "距零台"
+      }
+     ],
+     "badgeName": "",
+     "levelCount": 8,
+     "levels": [
+      {
+       "id": "arith_u4_l1",
+       "index": 1,
+       "title": "负数与数轴",
+       "icon": "🧭",
+       "isBoss": false,
+       "skills": [
+        "arith_u4_l1_s1",
+        "arith_u4_l1_s2"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "arith_u4_l2",
+       "index": 2,
+       "title": "关于原点对称",
+       "icon": "🧭",
+       "isBoss": false,
+       "skills": [
+        "arith_u4_l2_s1",
+        "arith_u4_l2_s2"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "arith_u4_l3",
+       "index": 3,
+       "title": "绝对值与距离",
+       "icon": "🧭",
+       "isBoss": false,
+       "skills": [
+        "arith_u4_l3_s1",
+        "arith_u4_l3_s2",
+        "arith_u4_l3_s3"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "arith_u4_l4",
+       "index": 4,
+       "title": "负数加法与抵消",
+       "icon": "🧭",
+       "isBoss": false,
+       "skills": [
+        "arith_u4_l4_s1",
+        "arith_u4_l4_s2"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "arith_u4_l5",
+       "index": 5,
+       "title": "减去一个数",
+       "icon": "🧭",
+       "isBoss": false,
+       "skills": [
+        "arith_u4_l5_s1",
+        "arith_u4_l5_s2"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "arith_u4_l6",
+       "index": 6,
+       "title": "整数加减与填空",
+       "icon": "🧭",
+       "isBoss": false,
+       "skills": [
+        "arith_u4_l6_s1",
+        "arith_u4_l6_s2"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "arith_u4_l7",
+       "index": 7,
+       "title": "负数乘除和繁分数",
+       "icon": "🧭",
+       "isBoss": false,
+       "skills": [
+        "arith_u4_l7_s1",
+        "arith_u4_l7_s2",
+        "arith_u4_l7_s3"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "arith_u4_boss",
+       "index": 8,
+       "title": "BOSS 负数",
+       "icon": "👑",
+       "isBoss": true,
+       "skills": [
+        "arith_u4_l1_s2",
+        "arith_u4_l2_s1",
+        "arith_u4_l3_s3",
+        "arith_u4_l4_s1",
+        "arith_u4_l6_s2",
+        "arith_u4_l7_s3"
+       ],
+       "questionCount": 6
+      }
+     ]
+    },
+    {
+     "id": "arith_u5",
+     "khan": "arith-review-fractions",
+     "khanTitle": "分数",
+     "icon": "🍰",
+     "title": "分数",
+     "subtitle": "从单位分数出发，用等分、通分和倒数理解分数四则运算。",
+     "theme": "",
+     "realm": {
+      "ascend": "等分书峰",
+      "galaxy": "分数星湾"
+     },
+     "landmarks": [
+      {
+       "ico": "🏛️",
+       "text": "单位舟"
+      },
+      {
+       "ico": "🗼",
+       "text": "通分岛"
+      }
+     ],
+     "badgeName": "",
+     "levelCount": 18,
+     "levels": [
+      {
+       "id": "arith_u5_l1",
+       "index": 1,
+       "title": "等分与单位分数",
+       "icon": "🍰",
+       "isBoss": false,
+       "skills": [
+        "arith_u5_l1_s1",
+        "arith_u5_l1_s2"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "arith_u5_l2",
+       "index": 2,
+       "title": "分子分母与多个整体",
+       "icon": "🍰",
+       "isBoss": false,
+       "skills": [
+        "arith_u5_l2_s1",
+        "arith_u5_l2_s2",
+        "arith_u5_l2_s3"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "arith_u5_l3",
+       "index": 3,
+       "title": "数轴上的分数",
+       "icon": "🍰",
+       "isBoss": false,
+       "skills": [
+        "arith_u5_l3_s1",
+        "arith_u5_l3_s2"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "arith_u5_l4",
+       "index": 4,
+       "title": "在数轴上还原一",
+       "icon": "🍰",
+       "isBoss": false,
+       "skills": [
+        "arith_u5_l4_s1",
+        "arith_u5_l4_s2"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "arith_u5_l5",
+       "index": 5,
+       "title": "比较与排序分数",
+       "icon": "🍰",
+       "isBoss": false,
+       "skills": [
+        "arith_u5_l5_s1",
+        "arith_u5_l5_s2",
+        "arith_u5_l5_s3"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "arith_u5_l6",
+       "index": 6,
+       "title": "等值分数和公分母",
+       "icon": "🍰",
+       "isBoss": false,
+       "skills": [
+        "arith_u5_l6_s1",
+        "arith_u5_l6_s2"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "arith_u5_l7",
+       "index": 7,
+       "title": "分解与同分母加减",
+       "icon": "🍰",
+       "isBoss": false,
+       "skills": [
+        "arith_u5_l7_s1",
+        "arith_u5_l7_s2",
+        "arith_u5_l7_s3"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "arith_u5_l8",
+       "index": 8,
+       "title": "带分数和假分数",
+       "icon": "🍰",
+       "isBoss": false,
+       "skills": [
+        "arith_u5_l8_s1",
+        "arith_u5_l8_s2"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "arith_u5_l9",
+       "index": 9,
+       "title": "同分母带分数加减",
+       "icon": "🍰",
+       "isBoss": false,
+       "skills": [
+        "arith_u5_l9_s1",
+        "arith_u5_l9_s2"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "arith_u5_l10",
+       "index": 10,
+       "title": "异分母分数加减",
+       "icon": "🍰",
+       "isBoss": false,
+       "skills": [
+        "arith_u5_l10_s1",
+        "arith_u5_l10_s2",
+        "arith_u5_l10_s3"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "arith_u5_l11",
+       "index": 11,
+       "title": "异分母带分数运算",
+       "icon": "🍰",
+       "isBoss": false,
+       "skills": [
+        "arith_u5_l11_s1",
+        "arith_u5_l11_s2"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "arith_u5_l12",
+       "index": 12,
+       "title": "分数乘整数",
+       "icon": "🍰",
+       "isBoss": false,
+       "skills": [
+        "arith_u5_l12_s1",
+        "arith_u5_l12_s2",
+        "arith_u5_l12_s3"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "arith_u5_l13",
+       "index": 13,
+       "title": "缩放与重叠面积",
+       "icon": "🍰",
+       "isBoss": false,
+       "skills": [
+        "arith_u5_l13_s1",
+        "arith_u5_l13_s2"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "arith_u5_l14",
+       "index": 14,
+       "title": "分数积与面积",
+       "icon": "🍰",
+       "isBoss": false,
+       "skills": [
+        "arith_u5_l14_s1",
+        "arith_u5_l14_s2",
+        "arith_u5_l14_s3"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "arith_u5_l15",
+       "index": 15,
+       "title": "分数应用与平均分",
+       "icon": "🍰",
+       "isBoss": false,
+       "skills": [
+        "arith_u5_l15_s1",
+        "arith_u5_l15_s2",
+        "arith_u5_l15_s3"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "arith_u5_l16",
+       "index": 16,
+       "title": "把一个单位分数再分",
+       "icon": "🍰",
+       "isBoss": false,
+       "skills": [
+        "arith_u5_l16_s1",
+        "arith_u5_l16_s2"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "arith_u5_l17",
+       "index": 17,
+       "title": "除以分数与带分数",
+       "icon": "🍰",
+       "isBoss": false,
+       "skills": [
+        "arith_u5_l17_s1",
+        "arith_u5_l17_s2",
+        "arith_u5_l17_s3"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "arith_u5_boss",
+       "index": 18,
+       "title": "BOSS 分数",
+       "icon": "👑",
+       "isBoss": true,
+       "skills": [
+        "arith_u5_l2_s2",
+        "arith_u5_l5_s2",
+        "arith_u5_l9_s2",
+        "arith_u5_l10_s3",
+        "arith_u5_l14_s2",
+        "arith_u5_l17_s3"
+       ],
+       "questionCount": 6
+      }
+     ]
+    },
+    {
+     "id": "arith_u6",
+     "khan": "arith-review-decimals",
+     "khanTitle": "小数",
+     "icon": "📏",
+     "title": "小数",
+     "subtitle": "在方格与数轴上看位值，用整数单位推导小数加减。",
+     "theme": "",
+     "realm": {
+      "ascend": "小数书原",
+      "galaxy": "十格星盘"
+     },
+     "landmarks": [
+      {
+       "ico": "🏛️",
+       "text": "百格场"
+      },
+      {
+       "ico": "🗼",
+       "text": "小数桥"
+      }
+     ],
+     "badgeName": "",
+     "levelCount": 8,
+     "levels": [
+      {
+       "id": "arith_u6_l1",
+       "index": 1,
+       "title": "小数读写与百格图",
+       "icon": "📏",
+       "isBoss": false,
+       "skills": [
+        "arith_u6_l1_s1",
+        "arith_u6_l1_s2"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "arith_u6_l2",
+       "index": 2,
+       "title": "数轴上的十分位",
+       "icon": "📏",
+       "isBoss": false,
+       "skills": [
+        "arith_u6_l2_s1",
+        "arith_u6_l2_s2"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "arith_u6_l3",
+       "index": 3,
+       "title": "数轴上的百分位",
+       "icon": "📏",
+       "isBoss": false,
+       "skills": [
+        "arith_u6_l3_s1",
+        "arith_u6_l3_s2"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "arith_u6_l4",
+       "index": 4,
+       "title": "小数与分数互化",
+       "icon": "📏",
+       "isBoss": false,
+       "skills": [
+        "arith_u6_l4_s1",
+        "arith_u6_l4_s2",
+        "arith_u6_l4_s3"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "arith_u6_l5",
+       "index": 5,
+       "title": "十分位心算加法",
+       "icon": "📏",
+       "isBoss": false,
+       "skills": [
+        "arith_u6_l5_s1",
+        "arith_u6_l5_s2",
+        "arith_u6_l5_s3"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "arith_u6_l6",
+       "index": 6,
+       "title": "百分位心算加法",
+       "icon": "📏",
+       "isBoss": false,
+       "skills": [
+        "arith_u6_l6_s1",
+        "arith_u6_l6_s2",
+        "arith_u6_l6_s3"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "arith_u6_l7",
+       "index": 7,
+       "title": "小数加减应用",
+       "icon": "📏",
+       "isBoss": false,
+       "skills": [
+        "arith_u6_l7_s1",
+        "arith_u6_l7_s2"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "arith_u6_boss",
+       "index": 8,
+       "title": "BOSS 小数",
+       "icon": "👑",
+       "isBoss": true,
+       "skills": [
+        "arith_u6_l1_s2",
+        "arith_u6_l2_s1",
+        "arith_u6_l3_s2",
+        "arith_u6_l4_s3",
+        "arith_u6_l6_s3",
+        "arith_u6_l7_s1"
        ],
        "questionCount": 6
       }
@@ -10814,6 +16808,324 @@ window.MathContentIndex = {
         "trig_crossing_meaning",
         "trig_addition_2",
         "trig_exact_addition_0"
+       ],
+       "questionCount": 6
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "gk",
+   "slug": "cc-kindergarten-math",
+   "title": "幼儿园",
+   "khanRef": "可汗中文版 · 幼儿园",
+   "khanUrl": "https://zh.khanacademy.org/math/cc-kindergarten-math",
+   "order": 0,
+   "realm": {
+    "ascend": "童谣仙乡",
+    "galaxy": "萤灯星谷"
+   },
+   "levelCount": 17,
+   "units": [
+    {
+     "id": "gk_u1",
+     "khan": "cc-kindergarten-counting",
+     "khanTitle": "计数和数位",
+     "icon": "🍎",
+     "title": "数数与数位",
+     "subtitle": "数果子，排圆点，再找一找满满的一组十。",
+     "theme": "",
+     "realm": {
+      "ascend": "果铃仙径",
+      "galaxy": "星莓果岛"
+     },
+     "landmarks": [
+      {
+       "ico": "🍐",
+       "text": "梨果桥"
+      },
+      {
+       "ico": "🔔",
+       "text": "叮咚树"
+      }
+     ],
+     "badgeName": "",
+     "levelCount": 6,
+     "levels": [
+      {
+       "id": "gk_u1_l1",
+       "index": 1,
+       "title": "一排一排数",
+       "icon": "🔴",
+       "isBoss": false,
+       "skills": [
+        "gk_count_out",
+        "gk_count_objects",
+        "gk_neighbor"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "gk_u1_l2",
+       "index": 2,
+       "title": "接着往后数",
+       "icon": "🚂",
+       "isBoss": false,
+       "skills": [
+        "gk_count_on",
+        "gk_to_hundred",
+        "gk_count_tens"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "gk_u1_l3",
+       "index": 3,
+       "title": "图里找一找",
+       "icon": "🐦",
+       "isBoss": false,
+       "skills": [
+        "gk_scene_fruit",
+        "gk_scene_animals",
+        "gk_scene_stars"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "gk_u1_l4",
+       "index": 4,
+       "title": "比比谁更多",
+       "icon": "🐿",
+       "isBoss": false,
+       "skills": [
+        "gk_more_dots",
+        "gk_larger",
+        "gk_sort_groups"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "gk_u1_l5",
+       "index": 5,
+       "title": "十格装满了",
+       "icon": "🧺",
+       "isBoss": false,
+       "skills": [
+        "gk_teen",
+        "gk_match_counts"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "gk_u1_boss",
+       "index": 6,
+       "title": "果园大闯关",
+       "icon": "👑",
+       "isBoss": true,
+       "skills": [
+        "gk_count_out",
+        "gk_neighbor",
+        "gk_count_tens",
+        "gk_scene_animals",
+        "gk_sort_groups",
+        "gk_teen"
+       ],
+       "questionCount": 6
+      }
+     ]
+    },
+    {
+     "id": "gk_u2",
+     "khan": "cc-kindergarten-add-subtract",
+     "khanTitle": "加法和减法",
+     "icon": "🐦",
+     "title": "10以内的加减法",
+     "subtitle": "看小动物飞来飞去，用点和格子练习加减。",
+     "theme": "",
+     "realm": {
+      "ascend": "雀羽仙庭",
+      "galaxy": "蜂蜜星港"
+     },
+     "landmarks": [
+      {
+       "ico": "🦋",
+       "text": "蝶翼桥"
+      },
+      {
+       "ico": "🍯",
+       "text": "蜜罐屋"
+      }
+     ],
+     "badgeName": "",
+     "levelCount": 6,
+     "levels": [
+      {
+       "id": "gk_u2_l1",
+       "index": 1,
+       "title": "飞来又飞走",
+       "icon": "🐦",
+       "isBoss": false,
+       "skills": [
+        "gk_add_five",
+        "gk_subtract_five"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "gk_u2_l2",
+       "index": 2,
+       "title": "凑满五格",
+       "icon": "⭐",
+       "isBoss": false,
+       "skills": [
+        "gk_make_five",
+        "gk_split_five"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "gk_u2_l3",
+       "index": 3,
+       "title": "凑满十格",
+       "icon": "🍊",
+       "isBoss": false,
+       "skills": [
+        "gk_fill_ten",
+        "gk_match_ten"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "gk_u2_l4",
+       "index": 4,
+       "title": "分开再合上",
+       "icon": "🧺",
+       "isBoss": false,
+       "skills": [
+        "gk_join",
+        "gk_take_apart"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "gk_u2_l5",
+       "index": 5,
+       "title": "看图算一算",
+       "icon": "🐝",
+       "isBoss": false,
+       "skills": [
+        "gk_add_story",
+        "gk_subtract_story"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "gk_u2_boss",
+       "index": 6,
+       "title": "蜂蜜大闯关",
+       "icon": "👑",
+       "isBoss": true,
+       "skills": [
+        "gk_subtract_five",
+        "gk_split_five",
+        "gk_fill_ten",
+        "gk_join",
+        "gk_add_story",
+        "gk_subtract_story"
+       ],
+       "questionCount": 6
+      }
+     ]
+    },
+    {
+     "id": "gk_u3",
+     "khan": "cc-kindergarten-geometry",
+     "khanTitle": "测量和几何",
+     "icon": "🪁",
+     "title": "测量与图形",
+     "subtitle": "摆齐小棒比长短，找图形，再把三角形拼起来。",
+     "theme": "",
+     "realm": {
+      "ascend": "纸鸢仙堡",
+      "galaxy": "彩砖月城"
+     },
+     "landmarks": [
+      {
+       "ico": "🎠",
+       "text": "旋马台"
+      },
+      {
+       "ico": "🏰",
+       "text": "积木堡"
+      }
+     ],
+     "badgeName": "",
+     "levelCount": 5,
+     "levels": [
+      {
+       "id": "gk_u3_l1",
+       "index": 1,
+       "title": "比多少和长短",
+       "icon": "📏",
+       "isBoss": false,
+       "skills": [
+        "gk_more_objects",
+        "gk_longer",
+        "gk_sort_rods"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "gk_u3_l2",
+       "index": 2,
+       "title": "给图形叫名字",
+       "icon": "🟦",
+       "isBoss": false,
+       "skills": [
+        "gk_shapes_basic",
+        "gk_shapes_more"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "gk_u3_l3",
+       "index": 3,
+       "title": "找位置比形状",
+       "icon": "🌷",
+       "isBoss": false,
+       "skills": [
+        "gk_position",
+        "gk_same_shape",
+        "gk_find_shapes"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "gk_u3_l4",
+       "index": 4,
+       "title": "拼一拼看外边",
+       "icon": "🧩",
+       "isBoss": false,
+       "skills": [
+        "gk_compose",
+        "gk_same_shape"
+       ],
+       "questionCount": 4
+      },
+      {
+       "id": "gk_u3_boss",
+       "index": 5,
+       "title": "纸鸢大闯关",
+       "icon": "👑",
+       "isBoss": true,
+       "skills": [
+        "gk_more_objects",
+        "gk_sort_rods",
+        "gk_shapes_more",
+        "gk_position",
+        "gk_find_shapes",
+        "gk_compose"
        ],
        "questionCount": 6
       }

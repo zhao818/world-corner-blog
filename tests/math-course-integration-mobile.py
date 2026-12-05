@@ -20,7 +20,21 @@ with sync_playwright() as pw, pw.chromium.launch() as browser:
     page.on('pageerror', lambda err: errors.append(str(err)))
     page.route('**/*', request)
     page.goto('http://'+HOST+'/math/')
-    expect(page.locator('#course-rail [data-course]')).to_have_count(12)
+    expect(page.locator('#course-rail [data-course]')).to_have_count(19)
+    assert page.evaluate('MathCurriculum.getAllLevels().length') == 988
+    for cid, n in [('gk',3),('g1',6),('g2',10),('g3',11),('g4',13),('g5',9),('arith',6)]:
+        page.locator(f'[data-course={cid}]').tap()
+        page.wait_for_function('(id) => MathCurriculum.isCourseReady(id)', arg=cid)
+        assert page.evaluate('(id) => MathContent.get(id).units.length', cid) == n
+        page.locator('#btn-continue-play').tap()
+        expect(page.locator('#stage-lesson')).to_be_visible()
+        title = page.evaluate('(id) => MathContent.get(id).units[0].levels[0].title', cid)
+        expect(page.locator('#lesson-title')).to_contain_text(title)
+        page.locator('#btn-start-quiz').tap()
+        expect(page.locator('#stage-quiz')).to_be_visible()
+        assert page.locator('#quiz-interact').inner_text().strip() or page.locator('#quiz-interact svg').count()
+        page.reload()
+    assert page.evaluate("MathRewards.catalog(MathStorage.get(), 'skin').length") == 19
     page.locator('[data-course=g6]').tap()
     expect(page.locator('#hero-stage-badge')).to_contain_text('六年级')
     expect(page.locator('#map3d-canvas')).to_be_visible()
@@ -60,4 +74,4 @@ with sync_playwright() as pw, pw.chromium.launch() as browser:
     assert page.evaluate("MathStorage.get().outfit.skin.id") == 'journey_g6'
     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
     assert not errors, errors
-    print('PASS: 360px 3D/2D course switch, 11 courses, original lesson & quiz, old save, course skin/title, persistence')
+    print('PASS: 360px 3D/2D course switch, 18 courses, 988 levels, seven new first lessons, original lesson & quiz, old save, course skin/title, persistence')

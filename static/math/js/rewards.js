@@ -31,6 +31,9 @@
     var ids = new Set(skins.map(function (s) { return s.id; }));
     // The index contains only courses admitted by the course validator.
     var themes = {
+      gk:['数星萌芽','🌱','jade'], g1:['加减彩虹','🌈','aurora'], g2:['百数寻宝','🧭','tide'],
+      g3:['乘法火花','✦','ember'], g4:['分数拼图','🧩','tide'], g5:['小数星河','✨','nova'],
+      arith:['算术罗盘','🧭','aurora'],
       g6:['启明星图','✨','nova'], g7:['数轴远航','🧭','tide'], g8:['几何潮汐','🔺','tide'],
       prealg:['方程探灯','💡','jade'], algb:['变量齿轮','⚙️','ember'], alg1:['函数轨迹','📈','aurora'],
       alg2:['方程铸光','🔥','ember'], bgeo:['空间拼图','🧩','tide'], hgeo:['几何星环','💠','aurora'],
