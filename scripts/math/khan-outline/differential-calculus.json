@@ -1,0 +1,824 @@
+{
+ "slug": "differential-calculus",
+ "title": "微分学",
+ "url": "/math/differential-calculus",
+ "source": "zh.khanacademy.org",
+ "units": [
+  {
+   "slug": "dc-limits",
+   "title": "极限和连续性",
+   "lessons": [
+    {
+     "title": "极限入门",
+     "exercises": [
+      {
+       "slug": "limits-intro",
+       "title": "极限入门"
+      }
+     ]
+    },
+    {
+     "title": "从图中估计极限",
+     "exercises": [
+      {
+       "slug": "two-sided-limits-from-graphs",
+       "title": "用图像估计极限"
+      },
+      {
+       "slug": "one-sided-limits-from-graphs",
+       "title": "图像上的单侧极限"
+      },
+      {
+       "slug": "connecting-limits-and-graphical-behavior",
+       "title": "极限与图像的对应"
+      }
+     ]
+    },
+    {
+     "title": "利用表格估计极限",
+     "exercises": [
+      {
+       "slug": "creating-tables-to-approximate-limits",
+       "title": "制作用来估计极限的表格"
+      },
+      {
+       "slug": "finding-limits-numerically",
+       "title": "利用表格估计极限"
+      },
+      {
+       "slug": "one-sided-limits-from-tables",
+       "title": "表格上的单侧极限"
+      }
+     ]
+    },
+    {
+     "title": "极限的性质",
+     "exercises": [
+      {
+       "slug": "limits-of-combined-functions-sums",
+       "title": "复合函数的极限：和与差"
+      },
+      {
+       "slug": "limits-of-combined-functions-graphs",
+       "title": "复合函数的极限：乘积和商"
+      },
+      {
+       "slug": "limits-of-composite-functions--graphs",
+       "title": "复合函数的极限"
+      }
+     ]
+    },
+    {
+     "title": "直接代入求极限",
+     "exercises": [
+      {
+       "slug": "find-limits-by-direct-substitution",
+       "title": "直接代入求极限"
+      },
+      {
+       "slug": "identify-undefined-limits-by-direct-substitution",
+       "title": "直接代入不存在的极限"
+      },
+      {
+       "slug": "determining-trigonometric-limits",
+       "title": "三角函数的极限"
+      },
+      {
+       "slug": "limits-of-piecewise-functions",
+       "title": "分段函数的极限"
+      }
+     ]
+    },
+    {
+     "title": "用代数方法求极限",
+     "exercises": [
+      {
+       "slug": "two-sided-limits-using-algebra",
+       "title": "因式分解求极限"
+      },
+      {
+       "slug": "limits_2",
+       "title": "利用共轭求极限"
+      },
+      {
+       "slug": "find-limits-using-trig-identities",
+       "title": "用三角函数求极限"
+      }
+     ]
+    },
+    {
+     "title": "求极限的技巧",
+     "exercises": [
+      {
+       "slug": "conditions-for-using-direct-substitution",
+       "title": "直接带入的结论（找出极限）"
+      },
+      {
+       "slug": "selecting-procedures-for-calculating-limits-2",
+       "title": "不确定形式后的后续步骤（找出极限）"
+      },
+      {
+       "slug": "selecting-procedures-for-calculating-limits-3",
+       "title": "求极限的技巧"
+      }
+     ]
+    },
+    {
+     "title": "夹逼定理",
+     "exercises": [
+      {
+       "slug": "squeeze-theorem",
+       "title": "夹逼定理"
+      }
+     ]
+    },
+    {
+     "title": "不连续性的类别",
+     "exercises": [
+      {
+       "slug": "analyzing-discontinuities-graphical",
+       "title": "不连续性的分类"
+      }
+     ]
+    },
+    {
+     "title": "某一点的连续性",
+     "exercises": [
+      {
+       "slug": "analyze-continuity-at-a-point-graphically",
+       "title": "某一点的连续性 (图像)"
+      },
+      {
+       "slug": "continuity-at-a-point-algebraic",
+       "title": "某一点的连续性（代数）"
+      }
+     ]
+    },
+    {
+     "title": "区间内的连续性",
+     "exercises": [
+      {
+       "slug": "continuous-functions--graphs",
+       "title": "区间内的连续性"
+      },
+      {
+       "slug": "continuous-functions",
+       "title": "连续性和一般函数"
+      }
+     ]
+    },
+    {
+     "title": "去除不连续性",
+     "exercises": [
+      {
+       "slug": "continuity",
+       "title": "可去不连续点"
+      }
+     ]
+    },
+    {
+     "title": "无穷极限",
+     "exercises": [
+      {
+       "slug": "unbounded-limits-graphical",
+       "title": "无穷极限: 图形化"
+      },
+      {
+       "slug": "limits-at-infinity-where-f-x--is-unbounded",
+       "title": "无穷极限: 代数"
+      }
+     ]
+    },
+    {
+     "title": "无穷大的极限",
+     "exercises": [
+      {
+       "slug": "limits-at-infinity-graphical",
+       "title": "无穷处的极限: 图形化"
+      },
+      {
+       "slug": "limits-at-infinity-where-x-is-unbounded",
+       "title": "商在无穷处的极限"
+      },
+      {
+       "slug": "limits-at-infinity-of-rational-functions-radicals",
+       "title": "包括平方根的商在无穷处的极限 "
+      },
+      {
+       "slug": "limits-at-infinity-of-rational-functions-trig",
+       "title": "商（包括三角函数）无穷处的极限"
+      }
+     ]
+    },
+    {
+     "title": "介值定理（中间值定理）",
+     "exercises": [
+      {
+       "slug": "intermediate-value-theorem",
+       "title": "使用中间值定理"
+      },
+      {
+       "slug": "conditions-for-ivt-and-evt-table",
+       "title": "中间值定理的合理性"
+      }
+     ]
+    }
+   ],
+   "exercises": 35
+  },
+  {
+   "slug": "dc-diff-intro",
+   "title": "导数：定义与基本法则",
+   "lessons": [
+    {
+     "title": "平均变化率 vs. 瞬间变化率",
+     "exercises": [
+      {
+       "slug": "secants-and-average-rate-of-change",
+       "title": "割线 & 平均变化率"
+      },
+      {
+       "slug": "graphs-of-functions-and-their-derivatives",
+       "title": "导数：曲线的斜率"
+      },
+      {
+       "slug": "derivative-at-a-point-as-slope-of-tangent-line",
+       "title": "导数与切线公式"
+      }
+     ]
+    },
+    {
+     "title": "割线",
+     "exercises": [
+      {
+       "slug": "slope-of-secant-lines",
+       "title": "割线与任意点的平均变化率"
+      },
+      {
+       "slug": "slope-of-secant-lines-with-simplification",
+       "title": "割线与任意点的平均变化率 （简化版）"
+      }
+     ]
+    },
+    {
+     "title": "导数的定义",
+     "exercises": [
+      {
+       "slug": "the-formal-and-alternate-form-of-the-derivative",
+       "title": "导数作为极限"
+      }
+     ]
+    },
+    {
+     "title": "估计导数",
+     "exercises": [
+      {
+       "slug": "estimate-derivatives-from-tables",
+       "title": "估计导数"
+      }
+     ]
+    },
+    {
+     "title": "可导性",
+     "exercises": [
+      {
+       "slug": "differentiability-at-a-point-graphical",
+       "title": "某点的可导性: 图形"
+      },
+      {
+       "slug": "differentiability-at-a-point-algebraic",
+       "title": "某点的可导性: 代数"
+      }
+     ]
+    },
+    {
+     "title": "幂法则",
+     "exercises": [
+      {
+       "slug": "power-rule-intro",
+       "title": "幂法则（正整数幂）"
+      },
+      {
+       "slug": "differentiate-negative-powers",
+       "title": "幂法则（负数和分数幂）"
+      },
+      {
+       "slug": "differentiate-fractional-powers",
+       "title": "幂法则（重写式子）"
+      }
+     ]
+    },
+    {
+     "title": "导数的规则: 常量、和、差和常量倍数",
+     "exercises": [
+      {
+       "slug": "differentiating-linear-functions",
+       "title": "基本导数规则：寻找错误"
+      },
+      {
+       "slug": "basic-differentiation-rules",
+       "title": "基本导数规则：表格"
+      }
+     ]
+    },
+    {
+     "title": "结合幂法则和其他导数规则",
+     "exercises": [
+      {
+       "slug": "power-rule-basic",
+       "title": "给多项式求导"
+      },
+      {
+       "slug": "differentiate-radical-functions-intro",
+       "title": "整数幂的求导（正负混合）"
+      },
+      {
+       "slug": "tangents-of-polynomials",
+       "title": "多项式函数的切线"
+      }
+     ]
+    },
+    {
+     "title": "cos (x)、sin (x)、𝑒ˣ 和 ln (x) 的导数",
+     "exercises": [
+      {
+       "slug": "differentiate-sine-and-cosine",
+       "title": "sin(x) 和 cos(x) 的导数"
+      },
+      {
+       "slug": "derivatives-of-ex-and-lnx",
+       "title": "𝑒ˣ 和 ln(x) 的导数\n "
+      }
+     ]
+    },
+    {
+     "title": "乘法法则",
+     "exercises": [
+      {
+       "slug": "differentiate-products",
+       "title": "给乘积求导"
+      },
+      {
+       "slug": "product_rule",
+       "title": "乘积法则（表格）"
+      }
+     ]
+    },
+    {
+     "title": "除法法则",
+     "exercises": [
+      {
+       "slug": "differentiate-quotients",
+       "title": "给商求导"
+      },
+      {
+       "slug": "quotient_rule",
+       "title": "除法定则（表格）"
+      },
+      {
+       "slug": "differentiate-rational-functions",
+       "title": "给有理函数求导"
+      }
+     ]
+    },
+    {
+     "title": "tan(x)，cot(x)，sec(x)，csc(x) 的导数",
+     "exercises": [
+      {
+       "slug": "differentiate-basic-trigonometric-functions",
+       "title": "tan(x)，cot(x)，sec(x)，csc(x) 的导数"
+      }
+     ]
+    }
+   ],
+   "exercises": 25
+  },
+  {
+   "slug": "dc-chain",
+   "title": "导数：链式法则和其他高级问题",
+   "lessons": [
+    {
+     "title": "链式法则",
+     "exercises": [
+      {
+       "slug": "identify-composite-functions",
+       "title": "识别复合函数"
+      },
+      {
+       "slug": "differentiate-composite-functions-intro",
+       "title": "链式法则介绍"
+      },
+      {
+       "slug": "chain_rule_1",
+       "title": "带表格的链式法则"
+      }
+     ]
+    },
+    {
+     "title": "更多关于链式法则的练习",
+     "exercises": [
+      {
+       "slug": "differentiate-exponential-functions-intro",
+       "title": "aˣ 和 logₐx的导数"
+      },
+      {
+       "slug": "exp-log-trig-radical-composite-diff",
+       "title": "链式法则整合"
+      }
+     ]
+    },
+    {
+     "title": "隐函数微分",
+     "exercises": [
+      {
+       "slug": "implicit-differentiation",
+       "title": "隐函数微分"
+      }
+     ]
+    },
+    {
+     "title": "求反函数微分",
+     "exercises": [
+      {
+       "slug": "derivatives-of-inverse-functions",
+       "title": "反函数求导"
+      }
+     ]
+    },
+    {
+     "title": "反三角函数的导数",
+     "exercises": [
+      {
+       "slug": "derivatives-of-inverse-trigonometric-functions",
+       "title": "反三角函数的导数"
+      }
+     ]
+    },
+    {
+     "title": "求函数微分的解题策略",
+     "exercises": [
+      {
+       "slug": "differentiating-functions--find-the-error",
+       "title": "求函数微分：查找错误"
+      },
+      {
+       "slug": "manipulating-functions-before-differentiation",
+       "title": "微分之前操作函数"
+      }
+     ]
+    },
+    {
+     "title": "用乘法法则求微分",
+     "exercises": [
+      {
+       "slug": "differentiating-using-multiple-rules-strategy",
+       "title": "用乘法法则求微分的解题策略"
+      },
+      {
+       "slug": "derivatives-capstone",
+       "title": "用乘法法则求微分"
+      }
+     ]
+    },
+    {
+     "title": "二阶导数",
+     "exercises": [
+      {
+       "slug": "second-derivatives",
+       "title": "二阶导数"
+      },
+      {
+       "slug": "second-derivatives-implicit-equations",
+       "title": "二阶导数（隐式方程）"
+      }
+     ]
+    },
+    {
+     "title": "伪装的导数",
+     "exercises": [
+      {
+       "slug": "disguised-derivatives",
+       "title": "伪装的导数"
+      }
+     ]
+    },
+    {
+     "title": "对数的微分",
+     "exercises": [
+      {
+       "slug": "logarithmic-differentiation",
+       "title": "复合指数函数微分"
+      }
+     ]
+    }
+   ],
+   "exercises": 16
+  },
+  {
+   "slug": "dc-context-app",
+   "title": "导数的应用",
+   "lessons": [
+    {
+     "title": "实际问题中导数的意义",
+     "exercises": [
+      {
+       "slug": "meaning-of-the-derivative-in-context",
+       "title": "解读导数在实际问题中的意义"
+      }
+     ]
+    },
+    {
+     "title": "直线运动",
+     "exercises": [
+      {
+       "slug": "applications-of-derivatives--motion-along-a-line",
+       "title": "运动问题（微分）"
+      }
+     ]
+    },
+    {
+     "title": "导数的非运动应用",
+     "exercises": [
+      {
+       "slug": "applications-of-differentiation-in-biology--economics--physics--etc",
+       "title": "在其它应用环境中的变化率（非运动问题）"
+      }
+     ]
+    },
+    {
+     "title": "相关变化率介绍",
+     "exercises": [
+      {
+       "slug": "analyzing-related-rates-problems-expressions",
+       "title": "分析相关变化率问题: 表达"
+      },
+      {
+       "slug": "analyzing-related-rates-problems-equations",
+       "title": "分析相关变化率问题: 方程式"
+      },
+      {
+       "slug": "implicit-differentiation-of-related-functions",
+       "title": "相关函数求导"
+      }
+     ]
+    },
+    {
+     "title": "解决相关变化率问题",
+     "exercises": [
+      {
+       "slug": "related-rates",
+       "title": "相关变化率简介"
+      },
+      {
+       "slug": "related-rates-multiple-rates",
+       "title": "相关变化率 (多变化率)"
+      },
+      {
+       "slug": "related-rates-pythagorean-theorem",
+       "title": "相关变化率 (勾股定理)"
+      },
+      {
+       "slug": "related-rates-advanced",
+       "title": "相关变化率 (高级)"
+      }
+     ]
+    },
+    {
+     "title": "局部线性法求近似值",
+     "exercises": [
+      {
+       "slug": "local-linearization",
+       "title": "局部线性法求近似值"
+      }
+     ]
+    },
+    {
+     "title": "洛必达法则",
+     "exercises": [
+      {
+       "slug": "lhopitals_rule",
+       "title": "洛必达法则：0/0"
+      },
+      {
+       "slug": "lhopitals-rule-inf",
+       "title": "洛必达法则：∞/∞"
+      }
+     ]
+    },
+    {
+     "title": "洛必达法则：复合指数函数",
+     "exercises": [
+      {
+       "slug": "lhopitals-rule-composite-exponential-functions",
+       "title": "洛必达法则（复合指数函数）"
+      }
+     ]
+    }
+   ],
+   "exercises": 14
+  },
+  {
+   "slug": "dc-analytic-app",
+   "title": "函数分析",
+   "lessons": [
+    {
+     "title": "中值定理",
+     "exercises": [
+      {
+       "slug": "mean-value-theorem",
+       "title": "使用中值定理"
+      },
+      {
+       "slug": "conditions-for-mvt-table",
+       "title": "使用均值定理证明"
+      }
+     ]
+    },
+    {
+     "title": "极值定理与临界点",
+     "exercises": [
+      {
+       "slug": "find-critical-points",
+       "title": "找到临界点"
+      }
+     ]
+    },
+    {
+     "title": "函数递增和递减区间",
+     "exercises": [
+      {
+       "slug": "find-increasing-and-decreasing-intervals",
+       "title": "递增与递减区间"
+      }
+     ]
+    },
+    {
+     "title": "相对（局部）极值",
+     "exercises": [
+      {
+       "slug": "critical-numbers",
+       "title": "相对极小值和极大值"
+      }
+     ]
+    },
+    {
+     "title": "绝对(全域)极值",
+     "exercises": [
+      {
+       "slug": "extreme-value-theorem",
+       "title": "绝对极小值和极大值 (闭区间)"
+      },
+      {
+       "slug": "extreme-values-from-graphs",
+       "title": "绝对极小值和极大值 (整个域)"
+      }
+     ]
+    },
+    {
+     "title": "凹性和拐点简介",
+     "exercises": [
+      {
+       "slug": "recognizing_concavity",
+       "title": "凹性介绍"
+      },
+      {
+       "slug": "analyze-points-of-inflection-graphical",
+       "title": "拐点介绍"
+      }
+     ]
+    },
+    {
+     "title": "分析凹性和拐点",
+     "exercises": [
+      {
+       "slug": "analyze-concavity-algebraic",
+       "title": "分析凹性"
+      },
+      {
+       "slug": "analyze-points-of-inflection-algebraic",
+       "title": "求拐点"
+      }
+     ]
+    },
+    {
+     "title": "二阶导数判定法",
+     "exercises": [
+      {
+       "slug": "second-derivative-test",
+       "title": "二阶导数判定法"
+      }
+     ]
+    },
+    {
+     "title": "f、f‘ 和 f\" 的关系",
+     "exercises": [
+      {
+       "slug": "justification-using-first-derivative-test",
+       "title": "用一阶导数来判断"
+      },
+      {
+       "slug": "justification-using-second-derivative",
+       "title": "用二阶导判断"
+      },
+      {
+       "slug": "connecting-function-and-derivatives",
+       "title": " f，f'，和 f'' 的图形之间的关系"
+      }
+     ]
+    },
+    {
+     "title": "解决优化问题",
+     "exercises": [
+      {
+       "slug": "optimization",
+       "title": "最优化"
+      }
+     ]
+    },
+    {
+     "title": "分析隐式关系",
+     "exercises": [
+      {
+       "slug": "explore-behaviors-of-implicit-relations",
+       "title": "隐式关系图的切线"
+      }
+     ]
+    },
+    {
+     "title": "计算器辅助练习",
+     "exercises": [
+      {
+       "slug": "analyze-functions-calculator-active",
+       "title": "函数分析（使用计算器）"
+      }
+     ]
+    }
+   ],
+   "exercises": 18
+  },
+  {
+   "slug": "dc-adv-funcs",
+   "title": "参数方程，极坐标和向量值函数",
+   "lessons": [
+    {
+     "title": "参数方程入门",
+     "exercises": [
+      {
+       "slug": "differentiate-parametric-functions",
+       "title": "参数方程的微分"
+      }
+     ]
+    },
+    {
+     "title": "参数方程的二阶导数",
+     "exercises": [
+      {
+       "slug": "second-derivatives-parametric-functions",
+       "title": "二阶导数（参数方程）"
+      }
+     ]
+    },
+    {
+     "title": "向量值函数",
+     "exercises": [
+      {
+       "slug": "differentiate-vector-values-functions",
+       "title": "矢量函数求导"
+      },
+      {
+       "slug": "second-derivatives--vector-valued-functions-",
+       "title": "二阶导数（矢量函数）"
+      }
+     ]
+    },
+    {
+     "title": "平面运动",
+     "exercises": [
+      {
+       "slug": "planar-motion-differential-calc",
+       "title": "平面运动（微分）"
+      },
+      {
+       "slug": "motion-along-a-curve-differential-calc",
+       "title": "曲线运动（微分）"
+      }
+     ]
+    },
+    {
+     "title": "极坐标函数",
+     "exercises": [
+      {
+       "slug": "differentiate-polar-functions",
+       "title": "极坐标函数求导"
+      },
+      {
+       "slug": "tangents-to-polar-curves",
+       "title": "极坐标曲线的切线"
+      }
+     ]
+    }
+   ],
+   "exercises": 8
+  }
+ ]
+}

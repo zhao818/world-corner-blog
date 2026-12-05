@@ -1,0 +1,733 @@
+{
+ "slug": "integral-calculus",
+ "title": "积分学",
+ "url": "/math/integral-calculus",
+ "source": "zh.khanacademy.org",
+ "units": [
+  {
+   "slug": "ic-integration",
+   "title": "积分",
+   "lessons": [
+    {
+     "title": "变化的累积简介",
+     "exercises": [
+      {
+       "slug": "area-under-a-rate-function-equals-net-change",
+       "title": "变化的累积"
+      }
+     ]
+    },
+    {
+     "title": "用黎曼和近似",
+     "exercises": [
+      {
+       "slug": "using-rectangles-to-approximate-area-under-a-curve",
+       "title": "左黎曼和以及右黎曼和"
+      },
+      {
+       "slug": "over-and-under-estimation-of-riemann-sums",
+       "title": "黎曼和的高估值和低估值"
+      },
+      {
+       "slug": "trapezoid-rule",
+       "title": "中点 & 梯形和"
+      }
+     ]
+    },
+    {
+     "title": "求和符号回顾",
+     "exercises": [
+      {
+       "slug": "sigma-notation",
+       "title": "求和符号"
+      }
+     ]
+    },
+    {
+     "title": "以求和符号表示的黎曼和",
+     "exercises": [
+      {
+       "slug": "riemann-sums-and-sigma-notation",
+       "title": "以求和符号表示的黎曼和"
+      }
+     ]
+    },
+    {
+     "title": "用黎曼和定义积分",
+     "exercises": [
+      {
+       "slug": "the-definite-integral-as-the-limit-of-a-riemann-sum",
+       "title": "将积分定义为黎曼和的极限"
+      }
+     ]
+    },
+    {
+     "title": "微积分基本定理和累积函数",
+     "exercises": [
+      {
+       "slug": "fundamental-theorem-of-calculus-graphically",
+       "title": "确定积分定义的函数 (累积函数)"
+      },
+      {
+       "slug": "the-fundamental-theorem-of-calculus",
+       "title": "用微积分基本定理求导数"
+      },
+      {
+       "slug": "second-fundamental-theorem-of-calculus",
+       "title": "用微积分基本定理求导数: 链式法则"
+      }
+     ]
+    },
+    {
+     "title": "解释变限积分函数的内涵",
+     "exercises": [
+      {
+       "slug": "interpreting-behavior-of-antiderivative-of-f-from-the-graph-of-f",
+       "title": "解释变限积分函数的内涵"
+      }
+     ]
+    },
+    {
+     "title": "定积分的性质",
+     "exercises": [
+      {
+       "slug": "understanding-the-fundamental-theorem-of-calculus",
+       "title": "用面积公式求定积分"
+      },
+      {
+       "slug": "properties-of-integrals",
+       "title": "用代数性质求定积分"
+      },
+      {
+       "slug": "definite-integral-properties-2",
+       "title": "相邻区间上的定积分"
+      }
+     ]
+    },
+    {
+     "title": "微积分基本定理与定积分",
+     "exercises": [
+      {
+       "slug": "finding-area-with-fundamental-theorem-of-calculus",
+       "title": "微积分与定积分的基本定理"
+      },
+      {
+       "slug": "antiderivatives",
+       "title": "不定积分"
+      }
+     ]
+    },
+    {
+     "title": "反幂公式",
+     "exercises": [
+      {
+       "slug": "intro-to-integration",
+       "title": "反幂公式"
+      },
+      {
+       "slug": "basic-integration",
+       "title": "幂法则:负数和分数幂"
+      },
+      {
+       "slug": "integration",
+       "title": "反向幂规则: 求和和倍数"
+      },
+      {
+       "slug": "reverse-power-rule-rewriting",
+       "title": "反向幂规则: 积分前先重写函数"
+      }
+     ]
+    },
+    {
+     "title": "常见函数的不定积分",
+     "exercises": [
+      {
+       "slug": "indefinite-integrals-of-e-x-1-x",
+       "title": "不定积分:eˣ & 1/x"
+      },
+      {
+       "slug": "integrating-sin-cos",
+       "title": "不定积分:sin & cos"
+      },
+      {
+       "slug": "integrating-trig-functions",
+       "title": "三角函数的积分"
+      }
+     ]
+    },
+    {
+     "title": "常见函数的定积分",
+     "exercises": [
+      {
+       "slug": "evaluating-definite-integrals",
+       "title": "定积分: 反向幂规则"
+      },
+      {
+       "slug": "evaluating-definite-integrals-2",
+       "title": "常见函数的定积分"
+      },
+      {
+       "slug": "integrating-piecewise-functions",
+       "title": "分段定义函数的定积分"
+      }
+     ]
+    },
+    {
+     "title": "用u-代入法来积分",
+     "exercises": [
+      {
+       "slug": "u-substitution-defining-u",
+       "title": "𝘶-代入法: 定义 𝘶"
+      },
+      {
+       "slug": "integration-by-u-substitution",
+       "title": "𝘶-代入法: 不定积分"
+      },
+      {
+       "slug": "u-substitution--definite-integrals",
+       "title": "𝘶-代入法: 定积分"
+      }
+     ]
+    },
+    {
+     "title": "用长除法和配方法来积分",
+     "exercises": [
+      {
+       "slug": "integration-using-long-division",
+       "title": "运用长除法来计算积分"
+      },
+      {
+       "slug": "integration-using-completing-the-square",
+       "title": "使用配方法计算积分"
+      }
+     ]
+    },
+    {
+     "title": "用三角恒等式来积分",
+     "exercises": [
+      {
+       "slug": "integration-using-trigonometric-identities",
+       "title": "用三角函数恒等式来积分"
+      }
+     ]
+    },
+    {
+     "title": "三角代换",
+     "exercises": [
+      {
+       "slug": "integration-using-trigonometric-substitution",
+       "title": "三角代换"
+      }
+     ]
+    },
+    {
+     "title": "分部积分法",
+     "exercises": [
+      {
+       "slug": "integration-by-parts",
+       "title": "分部积分法"
+      },
+      {
+       "slug": "integration-by-parts--definite-integrals",
+       "title": "分步积分法:定积分"
+      }
+     ]
+    },
+    {
+     "title": "用线性部分分式来积分",
+     "exercises": [
+      {
+       "slug": "integration-of-rational-functions-by-division-and-partial-fractions",
+       "title": "部分分式的积分"
+      }
+     ]
+    },
+    {
+     "title": "广义积分",
+     "exercises": [
+      {
+       "slug": "improper-integrals",
+       "title": "广义积分"
+      }
+     ]
+    }
+   ],
+   "exercises": 37
+  },
+  {
+   "slug": "ic-diff-eq",
+   "title": "微分方程",
+   "lessons": [
+    {
+     "title": "微分方程介绍",
+     "exercises": [
+      {
+       "slug": "write-differential-equations",
+       "title": "编写微分方程"
+      }
+     ]
+    },
+    {
+     "title": "验证微分方程的解",
+     "exercises": [
+      {
+       "slug": "introduction-to-differential-equations-and-initial-value-problems",
+       "title": "验证微分方程的解"
+      }
+     ]
+    },
+    {
+     "title": "画斜率场",
+     "exercises": [
+      {
+       "slug": "slope-fields",
+       "title": "斜率场和方程"
+      }
+     ]
+    },
+    {
+     "title": "使用斜率场推论",
+     "exercises": [
+      {
+       "slug": "slope-fields-and-solutions",
+       "title": "使用斜率场推论"
+      }
+     ]
+    },
+    {
+     "title": "用欧拉方法近似",
+     "exercises": [
+      {
+       "slug": "euler-s-method",
+       "title": "欧拉方法"
+      }
+     ]
+    },
+    {
+     "title": "变量分离",
+     "exercises": [
+      {
+       "slug": "separable-differential-equations-find-the-error",
+       "title": "可分离微分方程：寻找错误"
+      },
+      {
+       "slug": "separable-equations",
+       "title": "可分离微分方程"
+      },
+      {
+       "slug": "identify-separable-equations",
+       "title": "找出可分离方程"
+      }
+     ]
+    },
+    {
+     "title": "微分方程的特定解",
+     "exercises": [
+      {
+       "slug": "indefinite-integrals",
+       "title": "微分方程的特定解"
+      },
+      {
+       "slug": "separable-differential-equations",
+       "title": "可分离微分方程的特定解"
+      }
+     ]
+    },
+    {
+     "title": "指数模型",
+     "exercises": [
+      {
+       "slug": "exponential-model-equations",
+       "title": "微分方程：指数模型方程"
+      },
+      {
+       "slug": "diff-eq-exponential-models-word-problems",
+       "title": "微分方程：指数模型应用题"
+      }
+     ]
+    },
+    {
+     "title": "逻辑模型",
+     "exercises": [
+      {
+       "slug": "logistic-differential-equation",
+       "title": "微分方程：逻辑模型应用题"
+      }
+     ]
+    }
+   ],
+   "exercises": 13
+  },
+  {
+   "slug": "ic-int-app",
+   "title": "积分的应用",
+   "lessons": [
+    {
+     "title": "一个函数的平均值",
+     "exercises": [
+      {
+       "slug": "average-value-of-a-function",
+       "title": "一个函数的平均值"
+      }
+     ]
+    },
+    {
+     "title": "直线运动",
+     "exercises": [
+      {
+       "slug": "analyzing-motion-problems-integral-calc",
+       "title": "分析运动问题 （积分学）"
+      },
+      {
+       "slug": "particle-motion",
+       "title": "运动问题（使用积分）"
+      }
+     ]
+    },
+    {
+     "title": "积分的非运动应用",
+     "exercises": [
+      {
+       "slug": "interpreting-definite-integrals-in-context",
+       "title": "理解实际问题中的定积分"
+      },
+      {
+       "slug": "analyzing-problems-involving-definite-integrals",
+       "title": "分析涉及定积分的问题"
+      },
+      {
+       "slug": "net-change-algebraic",
+       "title": "涉及（代数）定积分的问题"
+      }
+     ]
+    },
+    {
+     "title": "面积：曲线间的垂直面积",
+     "exercises": [
+      {
+       "slug": "area-between-a-curve-and-an-axis",
+       "title": "曲线和x轴之间的面积"
+      },
+      {
+       "slug": "area-between-two-curves-given-end-points",
+       "title": "求已知终点的两条曲线之间的面积"
+      },
+      {
+       "slug": "find-the-area-between-two-curves",
+       "title": "两条曲线之间的面积"
+      }
+     ]
+    },
+    {
+     "title": "面积：曲线间的水平面积",
+     "exercises": [
+      {
+       "slug": "area-between-a-curve-and-the-y-axis",
+       "title": "曲线间的水平面积"
+      }
+     ]
+    },
+    {
+     "title": "面积：在多于两点相交的曲线",
+     "exercises": [
+      {
+       "slug": "area-between-curves-that-intersect-at-more-than-two-points",
+       "title": "两条在多于两点相交的曲线之间的面积（计算器练习）"
+      }
+     ]
+    },
+    {
+     "title": "体积：正方形和矩形截面",
+     "exercises": [
+      {
+       "slug": "volumes-of-solids-of-known-cross-section",
+       "title": "体积与截面：正方形和矩形（介绍）"
+      },
+      {
+       "slug": "volumes-with-square-and-rectangle-cross-sections",
+       "title": "体积与截面：正方形和矩形"
+      }
+     ]
+    },
+    {
+     "title": "体积：三角形和半圆截面",
+     "exercises": [
+      {
+       "slug": "volumes-with-triangles-and-semicircles-cross-sections",
+       "title": "体积与截面：三角形和半圆"
+      }
+     ]
+    },
+    {
+     "title": "体积：圆盘法（围绕x和y轴）",
+     "exercises": [
+      {
+       "slug": "the-disk-method",
+       "title": "圆盘法：围绕x或y轴旋转"
+      }
+     ]
+    },
+    {
+     "title": "体积：圆盘法（围绕其他轴）",
+     "exercises": [
+      {
+       "slug": "disc-method-other-axes",
+       "title": "磁盘法：围绕其他轴旋转"
+      }
+     ]
+    },
+    {
+     "title": "体积：圆筒法（围绕其他轴）",
+     "exercises": [
+      {
+       "slug": "washer-method-other-axes",
+       "title": "垫圈法：围绕其他轴旋转"
+      }
+     ]
+    },
+    {
+     "title": "计算器辅助练习",
+     "exercises": [
+      {
+       "slug": "applications-of-integration-calculator-active",
+       "title": "定积分的情景分析类应用（使用计算器）"
+      }
+     ]
+    }
+   ],
+   "exercises": 18
+  },
+  {
+   "slug": "ic-adv-funcs",
+   "title": "参数方程，极坐标和向量值函数",
+   "lessons": [
+    {
+     "title": "弧长：参数曲线",
+     "exercises": [
+      {
+       "slug": "parametric-curve-arc-length",
+       "title": "参数曲线的弧长"
+      }
+     ]
+    },
+    {
+     "title": "平面运动",
+     "exercises": [
+      {
+       "slug": "planar-motion-integral-calc",
+       "title": "平面运动（含积分）"
+      }
+     ]
+    },
+    {
+     "title": "面积：极坐标区域（曲线）",
+     "exercises": [
+      {
+       "slug": "area-bounded-by-polar-curves-intro",
+       "title": "极坐标曲线所围面积介绍"
+      },
+      {
+       "slug": "area-enclosed-by-polar-graphs",
+       "title": "极坐标曲线所围区域面积"
+      }
+     ]
+    },
+    {
+     "title": "面积：极坐标区域（双曲线）",
+     "exercises": [
+      {
+       "slug": "area-between-two-polar-curves",
+       "title": "两个极坐标曲线间的面积"
+      }
+     ]
+    },
+    {
+     "title": "弧长：极坐标曲线",
+     "exercises": [
+      {
+       "slug": "arc-length-of-polar-curves",
+       "title": "极坐标曲线的弧长"
+      }
+     ]
+    },
+    {
+     "title": "计算器辅助练习",
+     "exercises": [
+      {
+       "slug": "area-polar-calculator-active",
+       "title": "极坐标函数的面积（使用计算器）"
+      }
+     ]
+    }
+   ],
+   "exercises": 7
+  },
+  {
+   "slug": "ic-series",
+   "title": "级数",
+   "lessons": [
+    {
+     "title": "收敛和发散无限级数",
+     "exercises": [
+      {
+       "slug": "convergence-and-divergence-of-sequences",
+       "title": "序列收敛／发散"
+      },
+      {
+       "slug": "understanding-series",
+       "title": "部分和介绍"
+      },
+      {
+       "slug": "convergence-and-divergence-of-series",
+       "title": "部分和 & 级数"
+      }
+     ]
+    },
+    {
+     "title": "无限的等比级数（几何级数）",
+     "exercises": [
+      {
+       "slug": "geometric-series-of-constants",
+       "title": "无限的等比级数（几何级数）"
+      }
+     ]
+    },
+    {
+     "title": "第n项测试",
+     "exercises": [
+      {
+       "slug": "nth-term-test",
+       "title": "第n个词测试"
+      }
+     ]
+    },
+    {
+     "title": "积分测试",
+     "exercises": [
+      {
+       "slug": "integral-test",
+       "title": "积分测试"
+      }
+     ]
+    },
+    {
+     "title": "调和级数和p级数",
+     "exercises": [
+      {
+       "slug": "p-series",
+       "title": "p-级数"
+      }
+     ]
+    },
+    {
+     "title": "比较测试",
+     "exercises": [
+      {
+       "slug": "direct-and-limit-comparison-tests",
+       "title": "比较审敛法"
+      },
+      {
+       "slug": "limit-comparison-test",
+       "title": "极限比较法"
+      }
+     ]
+    },
+    {
+     "title": "交错级数判别法",
+     "exercises": [
+      {
+       "slug": "alternating-series",
+       "title": "交错级数判别法"
+      }
+     ]
+    },
+    {
+     "title": "比值审敛法",
+     "exercises": [
+      {
+       "slug": "ratio-test",
+       "title": "比值审敛法"
+      }
+     ]
+    },
+    {
+     "title": "绝对和条件收敛",
+     "exercises": [
+      {
+       "slug": "determine-absolute-or-conditional-convergence",
+       "title": "判断是绝对还是条件收敛"
+      }
+     ]
+    },
+    {
+     "title": "交错级数误差界",
+     "exercises": [
+      {
+       "slug": "alternating-series-remainder",
+       "title": "交错级数余项"
+      }
+     ]
+    },
+    {
+     "title": "泰勒和麦克劳林多项式介绍",
+     "exercises": [
+      {
+       "slug": "finding-taylor-series",
+       "title": "泰勒和麦克劳林多项式"
+      }
+     ]
+    },
+    {
+     "title": "拉格朗日误差界限",
+     "exercises": [
+      {
+       "slug": "taylor-polynomial-approximation",
+       "title": "拉格朗日误差界限"
+      }
+     ]
+    },
+    {
+     "title": "幂级数介绍",
+     "exercises": [
+      {
+       "slug": "find-interval-of-convergence",
+       "title": "收敛区间"
+      }
+     ]
+    },
+    {
+     "title": " 作为几何级数的功能",
+     "exercises": [
+      {
+       "slug": "creating-power-series-from-geometric-series-using-algebra",
+       "title": " 作为几何级数的功能"
+      }
+     ]
+    },
+    {
+     "title": "麦克劳林级数 eˣ、sin (x) 和 cos (x)",
+     "exercises": [
+      {
+       "slug": "maclaurin-series-for-sin-x--cos-x--and-e-x",
+       "title": "麦克劳林级数sin (x)、cos (x) 和 eˣ"
+      }
+     ]
+    },
+    {
+     "title": "幂函数的代表函数",
+     "exercises": [
+      {
+       "slug": "integration-and-differentiation-of-power-series",
+       "title": "对幂级数积分和微分"
+      },
+      {
+       "slug": "creating-power-series-from-geometric-series-using-differentiation-and-integration",
+       "title": "已知幂级数函数的积分和导数"
+      }
+     ]
+    }
+   ],
+   "exercises": 20
+  }
+ ]
+}

@@ -1,0 +1,787 @@
+{
+ "slug": "algebra-basics",
+ "title": "代数基础",
+ "url": "/math/algebra-basics",
+ "source": "zh.khanacademy.org",
+ "units": [
+  {
+   "slug": "basic-alg-foundations",
+   "title": "基础",
+   "lessons": [
+    {
+     "title": "负数",
+     "exercises": [
+      {
+       "slug": "number_line_2",
+       "title": "负数在数轴上"
+      },
+      {
+       "slug": "adding_negative_numbers",
+       "title": "负数加法"
+      },
+      {
+       "slug": "adding_and_subtracting_negative_numbers",
+       "title": "减负数"
+      },
+      {
+       "slug": "multiplying_and_dividing_negative_numbers",
+       "title": "负数的乘法"
+      },
+      {
+       "slug": "dividing-negative-numbers",
+       "title": "负数除法"
+      }
+     ]
+    },
+    {
+     "title": "绝对值",
+     "exercises": [
+      {
+       "slug": "absolute_value",
+       "title": "寻找绝对值"
+      },
+      {
+       "slug": "absolute-value-word-problems",
+       "title": "解释绝对值"
+      }
+     ]
+    },
+    {
+     "title": "指数",
+     "exercises": [
+      {
+       "slug": "positive_and_zero_exponents",
+       "title": "幂运算(基础)"
+      },
+      {
+       "slug": "exponents",
+       "title": "指数"
+      },
+      {
+       "slug": "exponents-in-expressions",
+       "title": "含指数的变量表达式"
+      }
+     ]
+    },
+    {
+     "title": "平方根",
+     "exercises": [
+      {
+       "slug": "square_roots",
+       "title": "平方根"
+      },
+      {
+       "slug": "simplifying_radicals",
+       "title": "简化平方根"
+      },
+      {
+       "slug": "multiplying_radicals",
+       "title": "简化有未知数的平方根"
+      }
+     ]
+    },
+    {
+     "title": "混合运算的运算法则",
+     "exercises": [
+      {
+       "slug": "order_of_operations_2",
+       "title": "混合运算的运算法则"
+      },
+      {
+       "slug": "order_of_operations",
+       "title": "带负数的运算顺序"
+      }
+     ]
+    },
+    {
+     "title": "分数",
+     "exercises": [
+      {
+       "slug": "adding_and_subtracting_fractions",
+       "title": "负分数的加减法"
+      },
+      {
+       "slug": "multiplying_fractions",
+       "title": "正负分数乘法"
+      },
+      {
+       "slug": "dividing_fractions_2",
+       "title": "正负分数除法"
+      }
+     ]
+    },
+    {
+     "title": "小数、 分数和百分比",
+     "exercises": [
+      {
+       "slug": "intro-to-percents",
+       "title": "百分数简介"
+      },
+      {
+       "slug": "percents-from-fraction-models",
+       "title": "分数模型的百分数"
+      },
+      {
+       "slug": "relate-fractions--decimals--and-percents",
+       "title": "联系分数,小数,和百分比"
+      },
+      {
+       "slug": "converting_fractions_to_decimals",
+       "title": "将分数转换为小数"
+      },
+      {
+       "slug": "converting_decimals_to_fractions_1",
+       "title": "用分数来表示小数"
+      },
+      {
+       "slug": "finding_percents",
+       "title": "求解百分比"
+      },
+      {
+       "slug": "percentage_word_problems_1",
+       "title": "百分比应用题"
+      }
+     ]
+    },
+    {
+     "title": "带有小数的操作",
+     "exercises": [
+      {
+       "slug": "adding_decimals_2",
+       "title": "小数相加: 千分位"
+      },
+      {
+       "slug": "subtracting_decimals_2",
+       "title": "小数相减：千分位"
+      },
+      {
+       "slug": "multiplying_decimals_1",
+       "title": "像2.45x3.6的小数乘法（标准算法）"
+      },
+      {
+       "slug": "dividing_decimals_3",
+       "title": "小数除法: 百分位"
+      }
+     ]
+    },
+    {
+     "title": "三角形的面积",
+     "exercises": [
+      {
+       "slug": "area_of_triangles_1",
+       "title": "三角形的面积"
+      }
+     ]
+    },
+    {
+     "title": "圆的周长和面积",
+     "exercises": [
+      {
+       "slug": "radius_diameter_and_circumference",
+       "title": "半径和直径"
+      },
+      {
+       "slug": "area_of_a_circle",
+       "title": "圆的面积"
+      }
+     ]
+    }
+   ],
+   "exercises": 32
+  },
+  {
+   "slug": "alg-basics-algebraic-expressions",
+   "title": "代数表达式",
+   "lessons": [
+    {
+     "title": "变量的介绍",
+     "exercises": [
+      {
+       "slug": "evaluating_expressions_1",
+       "title": "计算一元表达式"
+      }
+     ]
+    },
+    {
+     "title": "代入以及计算表达式",
+     "exercises": [
+      {
+       "slug": "evaluating_expressions_2",
+       "title": "用变量的乘积表达数式"
+      }
+     ]
+    },
+    {
+     "title": "写代数表达式",
+     "exercises": [
+      {
+       "slug": "writing-expressions-with-variables-1",
+       "title": "书写基本的变量表达式"
+      },
+      {
+       "slug": "writing_expressions_1",
+       "title": "书写含变量的表达式"
+      }
+     ]
+    },
+    {
+     "title": "合并同类项",
+     "exercises": [
+      {
+       "slug": "combining_like_terms_1",
+       "title": "合并同类项: 负的系数"
+      },
+      {
+       "slug": "combining_like_terms_2",
+       "title": "合并同类项: 负的系数 & 乘法分配律"
+      },
+      {
+       "slug": "manipulating-linear-expressions-with-rational-coefficients",
+       "title": "合并同类项: 有理数作为系数"
+      }
+     ]
+    },
+    {
+     "title": "分配律",
+     "exercises": [
+      {
+       "slug": "distributive-property-with-variables",
+       "title": "含变量的分配律"
+      },
+      {
+       "slug": "factor-with-distributive-property--variables-",
+       "title": "用分配律进行因式分解（含变量）"
+      }
+     ]
+    },
+    {
+     "title": "等价代数表达式",
+     "exercises": [
+      {
+       "slug": "equivalent-forms-of-expressions-1",
+       "title": "等价表达式"
+      }
+     ]
+    },
+    {
+     "title": "嵌套的分数",
+     "exercises": [
+      {
+       "slug": "nested-fractions",
+       "title": "嵌套的分数"
+      }
+     ]
+    }
+   ],
+   "exercises": 11
+  },
+  {
+   "slug": "alg-basics-linear-equations-and-inequalities",
+   "title": "线性方程和不等式",
+   "lessons": [
+    {
+     "title": "一步方程",
+     "exercises": [
+      {
+       "slug": "one_step_equations",
+       "title": "一步加法与减法方程"
+      },
+      {
+       "slug": "linear_equations_1",
+       "title": "一步乘法和除法方程"
+      }
+     ]
+    },
+    {
+     "title": "两步方程",
+     "exercises": [
+      {
+       "slug": "linear_equations_2",
+       "title": "两步方程"
+      },
+      {
+       "slug": "linear-equation-world-problems-2",
+       "title": "两步方程应用题"
+      }
+     ]
+    },
+    {
+     "title": "多步方程",
+     "exercises": [
+      {
+       "slug": "linear_equations_3",
+       "title": "方程两边都有变量"
+      },
+      {
+       "slug": "multistep_equations_with_distribution",
+       "title": "带括号的方程"
+      }
+     ]
+    },
+    {
+     "title": "一个步骤的不等式",
+     "exercises": [
+      {
+       "slug": "one_step_inequalities",
+       "title": "一个步骤的不等式"
+      }
+     ]
+    },
+    {
+     "title": "两步计算不等式",
+     "exercises": [
+      {
+       "slug": "solving-2-step-inequalities",
+       "title": "两步计算不等式"
+      },
+      {
+       "slug": "interpretting-solving-linear-inequalities",
+       "title": "两步不等式应用题"
+      }
+     ]
+    },
+    {
+     "title": "多步不等式",
+     "exercises": [
+      {
+       "slug": "linear_inequalities",
+       "title": "多步线性不等式"
+      }
+     ]
+    },
+    {
+     "title": "表达和求解比例",
+     "exercises": [
+      {
+       "slug": "proportions_1",
+       "title": "解比例"
+      },
+      {
+       "slug": "proportions_2",
+       "title": "解比例 2"
+      },
+      {
+       "slug": "writing_proportions",
+       "title": "写比例"
+      },
+      {
+       "slug": "constructing-proportions-to-solve-application-problems",
+       "title": "比例应用题"
+      }
+     ]
+    }
+   ],
+   "exercises": 14
+  },
+  {
+   "slug": "alg-basics-graphing-lines-and-slope",
+   "title": "绘制线条和斜率",
+   "lessons": [
+    {
+     "title": "坐标平面",
+     "exercises": [
+      {
+       "slug": "graphing_points_2",
+       "title": "坐标平面上的象限"
+      }
+     ]
+    },
+    {
+     "title": "双变量线性方程的解",
+     "exercises": [
+      {
+       "slug": "plugging_in_values",
+       "title": "双变量方程的解"
+      },
+      {
+       "slug": "graphing-solutions-to-two-variable-linear-equations",
+       "title": "计算双变量方程的解"
+      }
+     ]
+    },
+    {
+     "title": "坐标轴上的交点",
+     "exercises": [
+      {
+       "slug": "linear-function-intercepts",
+       "title": "看图求交点"
+      },
+      {
+       "slug": "solving_for_the_x-intercept",
+       "title": "与坐标轴交点的计算"
+      }
+     ]
+    },
+    {
+     "title": "斜率",
+     "exercises": [
+      {
+       "slug": "slope-from-a-graph",
+       "title": "从图中得出斜率"
+      },
+      {
+       "slug": "slope-from-two-points",
+       "title": "从两点中得出斜率"
+      }
+     ]
+    },
+    {
+     "title": "水平和垂直线",
+     "exercises": [
+      {
+       "slug": "horizontal-and-vertical-lines",
+       "title": "水平和垂直线"
+      }
+     ]
+    },
+    {
+     "title": "斜截式:入门",
+     "exercises": [
+      {
+       "slug": "slope-from-an-equation-in-slope-intercept-form",
+       "title": "斜截式：入门"
+      },
+      {
+       "slug": "graph-from-slope-intercept-equation",
+       "title": "用斜截式画出方程式图形"
+      }
+     ]
+    },
+    {
+     "title": "写出斜截式方程",
+     "exercises": [
+      {
+       "slug": "slope-intercept-equation-from-graph",
+       "title": "从图像中得出斜截式方程"
+      },
+      {
+       "slug": "slope-intercept-equation-from-two-points",
+       "title": "从两个点中得出斜截式"
+      }
+     ]
+    },
+    {
+     "title": "绘制双变量不等式",
+     "exercises": [
+      {
+       "slug": "graphing_inequalities_2",
+       "title": "绘制不等式图"
+      }
+     ]
+    }
+   ],
+   "exercises": 13
+  },
+  {
+   "slug": "alg-basics-systems-of-equations",
+   "title": "方程组",
+   "lessons": [
+    {
+     "title": "方程组介绍",
+     "exercises": [
+      {
+       "slug": "graphing_systems_of_equations",
+       "title": "方程组及作图"
+      }
+     ]
+    },
+    {
+     "title": "消元法解方程组",
+     "exercises": [
+      {
+       "slug": "systems_of_equations_with_elimination_0.5",
+       "title": "消元法解方程"
+      },
+      {
+       "slug": "systems_of_equations_with_elimination",
+       "title": "消元法解方程组--挑战题"
+      }
+     ]
+    },
+    {
+     "title": "代入法解方程组",
+     "exercises": [
+      {
+       "slug": "systems_of_equations_with_substitution",
+       "title": "方程组和代入法"
+      }
+     ]
+    },
+    {
+     "title": "方程组解的个数 ",
+     "exercises": [
+      {
+       "slug": "graphical-solutions-to-systems",
+       "title": "画图法找出方程组解的个数 "
+      },
+      {
+       "slug": "constructing-consistent-and-inconsistent-system",
+       "title": "代数法找出方程组解的个数"
+      }
+     ]
+    }
+   ],
+   "exercises": 6
+  },
+  {
+   "slug": "alg-basics-expressions-with-exponents",
+   "title": "含指数的表达式",
+   "lessons": [
+    {
+     "title": "幂的运算法则",
+     "exercises": [
+      {
+       "slug": "multiply-powers",
+       "title": "幂的相乘"
+      },
+      {
+       "slug": "powers-of-powers",
+       "title": "幂的幂"
+      },
+      {
+       "slug": "divide-powers",
+       "title": "幂的除法"
+      },
+      {
+       "slug": "powers-of-products-and-quotients-sp",
+       "title": "乘积和商的幂 (结构化练习)"
+      },
+      {
+       "slug": "powers-of-products-and-quotients",
+       "title": "乘积和商的幂"
+      }
+     ]
+    },
+    {
+     "title": "负指数幂",
+     "exercises": [
+      {
+       "slug": "exponents_2",
+       "title": "负指数幂"
+      }
+     ]
+    },
+    {
+     "title": "幂运算法则（整数指数幂）",
+     "exercises": [
+      {
+       "slug": "exponent_rules",
+       "title": " 乘以和除以幂 (整数指数)"
+      },
+      {
+       "slug": "powers-of-powers-int-exp",
+       "title": "幂的乘积和商 (整数指数)"
+      },
+      {
+       "slug": "properties-of-integer-exponents",
+       "title": "指数的性质练习(整数指数)"
+      }
+     ]
+    },
+    {
+     "title": "科学计数法介绍",
+     "exercises": [
+      {
+       "slug": "scientific_notation",
+       "title": "科学记数法"
+      },
+      {
+       "slug": "multiplying_and_dividing_scientific_notation",
+       "title": "科学记数法的乘除"
+      }
+     ]
+    },
+    {
+     "title": "科学计数法应用题",
+     "exercises": [
+      {
+       "slug": "computing-in-scientific-notation",
+       "title": "科学计数法应用题"
+      }
+     ]
+    }
+   ],
+   "exercises": 12
+  },
+  {
+   "slug": "alg-basics-quadratics-and-polynomials",
+   "title": "二次方程式和多项式",
+   "lessons": [
+    {
+     "title": "多项式的加减",
+     "exercises": [
+      {
+       "slug": "adding_and_subtracting_polynomials",
+       "title": "多项式加法（介绍）"
+      },
+      {
+       "slug": "subtract-polynomials",
+       "title": "多项式减法（介绍）"
+      }
+     ]
+    },
+    {
+     "title": "二项式乘法",
+     "exercises": [
+      {
+       "slug": "finding-the-product-of-a-monomial-and-a-polynomial",
+       "title": "单项式乘以多项式"
+      },
+      {
+       "slug": "multiplying_expressions_0.5",
+       "title": "二项式乘法介绍"
+      },
+      {
+       "slug": "multiply-binomials-coefficient",
+       "title": "二项式乘法"
+      }
+     ]
+    },
+    {
+     "title": "特殊的二项式乘积",
+     "exercises": [
+      {
+       "slug": "multiplying_expressions_1",
+       "title": "乘以平方差"
+      }
+     ]
+    },
+    {
+     "title": "通过提取公因式来对多项式进行因式分解",
+     "exercises": [
+      {
+       "slug": "factoring-polynomials",
+       "title": "分解多项式: 公因式"
+      }
+     ]
+    },
+    {
+     "title": "二次方程因式分解1",
+     "exercises": [
+      {
+       "slug": "factoring_polynomials_1",
+       "title": "因式分解二次多项式：简介"
+      }
+     ]
+    },
+    {
+     "title": "二次方程因式分解2",
+     "exercises": [
+      {
+       "slug": "factoring_polynomials_by_grouping_1",
+       "title": "分组法分解二次多项式"
+      }
+     ]
+    },
+    {
+     "title": "分解二次表达式：平方差",
+     "exercises": [
+      {
+       "slug": "factoring_difference_of_squares_2",
+       "title": "平方差"
+      }
+     ]
+    },
+    {
+     "title": "分解二次表达式：完全平方",
+     "exercises": [
+      {
+       "slug": "factoring_difference_of_squares_1",
+       "title": "平方差简介"
+      },
+      {
+       "slug": "factoring-perfect-squares",
+       "title": "完全平方"
+      }
+     ]
+    },
+    {
+     "title": "利用因式分解求解二次方程等式",
+     "exercises": [
+      {
+       "slug": "solving_quadratics_by_factoring",
+       "title": "二次方程的因式分解（简介）"
+      },
+      {
+       "slug": "solving_quadratics_by_factoring_2",
+       "title": "二次方程的因式分解"
+      }
+     ]
+    }
+   ],
+   "exercises": 14
+  },
+  {
+   "slug": "alg-basics-equations-and-geometry",
+   "title": "方程和几何",
+   "lessons": [
+    {
+     "title": "方程和几何",
+     "exercises": [
+      {
+       "slug": "segment_addition",
+       "title": "线段加法的方程练习"
+      },
+      {
+       "slug": "midpoint_of_a_segment",
+       "title": "关于中点的方程练习"
+      },
+      {
+       "slug": "vertical_angles_2",
+       "title": "对顶角方程"
+      },
+      {
+       "slug": "angle_addition_postulate",
+       "title": "加上角的方程练习"
+      }
+     ]
+    },
+    {
+     "title": "三角形的内角",
+     "exercises": [
+      {
+       "slug": "triangle_angles_1",
+       "title": "找出三角形中的角"
+      }
+     ]
+    },
+    {
+     "title": "勾股定理",
+     "exercises": [
+      {
+       "slug": "pythagorean_theorem_1",
+       "title": "用勾股定理求出直角三角形的边长"
+      }
+     ]
+    },
+    {
+     "title": "三角形相似性简介",
+     "exercises": [
+      {
+       "slug": "similar_triangles_1",
+       "title": "证明相似三角形：角度"
+      },
+      {
+       "slug": "similar_triangles_2",
+       "title": "证明相似三角形：SSS"
+      }
+     ]
+    },
+    {
+     "title": "解相似三角形",
+     "exercises": [
+      {
+       "slug": "solving_similar_triangles_1",
+       "title": "求解相似三角形（基础）"
+      },
+      {
+       "slug": "solving_similar_triangles_2",
+       "title": "求解相似三角形（高级）"
+      }
+     ]
+    }
+   ],
+   "exercises": 10
+  }
+ ]
+}

@@ -1,0 +1,753 @@
+{
+ "slug": "zh-grade-5",
+ "title": "五年级",
+ "url": "/math/zh-grade-5",
+ "source": "zh.khanacademy.org",
+ "units": [
+  {
+   "slug": "xb919e602d1d01526:xiao-shu-cheng-fa",
+   "title": "小数乘法",
+   "lessons": [
+    {
+     "title": "小数乘整数",
+     "exercises": [
+      {
+       "slug": "multiply-decimals-visually",
+       "title": "用可视方法来做小数相乘"
+      },
+      {
+       "slug": "multiplying-decimals-without-the-standard-algorithm-2",
+       "title": "整数和小于1的小数的乘法"
+      },
+      {
+       "slug": "multiplying_decimals_0.5",
+       "title": "像4x0.6的小数乘法 （标准算法）"
+      }
+     ]
+    },
+    {
+     "title": "小数乘小数",
+     "exercises": [
+      {
+       "slug": "multiplying-decimals-without-the-standard-algorithm-1",
+       "title": "十分位乘法"
+      },
+      {
+       "slug": "multiplying-decimals-without-the-standard-algorithm-3",
+       "title": "小数乘法（最多1-2位小数）"
+      },
+      {
+       "slug": "multiplying_decimals_1",
+       "title": "像2.45x3.6的小数乘法（标准算法）"
+      },
+      {
+       "slug": "multiplying_decimals",
+       "title": "像0.847x3.54的小数乘法（标准算法）"
+      }
+     ]
+    },
+    {
+     "title": "积的近似数",
+     "exercises": [
+      {
+       "slug": "estimating-with-multiplying-decimals",
+       "title": "用小数相乘进行估计"
+      }
+     ]
+    }
+   ],
+   "exercises": 8
+  },
+  {
+   "slug": "xb919e602d1d01526:xiao-shu-chu-fa",
+   "title": "小数除法",
+   "lessons": [
+    {
+     "title": "除数是整数的小数除法",
+     "exercises": [
+      {
+       "slug": "dividing_decimals_0.5",
+       "title": "除以整数来得到小数, 如56÷35"
+      },
+      {
+       "slug": "dividing-decimals-without-the-standard-algorithm-1",
+       "title": "除以整数来得到小数, 如 7÷5 "
+      },
+      {
+       "slug": "dividing-decimals-without-the-standard-algorithm-2",
+       "title": "整数相除得出的小数商（除数是2位数）"
+      },
+      {
+       "slug": "dividing-decimals-without-the-standard-algorithm-5",
+       "title": "除以整数来得到小数, 如 80÷200 "
+      },
+      {
+       "slug": "dividing-decimals-without-the-standard-algorithm-3",
+       "title": "小数除以整数"
+      },
+      {
+       "slug": "dividing-decimals-without-the-standard-algorithm-4",
+       "title": "利用提取 10 的因数来解决小数除法比如 16.8÷40"
+      }
+     ]
+    },
+    {
+     "title": "一个数除以小数",
+     "exercises": [
+      {
+       "slug": "dividing_decimals_1",
+       "title": "小数除法 1"
+      },
+      {
+       "slug": "dividing_decimals_2",
+       "title": "小数除法 2"
+      },
+      {
+       "slug": "dividing_decimals_3",
+       "title": "小数除法: 百分位"
+      },
+      {
+       "slug": "dividing_decimals",
+       "title": "小数除法: 千分位"
+      },
+      {
+       "slug": "dividing-decimals-without-the-standard-algorithm-6",
+       "title": "整数除以小数"
+      },
+      {
+       "slug": "dividing-decimals-without-the-standard-algorithm-7",
+       "title": "将整数除以 0.1 和 0.01"
+      },
+      {
+       "slug": "dividing-decimals-without-the-standard-algorithm-8",
+       "title": "小数相除如 1.32÷0.12"
+      }
+     ]
+    },
+    {
+     "title": "商的近似数",
+     "exercises": [
+      {
+       "slug": "estimating-with-dividing-decimals",
+       "title": "用小数相除进行估计"
+      }
+     ]
+    }
+   ],
+   "exercises": 14
+  },
+  {
+   "slug": "xb919e602d1d01526:jian-yi-fang-cheng-2",
+   "title": "简易方程",
+   "lessons": [
+    {
+     "title": "用字母表示数字",
+     "exercises": [
+      {
+       "slug": "writing-expressions-with-variables-1",
+       "title": "书写基本的变量表达式"
+      },
+      {
+       "slug": "writing-expressions-with-variables-word-problems",
+       "title": "书写基本的表达式应用题"
+      },
+      {
+       "slug": "writing_expressions_1",
+       "title": "书写含变量的表达式"
+      },
+      {
+       "slug": "writing-basic-algebraic-expressions-word-problems-2",
+       "title": "书写表达式应用题"
+      },
+      {
+       "slug": "distributive-property-with-variables",
+       "title": "含变量的分配律"
+      },
+      {
+       "slug": "combining-like-terms-0.5",
+       "title": "合并同类项"
+      },
+      {
+       "slug": "equivalent-forms-of-expressions-1",
+       "title": "等价表达式"
+      }
+     ]
+    },
+    {
+     "title": "简易方程",
+     "exercises": [
+      {
+       "slug": "testing-solutions-of-equations-inequalities",
+       "title": "检验方程的解"
+      },
+      {
+       "slug": "finding-missing-factors--1-digit-multiplication-",
+       "title": "填空（一位数乘法）"
+      },
+      {
+       "slug": "division_1",
+       "title": "除数是一位数的除法"
+      },
+      {
+       "slug": "letters-and-symbols-in-multiplication-and-division-equations",
+       "title": "乘除法算式中的未知数"
+      }
+     ]
+    },
+    {
+     "title": "一步方程",
+     "exercises": [
+      {
+       "slug": "one_step_equations",
+       "title": "一步加法与减法方程"
+      },
+      {
+       "slug": "one-step-add-sub-equations-2",
+       "title": "一步加法和减法方程:分数和小数"
+      },
+      {
+       "slug": "equations-in-one-variable-1",
+       "title": "用一步方程建模"
+      },
+      {
+       "slug": "linear_equations_1",
+       "title": "一步乘法和除法方程"
+      },
+      {
+       "slug": "one-step-mult-div-equations-2",
+       "title": "一步乘法和除法方程：分数和小数"
+      },
+      {
+       "slug": "find-the-mistake-in-solving-one-step-equations",
+       "title": "Find the mistake in one-step equations"
+      }
+     ]
+    },
+    {
+     "title": "两步方程",
+     "exercises": [
+      {
+       "slug": "find-the-mistake-two-step-equations",
+       "title": "找出两步式方程中的错误"
+      },
+      {
+       "slug": "linear_equations_2",
+       "title": "两步方程"
+      },
+      {
+       "slug": "two-step-equations-with-decimals-and-fractions",
+       "title": "含分数和小数的两步方程"
+      },
+      {
+       "slug": "linear-equation-world-problems-2",
+       "title": "两步方程应用题"
+      }
+     ]
+    }
+   ],
+   "exercises": 21
+  },
+  {
+   "slug": "xb919e602d1d01526:duo-bian-xing-mian-ji",
+   "title": "多边形的面积",
+   "lessons": [
+    {
+     "title": "平行四边形的面积",
+     "exercises": [
+      {
+       "slug": "area_of_parallelograms",
+       "title": "平行四边形的面积"
+      },
+      {
+       "slug": "find-missing-side-when-given-area-of-a-parallelogram",
+       "title": "已知平行四边形面积时,求未知的长度"
+      }
+     ]
+    },
+    {
+     "title": "三角形的面积",
+     "exercises": [
+      {
+       "slug": "find-base-and-height-on-a-triangle",
+       "title": "识别三角形的底和高"
+      },
+      {
+       "slug": "area-of-right-triangles",
+       "title": "直角三角形面积"
+      },
+      {
+       "slug": "area_of_triangles_1",
+       "title": "三角形的面积"
+      },
+      {
+       "slug": "find-length-when-given-area-of-a-triangle",
+       "title": "已知三角形的面积, 求未知边长"
+      }
+     ]
+    },
+    {
+     "title": "梯形的面积",
+     "exercises": [
+      {
+       "slug": "areas_of_trapezoids_rhombi_and_kites",
+       "title": "梯形面积"
+      }
+     ]
+    },
+    {
+     "title": "组合图形的面积",
+     "exercises": [
+      {
+       "slug": "composing-and-decomposing-shapes",
+       "title": "挑战关于面积的问题"
+      },
+      {
+       "slug": "area-of-quadrilaterals-and-polygons",
+       "title": "复合形状的面积"
+      },
+      {
+       "slug": "area-of-triangles-2",
+       "title": "在网格中的图形面积"
+      },
+      {
+       "slug": "decompose-figures-to-find-area-1",
+       "title": "分解图形求不规则图形的面积 1"
+      },
+      {
+       "slug": "decompose-shapes-to-find-area",
+       "title": "分解图形求不规则图形的面积"
+      }
+     ]
+    }
+   ],
+   "exercises": 12
+  },
+  {
+   "slug": "xb919e602d1d01526:yin-shu-he-bei-shu",
+   "title": "因数与倍数",
+   "lessons": [
+    {
+     "title": "倍数和因数",
+     "exercises": [
+      {
+       "slug": "multiplying-by-taking-out-factors-of-10",
+       "title": "用提取 10 的因数的方法来做乘法"
+      },
+      {
+       "slug": "factor-pairs",
+       "title": "因数对"
+      },
+      {
+       "slug": "identifying-factors-and-multiples",
+       "title": "联系因数与倍数的关系"
+      }
+     ]
+    },
+    {
+     "title": "质数和合数",
+     "exercises": [
+      {
+       "slug": "composite_numbers",
+       "title": "识别合数"
+      },
+      {
+       "slug": "prime_numbers",
+       "title": "识别质数"
+      }
+     ]
+    }
+   ],
+   "exercises": 5
+  },
+  {
+   "slug": "xb919e602d1d01526:li-fang-ti",
+   "title": "长方体和正方体",
+   "lessons": [
+    {
+     "title": "长方体和正方体的表面积",
+     "exercises": [
+      {
+       "slug": "surface-area",
+       "title": "用展开图求表面积"
+      },
+      {
+       "slug": "surface-areas",
+       "title": "表面积"
+      },
+      {
+       "slug": "nets-of-3d-figures",
+       "title": "多面体的展开图"
+      },
+      {
+       "slug": "find-surface-area-by-adding-areas-of-faces",
+       "title": "侧面面积相加求表面积"
+      }
+     ]
+    },
+    {
+     "title": "长方体和正方体的体积",
+     "exercises": [
+      {
+       "slug": "volume_with_unit_cubes",
+       "title": "单位立方体的长方形棱镜的体积"
+      },
+      {
+       "slug": "volume_1",
+       "title": "长方体的体积"
+      },
+      {
+       "slug": "decompose-figures-to-find-volume--unit-cubes-",
+       "title": "分解形状来计算体积（单位立方体）"
+      },
+      {
+       "slug": "decompose-figures-to-find-volume",
+       "title": "分解形状来计算体积"
+      },
+      {
+       "slug": "volume_2",
+       "title": "体积应用题"
+      },
+      {
+       "slug": "volumes-with-unit-cubes",
+       "title": "用单位立方体比较体积"
+      }
+     ]
+    },
+    {
+     "title": "容积",
+     "exercises": [
+      {
+       "slug": "estimating-volume",
+       "title": "估算体积（毫升和升）"
+      },
+      {
+       "slug": "volume-word-problems-1",
+       "title": "体积应用题"
+      },
+      {
+       "slug": "converting-larger-units-to-smaller-units--milliliters-and-liters-",
+       "title": "转换为更小的单位(毫升和升)"
+      }
+     ]
+    }
+   ],
+   "exercises": 13
+  },
+  {
+   "slug": "xb919e602d1d01526:fen-shu",
+   "title": "分数的意义和性质",
+   "lessons": [
+    {
+     "title": "分数的意义",
+     "exercises": [
+      {
+       "slug": "that-s-not-fair-",
+       "title": "等分图形"
+      },
+      {
+       "slug": "recognizing_fractions_0.5",
+       "title": "识别分数"
+      },
+      {
+       "slug": "fractions-greater-than-one",
+       "title": "识别大于1的分数"
+      },
+      {
+       "slug": "recognizing_fractions",
+       "title": "识别分子和分母"
+      },
+      {
+       "slug": "fractions_on_the_number_line_1",
+       "title": "数轴上的分数 "
+      },
+      {
+       "slug": "fractions_on_the_number_line_2",
+       "title": "数轴上的单位分数"
+      },
+      {
+       "slug": "cutting-shapes-into-equal-parts",
+       "title": "判断单位分数"
+      },
+      {
+       "slug": "finding-1-on-the-number-line",
+       "title": "在数轴上找 1"
+      },
+      {
+       "slug": "writing-fractions-as-whole-numbers",
+       "title": "把分数写成整数"
+      },
+      {
+       "slug": "halves-and-fourths",
+       "title": "平均分成两份"
+      },
+      {
+       "slug": "understanding-fractions-as-division--word-problems",
+       "title": "含分数的除法应用题"
+      }
+     ]
+    },
+    {
+     "title": "真分数与假分数",
+     "exercises": [
+      {
+       "slug": "converting_mixed_numbers_and_improper_fractions",
+       "title": "写代分数和假分数"
+      }
+     ]
+    },
+    {
+     "title": "分数的基本性质",
+     "exercises": [
+      {
+       "slug": "visualizing-equivalent-fractions",
+       "title": "等值分数(分数模型)"
+      },
+      {
+       "slug": "equivalent_fractions",
+       "title": "等值分数"
+      },
+      {
+       "slug": "different-wholes",
+       "title": "等值分数和不同的整体"
+      },
+      {
+       "slug": "equivalent-fraction-models",
+       "title": "在数轴上表示等值分数"
+      }
+     ]
+    },
+    {
+     "title": "约分",
+     "exercises": [
+      {
+       "slug": "greatest_common_divisor",
+       "title": "最大公因数"
+      },
+      {
+       "slug": "distributive_property",
+       "title": "用分配律提取因数（无变量）"
+      },
+      {
+       "slug": "prime_factorization",
+       "title": "分解质因数"
+      },
+      {
+       "slug": "equivalent-fraction-models-1",
+       "title": "等值分数模型"
+      },
+      {
+       "slug": "simplifying_fractions",
+       "title": "分数化简"
+      }
+     ]
+    },
+    {
+     "title": "最小公倍数",
+     "exercises": [
+      {
+       "slug": "least_common_multiple",
+       "title": "最小公倍数"
+      },
+      {
+       "slug": "gcf-and-lcm-word-problems",
+       "title": "关于最大公约数和最小公倍数的应用题"
+      }
+     ]
+    },
+    {
+     "title": "通分",
+     "exercises": [
+      {
+       "slug": "common-denominators",
+       "title": "公分母"
+      },
+      {
+       "slug": "equivalent-fractions-with-denominators-of-10-and-100",
+       "title": "等值分数(分母是10 & 100)"
+      },
+      {
+       "slug": "equivalent-fractions-with-denominators-of-10-and-100-intuition",
+       "title": "等值分数与分数模型(分母是10或100)"
+      }
+     ]
+    },
+    {
+     "title": "比较分数",
+     "exercises": [
+      {
+       "slug": "comparing_fractions_1",
+       "title": "比较含相同分子或分母的分数"
+      },
+      {
+       "slug": "comparing_fractions_2",
+       "title": "比较分母和分子不同的分数"
+      },
+      {
+       "slug": "ordering_fractions",
+       "title": "分数的排序"
+      },
+      {
+       "slug": "comparing-fractions-with-the-same-numerator-or-denominator",
+       "title": "用分数模型来比较分数"
+      },
+      {
+       "slug": "comparing_fractions_with_the_same_denominator",
+       "title": "比较分母相同的分数"
+      },
+      {
+       "slug": "comparing_fractions_with_the_same_numerator",
+       "title": "比较分子相同的分数"
+      },
+      {
+       "slug": "visually-comparing-fractions",
+       "title": "可视化比较分母不同的分数"
+      },
+      {
+       "slug": "naming-the-whole",
+       "title": "比较不同整体的分数"
+      },
+      {
+       "slug": "comparing_improper_fractions_and_mixed_numbers",
+       "title": "比较分数和带分数"
+      }
+     ]
+    },
+    {
+     "title": "小数化分数",
+     "exercises": [
+      {
+       "slug": "fraction-decimal-intuition",
+       "title": "以小数和分数的形式把数轴上的数写下来。"
+      },
+      {
+       "slug": "converting_decimals_to_fractions_1",
+       "title": "用分数来表示小数"
+      },
+      {
+       "slug": "converting_decimals_to_fractions_2",
+       "title": "将小数转换为分数挑战"
+      },
+      {
+       "slug": "cc-4th-comparing-decimals-and-fractions",
+       "title": "排列不同表达形式的小数点和分数"
+      }
+     ]
+    },
+    {
+     "title": "分数化小数",
+     "exercises": [
+      {
+       "slug": "common-fractions-and-decimals",
+       "title": "常用分数和小数"
+      },
+      {
+       "slug": "converting_fractions_to_decimals_0.5",
+       "title": "用分数来表示小数（分母为 10 和 100）"
+      },
+      {
+       "slug": "fractions_as_division_by_a_multiple_of_10",
+       "title": "分数作为除以 10 的倍数"
+      },
+      {
+       "slug": "writing-fractions-as-repeating-decimals",
+       "title": "将分数转换为循环小数"
+      }
+     ]
+    }
+   ],
+   "exercises": 43
+  },
+  {
+   "slug": "xb919e602d1d01526:fen-shu-jia-jian-fa",
+   "title": "分数的加法和减法",
+   "lessons": [
+    {
+     "title": "同分母分数加减法",
+     "exercises": [
+      {
+       "slug": "adding_fractions_with_common_denominators",
+       "title": "分母相同的分数相加"
+      },
+      {
+       "slug": "subtracting_fractions_with_common_denominators",
+       "title": "分母相同的分数的减法"
+      },
+      {
+       "slug": "adding_subtracting_mixed_numbers_0.5",
+       "title": "加减带分数（不重组）"
+      },
+      {
+       "slug": "decomposing-fractions",
+       "title": "分解分数"
+      },
+      {
+       "slug": "adding-and-subtracting-mixed-numbers-with-like-denominators-2",
+       "title": "加减带分数（重组）"
+      },
+      {
+       "slug": "one-step-add-sub-equations-2",
+       "title": "一步加法和减法方程:分数和小数"
+      }
+     ]
+    },
+    {
+     "title": "异分母分数加减法",
+     "exercises": [
+      {
+       "slug": "adding_fractions_0.5",
+       "title": "加分数(分母是10和100)"
+      },
+      {
+       "slug": "using-visuals-to-add-and-subtract-fractions-with-unlike-denominators-",
+       "title": "可视化分数加减法"
+      },
+      {
+       "slug": "adding_fractions",
+       "title": "不同分母的分数加法"
+      },
+      {
+       "slug": "subtracting_fractions",
+       "title": "不同分母的分数减法"
+      },
+      {
+       "slug": "adding_subtracting_mixed_numbers_1",
+       "title": "不同分母的混合数的加减运算（不重组）"
+      },
+      {
+       "slug": "adding-and-subtracting-mixed-numbers-with-unlike-denominators-2",
+       "title": "不同分母的混合数的加减运算（重组）"
+      }
+     ]
+    },
+    {
+     "title": "分数加减混合运算",
+     "exercises": [
+      {
+       "slug": "decompose-fractions-with-denominators-of-100",
+       "title": "将分数分解成分母是100"
+      },
+      {
+       "slug": "adding-and-subtracting-fractions-with-unlike-denominators",
+       "title": "分数的加减法"
+      },
+      {
+       "slug": "adding-and-subtracting-fractions-with-like-denominators-word-problems",
+       "title": "分数加减运算的应用题（相同分母）"
+      },
+      {
+       "slug": "adding-and-subtracting-fractions-with-unlike-denominators-word-problems",
+       "title": "分数加减法应用题"
+      }
+     ]
+    }
+   ],
+   "exercises": 16
+  },
+  {
+   "slug": "xb919e602d1d01526:zhe-xian-tong-ji-tu",
+   "title": "折线统计图",
+   "lessons": [],
+   "exercises": 0
+  }
+ ]
+}

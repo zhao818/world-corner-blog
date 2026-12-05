@@ -1,0 +1,863 @@
+{
+ "slug": "zh-grade-7",
+ "title": "七年级",
+ "url": "/math/zh-grade-7",
+ "source": "zh.khanacademy.org",
+ "units": [
+  {
+   "slug": "xf54f025512416342:zh-grade-7-you-li-shu",
+   "title": "有理数",
+   "lessons": [
+    {
+     "title": "负数入门",
+     "exercises": [
+      {
+       "slug": "negative_number_word_problems",
+       "title": "理解负数"
+      },
+      {
+       "slug": "number_line_2",
+       "title": "负数在数轴上"
+      }
+     ]
+    },
+    {
+     "title": "在数轴上表示负小数和负分数",
+     "exercises": [
+      {
+       "slug": "decimals_on_the_number_line_3",
+       "title": "在数轴上表示负数"
+      },
+      {
+       "slug": "fractions_on_the_number_line_3",
+       "title": "有理数在数轴上"
+      }
+     ]
+    },
+    {
+     "title": "比较负数",
+     "exercises": [
+      {
+       "slug": "ordering_negative_numbers",
+       "title": "给负数排序"
+      },
+      {
+       "slug": "ordering-rational-numbers",
+       "title": "比较有理数大小和排序"
+      }
+     ]
+    },
+    {
+     "title": "相反数",
+     "exercises": [
+      {
+       "slug": "number-opposites",
+       "title": "相反数"
+      },
+      {
+       "slug": "negative-symbol-as-opposite",
+       "title": "负号表示相反数"
+      },
+      {
+       "slug": "opposites-on-the-number-line",
+       "title": "相反数提高题"
+      }
+     ]
+    },
+    {
+     "title": "绝对值",
+     "exercises": [
+      {
+       "slug": "absolute_value",
+       "title": "寻找绝对值"
+      },
+      {
+       "slug": "comparing_absolute_values",
+       "title": "绝对值的比较和排序"
+      },
+      {
+       "slug": "comparing-absolute-values-2",
+       "title": "比较绝对值提高题"
+      },
+      {
+       "slug": "absolute-value-word-problems",
+       "title": "解释绝对值"
+      }
+     ]
+    },
+    {
+     "title": "负数的加减法",
+     "exercises": [
+      {
+       "slug": "adding_negative_numbers",
+       "title": "负数加法"
+      },
+      {
+       "slug": "integer-addition-and-subtraction-2",
+       "title": "负数的加减法"
+      },
+      {
+       "slug": "understand-subtraction-as-adding-the-opposite",
+       "title": "理解减法是加法的逆运算"
+      },
+      {
+       "slug": "adding_and_subtracting_negative_numbers",
+       "title": "减负数"
+      }
+     ]
+    },
+    {
+     "title": "有理数的加减法",
+     "exercises": [
+      {
+       "slug": "adding_and_subtracting_fractions",
+       "title": "负分数的加减法"
+      }
+     ]
+    },
+    {
+     "title": "有理数加减法应用题",
+     "exercises": [
+      {
+       "slug": "negative-number-addition-and-subtraction--interpretation-problems",
+       "title": "理解负数代表的含义"
+      },
+      {
+       "slug": "adding-negative-numbers-word-problems",
+       "title": "负数的加减：应用题"
+      }
+     ]
+    },
+    {
+     "title": "有理数的乘除法",
+     "exercises": [
+      {
+       "slug": "signs-of-expressions",
+       "title": "表达式的符号"
+      },
+      {
+       "slug": "multiplying_and_dividing_negative_numbers",
+       "title": "负数的乘法"
+      },
+      {
+       "slug": "dividing-negative-numbers",
+       "title": "负数除法"
+      },
+      {
+       "slug": "one-step-equations-with-negatives--multiply---divide-",
+       "title": "负数乘除的一步方程"
+      },
+      {
+       "slug": "negative-number-word-problems-1",
+       "title": "负数的乘除应用题"
+      }
+     ]
+    },
+    {
+     "title": "分数乘除法",
+     "exercises": [
+      {
+       "slug": "negative-signs-in-numerators-and-denominators",
+       "title": "分数中的负号"
+      },
+      {
+       "slug": "negative-signs-in-fractions--with-variables-",
+       "title": "分数中的符号 (含变量)"
+      },
+      {
+       "slug": "multiplying_fractions",
+       "title": "正负分数乘法"
+      },
+      {
+       "slug": "dividing_fractions_2",
+       "title": "正负分数除法"
+      },
+      {
+       "slug": "dividing-mixed-numbers",
+       "title": "带分数相除 (含负数)"
+      }
+     ]
+    },
+    {
+     "title": "有理数的乘方",
+     "exercises": [
+      {
+       "slug": "positive_and_zero_exponents",
+       "title": "幂运算(基础)"
+      },
+      {
+       "slug": "exponents",
+       "title": "指数"
+      }
+     ]
+    },
+    {
+     "title": "负数的乘方",
+     "exercises": [
+      {
+       "slug": "exponents_1.5",
+       "title": "具有整数基的指数"
+      },
+      {
+       "slug": "exponents-with-negative-fractional-bases",
+       "title": "以负分数为基的指数"
+      }
+     ]
+    },
+    {
+     "title": "混合运算的运算法则",
+     "exercises": [
+      {
+       "slug": "order_of_operations",
+       "title": "带负数的运算顺序"
+      },
+      {
+       "slug": "evaluating-numerical-expressions-with-exponents",
+       "title": "运算顺序提高题"
+      }
+     ]
+    },
+    {
+     "title": "科学计数法",
+     "exercises": [
+      {
+       "slug": "scientific_notation",
+       "title": "科学记数法"
+      }
+     ]
+    },
+    {
+     "title": "近似数",
+     "exercises": [
+      {
+       "slug": "rounding_whole_numbers",
+       "title": "四舍五入取整数"
+      }
+     ]
+    }
+   ],
+   "exercises": 38
+  },
+  {
+   "slug": "xf54f025512416342:zh-grade-7-zheng-shi-de-jia-jian",
+   "title": "整式的加减",
+   "lessons": [
+    {
+     "title": "整式",
+     "exercises": [
+      {
+       "slug": "identifying-parts-of-expressions",
+       "title": "代数表达式"
+      }
+     ]
+    },
+    {
+     "title": "计算整式",
+     "exercises": [
+      {
+       "slug": "evaluating_expressions_1",
+       "title": "计算一元表达式"
+      },
+      {
+       "slug": "evaluating_expressions_2",
+       "title": "用变量的乘积表达数式"
+      },
+      {
+       "slug": "evaluating-expressions-in-two-variables-2",
+       "title": "用多个变量计算表达式: 分数和小数"
+      }
+     ]
+    },
+    {
+     "title": "计算整式应用题",
+     "exercises": [
+      {
+       "slug": "evaluating-expressions-3",
+       "title": "计算表达式应用题"
+      }
+     ]
+    },
+    {
+     "title": "列出整式",
+     "exercises": [
+      {
+       "slug": "writing-expressions-with-variables-1",
+       "title": "书写基本的变量表达式"
+      },
+      {
+       "slug": "writing_expressions_1",
+       "title": "书写含变量的表达式"
+      }
+     ]
+    },
+    {
+     "title": "列出整式应用题",
+     "exercises": [
+      {
+       "slug": "writing-expressions-with-variables-word-problems",
+       "title": "书写基本的表达式应用题"
+      }
+     ]
+    },
+    {
+     "title": "分配律",
+     "exercises": [
+      {
+       "slug": "distributive-property-with-variables",
+       "title": "含变量的分配律"
+      },
+      {
+       "slug": "create-equivalent-expressions-by-factoring",
+       "title": "通过因式分解创建等效表达式"
+      },
+      {
+       "slug": "factor-with-distributive-property--variables-",
+       "title": "用分配律进行因式分解（含变量）"
+      }
+     ]
+    },
+    {
+     "title": "合并同类项",
+     "exercises": [
+      {
+       "slug": "combining-like-terms-0.5",
+       "title": "合并同类项"
+      },
+      {
+       "slug": "combining_like_terms_1",
+       "title": "合并同类项: 负的系数"
+      },
+      {
+       "slug": "combining_like_terms_2",
+       "title": "合并同类项: 负的系数 & 乘法分配律"
+      },
+      {
+       "slug": "manipulating-linear-expressions-with-rational-coefficients",
+       "title": "合并同类项: 有理数作为系数"
+      }
+     ]
+    },
+    {
+     "title": "等价表达式",
+     "exercises": [
+      {
+       "slug": "equivalent-forms-of-expressions-1",
+       "title": "等价表达式"
+      }
+     ]
+    }
+   ],
+   "exercises": 16
+  },
+  {
+   "slug": "xf54f025512416342:zh-grade-7-yi-yuan-yi-ci-fang-cheng",
+   "title": "一元一次方程",
+   "lessons": [
+    {
+     "title": "一元一次方程入门",
+     "exercises": [
+      {
+       "slug": "linear_equations_2",
+       "title": "两步方程"
+      }
+     ]
+    },
+    {
+     "title": "带有小数和分数的一元一次方程",
+     "exercises": [
+      {
+       "slug": "two-step-equations-with-decimals-and-fractions",
+       "title": "含分数和小数的两步方程"
+      },
+      {
+       "slug": "find-the-mistake-two-step-equations",
+       "title": "找出两步式方程中的错误"
+      }
+     ]
+    },
+    {
+     "title": "解一元一次方程（一）合并同类项与移项",
+     "exercises": [
+      {
+       "slug": "linear_equations_3",
+       "title": "方程两边都有变量"
+      },
+      {
+       "slug": "variables-on-both-sides-rational",
+       "title": "方程两边都有变量: 小数和分数"
+      }
+     ]
+    },
+    {
+     "title": "解一元一次方程（二）去括号与去分母",
+     "exercises": [
+      {
+       "slug": "multistep_equations_with_distribution",
+       "title": "带括号的方程"
+      },
+      {
+       "slug": "multi-step-equations-rational",
+       "title": "带括号的方程: 小数和分数"
+      }
+     ]
+    },
+    {
+     "title": "实际问题与一元一次方程",
+     "exercises": [
+      {
+       "slug": "interpret-two-step-equation-word-problems",
+       "title": "解读两步方程应用题"
+      },
+      {
+       "slug": "linear-equation-world-problems-2",
+       "title": "两步方程应用题"
+      },
+      {
+       "slug": "integer_sums",
+       "title": "连续整数的和"
+      }
+     ]
+    }
+   ],
+   "exercises": 10
+  },
+  {
+   "slug": "xf54f025512416342:zh-grade-7-ji-he-tu-xing-chu-bu",
+   "title": "几何图形初步",
+   "lessons": [
+    {
+     "title": "几何图形",
+     "exercises": [
+      {
+       "slug": "identify-geometric-solids--3d-figures-",
+       "title": "识别立体几何图形(三维图形)"
+      },
+      {
+       "slug": "points_lines_and_planes",
+       "title": "点, 线, 面"
+      }
+     ]
+    },
+    {
+     "title": "直线、射线、线段",
+     "exercises": [
+      {
+       "slug": "recognizing_rays_lines_and_line_segments",
+       "title": "识别点、线、线段、 射线和角度"
+      }
+     ]
+    },
+    {
+     "title": "角",
+     "exercises": [
+      {
+       "slug": "angle-basics",
+       "title": "角的基础知识"
+      },
+      {
+       "slug": "naming-angles",
+       "title": "角的命名"
+      }
+     ]
+    },
+    {
+     "title": "余角和补角",
+     "exercises": [
+      {
+       "slug": "complementary_and_supplementary_angles",
+       "title": "余角和补角（图形）"
+      },
+      {
+       "slug": "complementary-and-supplementary-angles--no-visual-",
+       "title": "余角和补角（非图形）"
+      },
+      {
+       "slug": "identifying-supplementary-complementary-vertical",
+       "title": "认识补角，余角和对顶角"
+      },
+      {
+       "slug": "angle_addition_postulate",
+       "title": "加上角的方程练习"
+      }
+     ]
+    }
+   ],
+   "exercises": 9
+  },
+  {
+   "slug": "xf54f025512416342:zh-grade-7-xiang-jiao-xian-yu-ping-xing-xian",
+   "title": "相交线与平行线",
+   "lessons": [
+    {
+     "title": "相交线",
+     "exercises": [
+      {
+       "slug": "vertical_angles",
+       "title": "对顶角"
+      }
+     ]
+    },
+    {
+     "title": "平行和垂直",
+     "exercises": [
+      {
+       "slug": "recognizing-parallel-and-perpendicular-lines",
+       "title": "识别平行线和垂直线"
+      },
+      {
+       "slug": "drawing-parallel-and-perpendicular-lines",
+       "title": "绘制平行线和垂直线"
+      }
+     ]
+    },
+    {
+     "title": "平行线的性质",
+     "exercises": [
+      {
+       "slug": "parallel_lines_1",
+       "title": "平行线的角度关系"
+      }
+     ]
+    }
+   ],
+   "exercises": 4
+  },
+  {
+   "slug": "xf54f025512416342:zh-grade-7-shi-shu",
+   "title": "实数",
+   "lessons": [
+    {
+     "title": "平方根",
+     "exercises": [
+      {
+       "slug": "square_roots",
+       "title": "平方根"
+      },
+      {
+       "slug": "equations-with-square-roots---cube-roots--decimals---fractions",
+       "title": "带根号的等式: 小数和分数"
+      },
+      {
+       "slug": "square_roots_2",
+       "title": "平方根的近似值"
+      },
+      {
+       "slug": "simplifying_radicals",
+       "title": "简化平方根"
+      }
+     ]
+    },
+    {
+     "title": "立方根",
+     "exercises": [
+      {
+       "slug": "cube_roots",
+       "title": "立方根"
+      },
+      {
+       "slug": "equations-w-square-and-cube-roots",
+       "title": "带平方根和立方体根的方程"
+      },
+      {
+       "slug": "more-square-and-cube-root-problems",
+       "title": "正方体和立方体挑战题"
+      }
+     ]
+    },
+    {
+     "title": "无理数",
+     "exercises": [
+      {
+       "slug": "recognizing-rational-and-irrational-numbers",
+       "title": "对数字分类: 有理数和无理数"
+      }
+     ]
+    },
+    {
+     "title": "有理数和无理数的和与积",
+     "exercises": [
+      {
+       "slug": "recognizing-rational-and-irrational-expressions",
+       "title": "有理数和无理数表达式"
+      }
+     ]
+    }
+   ],
+   "exercises": 9
+  },
+  {
+   "slug": "xf54f025512416342:zh-grade-7-ping-mian-zhi-jiao-zuo-biao-xi",
+   "title": "平面直角坐标系",
+   "lessons": [
+    {
+     "title": "平面直角坐标系：第一象限",
+     "exercises": [
+      {
+       "slug": "graphing_points",
+       "title": "画出图上的点"
+      },
+      {
+       "slug": "coordinate-plane-word-problems--quadrant-1---basic-",
+       "title": "坐标平面应用题（第一象限）"
+      }
+     ]
+    },
+    {
+     "title": "平面直角坐标系：四个象限",
+     "exercises": [
+      {
+       "slug": "identifying_points_1",
+       "title": "坐标平面上的点"
+      },
+      {
+       "slug": "coordinate-plane-word-problems",
+       "title": "在所有四个象限中的坐标平面问题"
+      }
+     ]
+    },
+    {
+     "title": "坐标平面上的象限",
+     "exercises": [
+      {
+       "slug": "graphing_points_2",
+       "title": "坐标平面上的象限"
+      }
+     ]
+    },
+    {
+     "title": "用坐标表示平移",
+     "exercises": [
+      {
+       "slug": "performing-translations-on-the-coordinate-plane",
+       "title": "点的平移"
+      },
+      {
+       "slug": "defining-translations",
+       "title": "确定平移"
+      },
+      {
+       "slug": "translations",
+       "title": "图形的平移"
+      }
+     ]
+    }
+   ],
+   "exercises": 8
+  },
+  {
+   "slug": "xf54f025512416342:zh-grade-7-er-yuan-yi-ci-fang-cheng-zu",
+   "title": "二元一次方程组",
+   "lessons": [
+    {
+     "title": "二元一次方程组",
+     "exercises": [
+      {
+       "slug": "verifying-solutions-to-systems-of-equations",
+       "title": "方程组的解"
+      }
+     ]
+    },
+    {
+     "title": "方程组绘图",
+     "exercises": [
+      {
+       "slug": "graphing_systems_of_equations",
+       "title": "方程组及作图"
+      }
+     ]
+    },
+    {
+     "title": "方程组解的个数",
+     "exercises": [
+      {
+       "slug": "graphical-solutions-to-systems",
+       "title": "画图法找出方程组解的个数 "
+      },
+      {
+       "slug": "constructing-consistent-and-inconsistent-system",
+       "title": "代数法找出方程组解的个数"
+      }
+     ]
+    },
+    {
+     "title": "代入消元法",
+     "exercises": [
+      {
+       "slug": "systems_of_equations_with_substitution",
+       "title": "方程组和代入法"
+      }
+     ]
+    },
+    {
+     "title": "加减消元法",
+     "exercises": [
+      {
+       "slug": "combining-equations",
+       "title": "合并同类项"
+      },
+      {
+       "slug": "elimination-strategies",
+       "title": "消元策略"
+      },
+      {
+       "slug": "systems_of_equations_with_elimination_0.5",
+       "title": "消元法解方程"
+      },
+      {
+       "slug": "systems_of_equations_with_elimination",
+       "title": "消元法解方程组--挑战题"
+      }
+     ]
+    },
+    {
+     "title": "实际问题与二元一次方程组",
+     "exercises": [
+      {
+       "slug": "age_word_problems",
+       "title": "年龄的应用问题"
+      },
+      {
+       "slug": "understanding-systems-of-equations-word-problems",
+       "title": "方程组应用题"
+      },
+      {
+       "slug": "systems-of-equations-word-problems-capstone",
+       "title": "方程组应用题整合"
+      }
+     ]
+    }
+   ],
+   "exercises": 12
+  },
+  {
+   "slug": "xf54f025512416342:zh-grade-7-bu-deng-shi-yu-bu-deng-shi-zu",
+   "title": "不等式与不等式组",
+   "lessons": [
+    {
+     "title": "不等式",
+     "exercises": [
+      {
+       "slug": "inequalities_on_a_number_line",
+       "title": "画出不等式"
+      },
+      {
+       "slug": "inequality-from-graph",
+       "title": "不等式的图像"
+      },
+      {
+       "slug": "writing-numerical-inequalities",
+       "title": "书写数值不等式"
+      },
+      {
+       "slug": "inequalities-in-one-variable-1",
+       "title": "不等式应用题"
+      }
+     ]
+    },
+    {
+     "title": "一元一次不等式：一步不等式",
+     "exercises": [
+      {
+       "slug": "one_step_inequalities",
+       "title": "一个步骤的不等式"
+      }
+     ]
+    },
+    {
+     "title": "两步不等式",
+     "exercises": [
+      {
+       "slug": "solving-2-step-inequalities",
+       "title": "两步计算不等式"
+      },
+      {
+       "slug": "interpretting-solving-linear-inequalities",
+       "title": "两步不等式应用题"
+      }
+     ]
+    },
+    {
+     "title": "多步不等式",
+     "exercises": [
+      {
+       "slug": "linear_inequalities",
+       "title": "多步线性不等式"
+      }
+     ]
+    }
+   ],
+   "exercises": 8
+  },
+  {
+   "slug": "xf54f025512416342:zh-grade-7-shu-ju-de-shou-ji",
+   "title": "数据的收集、整理与描述",
+   "lessons": [
+    {
+     "title": "点阵图与频率分布表",
+     "exercises": [
+      {
+       "slug": "intro-to-simple-data",
+       "title": "数据集热身"
+      },
+      {
+       "slug": "creating-frequency-tables",
+       "title": "构建频率分布表"
+      },
+      {
+       "slug": "creating-dot-plots",
+       "title": "构建点阵图"
+      },
+      {
+       "slug": "analyzing-with-dot-plots",
+       "title": "读点阵图和频率分布表"
+      },
+      {
+       "slug": "estimate-center-using-dot-plots",
+       "title": "利用散点图估计中心位置"
+      }
+     ]
+    },
+    {
+     "title": "统计问题",
+     "exercises": [
+      {
+       "slug": "statistical-questions",
+       "title": "统计问题"
+      }
+     ]
+    },
+    {
+     "title": "抽样调查",
+     "exercises": [
+      {
+       "slug": "valid-claims",
+       "title": "有效的结论"
+      },
+      {
+       "slug": "making-inferences-from-random-samples",
+       "title": "从随机样本中推断"
+      },
+      {
+       "slug": "identifying-population-sample",
+       "title": "确定样本数量和样本"
+      }
+     ]
+    },
+    {
+     "title": "直方图",
+     "exercises": [
+      {
+       "slug": "creating-histograms",
+       "title": "构建直方图"
+      },
+      {
+       "slug": "reading-histograms",
+       "title": "读直方图"
+      }
+     ]
+    }
+   ],
+   "exercises": 11
+  }
+ ]
+}

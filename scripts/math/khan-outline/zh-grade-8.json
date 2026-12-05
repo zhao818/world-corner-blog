@@ -1,0 +1,650 @@
+{
+ "slug": "zh-grade-8",
+ "title": "八年级",
+ "url": "/math/zh-grade-8",
+ "source": "zh.khanacademy.org",
+ "units": [
+  {
+   "slug": "x53b43a0f3967e50d:san-jiao-xing",
+   "title": "三角形",
+   "lessons": [
+    {
+     "title": "三角形的边",
+     "exercises": [
+      {
+       "slug": "triangle_inequality_theorem",
+       "title": "三角形边长规则"
+      }
+     ]
+    },
+    {
+     "title": "三角形的角",
+     "exercises": [
+      {
+       "slug": "triangle_angles_1",
+       "title": "找出三角形中的角"
+      },
+      {
+       "slug": "find-angles-in-isosceles-triangles",
+       "title": "找出等腰三角形的角"
+      },
+      {
+       "slug": "angles_1",
+       "title": "找出两条相交线夹角的角度"
+      },
+      {
+       "slug": "angles_2",
+       "title": "利用三角形确定角度"
+      }
+     ]
+    },
+    {
+     "title": "多边形的角",
+     "exercises": [
+      {
+       "slug": "angles_of_a_polygon",
+       "title": "多边形的角"
+      }
+     ]
+    }
+   ],
+   "exercises": 6
+  },
+  {
+   "slug": "x53b43a0f3967e50d:quan-deng-san-jiao-xing",
+   "title": "全等三角形",
+   "lessons": [
+    {
+     "title": "全等",
+     "exercises": [
+      {
+       "slug": "exploring-rigid-transformations-and-congruence",
+       "title": "全等和变换"
+      },
+      {
+       "slug": "congruent_triangles_2",
+       "title": "求全等三角形里的角度"
+      }
+     ]
+    },
+    {
+     "title": "判定三角形全等",
+     "exercises": [
+      {
+       "slug": "congruent_triangles_1",
+       "title": "确定全等三角形"
+      },
+      {
+       "slug": "prove-triangle-congruence",
+       "title": "证明三角形全等"
+      }
+     ]
+    }
+   ],
+   "exercises": 4
+  },
+  {
+   "slug": "x53b43a0f3967e50d:zhou-dui-chen",
+   "title": "轴对称",
+   "lessons": [
+    {
+     "title": "轴对称图形",
+     "exercises": [
+      {
+       "slug": "axis_of_symmetry",
+       "title": "识别对称线"
+      },
+      {
+       "slug": "drawing-lines-of-symmetry-and-symmetrical-figures",
+       "title": "画对称轴,沿着对称轴画出图形的另一半"
+      },
+      {
+       "slug": "symmetry-of-two-dimensional-shapes",
+       "title": "2D图形的对称理论"
+      }
+     ]
+    },
+    {
+     "title": "反射",
+     "exercises": [
+      {
+       "slug": "performing-reflections-on-the-coordinate-plane",
+       "title": "点的反射"
+      },
+      {
+       "slug": "determine-reflections",
+       "title": "确定反射"
+      },
+      {
+       "slug": "defining-reflections",
+       "title": "求反射（高级）"
+      },
+      {
+       "slug": "reflections-1",
+       "title": "反射形状"
+      }
+     ]
+    },
+    {
+     "title": "等腰三角形和等边三角形",
+     "exercises": [
+      {
+       "slug": "find-angles-in-isosceles-triangles",
+       "title": "找出等腰三角形的角"
+      }
+     ]
+    }
+   ],
+   "exercises": 8
+  },
+  {
+   "slug": "x53b43a0f3967e50d:zheng-shi-de-cheng-fa-yu-yin-shi-fen-jie",
+   "title": "整式的乘法与因式分解",
+   "lessons": [
+    {
+     "title": "幂的运算法则",
+     "exercises": [
+      {
+       "slug": "multiply-powers",
+       "title": "幂的相乘"
+      },
+      {
+       "slug": "powers-of-powers",
+       "title": "幂的幂"
+      },
+      {
+       "slug": "divide-powers",
+       "title": "幂的除法"
+      },
+      {
+       "slug": "powers-of-products-and-quotients",
+       "title": "乘积和商的幂"
+      }
+     ]
+    },
+    {
+     "title": "单项式乘以多项式",
+     "exercises": [
+      {
+       "slug": "finding-the-product-of-two-monomials",
+       "title": "单项式乘法 "
+      },
+      {
+       "slug": "multiply-monomials-by-polynomials-intuition",
+       "title": "单项式与多项式的乘积：面积模型"
+      },
+      {
+       "slug": "finding-the-product-of-a-monomial-and-a-polynomial",
+       "title": "单项式乘以多项式"
+      }
+     ]
+    },
+    {
+     "title": "二项式相乘",
+     "exercises": [
+      {
+       "slug": "multiplying_expressions_0.5",
+       "title": "二项式乘法介绍"
+      },
+      {
+       "slug": "multiply-binomials-coefficient",
+       "title": "二项式乘法"
+      }
+     ]
+    },
+    {
+     "title": "二项式乘以多项式",
+     "exercises": [
+      {
+       "slug": "bi-by-poly-area",
+       "title": "二项式与多项式的乘积：面积模型"
+      },
+      {
+       "slug": "multiplying_polynomials",
+       "title": "用多项式乘二项式"
+      }
+     ]
+    },
+    {
+     "title": "特殊乘法公式：平方差和完全平方",
+     "exercises": [
+      {
+       "slug": "multiplying_expressions_1",
+       "title": "乘以平方差"
+      },
+      {
+       "slug": "perfect-square-binomial-intro",
+       "title": "乘以完全平方式"
+      }
+     ]
+    },
+    {
+     "title": "因式分解：提公因式",
+     "exercises": [
+      {
+       "slug": "factoring-polynomials",
+       "title": "分解多项式: 公因式"
+      }
+     ]
+    },
+    {
+     "title": "因式分解：(x+a)(x+b)",
+     "exercises": [
+      {
+       "slug": "factoring_polynomials_1",
+       "title": "因式分解二次多项式：简介"
+      }
+     ]
+    },
+    {
+     "title": "因式分解：分组法",
+     "exercises": [
+      {
+       "slug": "factoring_polynomials_by_grouping_1",
+       "title": "分组法分解二次多项式"
+      }
+     ]
+    },
+    {
+     "title": "因式分解：平方差",
+     "exercises": [
+      {
+       "slug": "factoring_difference_of_squares_1",
+       "title": "平方差简介"
+      },
+      {
+       "slug": "factoring_difference_of_squares_2",
+       "title": "平方差"
+      }
+     ]
+    },
+    {
+     "title": "因式分解：完全平方",
+     "exercises": [
+      {
+       "slug": "intro-to-factoring-perfect-squares",
+       "title": "完全平方介绍"
+      },
+      {
+       "slug": "factoring-perfect-squares",
+       "title": "完全平方"
+      }
+     ]
+    },
+    {
+     "title": "整式的除法",
+     "exercises": [
+      {
+       "slug": "poly-by-x-no-remainders",
+       "title": "将多项式除以 x （没有余数）"
+      }
+     ]
+    }
+   ],
+   "exercises": 21
+  },
+  {
+   "slug": "x53b43a0f3967e50d:fen-shi",
+   "title": "分式",
+   "lessons": [
+    {
+     "title": "分式约分",
+     "exercises": [
+      {
+       "slug": "simplifying_rational_expressions_1",
+       "title": "化简有理式：单项公因式"
+      },
+      {
+       "slug": "simplifying_rational_expressions_2",
+       "title": "化简有理式：双项公因式"
+      },
+      {
+       "slug": "simplifying_rational_expressions_3",
+       "title": "简化有理表达式 (高级)"
+      }
+     ]
+    },
+    {
+     "title": "分式的乘除",
+     "exercises": [
+      {
+       "slug": "multiplying_and_dividing_rational_expressions_1",
+       "title": "有理表达式的乘法与除法 (基本)"
+      },
+      {
+       "slug": "multiplying_and_dividing_rational_expressions_2",
+       "title": "有理表达式的乘除法"
+      },
+      {
+       "slug": "multiplying_and_dividing_rational_expressions_3",
+       "title": "有理表达式的乘除法(高级)"
+      }
+     ]
+    },
+    {
+     "title": "分式的加减",
+     "exercises": [
+      {
+       "slug": "adding_and_subtracting_rational_expressions",
+       "title": "有理表达式的加减法: 分母相同"
+      },
+      {
+       "slug": "adding_and_subtracting_rational_expressions_2",
+       "title": "有理表达式的加减法: 分母不相同"
+      },
+      {
+       "slug": "least_common_multiple",
+       "title": "最小公倍数"
+      },
+      {
+       "slug": "adding_and_subtracting_rational_expressions_3",
+       "title": "加减法有理表达式: 分解分母"
+      },
+      {
+       "slug": "adding_and_subtracting_rational_expressions_5",
+       "title": "有理表达式的加减"
+      }
+     ]
+    },
+    {
+     "title": "负数指数幂",
+     "exercises": [
+      {
+       "slug": "exponents_2",
+       "title": "负指数幂"
+      }
+     ]
+    },
+    {
+     "title": "整数指数幂的运算",
+     "exercises": [
+      {
+       "slug": "exponent_rules",
+       "title": " 乘以和除以幂 (整数指数)"
+      },
+      {
+       "slug": "powers-of-powers-int-exp",
+       "title": "幂的乘积和商 (整数指数)"
+      }
+     ]
+    },
+    {
+     "title": "科学计数法的运算",
+     "exercises": [
+      {
+       "slug": "multiplying_and_dividing_scientific_notation",
+       "title": "科学记数法的乘除"
+      },
+      {
+       "slug": "adding-and-subtracting-in-scientific-notation",
+       "title": "科学记数法的加减法"
+      }
+     ]
+    },
+    {
+     "title": "科学计数法应用题",
+     "exercises": [
+      {
+       "slug": "computing-in-scientific-notation",
+       "title": "科学计数法应用题"
+      }
+     ]
+    },
+    {
+     "title": "解分式方程",
+     "exercises": [
+      {
+       "slug": "linear_equations_4",
+       "title": "有理方程简介"
+      },
+      {
+       "slug": "solving_rational_equations_2",
+       "title": "含有一个有理表达式的等式 (高级)"
+      },
+      {
+       "slug": "rational-equations-3",
+       "title": "有理方程式"
+      }
+     ]
+    }
+   ],
+   "exercises": 20
+  },
+  {
+   "slug": "x53b43a0f3967e50d:er-ci-gen-shi",
+   "title": "二次根式",
+   "lessons": [
+    {
+     "title": "平方根（复习）",
+     "exercises": [
+      {
+       "slug": "square_roots",
+       "title": "平方根"
+      },
+      {
+       "slug": "roots-of-decimals-and-fractions",
+       "title": "小数和分数的根"
+      },
+      {
+       "slug": "equations-with-square-roots---cube-roots--decimals---fractions",
+       "title": "带根号的等式: 小数和分数"
+      }
+     ]
+    },
+    {
+     "title": "化简平方根",
+     "exercises": [
+      {
+       "slug": "simplifying_radicals",
+       "title": "简化平方根"
+      },
+      {
+       "slug": "multiplying_radicals",
+       "title": "简化有未知数的平方根"
+      },
+      {
+       "slug": "adding_and_subtracting_radicals",
+       "title": "简化平方根式表达式"
+      }
+     ]
+    }
+   ],
+   "exercises": 6
+  },
+  {
+   "slug": "x53b43a0f3967e50d:gou-gu-ding-li",
+   "title": "勾股定理",
+   "lessons": [
+    {
+     "title": "勾股定理",
+     "exercises": [
+      {
+       "slug": "pythagorean_theorem_1",
+       "title": "用勾股定理求出直角三角形的边长"
+      },
+      {
+       "slug": "use-pythagorean-theorem-to-find-side-lengths-on-isosceles-triangles",
+       "title": "用勾股定理求出直角三角形的斜边长"
+      },
+      {
+       "slug": "right-triangle-side-lengths",
+       "title": "直角三角形的边长"
+      },
+      {
+       "slug": "use-area-of-squares-to-visualize-pythagorean-theorem",
+       "title": "利用正方形面积图形证明勾股定理"
+      }
+     ]
+    },
+    {
+     "title": "勾股定理的应用",
+     "exercises": [
+      {
+       "slug": "use-pythagorean-theorem-to-find-area-and-perimeter",
+       "title": "用勾股定理找出周长"
+      },
+      {
+       "slug": "pythagorean-theorem-word-problems--basic",
+       "title": "勾股定理应用题"
+      }
+     ]
+    }
+   ],
+   "exercises": 6
+  },
+  {
+   "slug": "x53b43a0f3967e50d:ping-xing-si-bian-xing",
+   "title": "平行四边形",
+   "lessons": [
+    {
+     "title": "四边形的分类",
+     "exercises": [
+      {
+       "slug": "categorize-quads",
+       "title": "四边形的分类"
+      },
+      {
+       "slug": "quadrilateral_types",
+       "title": "四边形的类型"
+      }
+     ]
+    },
+    {
+     "title": "平行四边形的性质",
+     "exercises": [
+      {
+       "slug": "using-properties-basic-8th",
+       "title": "平行四边形的边和角的属性 (1级)"
+      },
+      {
+       "slug": "diagonal-properties-of-quadrilaterals-8th",
+       "title": "平行四边形的边和角的属性 (2级)"
+      },
+      {
+       "slug": "regular-polygons-advanced-8th",
+       "title": "平行四边形的对角属性"
+      }
+     ]
+    }
+   ],
+   "exercises": 5
+  },
+  {
+   "slug": "x53b43a0f3967e50d:yi-ci-han-shu",
+   "title": "一次函数",
+   "lessons": [
+    {
+     "title": "函数",
+     "exercises": [
+      {
+       "slug": "functions_1",
+       "title": "计算函数"
+      },
+      {
+       "slug": "evaluate-functions-from-their-graph",
+       "title": "通过图像计算函数"
+      },
+      {
+       "slug": "functions-from-equations",
+       "title": "从方程中得出函数规则"
+      }
+     ]
+    },
+    {
+     "title": "一次方程的解",
+     "exercises": [
+      {
+       "slug": "plugging_in_values",
+       "title": "双变量方程的解"
+      },
+      {
+       "slug": "graphing-solutions-to-two-variable-linear-equations",
+       "title": "计算双变量方程的解"
+      }
+     ]
+    },
+    {
+     "title": "正比例函数的图像",
+     "exercises": [
+      {
+       "slug": "graphing-proportional-relationships",
+       "title": "比例关系的图像"
+      }
+     ]
+    },
+    {
+     "title": "一次函数",
+     "exercises": [
+      {
+       "slug": "interpreting-linear-graphs",
+       "title": "线性方程应用题：图像"
+      },
+      {
+       "slug": "linear-equations-word-problems",
+       "title": "线性方程应用题"
+      },
+      {
+       "slug": "constructing-and-interpreting-linear-functions",
+       "title": "线性模型应用题"
+      }
+     ]
+    },
+    {
+     "title": "使用一次函数解决问题",
+     "exercises": [
+      {
+       "slug": "graphing-linear-functions-word-problems",
+       "title": "线性函数作图应用题"
+      },
+      {
+       "slug": "writing-linear-functions-word-problems",
+       "title": "解决线性函数应用题"
+      }
+     ]
+    }
+   ],
+   "exercises": 11
+  },
+  {
+   "slug": "x53b43a0f3967e50d:shu-ju-de-fen-xi",
+   "title": "数据的分析",
+   "lessons": [
+    {
+     "title": "数据的集中趋势",
+     "exercises": [
+      {
+       "slug": "mean_median_and_mode",
+       "title": "平均数，中位数和众数"
+      },
+      {
+       "slug": "find-a-missing-value-given-the-mean",
+       "title": "已知平均值求缺失值"
+      },
+      {
+       "slug": "effects-of-shifting-adding-removing-data-point",
+       "title": "移动，增加和减少一个数据点的影响"
+      }
+     ]
+    },
+    {
+     "title": "数据的波动程度",
+     "exercises": [
+      {
+       "slug": "standard_deviation_of_a_population",
+       "title": "总体的标准差"
+      },
+      {
+       "slug": "variance",
+       "title": "方差"
+      },
+      {
+       "slug": "standard_deviation",
+       "title": "样本与总体的标准差"
+      }
+     ]
+    }
+   ],
+   "exercises": 6
+  }
+ ]
+}

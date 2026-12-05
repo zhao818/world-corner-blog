@@ -1,0 +1,1054 @@
+{
+ "slug": "statistics-probability",
+ "title": "统计和概率",
+ "url": "/math/statistics-probability",
+ "source": "zh.khanacademy.org",
+ "units": [
+  {
+   "slug": "analyzing-categorical-data",
+   "title": "分析分类数据",
+   "lessons": [
+    {
+     "title": "分析一个分类变量",
+     "exercises": [
+      {
+       "slug": "individuals-variables-categorical-quantitative-data",
+       "title": "个体、变量和分类与定量数据"
+      },
+      {
+       "slug": "reading_pictographs_2",
+       "title": "读图表（多步骤题目）"
+      },
+      {
+       "slug": "creating_bar_charts_1",
+       "title": "制作条形统计图"
+      },
+      {
+       "slug": "reading_bar_charts_2",
+       "title": "解读条形统计图（两个步骤的问题）"
+      }
+     ]
+    },
+    {
+     "title": "双向表",
+     "exercises": [
+      {
+       "slug": "reading-two-way-frequency-tables",
+       "title": "解读双向频率表"
+      },
+      {
+       "slug": "two-way-frequency-tables",
+       "title": "创建双向频率表"
+      },
+      {
+       "slug": "two-way-relative-frequency-tables",
+       "title": "创建双向相对频率表"
+      },
+      {
+       "slug": "reading-two-way-relative-frequency-tables",
+       "title": "读双向相对频率表"
+      },
+      {
+       "slug": "frequencies-of-bivariate-data",
+       "title": "解释双向表"
+      },
+      {
+       "slug": "trends-in-categorical-data",
+       "title": "分类数据中的趋势"
+      }
+     ]
+    },
+    {
+     "title": "双向表中的分布",
+     "exercises": [
+      {
+       "slug": "identifying-marginal-conditional-distributions",
+       "title": "识别边际和条件分布"
+      },
+      {
+       "slug": "calculating-marginal-distributions",
+       "title": "边际分布"
+      },
+      {
+       "slug": "calculating-conditional-distributions",
+       "title": "条件分布"
+      }
+     ]
+    }
+   ],
+   "exercises": 13
+  },
+  {
+   "slug": "displaying-describing-data",
+   "title": "显示和比较定量数据",
+   "lessons": [
+    {
+     "title": "使用图表显示定量数据",
+     "exercises": [
+      {
+       "slug": "creating-frequency-tables",
+       "title": "构建频率分布表"
+      },
+      {
+       "slug": "creating-dot-plots",
+       "title": "构建点阵图"
+      },
+      {
+       "slug": "analyzing-with-dot-plots",
+       "title": "读点阵图和频率分布表"
+      },
+      {
+       "slug": "creating-histograms",
+       "title": "构建直方图"
+      },
+      {
+       "slug": "reading-histograms",
+       "title": "读直方图"
+      },
+      {
+       "slug": "reading_stem_and_leaf_plots",
+       "title": "解读茎叶图"
+      }
+     ]
+    },
+    {
+     "title": "描述和比较分布",
+     "exercises": [
+      {
+       "slug": "shape-of-distributions",
+       "title": "分布的形状"
+      },
+      {
+       "slug": "clusters--gaps--peaks--and-outliers",
+       "title": "聚集, 间隔, 峰和异常值"
+      },
+      {
+       "slug": "comparing-populations",
+       "title": "分布比较"
+      },
+      {
+       "slug": "comparing-data-displays",
+       "title": "比较数据呈现方式"
+      },
+      {
+       "slug": "interpreting-and-comparing-data-distributions",
+       "title": "比较数据分布"
+      },
+      {
+       "slug": "comparing-distribution",
+       "title": "比较中心和分布"
+      }
+     ]
+    }
+   ],
+   "exercises": 12
+  },
+  {
+   "slug": "summarizing-quantitative-data",
+   "title": "总结定量数据",
+   "lessons": [
+    {
+     "title": "测量定量数据的中心",
+     "exercises": [
+      {
+       "slug": "mean_median_and_mode",
+       "title": "平均数，中位数和众数"
+      },
+      {
+       "slug": "calculating-the-mean",
+       "title": "计算平均值"
+      },
+      {
+       "slug": "calculating-the-median",
+       "title": "计算中位数"
+      }
+     ]
+    },
+    {
+     "title": "更多关于平均数与中位数的知识",
+     "exercises": [
+      {
+       "slug": "calculating-the-mean-from-various-data-displays",
+       "title": "计算平均值: 图表中的数据"
+      },
+      {
+       "slug": "calculating-the-median-from-data-displays",
+       "title": "计算中位数：数据显示"
+      },
+      {
+       "slug": "effects-of-shifting-adding-removing-data-point",
+       "title": "移动，增加和减少一个数据点的影响"
+      },
+      {
+       "slug": "find-a-missing-value-given-the-mean",
+       "title": "已知平均值求缺失值"
+      },
+      {
+       "slug": "median-and-range-puzzlers",
+       "title": "中位数和范围思考题"
+      }
+     ]
+    },
+    {
+     "title": "四分位差 (IQR)",
+     "exercises": [
+      {
+       "slug": "calculating-the-interquartile-range--iqr-",
+       "title": "四分位差 (IQR)"
+      }
+     ]
+    },
+    {
+     "title": "总体的方差与标准差",
+     "exercises": [
+      {
+       "slug": "standard_deviation_of_a_population",
+       "title": "总体的标准差"
+      }
+     ]
+    },
+    {
+     "title": "样本的方差与标准差",
+     "exercises": [
+      {
+       "slug": "variance",
+       "title": "方差"
+      },
+      {
+       "slug": "standard_deviation",
+       "title": "样本与总体的标准差"
+      }
+     ]
+    },
+    {
+     "title": "箱线图",
+     "exercises": [
+      {
+       "slug": "box-plots",
+       "title": "构建箱形图"
+      },
+      {
+       "slug": "analyzing-data-with-box-plots",
+       "title": "如何看懂箱形图"
+      },
+      {
+       "slug": "interpreting-quartiles-on-box-plots",
+       "title": "解释四分位数 "
+      },
+      {
+       "slug": "identifying-outliers",
+       "title": "识别异常值"
+      }
+     ]
+    },
+    {
+     "title": "其他测量分布的方法",
+     "exercises": [
+      {
+       "slug": "calculating-the-mean-absolute-deviation--mad-",
+       "title": "平均绝对偏差（MAD）"
+      }
+     ]
+    }
+   ],
+   "exercises": 17
+  },
+  {
+   "slug": "modeling-distributions-of-data",
+   "title": "数据分布建模",
+   "lessons": [
+    {
+     "title": "百分位数",
+     "exercises": [
+      {
+       "slug": "calculating-percentiles",
+       "title": "计算百分位数"
+      }
+     ]
+    },
+    {
+     "title": "Z-分数",
+     "exercises": [
+      {
+       "slug": "z_scores_1",
+       "title": "计算z值"
+      }
+     ]
+    },
+    {
+     "title": "线性变换的影响",
+     "exercises": [
+      {
+       "slug": "transforming-data",
+       "title": "转换数据"
+      }
+     ]
+    },
+    {
+     "title": "密度曲线",
+     "exercises": [
+      {
+       "slug": "density-curves",
+       "title": "密度曲线的性质"
+      },
+      {
+       "slug": "area-under-density-curves",
+       "title": "密度曲线下的面积"
+      }
+     ]
+    },
+    {
+     "title": "正态分布和经验法则",
+     "exercises": [
+      {
+       "slug": "empirical_rule",
+       "title": "经验法则"
+      }
+     ]
+    },
+    {
+     "title": "正态分布计算",
+     "exercises": [
+      {
+       "slug": "z_scores_2",
+       "title": "正态分布: 高于或低于特定点的面积"
+      },
+      {
+       "slug": "z_scores_3",
+       "title": "正态分布: 两个特定点之间的面积"
+      },
+      {
+       "slug": "normal-calculations-3",
+       "title": "正态分布的反向计算"
+      }
+     ]
+    }
+   ],
+   "exercises": 9
+  },
+  {
+   "slug": "describing-relationships-quantitative-data",
+   "title": "探索双变量数值数据",
+   "lessons": [
+    {
+     "title": "散点图简介",
+     "exercises": [
+      {
+       "slug": "constructing-scatter-plots",
+       "title": "构造一个散点图"
+      },
+      {
+       "slug": "making-good-scatter-plots",
+       "title": "绘制合适的散点图"
+      },
+      {
+       "slug": "positive-and-negative-linear-correlations-from-scatter-plots",
+       "title": "散点图中的正、负线性相关"
+      },
+      {
+       "slug": "interpreting-scatter-plots",
+       "title": "描述散点的趋势"
+      }
+     ]
+    },
+    {
+     "title": "相关系数",
+     "exercises": [
+      {
+       "slug": "correlation-coefficient-intuition",
+       "title": "相关系数的认知"
+      }
+     ]
+    },
+    {
+     "title": "趋势线简介",
+     "exercises": [
+      {
+       "slug": "plotting_the_line_of_best_fit",
+       "title": "盯着最佳拟合线"
+      },
+      {
+       "slug": "equations-of-lines-of-best-fit-to-make-predictions",
+       "title": "估计最佳拟合线方程，并用它们进行预测"
+      },
+      {
+       "slug": "linear-models-of-bivariate-data",
+       "title": "最佳拟合线斜率的估算"
+      }
+     ]
+    },
+    {
+     "title": "最小二乘法回归公式",
+     "exercises": [
+      {
+       "slug": "calculating-interpreting-residuals",
+       "title": "计算和解释残差"
+      },
+      {
+       "slug": "calculating-equation-least-squares",
+       "title": "计算最小二乘线的方程"
+      },
+      {
+       "slug": "interpreting-slope-and-y-intercept-of-lines-of-best-fit",
+       "title": "线性模型的斜率与y-轴截距的解释"
+      }
+     ]
+    },
+    {
+     "title": "评估最小二乘回归拟合的模型",
+     "exercises": [
+      {
+       "slug": "residual-plots",
+       "title": "残差图"
+      },
+      {
+       "slug": "influential-points",
+       "title": "影响点"
+      }
+     ]
+    }
+   ],
+   "exercises": 13
+  },
+  {
+   "slug": "designing-studies",
+   "title": "研究设计",
+   "lessons": [
+    {
+     "title": "统计问题",
+     "exercises": [
+      {
+       "slug": "statistical-questions",
+       "title": "统计问题"
+      }
+     ]
+    },
+    {
+     "title": "取样和观察研究",
+     "exercises": [
+      {
+       "slug": "valid-claims",
+       "title": "有效的结论"
+      },
+      {
+       "slug": "making-inferences-from-random-samples",
+       "title": "从随机样本中推断"
+      },
+      {
+       "slug": "identifying-population-sample",
+       "title": "确定样本数量和样本"
+      }
+     ]
+    },
+    {
+     "title": "采样方法",
+     "exercises": [
+      {
+       "slug": "using-probability-to-make-fair-decisions",
+       "title": "利用概率做出公平的决定"
+      },
+      {
+       "slug": "simple-random-samples",
+       "title": "简单随机抽样"
+      },
+      {
+       "slug": "sampling-methods",
+       "title": "采样方法"
+      }
+     ]
+    },
+    {
+     "title": "研究类型（实验性与观察性）",
+     "exercises": [
+      {
+       "slug": "types-of-statistical-studies",
+       "title": "统计研究的类型"
+      }
+     ]
+    },
+    {
+     "title": "实验",
+     "exercises": [
+      {
+       "slug": "experiment-designs",
+       "title": "实验设计"
+      }
+     ]
+    }
+   ],
+   "exercises": 9
+  },
+  {
+   "slug": "probability-library",
+   "title": "概率",
+   "lessons": [
+    {
+     "title": "基础理论概率",
+     "exercises": [
+      {
+       "slug": "probability_1",
+       "title": "简单的概率"
+      },
+      {
+       "slug": "understanding-probability",
+       "title": "比较概率"
+      }
+     ]
+    },
+    {
+     "title": "样本空间概率",
+     "exercises": [
+      {
+       "slug": "describing-subsets-of-sample-spaces",
+       "title": "样本空间的子集"
+      }
+     ]
+    },
+    {
+     "title": "基础集合运算",
+     "exercises": [
+      {
+       "slug": "basic_set_notation",
+       "title": "基础集合符号"
+      }
+     ]
+    },
+    {
+     "title": "实验概率",
+     "exercises": [
+      {
+       "slug": "finding-probability",
+       "title": "实验概率"
+      },
+      {
+       "slug": "using-probability-to-make-predictions",
+       "title": "用概率预测结果"
+      }
+     ]
+    },
+    {
+     "title": "随机性, 概率, 和模拟",
+     "exercises": [
+      {
+       "slug": "interpreting-results-simulations",
+       "title": "理解模拟的结果"
+      }
+     ]
+    },
+    {
+     "title": "加法法则",
+     "exercises": [
+      {
+       "slug": "adding-probability",
+       "title": "概率相加"
+      },
+      {
+       "slug": "two-way-tables-venn-diagrams-probability",
+       "title": "双向表, 文氏图, 和概率"
+      }
+     ]
+    },
+    {
+     "title": "独立事件的乘法法则",
+     "exercises": [
+      {
+       "slug": "sample-spaces-for-compound-events",
+       "title": "复合事件的样本空间"
+      },
+      {
+       "slug": "independent_probability",
+       "title": "独立概率"
+      },
+      {
+       "slug": "compound-events",
+       "title": "复合事件的概率计算"
+      }
+     ]
+    },
+    {
+     "title": "相依事件的乘法法则",
+     "exercises": [
+      {
+       "slug": "dependent_probability",
+       "title": "相依概率"
+      }
+     ]
+    },
+    {
+     "title": "条件概率和独立性",
+     "exercises": [
+      {
+       "slug": "calculating-conditional-probability",
+       "title": "计算条件概率"
+      },
+      {
+       "slug": "identifying-dependent-and-independent-events",
+       "title": "独立和相对事件"
+      }
+     ]
+    }
+   ],
+   "exercises": 15
+  },
+  {
+   "slug": "counting-permutations-and-combinations",
+   "title": "计数、排列和组合",
+   "lessons": [
+    {
+     "title": "计数原理和阶乘",
+     "exercises": [
+      {
+       "slug": "fundamental-counting-principle",
+       "title": "计数原理"
+      }
+     ]
+    },
+    {
+     "title": "排列",
+     "exercises": [
+      {
+       "slug": "permutations_1",
+       "title": "排列"
+      }
+     ]
+    },
+    {
+     "title": "组合",
+     "exercises": [
+      {
+       "slug": "combinations_1",
+       "title": "组合"
+      },
+      {
+       "slug": "permutations_and_combinations_2",
+       "title": "排列与组合"
+      }
+     ]
+    },
+    {
+     "title": "组合数学与概率",
+     "exercises": [
+      {
+       "slug": "probability_with_perm_comb",
+       "title": "排列与组合的概率"
+      }
+     ]
+    }
+   ],
+   "exercises": 5
+  },
+  {
+   "slug": "random-variables-stats-library",
+   "title": "随机变量",
+   "lessons": [
+    {
+     "title": "离散随机变量",
+     "exercises": [
+      {
+       "slug": "constructing-probability-distributions",
+       "title": "构建概率分布"
+      },
+      {
+       "slug": "probability-models",
+       "title": "概率模型"
+      },
+      {
+       "slug": "probability-discrete-random-variables",
+       "title": "离散随机变量的概率"
+      },
+      {
+       "slug": "expected_value",
+       "title": "期望值"
+      },
+      {
+       "slug": "mean-expected-value-discrete-random-variable",
+       "title": "离散随机变量的平均值 (期望值)"
+      },
+      {
+       "slug": "standard-deviation-discrete-random-variable",
+       "title": "离散随机变量的标准差"
+      }
+     ]
+    },
+    {
+     "title": "连续随机变量",
+     "exercises": [
+      {
+       "slug": "probability-density-curves",
+       "title": "密度曲线中的概率"
+      },
+      {
+       "slug": "probability-normal-density-curves",
+       "title": "正规密度曲线中的概率"
+      }
+     ]
+    },
+    {
+     "title": "转换随机变量",
+     "exercises": [
+      {
+       "slug": "transforming-random-variables",
+       "title": "转换随机变量"
+      }
+     ]
+    },
+    {
+     "title": "组合随机变量",
+     "exercises": [
+      {
+       "slug": "combining-random-variables",
+       "title": "组合随机变量"
+      }
+     ]
+    },
+    {
+     "title": "二项随机变量",
+     "exercises": [
+      {
+       "slug": "identifying-binomial-variables",
+       "title": "识别二项变量"
+      },
+      {
+       "slug": "binomial-probability",
+       "title": "二项分布概率公式"
+      },
+      {
+       "slug": "calculating-binomial-probability",
+       "title": "计算二项分布概率"
+      }
+     ]
+    },
+    {
+     "title": "二项分布的平均数和标准差公式",
+     "exercises": [
+      {
+       "slug": "mean-standard-deviation-binomial-variable",
+       "title": "二项随机变量的平均值和标准差"
+      }
+     ]
+    },
+    {
+     "title": "几何随机变量",
+     "exercises": [
+      {
+       "slug": "binomial-vs-geometric-variables",
+       "title": "二项与几何随机变量"
+      },
+      {
+       "slug": "geometric-probability",
+       "title": "几何概率"
+      },
+      {
+       "slug": "cumulative-geometric-probability",
+       "title": "累积几何概率"
+      }
+     ]
+    },
+    {
+     "title": "期望值",
+     "exercises": [
+      {
+       "slug": "expected-value-with-empirical-probabilities",
+       "title": "具有经验概率的预期值"
+      },
+      {
+       "slug": "expected-value-with-calculated-probabilities",
+       "title": "具有计算概率的预期值"
+      },
+      {
+       "slug": "making-decisions-with-expected-values",
+       "title": "使用预期值做出决策"
+      }
+     ]
+    }
+   ],
+   "exercises": 20
+  },
+  {
+   "slug": "sampling-distributions-library",
+   "title": "抽样分布",
+   "lessons": [
+    {
+     "title": "什么是抽样分布？",
+     "exercises": [
+      {
+       "slug": "biased-unbiased-estimators",
+       "title": "有偏和无偏估计量"
+      }
+     ]
+    },
+    {
+     "title": "样本比例的抽样分布",
+     "exercises": [
+      {
+       "slug": "normal-condition-sample-proportions",
+       "title": "样本分布的正态条件"
+      },
+      {
+       "slug": "sampling-distribution-sample-proportion-mean-standard-deviation",
+       "title": "样本比例的平均值和正态分布"
+      },
+      {
+       "slug": "finding-probabilities-sample-proportions",
+       "title": "求出样本比例的概率"
+      }
+     ]
+    },
+    {
+     "title": "样本均值的抽样分布",
+     "exercises": [
+      {
+       "slug": "mean-standard-deviation-sample-means",
+       "title": "均值和样本均值的抽样分布"
+      },
+      {
+       "slug": "sample-means-central-limit-theorem",
+       "title": "样本均值和中心极限定理"
+      },
+      {
+       "slug": "finding-probabilities-sample-means",
+       "title": "求解样本均值的概率"
+      }
+     ]
+    }
+   ],
+   "exercises": 7
+  },
+  {
+   "slug": "confidence-intervals-one-sample",
+   "title": "置信区间",
+   "lessons": [
+    {
+     "title": "估计人口比例",
+     "exercises": [
+      {
+       "slug": "conditions-one-sample-z-interval-proportion",
+       "title": "设立比例的 z 区间所需条件"
+      },
+      {
+       "slug": "finding-critical-value-z-for-confidence-level",
+       "title": "求解置信度的临界值 z* "
+      },
+      {
+       "slug": "calculating-one-sample-z-interval-proportion",
+       "title": "计算比例的 z 区间"
+      },
+      {
+       "slug": "sample-size-margin-error-one-sample-z-interval",
+       "title": "p 的 z 区间内的样本大小和边际误差"
+      }
+     ]
+    },
+    {
+     "title": "估计总体平均值",
+     "exercises": [
+      {
+       "slug": "conditions-one-sample-t-interval-mean",
+       "title": "为均值设立 t 区间的条件"
+      },
+      {
+       "slug": "finding-critical-value-t",
+       "title": "求解置信度的临界值 t* "
+      },
+      {
+       "slug": "calculating-one-sample-t-interval-mean",
+       "title": "计算均值的 t 区间"
+      },
+      {
+       "slug": "sample-size-margin-error-one-sample-t-interval-mean",
+       "title": "均值置信区间上的样本大小和边际误差"
+      }
+     ]
+    }
+   ],
+   "exercises": 8
+  },
+  {
+   "slug": "significance-tests-one-sample",
+   "title": "显著性检验 (假设检验)",
+   "lessons": [
+    {
+     "title": "显著性检验的思想",
+     "exercises": [
+      {
+       "slug": "hypothesis-testing-with-simulations",
+       "title": "简单的假设检验"
+      },
+      {
+       "slug": "writing-null-and-alternative-hypotheses-informal",
+       "title": "构写虚假设和备择假设"
+      },
+      {
+       "slug": "estimating-p-values-and-making-conclusions",
+       "title": "根据模拟估算 P-值"
+      }
+     ]
+    },
+    {
+     "title": "误差概率和检出力",
+     "exercises": [
+      {
+       "slug": "type-i-error-type-ii-error-power",
+       "title": "类型 I 与 类型 II 错误"
+      },
+      {
+       "slug": "error-probabilities-power",
+       "title": "误差概率和检出力"
+      }
+     ]
+    },
+    {
+     "title": "关于总体比例的检测",
+     "exercises": [
+      {
+       "slug": "writing-hypotheses-one-sample-z-test-proportion",
+       "title": "构写比例检验的假设"
+      },
+      {
+       "slug": "checking-conditions-one-sample-z-test-proportion",
+       "title": "对比例进行 z 检验的条件"
+      },
+      {
+       "slug": "test-stat-one-sample-z-test-p",
+       "title": "在对比例进行 z 检验时, 如何计算检验统计量"
+      },
+      {
+       "slug": "p-value-one-sample-z-test-p",
+       "title": "在对比例进行 z 检验时, 如何计算P-值"
+      },
+      {
+       "slug": "conclusions-one-sample-z-test-proportion",
+       "title": "对比例的 z 检验做出结论"
+      }
+     ]
+    },
+    {
+     "title": "关于总体平均值的测试",
+     "exercises": [
+      {
+       "slug": "writing-hypotheses-one-sample-t-test-mean",
+       "title": "为均值的某项检验构写假设"
+      },
+      {
+       "slug": "checking-conditions-one-sample-t-test-mean",
+       "title": "对均值进行 t 检验的条件"
+      },
+      {
+       "slug": "test-statistic-t-test",
+       "title": "在对均值进行 t 检验时, 如何计算检验统计量"
+      },
+      {
+       "slug": "p-value-t-test-mean",
+       "title": "在对均值进行 t 检验时, 如何计算P值"
+      },
+      {
+       "slug": "conclusions-one-sample-t-test-mean",
+       "title": "对均值的 t 检验做出结论"
+      }
+     ]
+    }
+   ],
+   "exercises": 15
+  },
+  {
+   "slug": "significance-tests-confidence-intervals-two-samples",
+   "title": "组之间差异的两个样本推断",
+   "lessons": [
+    {
+     "title": "比较两个平均值",
+     "exercises": [
+      {
+       "slug": "hypothesis-testing-in-experiments",
+       "title": "假设检验的实验"
+      }
+     ]
+    }
+   ],
+   "exercises": 1
+  },
+  {
+   "slug": "inference-categorical-data-chi-square-tests",
+   "title": "分类数据的推理 (卡方测试)",
+   "lessons": [
+    {
+     "title": "卡方拟合优度检验",
+     "exercises": [
+      {
+       "slug": "expected-counts-chi-square-goodness-of-fit-test",
+       "title": "拟合优度检验中的预期统计数"
+      },
+      {
+       "slug": "checking-conditions-chi-square-goodness-of-fit-test",
+       "title": "拟合优度检验的条件"
+      },
+      {
+       "slug": "test-statistic-p-value-chi-square-goodness-of-fit-test",
+       "title": "拟合优度检验中的检验统计值和P值"
+      },
+      {
+       "slug": "conclusions-chi-square-goodness-of-fit-test",
+       "title": "拟合优度检验的结论"
+      }
+     ]
+    },
+    {
+     "title": "关系的卡方检验",
+     "exercises": [
+      {
+       "slug": "expected-counts-chi-square-test-two-way-tables",
+       "title": "带双向表的卡方检验的期望个数"
+      },
+      {
+       "slug": "test-statistics-p-values-chi-square-tests-two-way-tables",
+       "title": "双向表卡方检验的检验统计量和P-值"
+      },
+      {
+       "slug": "conclusions-chi-square-tests-for-two-way-tables",
+       "title": "对双向表卡方检验做出结论"
+      }
+     ]
+    }
+   ],
+   "exercises": 7
+  },
+  {
+   "slug": "advanced-regression-inference-transforming",
+   "title": "高级回归 (推理和转换)",
+   "lessons": [
+    {
+     "title": "关于斜率的推断",
+     "exercises": [
+      {
+       "slug": "confidence-interval-slope",
+       "title": "斜率的置信区间"
+      },
+      {
+       "slug": "test-statistic-p-value-t-test-slope",
+       "title": "斜率的检验统计量"
+      },
+      {
+       "slug": "conclusions-t-test-slope",
+       "title": "对斜率作结论"
+      }
+     ]
+    },
+    {
+     "title": "非线性回归",
+     "exercises": [
+      {
+       "slug": "fitting-functions-to-scatter-plots",
+       "title": "散点图的二次函数和指数函数拟合"
+      }
+     ]
+    }
+   ],
+   "exercises": 4
+  },
+  {
+   "slug": "analysis-of-variance-anova-library",
+   "title": "方差分析(ANOVA)",
+   "lessons": [],
+   "exercises": 0
+  }
+ ]
+}

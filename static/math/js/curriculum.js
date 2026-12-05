@@ -131,13 +131,13 @@
   // 严格核对手机可汗学院中文版 App「数学」官方目录顺序：
   // 六年级 → 七年级 → 八年级 → 初级代数 → 代数基础 → 代数1 → 代数2 → 基础几何 → 高中几何 → 三角函数
   var stages = [
-    { id: 'stage_g6', order: 1, title: '六年级（小学衔接初中）', enTitle: 'Grade 6', grades: '可汗中文版 · 六年级', status: 'live', khanUrl: 'https://zh.khanacademy.org/math/cc-sixth-grade-math', desc: '对应第 1 单元：从比、比例表格、单位率与百分数起步，搭稳进入初中的核心数感。', topics: [{ name: '比与等值比', playable: true }, { name: '单位率与正比例', playable: true }, { name: '百分数与折扣', playable: true }] },
-    { id: 'stage_g7', order: 2, title: '七年级（有理数与方程）', enTitle: 'Grade 7', grades: '可汗中文版 · 七年级', status: 'live', khanUrl: 'https://zh.khanacademy.org/math/cc-seventh-grade-math', desc: '严格按手机 App 七年级起点：第 1 单元「有理数」（负数入门、数轴、相反数、绝对值、四则运算），随后衔接整式、一元一次方程与不等式。', topics: [{ name: '有理数（负数/数轴/相反数）', playable: true }, { name: '负数加减乘除', playable: true }, { name: '整式与合并同类项', playable: true }, { name: '一元一次方程与不等式', playable: true }] },
-    { id: 'stage_g8', order: 3, title: '八年级（三角形与勾股定理）', enTitle: 'Grade 8', grades: '可汗中文版 · 八年级', status: 'live', khanUrl: 'https://zh.khanacademy.org/math/cc-eighth-grade-math', desc: '严格按手机 App 八年级起点：第 1 单元「三角形」（边、角与内角和），扩展到周长面积、圆与勾股定理。', topics: [{ name: '三角形的边与角', playable: true }, { name: '周长、面积与圆', playable: true }, { name: '勾股定理与应用', playable: true }, { name: '一次函数入门', playable: true }] },
-    { id: 'stage_prealg_basics', order: 4, title: '初级代数 → 代数基础 → 代数1', enTitle: 'Pre-algebra · Algebra Basics · Algebra 1', grades: '可汗中文版 · 代数主线', status: 'live', khanUrl: 'https://zh.khanacademy.org/math/algebra', desc: '对应第 5 单元：平面直角坐标系、斜率与截距、函数 f(x)、二元一次方程组与二次因式分解。', topics: [{ name: '平面直角坐标系', playable: true }, { name: '斜率与截距 y=kx+b', playable: true }, { name: '函数求值与方程组', playable: true }, { name: '二次方程因式分解', playable: true }] },
-    { id: 'stage_alg2', order: 5, title: '代数2', enTitle: 'Algebra 2', grades: '可汗中文版 · 高中代数进阶', status: 'soon', khanUrl: 'https://zh.khanacademy.org/math/algebra2', desc: '深入多项式、复数、指数与对数、有理函数与函数变换。', topics: [{ name: '多项式与复数', playable: false }, { name: '指数与对数函数', playable: false }, { name: '有理函数与变换', playable: false }] },
-    { id: 'stage_geom', order: 6, title: '基础几何 → 高中几何', enTitle: 'Basic Geometry · High School Geometry', grades: '可汗中文版 · 几何专精', status: 'soon', khanUrl: 'https://zh.khanacademy.org/math/geometry', desc: '系统训练几何变换、全等与相似证明、圆与解析几何、立体几何。', topics: [{ name: '几何变换与全等', playable: false }, { name: '相似三角形证明', playable: false }, { name: '圆与解析几何', playable: false }] },
-    { id: 'stage_trig', order: 7, title: '三角函数', enTitle: 'Trigonometry', grades: '可汗中文版 · 三角专题', status: 'soon', khanUrl: 'https://zh.khanacademy.org/math/trigonometry', desc: '从直角三角形三角比到单位圆、弧度制、三角函数图像与恒等式。', topics: [{ name: '直角三角形三角比', playable: false }, { name: '单位圆与弧度制', playable: false }, { name: '三角恒等式与图像', playable: false }] }
+    { id: 'stage_g6', order: 1, title: '六年级（小学衔接初中）', enTitle: 'Grade 6', grades: '可汗中文版 · 六年级', status: 'live', khanUrl: 'https://zh.khanacademy.org/math/zh-grade-6', desc: '9 个单元全部上线：分数乘法、分数除法、比、圆、百分数、扇形统计图、圆柱与圆锥、比例、整理和复习。另有「初中核心」精编单元「比、比例与百分数」。', topics: [{ name: '分数乘除法', playable: true }, { name: '比与比例', playable: true }, { name: '圆与扇形统计图', playable: true }] },
+    { id: 'stage_g7', order: 2, title: '七年级（有理数与方程）', enTitle: 'Grade 7', grades: '可汗中文版 · 七年级', status: 'live', khanUrl: 'https://zh.khanacademy.org/math/zh-grade-7', desc: '10 个单元全部上线：有理数、整式的加减、一元一次方程、几何图形初步、相交线与平行线、实数、平面直角坐标系、二元一次方程组、不等式与不等式组、数据的收集整理与描述。', topics: [{ name: '有理数与数轴', playable: true }, { name: '整式与一元一次方程', playable: true }, { name: '方程组与不等式', playable: true }] },
+    { id: 'stage_g8', order: 3, title: '八年级（三角形与勾股定理）', enTitle: 'Grade 8', grades: '可汗中文版 · 八年级', status: 'live', khanUrl: 'https://zh.khanacademy.org/math/zh-grade-8', desc: '10 个单元全部上线：三角形、全等三角形、轴对称、整式的乘法与因式分解、分式、二次根式、勾股定理、平行四边形、一次函数、数据的分析。', topics: [{ name: '三角形与全等', playable: true }, { name: '因式分解与分式', playable: true }, { name: '勾股定理与一次函数', playable: true }] },
+    { id: 'stage_prealg_basics', order: 4, title: '初级代数 → 代数基础 → 代数1', enTitle: 'Pre-algebra · Algebra Basics · Algebra 1', grades: '可汗中文版 · 代数主线', status: 'live', khanUrl: 'https://zh.khanacademy.org/math/pre-algebra', desc: '三门课程全部上线：初级代数 15 个单元、代数基础 8 个单元、代数1 17 个单元（含因式分解、二次方程、无理数）。', topics: [{ name: '因数倍数与比率', playable: true }, { name: '方程、不等式与函数', playable: true }, { name: '因式分解与二次方程', playable: true }] },
+    { id: 'stage_alg2', order: 5, title: '代数2', enTitle: 'Algebra 2', grades: '可汗中文版 · 高中代数进阶', status: 'live', khanUrl: 'https://zh.khanacademy.org/math/algebra2', desc: '13 个单元全部上线：函数、复数、多项式、根与系数、有理函数关系、指数增长与衰变、指数与对数、三角函数、高等方程与函数、级数、建模、圆锥曲线。', topics: [{ name: '多项式与复数', playable: true }, { name: '指数与对数函数', playable: true }, { name: '有理函数与变换', playable: true }] },
+    { id: 'stage_geom', order: 6, title: '基础几何 → 高中几何', enTitle: 'Basic Geometry · High School Geometry', grades: '可汗中文版 · 几何专精', status: 'live', khanUrl: 'https://zh.khanacademy.org/math/geometry', desc: '基础几何 8 个单元 + 高中几何 9 个单元全部上线：几何变换、全等与相似证明、解析几何、圆锥曲线、圆与立体几何。', topics: [{ name: '几何变换与全等', playable: true }, { name: '相似三角形证明', playable: true }, { name: '圆与解析几何', playable: true }] },
+    { id: 'stage_trig', order: 7, title: '三角函数', enTitle: 'Trigonometry', grades: '可汗中文版 · 三角专题', status: 'live', khanUrl: 'https://zh.khanacademy.org/math/trigonometry', desc: '4 个单元全部上线：直角三角形与三角比、单位圆与弧度制、正弦函数图像与建模、正弦定理与余弦定理、反三角函数、三角方程与恒等式。', topics: [{ name: '直角三角形三角比', playable: true }, { name: '单位圆与弧度制', playable: true }, { name: '三角恒等式与图像', playable: true }] }
   ];
 
   var badges = [
@@ -157,6 +157,42 @@
     { id: 'quest_xp', title: '获得 40 XP', target: 40, metric: 'xpToday' },
     { id: 'quest_review', title: '完成 1 次错题复习', target: 1, metric: 'reviewsToday' }
   ];
+
+  // ====== 课程扩展：js/content/<course>.js 经 scripts/math/content-tool.js build 生成的轻量索引 ======
+  // 上面 5 个单元保留原有 ID（老存档不变），作为「初中核心」课程；新课程按可汗目录顺序排在后面。
+  var index = global.MathContentIndex || { courses: [] };
+  var THEMES = ['green', 'blue', 'purple', 'teal'];
+  var SKILL_COURSE = Object.create(null);
+  var COURSES = [{
+    id: 'core', slug: '', title: '初中核心 · 六至八年级', order: 9, builtin: true,
+    khanRef: '可汗中文版 · 六至八年级精编', khanUrl: 'https://zh.khanacademy.org/math',
+    units: units.map(function (u) { return u.id; })
+  }];
+  units.forEach(function (u) { u.courseId = 'core'; u.levels.forEach(function (l) { l.skills.forEach(function (s) { SKILL_COURSE[s] = 'core'; }); }); });
+  (index.courses || []).slice().sort(function (a, b) { return (a.order || 0) - (b.order || 0); }).forEach(function (c, ci) {
+    COURSES.push({
+      id: c.id, slug: c.slug || '', title: c.title, order: c.order || 0, realm: c.realm || null,
+      khanRef: c.khanRef || '', khanUrl: c.khanUrl || '', levelCount: c.levelCount,
+      units: c.units.map(function (u) { return u.id; })
+    });
+    c.units.forEach(function (iu, ui) {
+      var unit = {
+        id: iu.id, courseId: c.id, order: (ci + 2) * 100 + ui, theme: iu.theme || THEMES[(ci + ui) % THEMES.length],
+        badgeId: iu.id + '_badge', title: iu.title, subtitle: iu.subtitle || '', realm: iu.realm || null,
+        icon: iu.icon || '', landmarks: iu.landmarks || null, badgeName: iu.badgeName || '',
+        khanRef: (c.khanRef || '可汗中文版') + (iu.khanTitle ? ' · ' + iu.khanTitle : ''),
+        khanUrl: (c.khanUrl || '') + (iu.khan ? '/' + iu.khan : ''),
+        levels: iu.levels.map(function (il) {
+          il.skills.forEach(function (s) { SKILL_COURSE[s] = c.id; });
+          return { id: il.id, unitId: iu.id, index: il.index, title: il.title, icon: il.icon, isBoss: il.isBoss,
+            skills: il.skills.slice(), questionCount: il.questionCount, lesson: null };
+        })
+      };
+      units.push(unit);
+      badges.push({ id: unit.badgeId, icon: iu.icon || '🏅', name: iu.badgeName || (iu.title + '通关'),
+        desc: '完成「' + iu.title + '」单元的 BOSS 试炼。' });
+    });
+  });
 
   function getAllLevels() {
     var all = [];
@@ -180,10 +216,34 @@
     for (var i = 0; i < badges.length; i++) if (badges[i].id === id) return badges[i];
     return null;
   }
+  function getCourse(id) {
+    for (var i = 0; i < COURSES.length; i++) if (COURSES[i].id === id) return COURSES[i];
+    return null;
+  }
+  function getCourseOfUnit(unitId) {
+    var u = getUnitById(unitId);
+    return u ? getCourse(u.courseId) : null;
+  }
+  function getCourseOfLevel(levelId) {
+    var l = getLevelById(levelId);
+    return l ? getCourseOfUnit(l.unitId) : null;
+  }
 
   global.MathCurriculum = {
-    STAGES: stages, UNITS: units, BADGES: badges, DAILY_QUESTS: quests,
+    STAGES: stages, UNITS: units, COURSES: COURSES, BADGES: badges, DAILY_QUESTS: quests,
     getAllLevels: getAllLevels, getLevelById: getLevelById, getUnitById: getUnitById,
-    getUnitByLevelId: getUnitByLevelId, getBadgeById: getBadgeById
+    getUnitByLevelId: getUnitByLevelId, getBadgeById: getBadgeById,
+    getCourse: getCourse, getCourseOfUnit: getCourseOfUnit, getCourseOfLevel: getCourseOfLevel,
+    getCourseIdOfSkill: function (skillId) { return SKILL_COURSE[skillId] || null; },
+    // 初中核心课程已随页面加载；其它课程的讲解与出题在 js/content/<id>.js，用到时再加载
+    isCourseReady: function (courseId) {
+      if (courseId === 'core') return true;
+      return !!(global.MathContent && global.MathContent.isLoaded(courseId));
+    },
+    ensureCourse: function (courseId, cb) {
+      if (courseId === 'core') { cb(); return; }
+      if (global.MathContent) global.MathContent.load(courseId, function () { cb(); });
+      else cb();
+    }
   };
 })(window);

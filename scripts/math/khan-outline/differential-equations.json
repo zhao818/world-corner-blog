@@ -1,0 +1,80 @@
+{
+ "slug": "differential-equations",
+ "title": "微分方程",
+ "url": "/math/differential-equations",
+ "source": "zh.khanacademy.org",
+ "units": [
+  {
+   "slug": "first-order-differential-equations",
+   "title": "一阶微分方程",
+   "lessons": [
+    {
+     "title": "微分方程简介",
+     "exercises": [
+      {
+       "slug": "introduction-to-differential-equations-and-initial-value-problems",
+       "title": "验证微分方程的解"
+      },
+      {
+       "slug": "write-differential-equations",
+       "title": "编写微分方程"
+      }
+     ]
+    },
+    {
+     "title": "斜率场",
+     "exercises": [
+      {
+       "slug": "slope-fields",
+       "title": "斜率场和方程"
+      },
+      {
+       "slug": "slope-fields-and-solutions",
+       "title": "使用斜率场推论"
+      }
+     ]
+    },
+    {
+     "title": "欧拉方法",
+     "exercises": [
+      {
+       "slug": "euler-s-method",
+       "title": "欧拉方法"
+      }
+     ]
+    },
+    {
+     "title": "可分方程",
+     "exercises": [
+      {
+       "slug": "separable-differential-equations",
+       "title": "可分离微分方程的特定解"
+      }
+     ]
+    },
+    {
+     "title": "指数模型",
+     "exercises": [
+      {
+       "slug": "exponential-model-equations",
+       "title": "微分方程：指数模型方程"
+      }
+     ]
+    }
+   ],
+   "exercises": 7
+  },
+  {
+   "slug": "second-order-differential-equations",
+   "title": "二阶线性方程",
+   "lessons": [],
+   "exercises": 0
+  },
+  {
+   "slug": "laplace-transform",
+   "title": "拉普拉斯变换",
+   "lessons": [],
+   "exercises": 0
+  }
+ ]
+}

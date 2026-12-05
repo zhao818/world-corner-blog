@@ -1,0 +1,694 @@
+{
+ "slug": "zh-grade-4",
+ "title": "四年级",
+ "url": "/math/zh-grade-4",
+ "source": "zh.khanacademy.org",
+ "units": [
+  {
+   "slug": "x4d57c45ad7c8710d:zh-v2-da-shu-de-ren-shi",
+   "title": "大数的认识",
+   "lessons": [
+    {
+     "title": "亿以内数的认识",
+     "exercises": [
+      {
+       "slug": "numbers-in-written-form",
+       "title": "文字形式的整数"
+      },
+      {
+       "slug": "comparing-multi-digit-numbers",
+       "title": "比较多位数的大小"
+      },
+      {
+       "slug": "comparing-multi-digit-numbers-pv-challenge",
+       "title": "比较数字： 数位问题挑战赛"
+      },
+      {
+       "slug": "compare-multi-digit-numbers-word-problems",
+       "title": "多位整数比较应用题"
+      }
+     ]
+    },
+    {
+     "title": "四舍五入",
+     "exercises": [
+      {
+       "slug": "rounding_whole_numbers",
+       "title": "四舍五入取整数"
+      },
+      {
+       "slug": "rounding-whole-numbers-2",
+       "title": "整数四舍五入挑战赛"
+      },
+      {
+       "slug": "round-whole-numbers-word-problems",
+       "title": "整数四舍五入应用题"
+      }
+     ]
+    }
+   ],
+   "exercises": 7
+  },
+  {
+   "slug": "x4d57c45ad7c8710d:zh-v2-jiao-de-du-liang",
+   "title": "角的度量",
+   "lessons": [
+    {
+     "title": "线段、直线、射线的认识",
+     "exercises": [
+      {
+       "slug": "recognizing_rays_lines_and_line_segments",
+       "title": "识别点、线、线段、 射线和角度"
+      },
+      {
+       "slug": "drawing-lines",
+       "title": "绘制射线，直线和线段"
+      }
+     ]
+    },
+    {
+     "title": "角的认识",
+     "exercises": [
+      {
+       "slug": "angle-basics",
+       "title": "角的基础知识"
+      },
+      {
+       "slug": "naming-angles",
+       "title": "角的命名"
+      }
+     ]
+    },
+    {
+     "title": "测量和绘制角",
+     "exercises": [
+      {
+       "slug": "measuring_angles",
+       "title": "测量角度"
+      },
+      {
+       "slug": "drawing-angles",
+       "title": "绘制角"
+      }
+     ]
+    },
+    {
+     "title": "角的分类",
+     "exercises": [
+      {
+       "slug": "benchmark-angles",
+       "title": "基准角"
+      }
+     ]
+    }
+   ],
+   "exercises": 7
+  },
+  {
+   "slug": "x4d57c45ad7c8710d:zh-v2-san-wei-shu-cheng-liang-wei-shu",
+   "title": "三位数乘两位数",
+   "lessons": [
+    {
+     "title": "三位数乘两位数笔算",
+     "exercises": [
+      {
+       "slug": "multiplication_4",
+       "title": "多位数乘法"
+      }
+     ]
+    }
+   ],
+   "exercises": 1
+  },
+  {
+   "slug": "x4d57c45ad7c8710d:zh-v2-ping-xing-si-bian-xing-he-ti-xing-2",
+   "title": "平行四边形和梯形",
+   "lessons": [
+    {
+     "title": "平行与垂直",
+     "exercises": [
+      {
+       "slug": "recognizing-parallel-and-perpendicular-lines",
+       "title": "识别平行线和垂直线"
+      },
+      {
+       "slug": "drawing-parallel-and-perpendicular-lines",
+       "title": "绘制平行线和垂直线"
+      }
+     ]
+    },
+    {
+     "title": "平行四边形和梯形",
+     "exercises": [
+      {
+       "slug": "recognizing-shapes",
+       "title": "识别图形"
+      },
+      {
+       "slug": "categorize-quadrilaterals",
+       "title": "分析四边形"
+      }
+     ]
+    }
+   ],
+   "exercises": 4
+  },
+  {
+   "slug": "x4d57c45ad7c8710d:zh-v2-chu-shu-shi-liang-wei-shu",
+   "title": "除数是两位数的除法",
+   "lessons": [
+    {
+     "title": "口算除法",
+     "exercises": [
+      {
+       "slug": "dividing-by-taking-out-factors-of-10",
+       "title": "通过提取 10 的因数的方法来做除法"
+      },
+      {
+       "slug": "dividing-by-10",
+       "title": "除数是10的除法"
+      },
+      {
+       "slug": "division_0.5",
+       "title": "基础除法"
+      },
+      {
+       "slug": "cancelling-zeros-in-division",
+       "title": "被除数和除数同时消去零"
+      }
+     ]
+    },
+    {
+     "title": "笔算除法",
+     "exercises": [
+      {
+       "slug": "basic-multi-digit-division",
+       "title": "多位数除法"
+      },
+      {
+       "slug": "division_3",
+       "title": "除数是两位数的除法"
+      },
+      {
+       "slug": "estimate-multi-digit-division-problems",
+       "title": "估计多位数的除法问题"
+      }
+     ]
+    }
+   ],
+   "exercises": 7
+  },
+  {
+   "slug": "x4d57c45ad7c8710d:zh-v2-tiao-xing-tong-ji-tu",
+   "title": "条形统计图",
+   "lessons": [
+    {
+     "title": "认识条形统计图",
+     "exercises": [
+      {
+       "slug": "reading_bar_charts_2",
+       "title": "解读条形统计图（两个步骤的问题）"
+      },
+      {
+       "slug": "solving-problems-with-bar-graphs-3",
+       "title": "读条形统计图并解答简单应用题"
+      }
+     ]
+    },
+    {
+     "title": "画条形统计图",
+     "exercises": [
+      {
+       "slug": "creating_bar_charts_1",
+       "title": "制作条形统计图"
+      },
+      {
+       "slug": "make-bar-graphs-1",
+       "title": "制作条形统计图 1 "
+      }
+     ]
+    },
+    {
+     "title": "用条形统计图解题",
+     "exercises": [
+      {
+       "slug": "solving-problems-with-bar-graphs-1",
+       "title": "使用条形统计图解决问题 1"
+      },
+      {
+       "slug": "solving-problems-with-bar-graphs-2",
+       "title": "使用条形统计图来解决问题"
+      }
+     ]
+    }
+   ],
+   "exercises": 6
+  },
+  {
+   "slug": "x4d57c45ad7c8710d:zh-v2-si-ze-yun-suan-2",
+   "title": "四则运算",
+   "lessons": [
+    {
+     "title": "加减法和乘除法的意义和各部分间的关系",
+     "exercises": [
+      {
+       "slug": "find-the-missing-number--addition-and-subtraction-within-1000-",
+       "title": "填空(1000以内的加减)"
+      },
+      {
+       "slug": "missing-number-within-20--add-and-subtract-",
+       "title": "填空（20以内的加减）"
+      },
+      {
+       "slug": "find-the-missing-number-add-sub-within-100",
+       "title": "填空(100以内的加减)"
+      },
+      {
+       "slug": "find-a-missing-side-length-when-given-area-of-a-rectangle",
+       "title": "已知面积求边长"
+      },
+      {
+       "slug": "find-a-missing-side-length-when-given-perimeter",
+       "title": "已知周长求边长"
+      },
+      {
+       "slug": "division_1",
+       "title": "除数是一位数的除法"
+      },
+      {
+       "slug": "finding-missing-factors--1-digit-multiplication-",
+       "title": "填空（一位数乘法）"
+      }
+     ]
+    },
+    {
+     "title": "四则混合运算的顺序",
+     "exercises": [
+      {
+       "slug": "order_of_operations_2",
+       "title": "混合运算的运算法则"
+      },
+      {
+       "slug": "creating-expressions-with-parenthesis",
+       "title": "使用有括号的表达式"
+      },
+      {
+       "slug": "expressions-with-parentheses",
+       "title": "计算有括号的表达式"
+      },
+      {
+       "slug": "translating-expressions-with-parentheses",
+       "title": "转换有括号的表达式"
+      }
+     ]
+    }
+   ],
+   "exercises": 11
+  },
+  {
+   "slug": "x4d57c45ad7c8710d:zh-v2-yun-suan-ding-lv",
+   "title": "运算定律",
+   "lessons": [
+    {
+     "title": "乘法交换律，结合律",
+     "exercises": [
+      {
+       "slug": "commutative-property-of-multiplication",
+       "title": "乘法交换律"
+      },
+      {
+       "slug": "associative-property-of-multiplication-",
+       "title": "乘法结合律"
+      },
+      {
+       "slug": "multiply-1-digit-number-by-multiple-of-10-100-1000",
+       "title": "一位数乘以 10, 100, 和 1000的倍数"
+      }
+     ]
+    },
+    {
+     "title": "乘法分配律",
+     "exercises": [
+      {
+       "slug": "distributive-property-of-multiplication-",
+       "title": "分配律"
+      },
+      {
+       "slug": "area-and-the-distributive-property",
+       "title": "面积和分配律"
+      },
+      {
+       "slug": "multiplying-by-4-digit-numbers-with-visual-models",
+       "title": "用面积公式计算二位数, 三位数, 和四位数乘以一位数"
+      }
+     ]
+    }
+   ],
+   "exercises": 6
+  },
+  {
+   "slug": "x4d57c45ad7c8710d:zh-v2-xiao-shu-de-yi-yi-he-xing-zhi",
+   "title": "小数的意义和性质",
+   "lessons": [
+    {
+     "title": "小数的意义",
+     "exercises": [
+      {
+       "slug": "identifying-decimal-place-values",
+       "title": "小数数位的名字"
+      },
+      {
+       "slug": "value-of-a-decimal-digit",
+       "title": "数字的值"
+      },
+      {
+       "slug": "comparing-decimal-place-value",
+       "title": "比较小数数位"
+      },
+      {
+       "slug": "decimal-intuition-with-grids",
+       "title": "写下格子里大于一的小数和分数。"
+      }
+     ]
+    },
+    {
+     "title": "读写小数",
+     "exercises": [
+      {
+       "slug": "decimals-in-words",
+       "title": "将小数用文字表示"
+      },
+      {
+       "slug": "writing-and-interpreting-decimals",
+       "title": "展开式的小数"
+      },
+      {
+       "slug": "decimals-in-written-form",
+       "title": "文字形式的小数"
+      }
+     ]
+    },
+    {
+     "title": "数轴上的小数",
+     "exercises": [
+      {
+       "slug": "decimals-on-the-number-line-1",
+       "title": "数轴上的小数: 一位小数"
+      },
+      {
+       "slug": "decimals_on_the_number_line_1",
+       "title": "数轴上的小数: 十分之几"
+      },
+      {
+       "slug": "decimals-on-the-number-line--hundredths-0-1",
+       "title": "在数轴上的小数: 0-0.1之间的百分数"
+      },
+      {
+       "slug": "decimals_on_the_number_line_2",
+       "title": "在数轴上的小数: 百分数"
+      }
+     ]
+    },
+    {
+     "title": "拆分小数",
+     "exercises": [
+      {
+       "slug": "regrouping-decimals",
+       "title": "重组小数"
+      }
+     ]
+    },
+    {
+     "title": "小数的性质和大小比较",
+     "exercises": [
+      {
+       "slug": "comparing_decimals_1",
+       "title": "比较小数 (十分位和百分位)"
+      },
+      {
+       "slug": "comparing-decimals-visually",
+       "title": "用可视化方法比较小数"
+      },
+      {
+       "slug": "decimals-greater-than-one-intuition",
+       "title": "重新组合的小数的数位"
+      },
+      {
+       "slug": "comparing_decimals_2",
+       "title": "比较小数到千分位"
+      },
+      {
+       "slug": "comparing-decimals-challenge",
+       "title": "对不同形式的小数进行比较"
+      },
+      {
+       "slug": "ordering_decimals",
+       "title": "小数排列"
+      },
+      {
+       "slug": "compare-decimals-word-problems",
+       "title": "小数比较的应用题"
+      }
+     ]
+    },
+    {
+     "title": "小数点移动引起小数大小的变化",
+     "exercises": [
+      {
+       "slug": "multiplying-and-dividing-decimals-by-10",
+       "title": "小数乘以或除以 10"
+      },
+      {
+       "slug": "mult-div-decimals-by-10-100-1000",
+       "title": "小数乘以或除以 10,100,和 1000"
+      },
+      {
+       "slug": "understanding_moving_the_decimal",
+       "title": "理解小数点的移动"
+      }
+     ]
+    },
+    {
+     "title": "小数的近似数",
+     "exercises": [
+      {
+       "slug": "rounding_numbers",
+       "title": "小数的四舍五入"
+      },
+      {
+       "slug": "rounding-decimals",
+       "title": "小数的四舍五入挑战"
+      },
+      {
+       "slug": "rounding-decimals-using-a-number-line",
+       "title": "用数轴四舍五入小数"
+      },
+      {
+       "slug": "round-decimals-word-problems",
+       "title": "小数的四舍五入的应用题"
+      },
+      {
+       "slug": "estimating-with-adding-decimals",
+       "title": "小数相加的估算"
+      }
+     ]
+    }
+   ],
+   "exercises": 27
+  },
+  {
+   "slug": "x4d57c45ad7c8710d:zh-v2-san-jiao-xing",
+   "title": "三角形",
+   "lessons": [
+    {
+     "title": "三角形的特性",
+     "exercises": [
+      {
+       "slug": "triangle_inequality_theorem",
+       "title": "三角形边长规则"
+      }
+     ]
+    },
+    {
+     "title": "三角形的分类",
+     "exercises": [
+      {
+       "slug": "identifying-triangles-by-angles",
+       "title": "根据角分类三角形"
+      },
+      {
+       "slug": "recognizing-triangles",
+       "title": "根据边长确定三角形的类型"
+      },
+      {
+       "slug": "constructing-triangles",
+       "title": "绘制三角形"
+      }
+     ]
+    }
+   ],
+   "exercises": 4
+  },
+  {
+   "slug": "x4d57c45ad7c8710d:zh-v2-xiao-shu-jia-jian-fa-2",
+   "title": "小数的加法和减法",
+   "lessons": [
+    {
+     "title": "小数加法",
+     "exercises": [
+      {
+       "slug": "add-decimals-visually",
+       "title": "用可视方法来做小数相加"
+      },
+      {
+       "slug": "adding-decimals-without-the-standard-algorithm-1",
+       "title": "小数相加, 如 0.7+0.5"
+      },
+      {
+       "slug": "adding-decimals-without-the-standard-algorithm-2",
+       "title": "小数和整数相加（十分位）"
+      },
+      {
+       "slug": "adding-decimals-without-the-standard-algorithm-3",
+       "title": "小数相加（十分位）"
+      },
+      {
+       "slug": "adding-decimals-without-the-standard-algorithm-4",
+       "title": "小数和整数相加（百分位）"
+      },
+      {
+       "slug": "adding-decimals-without-the-standard-algorithm-5",
+       "title": "小数相加（百分位）"
+      },
+      {
+       "slug": "adding-decimals-without-the-standard-algorithm-6",
+       "title": "小数相加 < 1（百分位）"
+      },
+      {
+       "slug": "estimating-with-adding-decimals",
+       "title": "小数相加的估算"
+      },
+      {
+       "slug": "adding_decimals_0.5",
+       "title": "小数相加: 十分位"
+      },
+      {
+       "slug": "adding_decimals",
+       "title": "小数相加: 百分位"
+      },
+      {
+       "slug": "adding_decimals_2",
+       "title": "小数相加: 千分位"
+      }
+     ]
+    },
+    {
+     "title": "小数减法",
+     "exercises": [
+      {
+       "slug": "subtract-decimals-visually",
+       "title": "用可视方法来做小数相减"
+      },
+      {
+       "slug": "estimating-with-subtracting-decimals",
+       "title": "小数相减的估算"
+      },
+      {
+       "slug": "subtracting-decimals-without-the-standard-algorithm-1",
+       "title": "小数相减 < 1 （十分位）"
+      },
+      {
+       "slug": "subtracting-decimals-without-the-standard-algorithm-2",
+       "title": "小数相减：（十分位）"
+      },
+      {
+       "slug": "subtracting-decimals-without-the-standard-algorithm-3",
+       "title": "减去小数和整数（十分位）"
+      },
+      {
+       "slug": "subtracting-decimals-without-the-standard-algorithm-4",
+       "title": "小数相减,如 56.8-17.9"
+      },
+      {
+       "slug": "subtracting-decimals-without-the-standard-algorithm-5",
+       "title": "小数相减 < 1（百分位）"
+      },
+      {
+       "slug": "subtracting-decimals-without-the-standard-algorithm-6",
+       "title": "小数相减（百分位)"
+      },
+      {
+       "slug": "subtracting-decimals-without-the-standard-algorithm-7",
+       "title": "小数相减,如 67.89-6"
+      },
+      {
+       "slug": "subtracting-decimals-without-the-standard-algorithm-8",
+       "title": "减去小数和整数（百分位）"
+      },
+      {
+       "slug": "subtracting_decimals_0.5",
+       "title": "小数相减：十分位"
+      },
+      {
+       "slug": "subtracting_decimals",
+       "title": "小数相减：百分位"
+      },
+      {
+       "slug": "subtracting_decimals_2",
+       "title": "小数相减：千分位"
+      },
+      {
+       "slug": "adding_and_subtracting_decimals_word_problems",
+       "title": "小数相加和相减应用题"
+      }
+     ]
+    }
+   ],
+   "exercises": 25
+  },
+  {
+   "slug": "x4d57c45ad7c8710d:zh-v2-tu-xing-de-yun-dong-2",
+   "title": "图形的运动（二）",
+   "lessons": [
+    {
+     "title": "轴对称",
+     "exercises": [
+      {
+       "slug": "axis_of_symmetry",
+       "title": "识别对称线"
+      },
+      {
+       "slug": "drawing-lines-of-symmetry-and-symmetrical-figures",
+       "title": "画对称轴,沿着对称轴画出图形的另一半"
+      }
+     ]
+    }
+   ],
+   "exercises": 2
+  },
+  {
+   "slug": "x4d57c45ad7c8710d:zh-v2-ping-jun-shu-yu-tiao-xing-tong-ji-tu",
+   "title": "平均数与条形统计图",
+   "lessons": [
+    {
+     "title": "平均数",
+     "exercises": [
+      {
+       "slug": "calculating-the-mean",
+       "title": "计算平均值"
+      },
+      {
+       "slug": "calculating-the-mean-from-various-data-displays",
+       "title": "计算平均值: 图表中的数据"
+      },
+      {
+       "slug": "find-a-missing-value-given-the-mean",
+       "title": "已知平均值求缺失值"
+      }
+     ]
+    }
+   ],
+   "exercises": 3
+  }
+ ]
+}

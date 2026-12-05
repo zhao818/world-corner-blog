@@ -812,15 +812,62 @@
       if (Array.isArray(raw) && Array.isArray(question.answerOrder) && raw.length === question.answerOrder.length) {
         correct = raw.every(function (id, idx) { return String(id) === String(question.answerOrder[idx]); });
       }
-      return { correct: correct, feedbackHtml: question.explanationHtml || '检查是否先保持等式平衡，再隔离未知数。' };
+      return { correct: correct, feedbackHtml: question.explanationHtml || (question.itemPrefix ? '再想想：哪个应该排在最前面？' : '检查是否先保持等式平衡，再隔离未知数。') };
+    }
+    if (question.type === 'multi_select') {
+      // 答案是与 question.answer 相同的集合（不计顺序）
+      var want = (question.answer || []).map(String).sort();
+      var got = (Array.isArray(raw) ? raw : []).map(String).sort();
+      correct = want.length > 0 && want.length === got.length && want.every(function (v, i) { return v === got[i]; });
+      return { correct: correct, feedbackHtml: question.explanationHtml || (correct ? '全部选对了。' : '多选或少选了，再逐项判断。') };
+    }
+    if (question.type === 'match') {
+      correct = false;
+      if (raw && typeof raw === 'object') {
+        var keys = Object.keys(question.answer || {});
+        correct = keys.length > 0 && keys.every(function (k) { return String(raw[k]) === String(question.answer[k]); });
+      }
+      return { correct: correct, feedbackHtml: question.explanationHtml || (correct ? '全部配对正确。' : '点击已配对的左侧项可以重新选择。') };
+    }
+    if (question.type === 'point') {
+      var pt = question.answer || {};
+      correct = !!raw && typeof raw === 'object' && Number(raw.x) === Number(pt.x) && Number(raw.y) === Number(pt.y);
+      return { correct: correct, feedbackHtml: question.explanationHtml || (correct ? '位置正确。' : '先看横坐标，再看纵坐标。') };
     }
     return { correct: false, feedbackHtml: '暂不支持这种题型。' };
   }
 
+  // 课程内容文件（js/content/*.js）通过这里登记自己的出题技能。
+  // 生成器签名是 make(h)，而出题时是 generators[id]() 无参调用，所以在这里包一层注入辅助函数。
+  function registerGenerators(map) {
+    if (!map) return 0;
+    var n = 0;
+    Object.keys(map).forEach(function (id) {
+      var fn = typeof map[id] === 'function' ? map[id] : (map[id] && typeof map[id].make === 'function' ? map[id].make : null);
+      if (!fn) return;
+      generators[id] = (function (maker) {
+        return function () {
+          if (!global.MathQuestHelpers) throw new Error('MathQuestHelpers is not loaded');
+          return maker(global.MathQuestHelpers);
+        };
+      })(fn);
+      n += 1;
+    });
+    return n;
+  }
+
   global.MathEngine = {
     formatMath: formatMath,
+    parseNumeric: parseNumeric,
     generateSkillQuestion: generateSkillQuestion,
     generateLevelQuestions: generateLevelQuestions,
-    checkAnswer: checkAnswer
+    checkAnswer: checkAnswer,
+    registerGenerators: registerGenerators,
+    hasSkill: function (id) { return typeof generators[id] === 'function'; },
+    util: {
+      escapeHtml: escapeHtml, uniqueId: uniqueId, shuffle: shuffle, mathSvg: mathSvg,
+      choiceQuestion: choiceQuestion, keypadQuestion: keypadQuestion,
+      numberLineQuestion: numberLineQuestion, stepQuestion: stepQuestion
+    }
   };
 })(window);

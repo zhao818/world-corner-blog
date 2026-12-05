@@ -1,0 +1,586 @@
+{
+ "slug": "zh-grade-3",
+ "title": "三年级",
+ "url": "/math/zh-grade-3",
+ "source": "zh.khanacademy.org",
+ "units": [
+  {
+   "slug": "xf2f7ddeeb5caa97a:zh-v2-shi-fen-miao",
+   "title": "时、分、秒",
+   "lessons": [
+    {
+     "title": "体验时间的长短",
+     "exercises": [
+      {
+       "slug": "unit-sense",
+       "title": "估计时间(秒, 分钟和小时)"
+      }
+     ]
+    },
+    {
+     "title": "时间单位换算",
+     "exercises": [
+      {
+       "slug": "measurement-units",
+       "title": "转换为更小的单位(秒, 分钟和小时)"
+      }
+     ]
+    },
+    {
+     "title": "解决问题",
+     "exercises": [
+      {
+       "slug": "time-differences",
+       "title": "时间差（60分钟以内）"
+      },
+      {
+       "slug": "telling-time-on-the-number-line",
+       "title": "用时间轴表示时间"
+      },
+      {
+       "slug": "telling-time-word-problems",
+       "title": "时间问题：不超过1小时的时间差2"
+      },
+      {
+       "slug": "telling-time-word-problems-with-the-number-line",
+       "title": "时间问题：用数轴计算2"
+      },
+      {
+       "slug": "telling-time-word-problems-",
+       "title": "时间问题"
+      },
+      {
+       "slug": "measuring-time-word-problems",
+       "title": "时间转换类应用题"
+      },
+      {
+       "slug": "time-differences--over-the-hour-",
+       "title": "时间间隔"
+      }
+     ]
+    }
+   ],
+   "exercises": 9
+  },
+  {
+   "slug": "xf2f7ddeeb5caa97a:zh-v2-wan-yi-nei-jia-jian-fa",
+   "title": "万以内的加法和减法",
+   "lessons": [
+    {
+     "title": "两位数加、减两位数（口算）",
+     "exercises": [
+      {
+       "slug": "making-100",
+       "title": "使用 “凑十法” 进行两位数加法计算（1）"
+      },
+      {
+       "slug": "making-100-level-2",
+       "title": "使用 “凑十法” 进行两位数加法计算（2）"
+      },
+      {
+       "slug": "select-strategies-for-adding-within-100",
+       "title": "选择合适的计算方法进行两位数加法计算"
+      },
+      {
+       "slug": "add-sub-within-100-w-num-line",
+       "title": "用数轴做100以内加法"
+      }
+     ]
+    },
+    {
+     "title": "加法",
+     "exercises": [
+      {
+       "slug": "add-within-1000--level-1",
+       "title": "十位与百位上的加法运算法则（不涉及进位）"
+      },
+      {
+       "slug": "add-within-1000--level-2",
+       "title": "用位值方块计算1,000以内的加法"
+      },
+      {
+       "slug": "addition_4",
+       "title": "1000以内的加法"
+      }
+     ]
+    },
+    {
+     "title": "减法",
+     "exercises": [
+      {
+       "slug": "subtract-within-1000--level-1",
+       "title": "十位与百位上的减法运算法则（不涉及借位）"
+      },
+      {
+       "slug": "subtract-within-1000--level-2",
+       "title": "通过位值方块来计算1,000以内的减法"
+      },
+      {
+       "slug": "subtraction_4",
+       "title": "1000以内的减法"
+      }
+     ]
+    },
+    {
+     "title": "解决问题",
+     "exercises": [
+      {
+       "slug": "find-the-missing-number--addition-and-subtraction-within-1000-",
+       "title": "填空(1000以内的加减)"
+      }
+     ]
+    },
+    {
+     "title": "巧算",
+     "exercises": [
+      {
+       "slug": "break-apart-three-dig-add",
+       "title": "三位数加法的分解"
+      },
+      {
+       "slug": "making-100-and-1000",
+       "title": "使用“凑十法” 、“凑百法”计算加法"
+      },
+      {
+       "slug": "adding-and-subtracting-within-1000-using-a-number-line",
+       "title": "数轴上的加减法"
+      }
+     ]
+    }
+   ],
+   "exercises": 14
+  },
+  {
+   "slug": "xf2f7ddeeb5caa97a:zh-v2-ce-liang",
+   "title": "测量",
+   "lessons": [
+    {
+     "title": "毫米、分米、千米的认识",
+     "exercises": [
+      {
+       "slug": "estimating-length--millimeters--centimeters--meters--kilometers-",
+       "title": "估算长度(mm, cm, m, km)"
+      }
+     ]
+    },
+    {
+     "title": "长度单位间的简单换算",
+     "exercises": [
+      {
+       "slug": "converting-larger-units-to-smaller-units--millimeters--centimeters--meters--and-kilometers-",
+       "title": "转换为更小的单位(毫米, 厘米,米和千米)"
+      }
+     ]
+    }
+   ],
+   "exercises": 2
+  },
+  {
+   "slug": "xf2f7ddeeb5caa97a:zh-v2-bei-de-ren-shi",
+   "title": "倍的认识",
+   "lessons": [
+    {
+     "title": "解决问题",
+     "exercises": [
+      {
+       "slug": "multiplicative-comparison-word-problems",
+       "title": "用乘法比较的应用题"
+      },
+      {
+       "slug": "comparing-with-multiplication",
+       "title": "用乘法比较"
+      }
+     ]
+    }
+   ],
+   "exercises": 2
+  },
+  {
+   "slug": "xf2f7ddeeb5caa97a:zh-v2-duo-wei-shu-cheng-yi-wei-shu",
+   "title": "多位数乘一位数",
+   "lessons": [
+    {
+     "title": "口算乘法",
+     "exercises": [
+      {
+       "slug": "multiplication_1",
+       "title": "整十数的乘法"
+      },
+      {
+       "slug": "multiply-by-tens-word-problems",
+       "title": "整十数乘法应用题2"
+      },
+      {
+       "slug": "multiply-1-digit-number-by-10--100-1000",
+       "title": "一位数乘以 10，100和 1000"
+      },
+      {
+       "slug": "multiply-1-digit-number-by-multiple-of-10-100-1000",
+       "title": "一位数乘以 10, 100, 和 1000的倍数"
+      },
+      {
+       "slug": "multiplication-with-place-value-understanding",
+       "title": "用分配律来将二位数与一位数相乘"
+      }
+     ]
+    },
+    {
+     "title": "笔算乘法",
+     "exercises": [
+      {
+       "slug": "multiplication_1.5",
+       "title": "无进位的乘法"
+      },
+      {
+       "slug": "multiplication_2",
+       "title": "进位乘法"
+      }
+     ]
+    }
+   ],
+   "exercises": 7
+  },
+  {
+   "slug": "xf2f7ddeeb5caa97a:zh-v2-chang-fang-xing-de-zhou-chang-he-mian-ji",
+   "title": "长方形和正方形的周长和面积",
+   "lessons": [
+    {
+     "title": "四边形",
+     "exercises": [
+      {
+       "slug": "identify-quadrilaterals",
+       "title": "识别四边形"
+      },
+      {
+       "slug": "categorize-quadrilaterals",
+       "title": "分析四边形"
+      }
+     ]
+    },
+    {
+     "title": "周长",
+     "exercises": [
+      {
+       "slug": "perimeter_1",
+       "title": "通过数单位长度，求出周长"
+      },
+      {
+       "slug": "measure-to-find-perimeter",
+       "title": "求周长"
+      },
+      {
+       "slug": "perimeter-2",
+       "title": "已知各边边长求周长"
+      },
+      {
+       "slug": "find-a-missing-side-length-when-given-perimeter",
+       "title": "已知周长求边长"
+      }
+     ]
+    },
+    {
+     "title": "面积和面积单位",
+     "exercises": [
+      {
+       "slug": "understanding-area",
+       "title": "理解面积"
+      },
+      {
+       "slug": "area_1",
+       "title": "通过数单位正方形来计算面积"
+      },
+      {
+       "slug": "measuring-area-with-unit-squares",
+       "title": "用部分单位正方形测量面积"
+      },
+      {
+       "slug": "find-area-of-rectangles-by-counting-unit-squares",
+       "title": "用给定面积画长方形"
+      }
+     ]
+    },
+    {
+     "title": "长方形、正方形面积的计算",
+     "exercises": [
+      {
+       "slug": "finding-area-by-multiplying",
+       "title": "从单位正方形过渡到面积公式"
+      },
+      {
+       "slug": "measure-to-find-area",
+       "title": "求面积"
+      },
+      {
+       "slug": "area-of-squares-and-rectangles",
+       "title": "长方形的面积"
+      },
+      {
+       "slug": "area_of_squares_and_rectangles",
+       "title": "正方形和长方形的面积"
+      },
+      {
+       "slug": "find-a-missing-side-length-when-given-area-of-a-rectangle",
+       "title": "已知面积求边长"
+      },
+      {
+       "slug": "comparing-areas-by-multiplying",
+       "title": "用乘法比较面积"
+      },
+      {
+       "slug": "decompose-figures-to-find-area-1",
+       "title": "分解图形求不规则图形的面积 1"
+      },
+      {
+       "slug": "decompose-shapes-to-find-area",
+       "title": "分解图形求不规则图形的面积"
+      }
+     ]
+    },
+    {
+     "title": "周长和面积的关系",
+     "exercises": [
+      {
+       "slug": "comparing-area-and-perimeter",
+       "title": "比较周长和面积"
+      }
+     ]
+    },
+    {
+     "title": "解决问题",
+     "exercises": [
+      {
+       "slug": "perimeter-word-problems",
+       "title": "周长应用题"
+      },
+      {
+       "slug": "area-and-perimeter-of-rectangles-word-problems",
+       "title": "矩形的面积与周长应用题"
+      }
+     ]
+    }
+   ],
+   "exercises": 21
+  },
+  {
+   "slug": "xf2f7ddeeb5caa97a:zh-v2-fen-shu-chu-bu-ren-shi-2",
+   "title": "分数的初步认识",
+   "lessons": [
+    {
+     "title": "分数的初步认识",
+     "exercises": [
+      {
+       "slug": "that-s-not-fair-",
+       "title": "等分图形"
+      },
+      {
+       "slug": "halves-and-fourths",
+       "title": "平均分成两份"
+      },
+      {
+       "slug": "equal-parts-of-circles-and-rectangles",
+       "title": "长方形的等分"
+      },
+      {
+       "slug": "cutting-shapes-into-equal-parts",
+       "title": "判断单位分数"
+      },
+      {
+       "slug": "recognizing_fractions",
+       "title": "识别分子和分母"
+      },
+      {
+       "slug": "comparing_fractions_with_the_same_denominator",
+       "title": "比较分母相同的分数"
+      }
+     ]
+    },
+    {
+     "title": "分数的简单计算",
+     "exercises": [
+      {
+       "slug": "adding_fractions_with_common_denominators",
+       "title": "分母相同的分数相加"
+      },
+      {
+       "slug": "subtracting_fractions_with_common_denominators",
+       "title": "分母相同的分数的减法"
+      },
+      {
+       "slug": "finding-1-on-the-number-line",
+       "title": "在数轴上找 1"
+      },
+      {
+       "slug": "adding-and-subtracting-fractions-with-like-denominators-word-problems",
+       "title": "分数加减运算的应用题（相同分母）"
+      }
+     ]
+    }
+   ],
+   "exercises": 10
+  },
+  {
+   "slug": "xf2f7ddeeb5caa97a:zh-v2-chu-shu-shi-yi-wei-shu-de-chu-fa",
+   "title": "除数是一位数的除法",
+   "lessons": [
+    {
+     "title": "口算除法",
+     "exercises": [
+      {
+       "slug": "dividing-by-10",
+       "title": "除数是10的除法"
+      },
+      {
+       "slug": "division_0.5",
+       "title": "基础除法"
+      },
+      {
+       "slug": "quotients-that-are-multiples-of-10",
+       "title": "将 10、100 和 1000 的倍数除以一位数"
+      }
+     ]
+    },
+    {
+     "title": "巧算",
+     "exercises": [
+      {
+       "slug": "division-using-place-value-understanding",
+       "title": "用数位做除法"
+      },
+      {
+       "slug": "multi-digit-division-with-visual-models",
+       "title": "除数是一位数的除法（视觉模型）"
+      }
+     ]
+    },
+    {
+     "title": "笔算除法",
+     "exercises": [
+      {
+       "slug": "division_1.5",
+       "title": "用多位数除以2、3、4和5（带余数）"
+      },
+      {
+       "slug": "zeros-in-the-dividend-no-remainders",
+       "title": "被除数中有0的除法（无余数）"
+      },
+      {
+       "slug": "zeros-in-the-quotient-no-remainders",
+       "title": "商中有0的除法（无余数）"
+      }
+     ]
+    }
+   ],
+   "exercises": 8
+  },
+  {
+   "slug": "xf2f7ddeeb5caa97a:zh-v2-fu-shi-tong-ji-biao-2",
+   "title": "复式统计表",
+   "lessons": [
+    {
+     "title": "复式统计表",
+     "exercises": [
+      {
+       "slug": "reading-two-way-frequency-tables",
+       "title": "解读双向频率表"
+      },
+      {
+       "slug": "two-way-frequency-tables",
+       "title": "创建双向频率表"
+      }
+     ]
+    }
+   ],
+   "exercises": 2
+  },
+  {
+   "slug": "xf2f7ddeeb5caa97a:zh-v2-liang-wei-shu-cheng-fa",
+   "title": "两位数乘两位数",
+   "lessons": [
+    {
+     "title": "口算乘法",
+     "exercises": [
+      {
+       "slug": "multiplying-tens",
+       "title": "整十数相乘"
+      }
+     ]
+    },
+    {
+     "title": "笔算乘法",
+     "exercises": [
+      {
+       "slug": "multiplication_3",
+       "title": "两位数乘法"
+      }
+     ]
+    }
+   ],
+   "exercises": 2
+  },
+  {
+   "slug": "xf2f7ddeeb5caa97a:zh-v2-xiao-shu-chu-bu-ren-shi",
+   "title": "小数的初步认识",
+   "lessons": [
+    {
+     "title": "认识小数",
+     "exercises": [
+      {
+       "slug": "decimal-intuition-with-grids",
+       "title": "写下格子里大于一的小数和分数。"
+      },
+      {
+       "slug": "decimals-in-words",
+       "title": "将小数用文字表示"
+      },
+      {
+       "slug": "decimals-on-the-number-line-1",
+       "title": "数轴上的小数: 一位小数"
+      },
+      {
+       "slug": "decimals_on_the_number_line_1",
+       "title": "数轴上的小数: 十分之几"
+      }
+     ]
+    },
+    {
+     "title": "简单的小数加减法",
+     "exercises": [
+      {
+       "slug": "adding_decimals_0.5",
+       "title": "小数相加: 十分位"
+      },
+      {
+       "slug": "adding-decimals-without-the-standard-algorithm-1",
+       "title": "小数相加, 如 0.7+0.5"
+      },
+      {
+       "slug": "adding-decimals-without-the-standard-algorithm-2",
+       "title": "小数和整数相加（十分位）"
+      },
+      {
+       "slug": "subtracting_decimals_0.5",
+       "title": "小数相减：十分位"
+      },
+      {
+       "slug": "subtracting-decimals-without-the-standard-algorithm-1",
+       "title": "小数相减 < 1 （十分位）"
+      },
+      {
+       "slug": "subtracting-decimals-without-the-standard-algorithm-2",
+       "title": "小数相减：（十分位）"
+      },
+      {
+       "slug": "subtracting-decimals-without-the-standard-algorithm-3",
+       "title": "减去小数和整数（十分位）"
+      },
+      {
+       "slug": "subtracting-decimals-without-the-standard-algorithm-4",
+       "title": "小数相减,如 56.8-17.9"
+      }
+     ]
+    }
+   ],
+   "exercises": 12
+  }
+ ]
+}

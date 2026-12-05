@@ -1,0 +1,48 @@
+{
+ "slug": "linear-algebra",
+ "title": "线性代数",
+ "url": "/math/linear-algebra",
+ "source": "zh.khanacademy.org",
+ "units": [
+  {
+   "slug": "vectors-and-spaces",
+   "title": "向量和空间",
+   "lessons": [
+    {
+     "title": "向量",
+     "exercises": [
+      {
+       "slug": "scaling_vectors",
+       "title": "向量与标量相乘"
+      },
+      {
+       "slug": "unit-vector",
+       "title": "单位向量"
+      },
+      {
+       "slug": "adding_vectors",
+       "title": "向量的加减"
+      },
+      {
+       "slug": "adding-vectors-in-magnitude-and-direction-form",
+       "title": "添加向量: 大小和方向的幅度"
+      }
+     ]
+    }
+   ],
+   "exercises": 4
+  },
+  {
+   "slug": "matrix-transformations",
+   "title": "矩阵的变换",
+   "lessons": [],
+   "exercises": 0
+  },
+  {
+   "slug": "alternate-bases",
+   "title": "坐标系转换（基）",
+   "lessons": [],
+   "exercises": 0
+  }
+ ]
+}

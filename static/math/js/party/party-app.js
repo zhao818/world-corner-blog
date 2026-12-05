@@ -221,7 +221,8 @@
   }
 
   function renderUnitSelectorHtml() {
-    var units = root.MathCurriculum.UNITS;
+    // 派对题库（ai-eggs.js 的题目池）目前按原来的 5 个单元准备；新课程的单元等题库接入后再开放
+    var units = root.MathCurriculum.UNITS.filter(function (u) { return u.courseId === 'core'; });
     return '<div class="party-unit-select">' + units.map(function (u, i) {
       return '<button type="button" class="party-unit-chip ' + (lobbyState.unitId === u.id ? 'active' : '') + '" data-punit="' + u.id + '">第' + (i + 1) + '单元</button>';
     }).join('') + '</div>';

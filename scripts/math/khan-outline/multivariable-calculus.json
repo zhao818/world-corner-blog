@@ -1,0 +1,141 @@
+{
+ "slug": "multivariable-calculus",
+ "title": "多变量微积分",
+ "url": "/math/multivariable-calculus",
+ "source": "zh.khanacademy.org",
+ "units": [
+  {
+   "slug": "thinking-about-multivariable-function",
+   "title": "考虑多变量函数",
+   "lessons": [],
+   "exercises": 0
+  },
+  {
+   "slug": "multivariable-derivatives",
+   "title": "多元函数示例",
+   "lessons": [
+    {
+     "title": "梯度和定向导数",
+     "exercises": [
+      {
+       "slug": "visual-gradient",
+       "title": "可视化梯度"
+      }
+     ]
+    },
+    {
+     "title": "区分参数曲线",
+     "exercises": [
+      {
+       "slug": "differentiate-vector-values-functions",
+       "title": "矢量函数求导"
+      }
+     ]
+    },
+    {
+     "title": "向量值函数的偏导数",
+     "exercises": [
+      {
+       "slug": "visual-parametric-surfaces",
+       "title": "可视化参数"
+      }
+     ]
+    },
+    {
+     "title": "散度",
+     "exercises": [
+      {
+       "slug": "visual-divergence",
+       "title": "视觉化分散"
+      }
+     ]
+    },
+    {
+     "title": "旋度",
+     "exercises": [
+      {
+       "slug": "visual-curl",
+       "title": "旋度的可视化"
+      }
+     ]
+    },
+    {
+     "title": "雅可比",
+     "exercises": [
+      {
+       "slug": "computing-the-jacobian",
+       "title": "计算雅可比矩阵"
+      }
+     ]
+    }
+   ],
+   "exercises": 6
+  },
+  {
+   "slug": "applications-of-multivariable-derivatives",
+   "title": "多变量导数的应用",
+   "lessons": [
+    {
+     "title": "优化多元函数",
+     "exercises": [
+      {
+       "slug": "visual-zero-gradient",
+       "title": "视觉零梯度"
+      }
+     ]
+    }
+   ],
+   "exercises": 1
+  },
+  {
+   "slug": "integrating-multivariable-functions",
+   "title": "多变量函数积分",
+   "lessons": [
+    {
+     "title": "向量场中的线积分",
+     "exercises": [
+      {
+       "slug": "computing-line-integrals-in-conservative-vector-fields",
+       "title": "保守向量场中计算曲线积分"
+      }
+     ]
+    },
+    {
+     "title": "双积分",
+     "exercises": [
+      {
+       "slug": "finding-bounds-of-regions",
+       "title": "找到区域的边界"
+      }
+     ]
+    }
+   ],
+   "exercises": 2
+  },
+  {
+   "slug": "greens-theorem-and-stokes-theorem",
+   "title": "格林，斯托克斯，和散度定理。",
+   "lessons": [
+    {
+     "title": "格林定理",
+     "exercises": [
+      {
+       "slug": "simple-closed-connected-piecewise-smooth-practice",
+       "title": "简单、闭合、连通、分段光滑练习"
+      }
+     ]
+    },
+    {
+     "title": "斯托克斯定理",
+     "exercises": [
+      {
+       "slug": "orientations-and-boundaries",
+       "title": "方向和边界"
+      }
+     ]
+    }
+   ],
+   "exercises": 2
+  }
+ ]
+}

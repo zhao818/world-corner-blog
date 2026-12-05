@@ -5,6 +5,14 @@
   var ctx = null;
   var enabled = true;
 
+  // Warm and brief; increasing reward levels change the melody, not the loudness.
+  // Each tuple is pitch, seconds from start, and decay length.
+  var campaignCues = {
+    clear: [[523.25,0,0.10],[659.25,0.08,0.16]],
+    badge: [[587.33,0,0.13],[739.99,0.085,0.14],[880,0.175,0.23]],
+    skin: [[392,0,0.17],[523.25,0.10,0.16],[659.25,0.20,0.18],[783.99,0.30,0.18],[1046.5,0.40,0.25]]
+  };
+
   function ensureCtx() {
     if (!enabled) return null;
     if (!ctx) {
@@ -71,6 +79,13 @@
     wrong: function () {
       playTone(260, 0.12, 'sawtooth', 0.08, 0);
       playTone(205, 0.18, 'sawtooth', 0.08, 0.1);
+    },
+    campaignComplete: function (kind) {
+      var motif = Object.prototype.hasOwnProperty.call(campaignCues, kind)
+        ? campaignCues[kind] : campaignCues.clear;
+      motif.forEach(function (note) {
+        playTone(note[0], note[2], 'sine', 0.10, note[1]);
+      });
     },
     complete: function () {
       var notes = [523.25, 659.25, 783.99, 1046.5];

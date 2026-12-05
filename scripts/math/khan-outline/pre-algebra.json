@@ -1,0 +1,1329 @@
+{
+ "slug": "pre-algebra",
+ "title": "初级代数",
+ "url": "/math/pre-algebra",
+ "source": "zh.khanacademy.org",
+ "units": [
+  {
+   "slug": "pre-algebra-factors-multiples",
+   "title": "因数和倍数",
+   "lessons": [
+    {
+     "title": "因数和倍数",
+     "exercises": [
+      {
+       "slug": "factor-pairs",
+       "title": "因数对"
+      },
+      {
+       "slug": "identify-factors",
+       "title": "识别因数"
+      },
+      {
+       "slug": "identifying-factors-and-multiples",
+       "title": "联系因数与倍数的关系"
+      },
+      {
+       "slug": "identify-multiples",
+       "title": "识别倍数"
+      }
+     ]
+    },
+    {
+     "title": "质数和合数",
+     "exercises": [
+      {
+       "slug": "prime_numbers",
+       "title": "识别质数"
+      },
+      {
+       "slug": "composite_numbers",
+       "title": "识别合数"
+      },
+      {
+       "slug": "prime-and-composite-numbers",
+       "title": "质数和合数"
+      }
+     ]
+    },
+    {
+     "title": "分解质因数",
+     "exercises": [
+      {
+       "slug": "prime_factorization",
+       "title": "分解质因数"
+      }
+     ]
+    }
+   ],
+   "exercises": 8
+  },
+  {
+   "slug": "xb4832e56:patterns",
+   "title": "规律",
+   "lessons": [
+    {
+     "title": "数学模式",
+     "exercises": [
+      {
+       "slug": "math-patterns",
+       "title": "数字相关的规律"
+      },
+      {
+       "slug": "patterns-with-shapes",
+       "title": "图形模式"
+      }
+     ]
+    },
+    {
+     "title": "写表达式",
+     "exercises": [
+      {
+       "slug": "expressions-with-parentheses",
+       "title": "计算有括号的表达式"
+      },
+      {
+       "slug": "translating-expressions-with-parentheses",
+       "title": "转换有括号的表达式"
+      },
+      {
+       "slug": "creating-expressions-with-parenthesis",
+       "title": "使用有括号的表达式"
+      }
+     ]
+    },
+    {
+     "title": "数字规律",
+     "exercises": [
+      {
+       "slug": "write-a-2-variable-relationship",
+       "title": "写出有两个相关变量的规则"
+      },
+      {
+       "slug": "create-a-table-or-coordinates-from-a-given-rule",
+       "title": "有两个相关变量的规则的表"
+      },
+      {
+       "slug": "graph-a-2-variable-relationship",
+       "title": "绘制有两个相关变量的规则的图"
+      },
+      {
+       "slug": "visualizing-and-interpreting-relationships-between-patterns",
+       "title": "两个模式之间的关系"
+      }
+     ]
+    }
+   ],
+   "exercises": 9
+  },
+  {
+   "slug": "pre-algebra-ratios-rates",
+   "title": "比率和比例",
+   "lessons": [
+    {
+     "title": "比的简介",
+     "exercises": [
+      {
+       "slug": "representing-ratios",
+       "title": "基本比值"
+      }
+     ]
+    },
+    {
+     "title": "呈现比值",
+     "exercises": [
+      {
+       "slug": "create-double-number-lines",
+       "title": "创建双排数字行"
+      },
+      {
+       "slug": "ratios-with-double-number-lines",
+       "title": "比值与双数轴"
+      },
+      {
+       "slug": "relate-double-numbers-lines-and-ratio-tables",
+       "title": "把双数字行和比率表联系在一起"
+      },
+      {
+       "slug": "solving-ratio-problems-with-tables",
+       "title": "比值表"
+      },
+      {
+       "slug": "ratios-with-tape-diagrams",
+       "title": "比值与带状图"
+      }
+     ]
+    },
+    {
+     "title": "比值应用",
+     "exercises": [
+      {
+       "slug": "ratios-on-coordinate-plane",
+       "title": "坐标平面里的比值"
+      },
+      {
+       "slug": "ratios-and-units-of-measurement",
+       "title": "比值和计量单位"
+      },
+      {
+       "slug": "part-part-whole-ratios",
+       "title": "局部-局部-整体比值"
+      }
+     ]
+    },
+    {
+     "title": "比率简介",
+     "exercises": [
+      {
+       "slug": "unit-rates",
+       "title": "单位比率"
+      },
+      {
+       "slug": "rate_problems_0.5",
+       "title": "比率问题"
+      },
+      {
+       "slug": "comparing-rates",
+       "title": "比较比率"
+      }
+     ]
+    },
+    {
+     "title": "百分数简介",
+     "exercises": [
+      {
+       "slug": "intro-to-percents",
+       "title": "百分数简介"
+      },
+      {
+       "slug": "percents-from-fraction-models",
+       "title": "分数模型的百分数"
+      },
+      {
+       "slug": "relate-fractions--decimals--and-percents",
+       "title": "联系分数,小数,和百分比"
+      }
+     ]
+    },
+    {
+     "title": "百分比, 分数, 小数转换",
+     "exercises": [
+      {
+       "slug": "converting_decimals_to_percents",
+       "title": "将小数转化成百分比"
+      },
+      {
+       "slug": "converting_percents_to_decimals",
+       "title": "将百分比转换为小数"
+      },
+      {
+       "slug": "converting-between-fractions-and-percents",
+       "title": "将百分比转换为分数"
+      },
+      {
+       "slug": "converting-fraction-to-percents",
+       "title": "把分数转换为百分比"
+      }
+     ]
+    },
+    {
+     "title": "百分比问题",
+     "exercises": [
+      {
+       "slug": "equivalent-representations-of-percent-problems",
+       "title": "百分比题目的等值表达式"
+      },
+      {
+       "slug": "finding_percents",
+       "title": "求解百分比"
+      }
+     ]
+    },
+    {
+     "title": "百分比应用题",
+     "exercises": [
+      {
+       "slug": "percentage_word_problems_1",
+       "title": "百分比应用题"
+      },
+      {
+       "slug": "equivalent-expressions-with-percent-problems",
+       "title": "百分比题目的等价表达式"
+      },
+      {
+       "slug": "markup_and_commission_word_problems",
+       "title": "百分比问题"
+      },
+      {
+       "slug": "tax-and-tip-word-problems",
+       "title": "百分比应用题: 税和小费"
+      },
+      {
+       "slug": "discount_tax_and_tip_word_problems",
+       "title": "百分比应用题: 折扣, 提价, 和佣金"
+      },
+      {
+       "slug": "multistep-equations-without-variables",
+       "title": "有理数应用题"
+      }
+     ]
+    },
+    {
+     "title": "比例系数",
+     "exercises": [
+      {
+       "slug": "constant-of-proportionality-from-graphs",
+       "title": "从图像中找出比例系数"
+      },
+      {
+       "slug": "constant-of-proportionality-from-equations",
+       "title": "从方程中找出比例系数"
+      },
+      {
+       "slug": "constant-of-proportionality-from-tables",
+       "title": "从方程中找出比例系数"
+      },
+      {
+       "slug": "compare-constants-of-proportionality",
+       "title": "比较比例系数"
+      },
+      {
+       "slug": "interpret-constants-of-proportionality-",
+       "title": "解读比例系数"
+      },
+      {
+       "slug": "interpret-constant-of-proportionality-in-graphs",
+       "title": "用图表解读比例系数"
+      }
+     ]
+    },
+    {
+     "title": "识别比例关系",
+     "exercises": [
+      {
+       "slug": "analyzing-and-identifying-proportional-relationships-2",
+       "title": "识别比例关系"
+      },
+      {
+       "slug": "analyzing-and-identifying-proportional-relationships",
+       "title": "比例关系"
+      }
+     ]
+    },
+    {
+     "title": "表达和求解比例",
+     "exercises": [
+      {
+       "slug": "proportions_1",
+       "title": "解比例"
+      },
+      {
+       "slug": "writing_proportions",
+       "title": "写比例"
+      },
+      {
+       "slug": "constructing-proportions-to-solve-application-problems",
+       "title": "比例应用题"
+      },
+      {
+       "slug": "units",
+       "title": "用单位解决问题"
+      }
+     ]
+    }
+   ],
+   "exercises": 39
+  },
+  {
+   "slug": "xb4832e56:percentages",
+   "title": "百分比",
+   "lessons": [
+    {
+     "title": "百分数简介",
+     "exercises": [
+      {
+       "slug": "intro-to-percents",
+       "title": "百分数简介"
+      },
+      {
+       "slug": "percents-from-fraction-models",
+       "title": "分数模型的百分数"
+      },
+      {
+       "slug": "relate-fractions--decimals--and-percents",
+       "title": "联系分数,小数,和百分比"
+      }
+     ]
+    },
+    {
+     "title": "百分比, 小数, 分数转化",
+     "exercises": [
+      {
+       "slug": "converting-between-fractions-and-percents",
+       "title": "将百分比转换为分数"
+      },
+      {
+       "slug": "converting-fraction-to-percents",
+       "title": "把分数转换为百分比"
+      },
+      {
+       "slug": "converting_decimals_to_percents",
+       "title": "将小数转化成百分比"
+      },
+      {
+       "slug": "converting_percents_to_decimals",
+       "title": "将百分比转换为小数"
+      }
+     ]
+    },
+    {
+     "title": "百分比问题",
+     "exercises": [
+      {
+       "slug": "equivalent-representations-of-percent-problems",
+       "title": "百分比题目的等值表达式"
+      },
+      {
+       "slug": "finding_percents",
+       "title": "求解百分比"
+      }
+     ]
+    },
+    {
+     "title": "百分比应用题",
+     "exercises": [
+      {
+       "slug": "percentage_word_problems_1",
+       "title": "百分比应用题"
+      }
+     ]
+    }
+   ],
+   "exercises": 10
+  },
+  {
+   "slug": "xb4832e56:exponents-intro-and-order-of-operations",
+   "title": "指数入门，运算顺序",
+   "lessons": [
+    {
+     "title": "指数",
+     "exercises": [
+      {
+       "slug": "positive_and_zero_exponents",
+       "title": "幂运算(基础)"
+      },
+      {
+       "slug": "exponents",
+       "title": "指数"
+      },
+      {
+       "slug": "powers-of-fractions",
+       "title": "分数的权力"
+      }
+     ]
+    },
+    {
+     "title": "混合运算的运算法则",
+     "exercises": [
+      {
+       "slug": "order-of-operations--no-exponents-",
+       "title": "运算顺序例题: (不含指数)"
+      },
+      {
+       "slug": "order_of_operations_2",
+       "title": "混合运算的运算法则"
+      },
+      {
+       "slug": "evaluating-numerical-expressions-with-exponents",
+       "title": "运算顺序提高题"
+      }
+     ]
+    }
+   ],
+   "exercises": 6
+  },
+  {
+   "slug": "xb4832e56:variables-expressions",
+   "title": "变量和表达式",
+   "lessons": [
+    {
+     "title": "代数表达式",
+     "exercises": [
+      {
+       "slug": "identifying-parts-of-expressions",
+       "title": "代数表达式"
+      }
+     ]
+    },
+    {
+     "title": "代入以及计算表达式",
+     "exercises": [
+      {
+       "slug": "evaluating_expressions_1",
+       "title": "计算一元表达式"
+      },
+      {
+       "slug": "exponents-in-expressions",
+       "title": "含指数的变量表达式"
+      },
+      {
+       "slug": "evaluating_expressions_2",
+       "title": "用变量的乘积表达数式"
+      },
+      {
+       "slug": "evaluating-expressions-in-two-variables-2",
+       "title": "用多个变量计算表达式: 分数和小数"
+      }
+     ]
+    },
+    {
+     "title": "表达式值直觉",
+     "exercises": [
+      {
+       "slug": "expression-value-intuition",
+       "title": "表达式值直觉"
+      }
+     ]
+    },
+    {
+     "title": "计算表达式应用题",
+     "exercises": [
+      {
+       "slug": "evaluating-expressions-3",
+       "title": "计算表达式应用题"
+      }
+     ]
+    },
+    {
+     "title": "写代数表达式简介",
+     "exercises": [
+      {
+       "slug": "writing-expressions-with-variables-1",
+       "title": "书写基本的变量表达式"
+      },
+      {
+       "slug": "writing_expressions_1",
+       "title": "书写含变量的表达式"
+      }
+     ]
+    },
+    {
+     "title": "书写基本的应用题代数表达式",
+     "exercises": [
+      {
+       "slug": "writing-expressions-with-variables-word-problems",
+       "title": "书写基本的表达式应用题"
+      }
+     ]
+    },
+    {
+     "title": "含变量的分配律",
+     "exercises": [
+      {
+       "slug": "distributive-property-with-variables",
+       "title": "含变量的分配律"
+      },
+      {
+       "slug": "create-equivalent-expressions-by-factoring",
+       "title": "通过因式分解创建等效表达式"
+      },
+      {
+       "slug": "factor-with-distributive-property--variables-",
+       "title": "用分配律进行因式分解（含变量）"
+      }
+     ]
+    },
+    {
+     "title": "合并同类项",
+     "exercises": [
+      {
+       "slug": "combining-like-terms-0.5",
+       "title": "合并同类项"
+      }
+     ]
+    },
+    {
+     "title": "等价表达式",
+     "exercises": [
+      {
+       "slug": "equivalent-forms-of-expressions-1",
+       "title": "等价表达式"
+      }
+     ]
+    }
+   ],
+   "exercises": 15
+  },
+  {
+   "slug": "pre-algebra-equations-expressions",
+   "title": "等式与不等式简介",
+   "lessons": [
+    {
+     "title": "代数方程基础知识",
+     "exercises": [
+      {
+       "slug": "identify-equations--expressions--and-inequalities",
+       "title": "识别等式、表达式和不等式"
+      },
+      {
+       "slug": "testing-solutions-of-equations-inequalities",
+       "title": "检验方程的解"
+      }
+     ]
+    },
+    {
+     "title": "一步方程",
+     "exercises": [
+      {
+       "slug": "identify-and-solve-equations-from-visual-models",
+       "title": "从视觉模型上找出公式（磁带公式）"
+      },
+      {
+       "slug": "identify-equations-from-visual-models",
+       "title": "从视觉模型上找出公式（衣架公式）"
+      },
+      {
+       "slug": "visualize-equations",
+       "title": "从视觉模型中识别和求解方程"
+      }
+     ]
+    },
+    {
+     "title": "一步加法与减法方程",
+     "exercises": [
+      {
+       "slug": "one_step_equations",
+       "title": "一步加法与减法方程"
+      },
+      {
+       "slug": "one-step-add-sub-equations-2",
+       "title": "一步加法和减法方程:分数和小数"
+      }
+     ]
+    },
+    {
+     "title": "一步乘法和除法方程",
+     "exercises": [
+      {
+       "slug": "linear_equations_1",
+       "title": "一步乘法和除法方程"
+      },
+      {
+       "slug": "one-step-mult-div-equations-2",
+       "title": "一步乘法和除法方程：分数和小数"
+      }
+     ]
+    },
+    {
+     "title": "找出一步式方程中的错误",
+     "exercises": [
+      {
+       "slug": "find-the-mistake-in-solving-one-step-equations",
+       "title": "Find the mistake in one-step equations"
+      }
+     ]
+    },
+    {
+     "title": "一步方程应用题",
+     "exercises": [
+      {
+       "slug": "translate-one-step-equations-and-solve--basic-",
+       "title": "列出一步方程并求解"
+      },
+      {
+       "slug": "equations-in-one-variable-1",
+       "title": "用一步方程建模"
+      },
+      {
+       "slug": "model-with-one-step-equations-and-solve",
+       "title": "用一步方程建模并求解"
+      }
+     ]
+    },
+    {
+     "title": "含变量的不等式简介",
+     "exercises": [
+      {
+       "slug": "graphs-of-inequalities",
+       "title": "图解基本不等式"
+      },
+      {
+       "slug": "inequality-from-graph",
+       "title": "不等式的图像"
+      },
+      {
+       "slug": "inequalities_on_a_number_line",
+       "title": "画出不等式"
+      },
+      {
+       "slug": "inequalities-in-one-variable-1",
+       "title": "不等式应用题"
+      }
+     ]
+    },
+    {
+     "title": "自变量和因变量",
+     "exercises": [
+      {
+       "slug": "dependent-and-independent-variables",
+       "title": "自变量和因变量"
+      },
+      {
+       "slug": "complete-a-table-from-a-two-variable-equation",
+       "title": "二元方程表格"
+      },
+      {
+       "slug": "match-equations-to-coordinates-on-a-line",
+       "title": "将方程和图表上的坐标配对"
+      },
+      {
+       "slug": "create-two-variable-equations-from-real-world-contexts",
+       "title": "方程和图像中的量的关系"
+      }
+     ]
+    }
+   ],
+   "exercises": 21
+  },
+  {
+   "slug": "xb4832e56:percent-rational-number-word-problems",
+   "title": "百分比和有理数应用题",
+   "lessons": [
+    {
+     "title": "百分比应用题",
+     "exercises": [
+      {
+       "slug": "equivalent-expressions-with-percent-problems",
+       "title": "百分比题目的等价表达式"
+      },
+      {
+       "slug": "markup_and_commission_word_problems",
+       "title": "百分比问题"
+      },
+      {
+       "slug": "tax-and-tip-word-problems",
+       "title": "百分比应用题: 税和小费"
+      },
+      {
+       "slug": "discount_tax_and_tip_word_problems",
+       "title": "百分比应用题: 折扣, 提价, 和佣金"
+      }
+     ]
+    },
+    {
+     "title": "有理数应用题",
+     "exercises": [
+      {
+       "slug": "multistep-equations-without-variables",
+       "title": "有理数应用题"
+      }
+     ]
+    }
+   ],
+   "exercises": 5
+  },
+  {
+   "slug": "xb4832e56:proportional-relationships",
+   "title": "比例关系",
+   "lessons": [
+    {
+     "title": "含分数的比率问题",
+     "exercises": [
+      {
+       "slug": "rate_problems_1",
+       "title": "含分数的比率"
+      }
+     ]
+    },
+    {
+     "title": "比例系数",
+     "exercises": [
+      {
+       "slug": "constant-of-proportionality-from-graphs",
+       "title": "从图像中找出比例系数"
+      },
+      {
+       "slug": "constant-of-proportionality-from-equations",
+       "title": "从方程中找出比例系数"
+      },
+      {
+       "slug": "constant-of-proportionality-from-table",
+       "title": "从表格中找出比例系数"
+      },
+      {
+       "slug": "constant-of-proportionality-from-tables",
+       "title": "从方程中找出比例系数"
+      }
+     ]
+    },
+    {
+     "title": "识别比例关系",
+     "exercises": [
+      {
+       "slug": "analyzing-and-identifying-proportional-relationships-2",
+       "title": "识别比例关系"
+      },
+      {
+       "slug": "analyzing-and-identifying-proportional-relationships",
+       "title": "比例关系"
+      }
+     ]
+    },
+    {
+     "title": "比例关系的图像",
+     "exercises": [
+      {
+       "slug": "identify-proportional-relationships-from-graphs",
+       "title": "从图像中识别比例关系"
+      },
+      {
+       "slug": "interpreting-graphs-of-proportional-relationships",
+       "title": "解读比例关系的图像"
+      }
+     ]
+    },
+    {
+     "title": "表达和求解比例",
+     "exercises": [
+      {
+       "slug": "proportions_1",
+       "title": "解比例"
+      },
+      {
+       "slug": "writing_proportions",
+       "title": "写比例"
+      },
+      {
+       "slug": "constructing-proportions-to-solve-application-problems",
+       "title": "比例应用题"
+      }
+     ]
+    },
+    {
+     "title": "比例关系的方程",
+     "exercises": [
+      {
+       "slug": "writing-proportional-equations-from-tables",
+       "title": "从表格中写带有比例关系的方程"
+      },
+      {
+       "slug": "writing-proportional-equations",
+       "title": "比例关系方程的表达"
+      }
+     ]
+    }
+   ],
+   "exercises": 14
+  },
+  {
+   "slug": "xb4832e56:one-step-and-two-step-equations-inequalities",
+   "title": "一步和两步方程与不等式",
+   "lessons": [
+    {
+     "title": "合并同类项",
+     "exercises": [
+      {
+       "slug": "combining_like_terms_1",
+       "title": "合并同类项: 负的系数"
+      },
+      {
+       "slug": "combining_like_terms_2",
+       "title": "合并同类项: 负的系数 & 乘法分配律"
+      },
+      {
+       "slug": "manipulating-linear-expressions-with-rational-coefficients",
+       "title": "合并同类项: 有理数作为系数"
+      }
+     ]
+    },
+    {
+     "title": "分配律 & 等值公式",
+     "exercises": [
+      {
+       "slug": "factoring_linear_binomials",
+       "title": "变量的乘法分配律 (负数)"
+      },
+      {
+       "slug": "equiv-expressions-w-neg-and-dist",
+       "title": "Equivalent expressions: negative numbers & distribution"
+      }
+     ]
+    },
+    {
+     "title": "解读线性表达式",
+     "exercises": [
+      {
+       "slug": "interpreting-expressions",
+       "title": "解读线性表达式"
+      },
+      {
+       "slug": "writing-basic-algebraic-expressions-word-problems-2",
+       "title": "书写表达式应用题"
+      }
+     ]
+    },
+    {
+     "title": "两步法方程",
+     "exercises": [
+      {
+       "slug": "linear_equations_2",
+       "title": "两步方程"
+      }
+     ]
+    },
+    {
+     "title": "含分数和小数的两步方程",
+     "exercises": [
+      {
+       "slug": "two-step-equations-with-decimals-and-fractions",
+       "title": "含分数和小数的两步方程"
+      },
+      {
+       "slug": "find-the-mistake-two-step-equations",
+       "title": "找出两步式方程中的错误"
+      }
+     ]
+    },
+    {
+     "title": "两步方程应用题",
+     "exercises": [
+      {
+       "slug": "interpret-two-step-equation-word-problems",
+       "title": "解读两步方程应用题"
+      },
+      {
+       "slug": "linear-equation-world-problems-2",
+       "title": "两步方程应用题"
+      }
+     ]
+    },
+    {
+     "title": "一个步骤的不等式",
+     "exercises": [
+      {
+       "slug": "testing-solutions-of-inequalities",
+       "title": "检验不等式的解"
+      },
+      {
+       "slug": "one_step_inequalities",
+       "title": "一个步骤的不等式"
+      }
+     ]
+    },
+    {
+     "title": "两步计算不等式",
+     "exercises": [
+      {
+       "slug": "solving-2-step-inequalities",
+       "title": "两步计算不等式"
+      },
+      {
+       "slug": "interpretting-solving-linear-inequalities",
+       "title": "两步不等式应用题"
+      }
+     ]
+    }
+   ],
+   "exercises": 16
+  },
+  {
+   "slug": "pre-algebra-exponents-radicals",
+   "title": "指数, 根式和科学记数法",
+   "lessons": [
+    {
+     "title": "指数",
+     "exercises": [
+      {
+       "slug": "positive_and_zero_exponents",
+       "title": "幂运算(基础)"
+      },
+      {
+       "slug": "exponents",
+       "title": "指数"
+      },
+      {
+       "slug": "exponents-in-expressions",
+       "title": "含指数的变量表达式"
+      }
+     ]
+    },
+    {
+     "title": "平方根与立方根",
+     "exercises": [
+      {
+       "slug": "square_roots",
+       "title": "平方根"
+      },
+      {
+       "slug": "cube_roots",
+       "title": "立方根"
+      },
+      {
+       "slug": "equations-w-square-and-cube-roots",
+       "title": "带平方根和立方体根的方程"
+      },
+      {
+       "slug": "roots-of-decimals-and-fractions",
+       "title": "小数和分数的根"
+      },
+      {
+       "slug": "equations-with-square-roots---cube-roots--decimals---fractions",
+       "title": "带根号的等式: 小数和分数"
+      },
+      {
+       "slug": "more-square-and-cube-root-problems",
+       "title": "正方体和立方体挑战题"
+      }
+     ]
+    },
+    {
+     "title": "立方根",
+     "exercises": [
+      {
+       "slug": "cube_roots",
+       "title": "立方根"
+      }
+     ]
+    },
+    {
+     "title": "幂的运算法则 ",
+     "exercises": [
+      {
+       "slug": "multiply-powers",
+       "title": "幂的相乘"
+      },
+      {
+       "slug": "powers-of-powers",
+       "title": "幂的幂"
+      },
+      {
+       "slug": "divide-powers",
+       "title": "幂的除法"
+      },
+      {
+       "slug": "powers-of-products-and-quotients",
+       "title": "乘积和商的幂"
+      }
+     ]
+    },
+    {
+     "title": "负指数幂",
+     "exercises": [
+      {
+       "slug": "exponents_2",
+       "title": "负指数幂"
+      }
+     ]
+    },
+    {
+     "title": "科学计数法介绍",
+     "exercises": [
+      {
+       "slug": "scientific_notation",
+       "title": "科学记数法"
+      }
+     ]
+    },
+    {
+     "title": "数量级",
+     "exercises": [
+      {
+       "slug": "orders-of-magnitude",
+       "title": "十次方的乘法和除法"
+      }
+     ]
+    },
+    {
+     "title": "科学记数法的算术",
+     "exercises": [
+      {
+       "slug": "multiplying_and_dividing_scientific_notation",
+       "title": "科学记数法的乘除"
+      },
+      {
+       "slug": "adding-and-subtracting-in-scientific-notation",
+       "title": "科学记数法的加减法"
+      }
+     ]
+    }
+   ],
+   "exercises": 19
+  },
+  {
+   "slug": "xb4832e56:multi-step-equations",
+   "title": "多步方程",
+   "lessons": [
+    {
+     "title": "方程两边都有变量",
+     "exercises": [
+      {
+       "slug": "linear_equations_3",
+       "title": "方程两边都有变量"
+      },
+      {
+       "slug": "variables-on-both-sides-rational",
+       "title": "方程两边都有变量: 小数和分数"
+      }
+     ]
+    },
+    {
+     "title": "带括号的方程",
+     "exercises": [
+      {
+       "slug": "multistep_equations_with_distribution",
+       "title": "带括号的方程"
+      },
+      {
+       "slug": "multi-step-equations-rational",
+       "title": "带括号的方程: 小数和分数"
+      }
+     ]
+    },
+    {
+     "title": "方程解的个数 ",
+     "exercises": [
+      {
+       "slug": "solutions-to-linear-equations",
+       "title": "方程解的个数 "
+      },
+      {
+       "slug": "complete-equations-according-to-solutions",
+       "title": "方程解的个数挑战题"
+      }
+     ]
+    },
+    {
+     "title": "方程应用题",
+     "exercises": [
+      {
+       "slug": "integer_sums",
+       "title": "连续整数的和"
+      }
+     ]
+    }
+   ],
+   "exercises": 7
+  },
+  {
+   "slug": "xb4832e56:two-variable-equations",
+   "title": "二元方程",
+   "lessons": [
+    {
+     "title": "比例关系的图像",
+     "exercises": [
+      {
+       "slug": "comparing-proportional-relationships",
+       "title": "速率及比例关系"
+      },
+      {
+       "slug": "graphing-proportional-relationships",
+       "title": "比例关系的图像"
+      }
+     ]
+    },
+    {
+     "title": "如何求线性方程的解",
+     "exercises": [
+      {
+       "slug": "plugging_in_values",
+       "title": "双变量方程的解"
+      },
+      {
+       "slug": "graphing-solutions-to-two-variable-linear-equations",
+       "title": "计算双变量方程的解"
+      }
+     ]
+    },
+    {
+     "title": "截距",
+     "exercises": [
+      {
+       "slug": "linear-function-intercepts",
+       "title": "看图求交点"
+      },
+      {
+       "slug": "solving_for_the_x-intercept",
+       "title": "与坐标轴交点的计算"
+      }
+     ]
+    },
+    {
+     "title": "斜率",
+     "exercises": [
+      {
+       "slug": "slope-from-a-graph",
+       "title": "从图中得出斜率"
+      },
+      {
+       "slug": "slope-from-two-points",
+       "title": "从两点中得出斜率"
+      },
+      {
+       "slug": "slope-from-an-equation-in-standard-form",
+       "title": "从方程中得出斜率"
+      }
+     ]
+    },
+    {
+     "title": "斜截式：入门",
+     "exercises": [
+      {
+       "slug": "slope-from-an-equation-in-slope-intercept-form",
+       "title": "斜截式：入门"
+      }
+     ]
+    },
+    {
+     "title": "画出斜截式",
+     "exercises": [
+      {
+       "slug": "graph-from-slope-intercept-equation",
+       "title": "用斜截式画出方程式图形"
+      }
+     ]
+    },
+    {
+     "title": "写出斜截式方程",
+     "exercises": [
+      {
+       "slug": "slope-intercept-equation-from-graph",
+       "title": "从图像中得出斜截式方程"
+      },
+      {
+       "slug": "slope-intercept-equation-from-two-points",
+       "title": "从两个点中得出斜截式"
+      }
+     ]
+    }
+   ],
+   "exercises": 13
+  },
+  {
+   "slug": "xb4832e56:functions-and-linear-models",
+   "title": "函数和线性模型",
+   "lessons": [
+    {
+     "title": "函数\n",
+     "exercises": [
+      {
+       "slug": "evaluate-functions",
+       "title": "计算函数"
+      },
+      {
+       "slug": "evaluate-functions-from-graph",
+       "title": "通过图像计算函数"
+      },
+      {
+       "slug": "function-rules-from-equations",
+       "title": "从方程中得出函数规则"
+      }
+     ]
+    },
+    {
+     "title": "线性模型",
+     "exercises": [
+      {
+       "slug": "interpreting-linear-graphs",
+       "title": "线性方程应用题：图像"
+      },
+      {
+       "slug": "linear-equations-word-problems",
+       "title": "线性方程应用题"
+      },
+      {
+       "slug": "constructing-and-interpreting-linear-functions",
+       "title": "线性模型应用题"
+      }
+     ]
+    },
+    {
+     "title": "比较线性函数",
+     "exercises": [
+      {
+       "slug": "compare-linear-functions-8th",
+       "title": "比较线性函数"
+      },
+      {
+       "slug": "comparing-features-of-functions-1",
+       "title": "比较线性函数应用题"
+      }
+     ]
+    },
+    {
+     "title": "为现实情况而构建线性模型",
+     "exercises": [
+      {
+       "slug": "graphing-linear-functions-word-problems",
+       "title": "线性函数作图应用题"
+      },
+      {
+       "slug": "writing-linear-functions-word-problems",
+       "title": "解决线性函数应用题"
+      }
+     ]
+    },
+    {
+     "title": "识别函数",
+     "exercises": [
+      {
+       "slug": "recognizing_functions",
+       "title": "根据表格判断函数关系"
+      },
+      {
+       "slug": "recog-func-2",
+       "title": "根据图像判断函数关系"
+      }
+     ]
+    },
+    {
+     "title": "线性和非线性函数",
+     "exercises": [
+      {
+       "slug": "linear-non-linear-functions",
+       "title": "线性和非线性函数"
+      },
+      {
+       "slug": "interpreting-graphs-of-linear-and-nonlinear-functions",
+       "title": "理解函数图像"
+      }
+     ]
+    }
+   ],
+   "exercises": 14
+  },
+  {
+   "slug": "xb4832e56:systems-of-equations",
+   "title": "方程组",
+   "lessons": [
+    {
+     "title": "方程组介绍",
+     "exercises": [
+      {
+       "slug": "verifying-solutions-to-systems-of-equations",
+       "title": "方程组的解"
+      }
+     ]
+    },
+    {
+     "title": "方程组及作图",
+     "exercises": [
+      {
+       "slug": "graphing_systems_of_equations",
+       "title": "方程组及作图"
+      }
+     ]
+    },
+    {
+     "title": "代入法解方程组",
+     "exercises": [
+      {
+       "slug": "systems_of_equations_with_substitution",
+       "title": "方程组和代入法"
+      }
+     ]
+    }
+   ],
+   "exercises": 3
+  }
+ ]
+}

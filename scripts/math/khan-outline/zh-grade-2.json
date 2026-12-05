@@ -1,0 +1,518 @@
+{
+ "slug": "zh-grade-2",
+ "title": "二年级",
+ "url": "/math/zh-grade-2",
+ "source": "zh.khanacademy.org",
+ "units": [
+  {
+   "slug": "xbc84a0ecd1012b5c:zh-v2-chang-du-dan-wei",
+   "title": "长度单位",
+   "lessons": [
+    {
+     "title": "比长短",
+     "exercises": [
+      {
+       "slug": "which-has-more-",
+       "title": "比较大小"
+      },
+      {
+       "slug": "order-by-length",
+       "title": "按长短排列"
+      },
+      {
+       "slug": "indirect-measurement",
+       "title": "间接测量"
+      },
+      {
+       "slug": "measuring-lengths-1",
+       "title": "长度的测量（1）"
+      }
+     ]
+    },
+    {
+     "title": "认识厘米,米",
+     "exercises": [
+      {
+       "slug": "measuring-lengths-2",
+       "title": "长度的测量（厘米，米）"
+      },
+      {
+       "slug": "estimating-lengths",
+       "title": "长度的估测"
+      }
+     ]
+    }
+   ],
+   "exercises": 6
+  },
+  {
+   "slug": "xbc84a0ecd1012b5c:zh-v2-100-yi-nei-de-jia-fa-he-jian-fa-er",
+   "title": "100以内的加法和减法（二）",
+   "lessons": [
+    {
+     "title": "进位加法",
+     "exercises": [
+      {
+       "slug": "addition_3",
+       "title": "通过位值方块来计算100以内的加法"
+      },
+      {
+       "slug": "breaking-apart-two-digit-addition-problems",
+       "title": "两位数加法的分解"
+      }
+     ]
+    },
+    {
+     "title": "巧算",
+     "exercises": [
+      {
+       "slug": "making-100",
+       "title": "使用 “凑十法” 进行两位数加法计算（1）"
+      },
+      {
+       "slug": "making-100-level-2",
+       "title": "使用 “凑十法” 进行两位数加法计算（2）"
+      },
+      {
+       "slug": "select-strategies-for-adding-within-100",
+       "title": "选择合适的计算方法进行两位数加法计算"
+      },
+      {
+       "slug": "add-sub-within-100-w-num-line",
+       "title": "用数轴做100以内加法"
+      }
+     ]
+    },
+    {
+     "title": "不退位减法",
+     "exercises": [
+      {
+       "slug": "subtract-within-100-level-2",
+       "title": "用数轴计算100以内的减法"
+      }
+     ]
+    },
+    {
+     "title": "退位减法",
+     "exercises": [
+      {
+       "slug": "subtraction_3",
+       "title": "用数字方块计算100以内的减法"
+      }
+     ]
+    },
+    {
+     "title": "解决问题",
+     "exercises": [
+      {
+       "slug": "find-the-missing-number-add-sub-within-100",
+       "title": "填空(100以内的加减)"
+      },
+      {
+       "slug": "adding-and-subtracting-on-the-number-line-word-problems",
+       "title": "利用数轴解答加减法应用题"
+      },
+      {
+       "slug": "addition-and-subtraction-word-problems-within-100--level-1",
+       "title": "100以内加减应用题（1）"
+      },
+      {
+       "slug": "addition-and-subtraction-word-problems-within-100--level-2",
+       "title": "100以内的减法应用题"
+      },
+      {
+       "slug": "addition-and-subtraction-word-problems-within-100--level-3",
+       "title": "100以内的两步加法应用题"
+      },
+      {
+       "slug": "addition-and-subtraction-word-problems-within-100--level-4",
+       "title": "100以内的两步减法应用题"
+      },
+      {
+       "slug": "length-word-problems",
+       "title": "有关长度的应用题"
+      }
+     ]
+    }
+   ],
+   "exercises": 15
+  },
+  {
+   "slug": "xbc84a0ecd1012b5c:zh-v2-jiao-de-chu-bu-ren-shi",
+   "title": "角的初步认识",
+   "lessons": [
+    {
+     "title": "认识直角、锐角和钝角",
+     "exercises": [
+      {
+       "slug": "angle_types",
+       "title": "角的分类"
+      },
+      {
+       "slug": "recognizing-angles",
+       "title": "识别图形中的角度"
+      }
+     ]
+    },
+    {
+     "title": "画角",
+     "exercises": [
+      {
+       "slug": "drawing-right--acute--and-obtuse-angles",
+       "title": "学画锐角，直角，和钝角"
+      }
+     ]
+    }
+   ],
+   "exercises": 3
+  },
+  {
+   "slug": "xbc84a0ecd1012b5c:zh-v2-biao-nei-cheng-fa",
+   "title": "表内乘法",
+   "lessons": [
+    {
+     "title": "乘法的初步认识",
+     "exercises": [
+      {
+       "slug": "repeated-addition",
+       "title": "用数组做加法"
+      },
+      {
+       "slug": "meaning-of-multiplication",
+       "title": "使用对象组理解倍增效应"
+      },
+      {
+       "slug": "multiplying-with-arrays",
+       "title": "用点子图计算乘法"
+      },
+      {
+       "slug": "multiplication_0.5",
+       "title": "基本乘法运算"
+      },
+      {
+       "slug": "number_line",
+       "title": "在数值线上进行乘法计算"
+      }
+     ]
+    },
+    {
+     "title": "2~9的乘法",
+     "exercises": [
+      {
+       "slug": "multiplying-by-0-or-1",
+       "title": "0和1的乘法"
+      },
+      {
+       "slug": "multiplying-by-2",
+       "title": "2的乘法"
+      },
+      {
+       "slug": "multiplying-by-3",
+       "title": "3的乘法"
+      },
+      {
+       "slug": "multiplying-by-4",
+       "title": "4的乘法"
+      },
+      {
+       "slug": "multiplying-by-5",
+       "title": "5的乘法"
+      },
+      {
+       "slug": "multiplying-by-6",
+       "title": "6的乘法"
+      },
+      {
+       "slug": "multiplying-by-7",
+       "title": "7的乘法"
+      },
+      {
+       "slug": "multiplying-by-8",
+       "title": "8的乘法"
+      },
+      {
+       "slug": "multiplying-by-9",
+       "title": "9的乘法"
+      },
+      {
+       "slug": "patterns-in-the-addition-table-and-multiplication-table",
+       "title": "乘法表的规律"
+      }
+     ]
+    }
+   ],
+   "exercises": 15
+  },
+  {
+   "slug": "xbc84a0ecd1012b5c:zh-v2-ren-shi-zhong-biao",
+   "title": "认识钟表",
+   "lessons": [
+    {
+     "title": "认识时间",
+     "exercises": [
+      {
+       "slug": "tell-time-to-hour-or-half-hour",
+       "title": "认读钟面上的半小时、一小时"
+      },
+      {
+       "slug": "telling_time_0.5",
+       "title": "在时钟上认读时间"
+      },
+      {
+       "slug": "telling_time",
+       "title": "在数轴上认读时间"
+      },
+      {
+       "slug": "telling-time-to-the-nearest-minute",
+       "title": "认识几时几分"
+      }
+     ]
+    },
+    {
+     "title": "解决问题",
+     "exercises": [
+      {
+       "slug": "time-differences",
+       "title": "时间差（60分钟以内）"
+      },
+      {
+       "slug": "telling-time-on-the-number-line",
+       "title": "用时间轴表示时间"
+      },
+      {
+       "slug": "telling-time-word-problems",
+       "title": "时间问题：不超过1小时的时间差2"
+      },
+      {
+       "slug": "telling-time-word-problems-with-the-number-line",
+       "title": "时间问题：用数轴计算2"
+      },
+      {
+       "slug": "telling-time-word-problems-",
+       "title": "时间问题"
+      }
+     ]
+    }
+   ],
+   "exercises": 9
+  },
+  {
+   "slug": "xbc84a0ecd1012b5c:zh-v2-biao-nei-chu-fa-he-you-yu-shu-de-chu-fa",
+   "title": "表内除法和有余数的除法",
+   "lessons": [
+    {
+     "title": "除法的初步认识",
+     "exercises": [
+      {
+       "slug": "meaning-of-division",
+       "title": "与物体组做除法"
+      },
+      {
+       "slug": "dividing-with-visuals",
+       "title": "看图做除法"
+      },
+      {
+       "slug": "division_1",
+       "title": "除数是一位数的除法"
+      }
+     ]
+    },
+    {
+     "title": "2~9的除法",
+     "exercises": [
+      {
+       "slug": "dividing-by-1",
+       "title": "除数是1的除法"
+      },
+      {
+       "slug": "dividing-by-2",
+       "title": "除数是2的除法"
+      },
+      {
+       "slug": "dividing-by-3",
+       "title": "除数是3的除法"
+      },
+      {
+       "slug": "dividing-by-4",
+       "title": "除数是4的除法"
+      },
+      {
+       "slug": "dividing-by-5",
+       "title": "除数是5的除法"
+      },
+      {
+       "slug": "dividing-by-6",
+       "title": "除数是6的除法"
+      },
+      {
+       "slug": "dividing-by-7",
+       "title": "除数是7的除法"
+      },
+      {
+       "slug": "dividing-by-8",
+       "title": "除数是8的除法"
+      },
+      {
+       "slug": "dividing-by-9",
+       "title": "除数是9的除法"
+      }
+     ]
+    },
+    {
+     "title": "乘法与除法的联系，用除法解决问题",
+     "exercises": [
+      {
+       "slug": "relate-division-to-multiplication",
+       "title": "乘法与除法的联系"
+      },
+      {
+       "slug": "relate-division-to-multiplication-word-problems",
+       "title": "用乘法与除法的联系解决问题"
+      },
+      {
+       "slug": "letters-and-symbols-in-multiplication-and-division-equations",
+       "title": "乘除法算式中的未知数"
+      },
+      {
+       "slug": "arithmetic_word_problems",
+       "title": "乘除法应用题"
+      }
+     ]
+    },
+    {
+     "title": "有余数的除法的含义和计算",
+     "exercises": [
+      {
+       "slug": "division-with-remainders-1",
+       "title": "有余数的除法（两位数除以一位数）"
+      }
+     ]
+    }
+   ],
+   "exercises": 17
+  },
+  {
+   "slug": "xbc84a0ecd1012b5c:zh-v2-hun-he-yun-suan",
+   "title": "混合运算",
+   "lessons": [
+    {
+     "title": "运算顺序",
+     "exercises": [
+      {
+       "slug": "order_of_operations_2",
+       "title": "混合运算的运算法则"
+      }
+     ]
+    },
+    {
+     "title": "解决问题",
+     "exercises": [
+      {
+       "slug": "two-step-word-problems-with-addition--subtraction--multiplication--and-division",
+       "title": "两步计算问题"
+      }
+     ]
+    }
+   ],
+   "exercises": 2
+  },
+  {
+   "slug": "xbc84a0ecd1012b5c:zh-v2-tu-xing-de-yun-dong-yi",
+   "title": "图形的运动（一）",
+   "lessons": [
+    {
+     "title": "轴对称图形",
+     "exercises": [
+      {
+       "slug": "identify-symmetrical-figures",
+       "title": "判断轴对称图形"
+      },
+      {
+       "slug": "axis_of_symmetry",
+       "title": "识别对称线"
+      },
+      {
+       "slug": "drawing-lines-of-symmetry-and-symmetrical-figures",
+       "title": "画对称轴,沿着对称轴画出图形的另一半"
+      }
+     ]
+    }
+   ],
+   "exercises": 3
+  },
+  {
+   "slug": "xbc84a0ecd1012b5c:zh-v2-wan-yi-nei-shu-de-ren-shi",
+   "title": "万以内数的认识",
+   "lessons": [
+    {
+     "title": "跳数",
+     "exercises": [
+      {
+       "slug": "skip-counting-by-5s",
+       "title": "5个5个地数数"
+      },
+      {
+       "slug": "skip-counting-by-10s",
+       "title": "10个10个地数数"
+      },
+      {
+       "slug": "skip-counting-by-100s",
+       "title": "100个100个地数数"
+      }
+     ]
+    },
+    {
+     "title": "1000以内数的认识，10000以内数的认识",
+     "exercises": [
+      {
+       "slug": "hundreds--tens--and-ones",
+       "title": "个位、十位与百位"
+      },
+      {
+       "slug": "writing-numbers-to-1000",
+       "title": "用不同形式表示数字"
+      },
+      {
+       "slug": "place-value-blocks",
+       "title": "用方块表示数位和数位上的数"
+      }
+     ]
+    },
+    {
+     "title": "比大小",
+     "exercises": [
+      {
+       "slug": "comparing-numbers-within-1000",
+       "title": "三位数的大小比较"
+      }
+     ]
+    }
+   ],
+   "exercises": 7
+  },
+  {
+   "slug": "xbc84a0ecd1012b5c:zh-v2-ke-he-qian-ke",
+   "title": "克和千克",
+   "lessons": [
+    {
+     "title": "认识质量单位",
+     "exercises": [
+      {
+       "slug": "estimating-mass",
+       "title": "估计质量（以克与千克为单位）"
+      },
+      {
+       "slug": "measure-mass",
+       "title": "质量问题"
+      },
+      {
+       "slug": "converting-larger-units-to-smaller-units--grams-and-kilograms-",
+       "title": "克与千克的单位换算"
+      }
+     ]
+    }
+   ],
+   "exercises": 3
+  }
+ ]
+}

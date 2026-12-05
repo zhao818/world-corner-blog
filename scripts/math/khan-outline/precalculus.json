@@ -1,0 +1,727 @@
+{
+ "slug": "precalculus",
+ "title": "预备微积分",
+ "url": "/math/precalculus",
+ "source": "zh.khanacademy.org",
+ "units": [
+  {
+   "slug": "trig-equations-and-identities-precalc",
+   "title": "三角函数",
+   "lessons": [
+    {
+     "title": "反三角函数",
+     "exercises": [
+      {
+       "slug": "inverse_trig_functions",
+       "title": "计算反三角函数"
+      }
+     ]
+    },
+    {
+     "title": "基本正弦方程求解",
+     "exercises": [
+      {
+       "slug": "solve-basic-sinusoidal-equations",
+       "title": "求解平方根方程 (基本)"
+      }
+     ]
+    },
+    {
+     "title": "高等正弦方程求解",
+     "exercises": [
+      {
+       "slug": "solve-advanced-sinusoidal-equations",
+       "title": "正弦方程求解"
+      }
+     ]
+    },
+    {
+     "title": "求解正弦模型",
+     "exercises": [
+      {
+       "slug": "inverse-trig-word-problems",
+       "title": "正弦函数应用题"
+      }
+     ]
+    },
+    {
+     "title": "三角恒等式介绍",
+     "exercises": [
+      {
+       "slug": "trig_addition_identities",
+       "title": "使用三角恒等式"
+      }
+     ]
+    },
+    {
+     "title": "用三角恒等式解决问题",
+     "exercises": [
+      {
+       "slug": "applying-angle-addition-formulas",
+       "title": "用两角正弦和差公式计算出精确值"
+      }
+     ]
+    }
+   ],
+   "exercises": 6
+  },
+  {
+   "slug": "conics-precalc",
+   "title": "圆锥曲线",
+   "lessons": [
+    {
+     "title": "圆的特征",
+     "exercises": [
+      {
+       "slug": "graph-a-circle-according-to-its-features",
+       "title": "用指定特征来绘制圆的图像"
+      },
+      {
+       "slug": "find-the-features-of-a-circle-from-its-graph",
+       "title": "从图像中识别圆的特征"
+      }
+     ]
+    },
+    {
+     "title": "圆的标准方程式",
+     "exercises": [
+      {
+       "slug": "equation_of_a_circle_1",
+       "title": "从圆的标准方程，得出其特征"
+      },
+      {
+       "slug": "graphing_circles",
+       "title": "通过标准方程式来画出一个圆"
+      },
+      {
+       "slug": "write-the-equation-of-a-circle",
+       "title": "写出圆的标准方程式"
+      }
+     ]
+    },
+    {
+     "title": "一个圆的展开方程",
+     "exercises": [
+      {
+       "slug": "equation_of_a_circle_2",
+       "title": "从其展开方程得到的圆的特征"
+      },
+      {
+       "slug": "graphing_circles_2",
+       "title": "通过圆的展开方程画出该圆"
+      }
+     ]
+    },
+    {
+     "title": "椭圆的圆心和半径",
+     "exercises": [
+      {
+       "slug": "center-and-radii-of-an-ellipse-and-its-graph",
+       "title": "椭圆的图形与特征"
+      },
+      {
+       "slug": "equation_of_an_ellipse",
+       "title": "从等式中找到椭圆的圆心和半径"
+      },
+      {
+       "slug": "equation-of-an-ellipse-from-its-graph",
+       "title": "椭圆标准方程和它的图表"
+      }
+     ]
+    },
+    {
+     "title": "椭圆的焦点",
+     "exercises": [
+      {
+       "slug": "find-foci-of-ellipse-from-radii",
+       "title": "利用半径找出椭圆的焦点"
+      },
+      {
+       "slug": "foci-of-ellipse-from-equation",
+       "title": "从等式中找出椭圆的焦点"
+      },
+      {
+       "slug": "equation-of-ellipse-from-foci",
+       "title": "从椭圆的特性中找到它的方程"
+      }
+     ]
+    },
+    {
+     "title": "抛物线的焦点和准线",
+     "exercises": [
+      {
+       "slug": "equation-of-parabola-from-focus-and-directrix",
+       "title": "焦点 & 准线的双曲线方程"
+      }
+     ]
+    },
+    {
+     "title": "双曲线介绍",
+     "exercises": [
+      {
+       "slug": "vertices-and-direction-of-hyperbola",
+       "title": "双曲线的顶点和方向"
+      }
+     ]
+    },
+    {
+     "title": "双曲线的焦点",
+     "exercises": [
+      {
+       "slug": "foci-of-hyperbola-from-equation",
+       "title": "从方程中找到双曲线的焦点"
+      },
+      {
+       "slug": "equation_of_a_hyperbola",
+       "title": "从双曲线的特性中找到它的方程"
+      }
+     ]
+    }
+   ],
+   "exercises": 17
+  },
+  {
+   "slug": "vectors-precalc",
+   "title": "向量",
+   "lessons": [
+    {
+     "title": "向量基础知识",
+     "exercises": [
+      {
+       "slug": "equivalent-vectors",
+       "title": "等效向量"
+      },
+      {
+       "slug": "components_of_vectors",
+       "title": "矢量的分量"
+      }
+     ]
+    },
+    {
+     "title": "向量的大小",
+     "exercises": [
+      {
+       "slug": "magnitude-of-vectors",
+       "title": "向量的大小"
+      }
+     ]
+    },
+    {
+     "title": "向量与标量相乘",
+     "exercises": [
+      {
+       "slug": "scaling_vectors",
+       "title": "向量与标量相乘"
+      },
+      {
+       "slug": "understanding-scalar-multiplication",
+       "title": "分析标量乘法"
+      }
+     ]
+    },
+    {
+     "title": "向量的加减法",
+     "exercises": [
+      {
+       "slug": "adding_vectors",
+       "title": "向量的加减"
+      },
+      {
+       "slug": "graphically-adding-and-subtracting-vectors",
+       "title": "图形化加减向量"
+      }
+     ]
+    },
+    {
+     "title": "组合的向量运算",
+     "exercises": [
+      {
+       "slug": "combined-vector-operations",
+       "title": "组合的向量运算"
+      }
+     ]
+    },
+    {
+     "title": "单位向量",
+     "exercises": [
+      {
+       "slug": "unit-vector",
+       "title": "单位向量"
+      }
+     ]
+    },
+    {
+     "title": "向量的大小和方向表示形式",
+     "exercises": [
+      {
+       "slug": "direction-angles",
+       "title": "向量的方向"
+      }
+     ]
+    },
+    {
+     "title": "向量的分量",
+     "exercises": [
+      {
+       "slug": "converting-from-magnitude-and-direction-form-to-component-form",
+       "title": "向量分量的大小和方向"
+      }
+     ]
+    },
+    {
+     "title": "以大小和方向形式的向量加法",
+     "exercises": [
+      {
+       "slug": "adding-vectors-in-magnitude-and-direction-form",
+       "title": "添加向量: 大小和方向的幅度"
+      },
+      {
+       "slug": "adding-vectors-in-magnitude-and-direction-form-2",
+       "title": "添加向量: 大小和方向"
+      }
+     ]
+    },
+    {
+     "title": "向量的应用",
+     "exercises": [
+      {
+       "slug": "vector-word-problems",
+       "title": "向量应用题"
+      }
+     ]
+    }
+   ],
+   "exercises": 14
+  },
+  {
+   "slug": "precalc-matrices",
+   "title": "矩阵",
+   "lessons": [
+    {
+     "title": "矩阵简介",
+     "exercises": [
+      {
+       "slug": "matrix_dimensions",
+       "title": "矩阵维数"
+      },
+      {
+       "slug": "understand-matrix-coordinates",
+       "title": "矩阵元素"
+      }
+     ]
+    },
+    {
+     "title": "用增广矩阵表示线性方程组",
+     "exercises": [
+      {
+       "slug": "represent-systems-with-matrices",
+       "title": "用矩阵表示线性系统"
+      }
+     ]
+    },
+    {
+     "title": "初等矩阵行运算",
+     "exercises": [
+      {
+       "slug": "perform-elementary-matrix-row-operations",
+       "title": "矩阵行运算"
+      }
+     ]
+    },
+    {
+     "title": "矩阵的加减法",
+     "exercises": [
+      {
+       "slug": "matrix_addition_and_subtraction",
+       "title": "矩阵加减法"
+      },
+      {
+       "slug": "solve-matrix-equations-add-sub",
+       "title": "矩阵方程：加减法 "
+      }
+     ]
+    },
+    {
+     "title": "矩阵的标量乘法",
+     "exercises": [
+      {
+       "slug": "scalar_matrix_multiplication",
+       "title": "矩阵的标量乘法"
+      },
+      {
+       "slug": "solve-matrix-equations-scalar-multiplication",
+       "title": "矩阵方程: 标量乘法"
+      }
+     ]
+    },
+    {
+     "title": "矩阵相乘",
+     "exercises": [
+      {
+       "slug": "multiplying_a_matrix_by_a_matrix",
+       "title": "矩阵相乘"
+      }
+     ]
+    },
+    {
+     "title": "矩阵变换",
+     "exercises": [
+      {
+       "slug": "multiplying_a_matrix_by_a_vector",
+       "title": "使用矩阵变换向量"
+      },
+      {
+       "slug": "transform-polygons-with-matrices",
+       "title": "使用矩阵变换多边形"
+      },
+      {
+       "slug": "transformation-matrices-1",
+       "title": "矩阵变换"
+      }
+     ]
+    },
+    {
+     "title": "2x2矩阵的行列式",
+     "exercises": [
+      {
+       "slug": "matrix_determinant",
+       "title": "2x2 矩阵的行列式"
+      }
+     ]
+    },
+    {
+     "title": "逆矩阵简介",
+     "exercises": [
+      {
+       "slug": "determine-inverse-matrices",
+       "title": "确定逆矩阵"
+      },
+      {
+       "slug": "determine-invertibile-2x2-matrices",
+       "title": "确定可逆矩阵"
+      }
+     ]
+    },
+    {
+     "title": "练习 2x2 矩阵求逆",
+     "exercises": [
+      {
+       "slug": "matrix_inverse_2x2",
+       "title": "寻找 2x2 矩阵的逆矩阵。"
+      }
+     ]
+    },
+    {
+     "title": "用逆矩阵求解方程",
+     "exercises": [
+      {
+       "slug": "writing-systems-of-equations-as-matrix-equations",
+       "title": "用矩阵表示线性方程组"
+      }
+     ]
+    }
+   ],
+   "exercises": 17
+  },
+  {
+   "slug": "imaginary-and-complex-numbers",
+   "title": "复数",
+   "lessons": [
+    {
+     "title": "什么是虚数？",
+     "exercises": [
+      {
+       "slug": "imaginary_unit_powers",
+       "title": "虚数单位的幂"
+      },
+      {
+       "slug": "simplify-square-roots-of-negative-numbers",
+       "title": "简化负数的根"
+      }
+     ]
+    },
+    {
+     "title": "什么是复数？",
+     "exercises": [
+      {
+       "slug": "real-and-imaginary-parts-of-complex-numbers",
+       "title": "复数的组成部分"
+      },
+      {
+       "slug": "the-imaginary-unit-and-complex-numbers",
+       "title": "复数的分类"
+      }
+     ]
+    },
+    {
+     "title": "复平面",
+     "exercises": [
+      {
+       "slug": "the_complex_plane",
+       "title": "在复平面上绘制数字"
+      }
+     ]
+    },
+    {
+     "title": "复数的加减",
+     "exercises": [
+      {
+       "slug": "adding_and_subtracting_complex_numbers",
+       "title": "复数的加减"
+      },
+      {
+       "slug": "complex_plane_operations",
+       "title": "图形化复数的加减 "
+      }
+     ]
+    },
+    {
+     "title": "复数的距离和中点",
+     "exercises": [
+      {
+       "slug": "distance-and-midpoint-on-the-complex-plane",
+       "title": "复数的距离"
+      },
+      {
+       "slug": "find-the-midpoint-of-two-complex-numbers",
+       "title": "复数的中点"
+      }
+     ]
+    },
+    {
+     "title": "复数乘法",
+     "exercises": [
+      {
+       "slug": "multiply-complex-numbers-by-real-or-imaginary-numbers",
+       "title": "复数乘法（基础）"
+      },
+      {
+       "slug": "multiplying_complex_numbers",
+       "title": "复数乘法"
+      }
+     ]
+    },
+    {
+     "title": "共轭复数和复数除法",
+     "exercises": [
+      {
+       "slug": "find-conjugates-of-complex-numbers",
+       "title": "共轭复数"
+      },
+      {
+       "slug": "dividing_complex_numbers",
+       "title": "复数除法"
+      }
+     ]
+    },
+    {
+     "title": "复数的绝对值和角度",
+     "exercises": [
+      {
+       "slug": "absolute_value_of_complex_numbers",
+       "title": "复数的绝对值"
+      },
+      {
+       "slug": "find-the-angle-of-complex-numbers",
+       "title": "复数的角度"
+      },
+      {
+       "slug": "find-complex-numbers-according-to-absolute-value-and-angle",
+       "title": "从绝对值和角度写出复数"
+      }
+     ]
+    },
+    {
+     "title": "复数的极坐标形式",
+     "exercises": [
+      {
+       "slug": "rectangular-and-polar-forms-of-complex-numbers",
+       "title": "极性和长方形形式的复数"
+      }
+     ]
+    },
+    {
+     "title": "在极坐标中复数的乘除法",
+     "exercises": [
+      {
+       "slug": "multiplying_and_dividing_complex_number_polar_forms",
+       "title": "以极性形式相乘和相除复数"
+      },
+      {
+       "slug": "powers_of_complex_numbers_1",
+       "title": "复数的幂"
+      }
+     ]
+    }
+   ],
+   "exercises": 19
+  },
+  {
+   "slug": "prob-comb",
+   "title": "概率与组合数学",
+   "lessons": [
+    {
+     "title": "基本概率",
+     "exercises": [
+      {
+       "slug": "probability_1",
+       "title": "简单的概率"
+      }
+     ]
+    },
+    {
+     "title": "基于图的独立事件的复合概率",
+     "exercises": [
+      {
+       "slug": "compound-events",
+       "title": "复合事件的概率计算"
+      }
+     ]
+    },
+    {
+     "title": "利用相称法，基于图的独立事件的复合概率",
+     "exercises": [
+      {
+       "slug": "independent_probability",
+       "title": "独立概率"
+      }
+     ]
+    },
+    {
+     "title": "非独立事件",
+     "exercises": [
+      {
+       "slug": "dependent_probability",
+       "title": "相依概率"
+      }
+     ]
+    },
+    {
+     "title": "排列",
+     "exercises": [
+      {
+       "slug": "permutations_1",
+       "title": "排列"
+      }
+     ]
+    },
+    {
+     "title": "组合",
+     "exercises": [
+      {
+       "slug": "combinations_1",
+       "title": "组合"
+      },
+      {
+       "slug": "permutations_and_combinations_2",
+       "title": "排列与组合"
+      }
+     ]
+    },
+    {
+     "title": "使用组合数学的概率",
+     "exercises": [
+      {
+       "slug": "probability_with_perm_comb",
+       "title": "排列与组合的概率"
+      }
+     ]
+    }
+   ],
+   "exercises": 8
+  },
+  {
+   "slug": "seq-induction",
+   "title": "级数",
+   "lessons": [
+    {
+     "title": "等差数列",
+     "exercises": [
+      {
+       "slug": "recursive-formulas-for-arithmetic-sequences",
+       "title": "等差数列的递推公式"
+      },
+      {
+       "slug": "arithmetic_sequences_2",
+       "title": "使用等差序列公式"
+      },
+      {
+       "slug": "arithmetic_sequences_1",
+       "title": "扩展等差序列"
+      },
+      {
+       "slug": "explicit-formulas-for-arithmetic-sequences",
+       "title": "学会如何找到等差数列的递推公式，比如说，找到3, 5, 7,...的递推公式"
+      }
+     ]
+    },
+    {
+     "title": "Sigma求和符号的基本介绍",
+     "exercises": [
+      {
+       "slug": "evaluating-basic-sigma-notation",
+       "title": "求和符号的介绍"
+      }
+     ]
+    },
+    {
+     "title": "有限等差级数",
+     "exercises": [
+      {
+       "slug": "arithmetic_series",
+       "title": "等差级数（算术级数）"
+      }
+     ]
+    },
+    {
+     "title": "等比数列",
+     "exercises": [
+      {
+       "slug": "geometric_sequences_1",
+       "title": "扩展几何序列"
+      },
+      {
+       "slug": "extend-geometric-sequences-negatives-fractions",
+       "title": "扩展几何序列：负数和分数"
+      },
+      {
+       "slug": "geometric_sequences_2",
+       "title": "使用几何序列公式"
+      },
+      {
+       "slug": "sequences-as-functions",
+       "title": "几何序列的显式公式"
+      },
+      {
+       "slug": "recursive-formulas-for-geometric-sequences",
+       "title": "几何数列的递推公式"
+      },
+      {
+       "slug": "recursive_explicit",
+       "title": "序列应用题"
+      }
+     ]
+    },
+    {
+     "title": "有限的几何级数",
+     "exercises": [
+      {
+       "slug": "geometric-series--1",
+       "title": "有限的几何级数"
+      }
+     ]
+    },
+    {
+     "title": "有限等比数列应用",
+     "exercises": [
+      {
+       "slug": "geometric-series",
+       "title": "有限等比数列应用题"
+      }
+     ]
+    }
+   ],
+   "exercises": 14
+  }
+ ]
+}

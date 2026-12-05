@@ -1,0 +1,609 @@
+{
+ "slug": "zh-grade-6",
+ "title": "六年级",
+ "url": "/math/zh-grade-6",
+ "source": "zh.khanacademy.org",
+ "units": [
+  {
+   "slug": "x4e42ea45ef356e08:zh-hans-v2-fen-shu-cheng-fa-2",
+   "title": "分数乘法",
+   "lessons": [
+    {
+     "title": "分数乘整数",
+     "exercises": [
+      {
+       "slug": "multiplying-unit-fractions-and-whole-numbers",
+       "title": "单位分数和整数的乘法"
+      },
+      {
+       "slug": "understanding-multiplying-fractions-and-whole-numbers-2",
+       "title": "用图形乘分数和整数"
+      },
+      {
+       "slug": "multiplying_fractions_by_integers",
+       "title": "分数乘整数"
+      },
+      {
+       "slug": "multiplying-fractions-and-whole-numbers-intuition",
+       "title": "通过分数模型将分数与整数相乘"
+      },
+      {
+       "slug": "understanding-multiplying-fractions-and-whole-numbers",
+       "title": "等值单位分数和整数相乘的表达式"
+      }
+     ]
+    },
+    {
+     "title": "分数乘整数应用题",
+     "exercises": [
+      {
+       "slug": "multiplying-fractions-and-whole-numbers-word-problems",
+       "title": "乘分数和整数的应用题"
+      },
+      {
+       "slug": "interpret-multiplying-fraction-and-whole-number-word-problems",
+       "title": "理解分数乘以整数的应用题"
+      }
+     ]
+    },
+    {
+     "title": "分数乘法",
+     "exercises": [
+      {
+       "slug": "understanding-multiplying-fractions-by-fractions",
+       "title": "利用图形理解分数相乘"
+      },
+      {
+       "slug": "multiplying_fractions_0.5",
+       "title": "分数相乘"
+      },
+      {
+       "slug": "fraction-multiplication-as-scaling",
+       "title": "通过分数乘法来缩放"
+      },
+      {
+       "slug": "multiplying_mixed_numbers_1",
+       "title": "带分数乘法"
+      }
+     ]
+    },
+    {
+     "title": "分数乘法应用题",
+     "exercises": [
+      {
+       "slug": "multiplying-fractions-by-fractions-word-problems",
+       "title": "分数乘法应用题"
+      }
+     ]
+    },
+    {
+     "title": "几何图形中的分数乘法",
+     "exercises": [
+      {
+       "slug": "area-of-rectangles-with-fractional-side-lengths",
+       "title": "有分数的边长的长方形面积"
+      },
+      {
+       "slug": "volume-with-cubes-with-fraction-lengths",
+       "title": "用含分数的正方体来求体积"
+      },
+      {
+       "slug": "find-volume-by-multiplying-area-of-base-times-height",
+       "title": "用底面积乘高求体积"
+      },
+      {
+       "slug": "volume_with_fractions",
+       "title": "含分数的体积"
+      },
+      {
+       "slug": "volume-word-problems-with-fractions",
+       "title": "体积应用题: 分数和小数"
+      }
+     ]
+    }
+   ],
+   "exercises": 17
+  },
+  {
+   "slug": "x4e42ea45ef356e08:zh-hans-v2-fen-shu-chu-fa-2",
+   "title": "分数除法",
+   "lessons": [
+    {
+     "title": "分数除以整数",
+     "exercises": [
+      {
+       "slug": "dividing-fractions-by-whole-numbers-introduction",
+       "title": "用图形表示单位分数除以整数"
+      },
+      {
+       "slug": "dividing_fractions_0.5",
+       "title": "单位分数除以整数"
+      },
+      {
+       "slug": "divide-fractions-by-whole-numbers",
+       "title": "分数除以整数"
+      }
+     ]
+    },
+    {
+     "title": "整数除以分数",
+     "exercises": [
+      {
+       "slug": "dividing-whole-numbers-by-unit-fractions-introduction",
+       "title": "用图形表示整数除以单位分数"
+      },
+      {
+       "slug": "dividing_fractions",
+       "title": "整数除以单位分数"
+      },
+      {
+       "slug": "division-with-fractions-and-whole-numbers",
+       "title": "分数和整数的除法应用题"
+      }
+     ]
+    },
+    {
+     "title": "分数除以分数",
+     "exercises": [
+      {
+       "slug": "dividing_fractions_1.5",
+       "title": "分数除法"
+      },
+      {
+       "slug": "dividing-fractions-by-fractions-word-problems",
+       "title": "分数除法应用题"
+      },
+      {
+       "slug": "divide-mixed-numbers",
+       "title": "带分数相除"
+      }
+     ]
+    }
+   ],
+   "exercises": 9
+  },
+  {
+   "slug": "x4e42ea45ef356e08:zh-hans-v2-bi",
+   "title": "比",
+   "lessons": [
+    {
+     "title": "比的意义",
+     "exercises": [
+      {
+       "slug": "representing-ratios",
+       "title": "基本比值"
+      }
+     ]
+    },
+    {
+     "title": "比的基本性质",
+     "exercises": [
+      {
+       "slug": "ratio_word_problems",
+       "title": "相等比值应用题"
+      },
+      {
+       "slug": "solving-ratio-problems-with-tables",
+       "title": "比值表"
+      },
+      {
+       "slug": "rate_problems_1",
+       "title": "含分数的比率"
+      },
+      {
+       "slug": "rate_problems_0.5",
+       "title": "比率问题"
+      },
+      {
+       "slug": "comparing-rates",
+       "title": "比较比率"
+      },
+      {
+       "slug": "rate_problems_2",
+       "title": "比率问题 2"
+      }
+     ]
+    }
+   ],
+   "exercises": 7
+  },
+  {
+   "slug": "x4e42ea45ef356e08:zh-hans-v2-yuan",
+   "title": "圆",
+   "lessons": [
+    {
+     "title": "圆的认识",
+     "exercises": [
+      {
+       "slug": "radius_diameter_and_circumference",
+       "title": "半径和直径"
+      }
+     ]
+    },
+    {
+     "title": "圆的周长",
+     "exercises": [
+      {
+       "slug": "find-the-radius-or-diameter-of-a-circle-from-the-circumference-or-area",
+       "title": "圆形的周长"
+      }
+     ]
+    },
+    {
+     "title": "圆的面积",
+     "exercises": [
+      {
+       "slug": "area_of_a_circle",
+       "title": "圆的面积"
+      },
+      {
+       "slug": "area-and-circumference-of-circles",
+       "title": "圆的面积与周长: 挑战"
+      },
+      {
+       "slug": "area-and-circumference-of-parts-of-circles",
+       "title": "扇形的面积"
+      },
+      {
+       "slug": "shaded_areas",
+       "title": "阴影部分"
+      }
+     ]
+    }
+   ],
+   "exercises": 6
+  },
+  {
+   "slug": "x4e42ea45ef356e08:zh-hans-v2-bai-fen-shu-1",
+   "title": "百分数",
+   "lessons": [
+    {
+     "title": "百分数的意义和读、写法",
+     "exercises": [
+      {
+       "slug": "intro-to-percents",
+       "title": "百分数简介"
+      },
+      {
+       "slug": "percents-from-fraction-models",
+       "title": "分数模型的百分数"
+      },
+      {
+       "slug": "relate-fractions--decimals--and-percents",
+       "title": "联系分数,小数,和百分比"
+      }
+     ]
+    },
+    {
+     "title": "百分数和分数、小数的互化",
+     "exercises": [
+      {
+       "slug": "converting_decimals_to_percents",
+       "title": "将小数转化成百分比"
+      },
+      {
+       "slug": "converting_percents_to_decimals",
+       "title": "将百分比转换为小数"
+      },
+      {
+       "slug": "converting-between-fractions-and-percents",
+       "title": "将百分比转换为分数"
+      },
+      {
+       "slug": "finding_percents",
+       "title": "求解百分比"
+      }
+     ]
+    },
+    {
+     "title": "用百分数解决问题",
+     "exercises": [
+      {
+       "slug": "markup_and_commission_word_problems",
+       "title": "百分比问题"
+      },
+      {
+       "slug": "percentage_word_problems_1",
+       "title": "百分比应用题"
+      },
+      {
+       "slug": "tax-and-tip-word-problems",
+       "title": "百分比应用题: 税和小费"
+      },
+      {
+       "slug": "discount_tax_and_tip_word_problems",
+       "title": "百分比应用题: 折扣, 提价, 和佣金"
+      }
+     ]
+    }
+   ],
+   "exercises": 11
+  },
+  {
+   "slug": "x4e42ea45ef356e08:zh-hans-v2-shan-xing-tong-ji-tu-2",
+   "title": "扇形统计图",
+   "lessons": [],
+   "exercises": 0
+  },
+  {
+   "slug": "x4e42ea45ef356e08:zh-hans-v2-yuan-zhu-yu-yuan-zhui",
+   "title": "圆柱与圆锥",
+   "lessons": [
+    {
+     "title": "圆柱",
+     "exercises": [
+      {
+       "slug": "volumes-of-cones--cylinders--and-spheres",
+       "title": "圆柱的体积"
+      }
+     ]
+    },
+    {
+     "title": "圆锥",
+     "exercises": [
+      {
+       "slug": "identify-geometric-solids--3d-figures-",
+       "title": "识别立体几何图形(三维图形)"
+      },
+      {
+       "slug": "volume-of-cones",
+       "title": "圆锥的体积"
+      }
+     ]
+    }
+   ],
+   "exercises": 3
+  },
+  {
+   "slug": "x4e42ea45ef356e08:zh-hans-v2-bi-li",
+   "title": "比例",
+   "lessons": [
+    {
+     "title": "识别比例",
+     "exercises": [
+      {
+       "slug": "analyzing-and-identifying-proportional-relationships",
+       "title": "比例关系"
+      },
+      {
+       "slug": "analyzing-and-identifying-proportional-relationships-2",
+       "title": "识别比例关系"
+      },
+      {
+       "slug": "interpreting-graphs-of-proportional-relationships",
+       "title": "解读比例关系的图像"
+      }
+     ]
+    },
+    {
+     "title": "正比例和反比例",
+     "exercises": [
+      {
+       "slug": "direct_and_inverse_variation",
+       "title": "识别正比与反比"
+      }
+     ]
+    },
+    {
+     "title": "比例的应用",
+     "exercises": [
+      {
+       "slug": "proportions_1",
+       "title": "解比例"
+      },
+      {
+       "slug": "writing_proportions",
+       "title": "写比例"
+      },
+      {
+       "slug": "constructing-proportions-to-solve-application-problems",
+       "title": "比例应用题"
+      }
+     ]
+    },
+    {
+     "title": "相似图形",
+     "exercises": [
+      {
+       "slug": "explore-scale-copies",
+       "title": "探索相似图形"
+      },
+      {
+       "slug": "corresponding-sides-and-points-in-scale-drawings",
+       "title": "对应的点和边"
+      },
+      {
+       "slug": "identify-scale-copies",
+       "title": "识别相似图形"
+      },
+      {
+       "slug": "scale-factor-in-scale-drawings",
+       "title": "找出相似图形的比例系数"
+      },
+      {
+       "slug": "interpret-scale-factor-in-scale-drawings",
+       "title": "解释相似图形的比例系数"
+      },
+      {
+       "slug": "scale-copies",
+       "title": "比例与相似"
+      }
+     ]
+    },
+    {
+     "title": "比例尺",
+     "exercises": [
+      {
+       "slug": "interpreting-scale-drawings",
+       "title": "比例图"
+      },
+      {
+       "slug": "constructing-scale-drawings",
+       "title": "画比例图"
+      },
+      {
+       "slug": "relate-scale-drawings-to-area",
+       "title": "比例图与面积"
+      }
+     ]
+    }
+   ],
+   "exercises": 16
+  },
+  {
+   "slug": "x4e42ea45ef356e08:zh-hans-v2-zheng-li-fu-xi",
+   "title": "整理和复习",
+   "lessons": [
+    {
+     "title": "数与代数",
+     "exercises": [
+      {
+       "slug": "patterns-with-even-and-odd",
+       "title": "奇数和偶数的规律"
+      },
+      {
+       "slug": "multiplying-by-4-digit-numbers-with-visual-models",
+       "title": "用面积公式计算二位数, 三位数, 和四位数乘以一位数"
+      },
+      {
+       "slug": "multiplying-2-digit-numbers-with-area-models",
+       "title": "用面积模型计算两位数的乘法"
+      },
+      {
+       "slug": "multiplication_1.5",
+       "title": "无进位的乘法"
+      },
+      {
+       "slug": "multiplication_2",
+       "title": "进位乘法"
+      },
+      {
+       "slug": "division_4",
+       "title": "多位数除法"
+      },
+      {
+       "slug": "multi-digit-addition",
+       "title": "多位数加法"
+      },
+      {
+       "slug": "multi-digit-subtraction",
+       "title": "多位数减法"
+      },
+      {
+       "slug": "estimate-to-add-multi-digit-whole-numbers-",
+       "title": "用估算来加多位整数"
+      },
+      {
+       "slug": "division_2",
+       "title": "用多位数除以6、7、8和9（有余数）"
+      },
+      {
+       "slug": "multi-step-estimation-word-problems",
+       "title": "两步估算问题"
+      },
+      {
+       "slug": "multi-step-word-problems-with-whole-numbers",
+       "title": "带整数的多步应用题"
+      },
+      {
+       "slug": "area-and-the-distributive-property",
+       "title": "面积和分配律"
+      },
+      {
+       "slug": "multiplication-and-division-word-problems--within-100-",
+       "title": "乘除法应用题 (100 以内)"
+      },
+      {
+       "slug": "2-step-estimation-word-problems",
+       "title": "两步估算问题"
+      },
+      {
+       "slug": "represent-2-step-word-problems-using-equations",
+       "title": "用算式来表示两步计算问题"
+      },
+      {
+       "slug": "represent-multi-step-word-problems-using-equations",
+       "title": "用算式来表示多步骤应用题"
+      },
+      {
+       "slug": "translate-one-step-equations-and-solve--basic-",
+       "title": "列出一步方程并求解"
+      },
+      {
+       "slug": "percentage_word_problems_1",
+       "title": "百分比应用题"
+      },
+      {
+       "slug": "direct_and_inverse_variation",
+       "title": "识别正比与反比"
+      }
+     ]
+    },
+    {
+     "title": "图形与几何",
+     "exercises": [
+      {
+       "slug": "properties-of-shapes",
+       "title": "几何图形的属性"
+      },
+      {
+       "slug": "quadrilateral_types",
+       "title": "四边形的类型"
+      },
+      {
+       "slug": "attributes-of-shapes",
+       "title": "识别图形（3）"
+      },
+      {
+       "slug": "decomposing-angles",
+       "title": "角的分解"
+      },
+      {
+       "slug": "classifying-shapes-by-line-and-angle-types",
+       "title": "按线和角的类型将图形分类"
+      },
+      {
+       "slug": "volume-word-problems-with-fractions",
+       "title": "体积应用题: 分数和小数"
+      }
+     ]
+    },
+    {
+     "title": "统计与概率",
+     "exercises": [
+      {
+       "slug": "creating-picture-and-bar-graphs-2",
+       "title": "制作图表 (图片代表多于 1)"
+      },
+      {
+       "slug": "solving-problems-with-picture-graphs-2",
+       "title": "读图表"
+      },
+      {
+       "slug": "reading_pictographs_2",
+       "title": "读图表（多步骤题目）"
+      },
+      {
+       "slug": "solving-problems-with-picture-graphs-1",
+       "title": "使用图像统计图解决问题（1）"
+      },
+      {
+       "slug": "make-picture-graphs-1",
+       "title": "制作图像统计图（1）"
+      }
+     ]
+    },
+    {
+     "title": "数学规律",
+     "exercises": [
+      {
+       "slug": "math-patterns",
+       "title": "数字相关的规律"
+      }
+     ]
+    }
+   ],
+   "exercises": 32
+  }
+ ]
+}

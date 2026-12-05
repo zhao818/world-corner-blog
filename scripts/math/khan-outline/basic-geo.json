@@ -1,0 +1,525 @@
+{
+ "slug": "basic-geo",
+ "title": "基础几何",
+ "url": "/math/basic-geo",
+ "source": "zh.khanacademy.org",
+ "units": [
+  {
+   "slug": "basic-geo-lines",
+   "title": "直线",
+   "lessons": [
+    {
+     "title": "直线，线段和射线",
+     "exercises": [
+      {
+       "slug": "recognizing_rays_lines_and_line_segments",
+       "title": "识别点、线、线段、 射线和角度"
+      }
+     ]
+    },
+    {
+     "title": "平行和垂直",
+     "exercises": [
+      {
+       "slug": "recognizing-parallel-and-perpendicular-lines",
+       "title": "识别平行线和垂直线"
+      },
+      {
+       "slug": "drawing-parallel-and-perpendicular-lines",
+       "title": "绘制平行线和垂直线"
+      }
+     ]
+    }
+   ],
+   "exercises": 3
+  },
+  {
+   "slug": "basic-geo-angle",
+   "title": "角的度量",
+   "lessons": [
+    {
+     "title": "关于角的介绍",
+     "exercises": [
+      {
+       "slug": "naming-angles",
+       "title": "角的命名"
+      },
+      {
+       "slug": "angle-basics",
+       "title": "角的基础知识"
+      }
+     ]
+    },
+    {
+     "title": "角的分类",
+     "exercises": [
+      {
+       "slug": "angle_types",
+       "title": "角的分类"
+      },
+      {
+       "slug": "recognizing-angles",
+       "title": "识别图形中的角度"
+      }
+     ]
+    },
+    {
+     "title": "了解角度的测量",
+     "exercises": [
+      {
+       "slug": "angles-in-circles",
+       "title": "圆形中的角"
+      }
+     ]
+    },
+    {
+     "title": "角的度量",
+     "exercises": [
+      {
+       "slug": "measuring_angles",
+       "title": "测量角度"
+      },
+      {
+       "slug": "drawing-angles",
+       "title": "绘制角"
+      },
+      {
+       "slug": "estimate-angle-measures",
+       "title": "估算角的度数"
+      }
+     ]
+    },
+    {
+     "title": "角的分解",
+     "exercises": [
+      {
+       "slug": "decomposing-angles",
+       "title": "角的分解"
+      }
+     ]
+    }
+   ],
+   "exercises": 9
+  },
+  {
+   "slug": "basic-geometry-shapes",
+   "title": "平面几何中的线的类别",
+   "lessons": [
+    {
+     "title": "三角形分类",
+     "exercises": [
+      {
+       "slug": "identifying-triangles-by-angles",
+       "title": "根据角分类三角形"
+      },
+      {
+       "slug": "classify-triangles-by-both-sides-and-angles",
+       "title": "根据边长与角对三角形进行分类"
+      }
+     ]
+    },
+    {
+     "title": "平行和垂直",
+     "exercises": [
+      {
+       "slug": "recognizing-parallel-and-perpendicular-lines",
+       "title": "识别平行线和垂直线"
+      }
+     ]
+    },
+    {
+     "title": "几何形状的分类",
+     "exercises": [
+      {
+       "slug": "classifying-shapes-by-line-and-angle-types",
+       "title": "按线和角的类型将图形分类"
+      }
+     ]
+    },
+    {
+     "title": "几何图形的属性",
+     "exercises": [
+      {
+       "slug": "properties-of-shapes",
+       "title": "几何图形的属性"
+      }
+     ]
+    }
+   ],
+   "exercises": 5
+  },
+  {
+   "slug": "basic-geo-coord-plane",
+   "title": "坐标平面",
+   "lessons": [
+    {
+     "title": "坐标系：入门",
+     "exercises": [
+      {
+       "slug": "graphing_points",
+       "title": "画出图上的点"
+      },
+      {
+       "slug": "identifying-points",
+       "title": "识别点"
+      }
+     ]
+    },
+    {
+     "title": "坐标平面的应用题",
+     "exercises": [
+      {
+       "slug": "distance-between-points-in-first-quadrant-of-coordinate-plane",
+       "title": "第一象限点之间的距离"
+      },
+      {
+       "slug": "coordinate-plane-word-problems--quadrant-1---basic-",
+       "title": "坐标平面应用题（第一象限）"
+      }
+     ]
+    }
+   ],
+   "exercises": 4
+  },
+  {
+   "slug": "basic-geo-area-and-perimeter",
+   "title": "面积和周长",
+   "lessons": [
+    {
+     "title": "数单位正方形求面积",
+     "exercises": [
+      {
+       "slug": "understand-area",
+       "title": "理解面积"
+      },
+      {
+       "slug": "area_1",
+       "title": "通过数单位正方形来计算面积"
+      },
+      {
+       "slug": "find-area-of-rectangles-by-counting-unit-squares",
+       "title": "用给定面积画长方形"
+      }
+     ]
+    },
+    {
+     "title": "长方形的面积",
+     "exercises": [
+      {
+       "slug": "area-of-rectangles-with-partial-arrays",
+       "title": "用部分显示的方形格，求长方形面积"
+      },
+      {
+       "slug": "finding-area-by-multiplying",
+       "title": "从单位正方形过渡到面积公式"
+      },
+      {
+       "slug": "area-of-squares-and-rectangles",
+       "title": "长方形的面积"
+      },
+      {
+       "slug": "find-a-missing-side-length-when-given-area-of-a-rectangle",
+       "title": "已知面积求边长"
+      }
+     ]
+    },
+    {
+     "title": "周长",
+     "exercises": [
+      {
+       "slug": "area-and-perimeter-scenarios",
+       "title": "面积和周长问题"
+      },
+      {
+       "slug": "perimeter_1",
+       "title": "通过数单位长度，求出周长"
+      },
+      {
+       "slug": "perimeter-2",
+       "title": "已知各边边长求周长"
+      },
+      {
+       "slug": "find-perimeter-when-a-side-length-is-missing",
+       "title": "在一边未知的情况下求周长"
+      },
+      {
+       "slug": "find-a-missing-side-length-when-given-perimeter",
+       "title": "已知周长求边长"
+      },
+      {
+       "slug": "area-perimeter-word-problems",
+       "title": "面积和周长文字题"
+      }
+     ]
+    },
+    {
+     "title": "平行四边形的面积",
+     "exercises": [
+      {
+       "slug": "area_of_parallelograms",
+       "title": "平行四边形的面积"
+      },
+      {
+       "slug": "find-missing-side-when-given-area-of-a-parallelogram",
+       "title": "已知平行四边形面积时,求未知的长度"
+      }
+     ]
+    },
+    {
+     "title": "三角形的面积",
+     "exercises": [
+      {
+       "slug": "find-base-and-height-on-a-triangle",
+       "title": "识别三角形的底和高"
+      },
+      {
+       "slug": "area-of-right-triangles",
+       "title": "直角三角形面积"
+      },
+      {
+       "slug": "area_of_triangles_1",
+       "title": "三角形的面积"
+      },
+      {
+       "slug": "find-length-when-given-area-of-a-triangle",
+       "title": "已知三角形的面积, 求未知边长"
+      }
+     ]
+    },
+    {
+     "title": "梯形与组合图形的面积",
+     "exercises": [
+      {
+       "slug": "areas_of_trapezoids_rhombi_and_kites",
+       "title": "梯形面积"
+      },
+      {
+       "slug": "area-of-quadrilaterals-and-polygons",
+       "title": "复合形状的面积"
+      },
+      {
+       "slug": "composing-and-decomposing-shapes",
+       "title": "挑战关于面积的问题"
+      }
+     ]
+    },
+    {
+     "title": "圆的面积与周长",
+     "exercises": [
+      {
+       "slug": "radius_diameter_and_circumference",
+       "title": "半径和直径"
+      },
+      {
+       "slug": "find-the-radius-or-diameter-of-a-circle-from-the-circumference-or-area",
+       "title": "圆形的周长"
+      },
+      {
+       "slug": "area_of_a_circle",
+       "title": "圆的面积"
+      },
+      {
+       "slug": "area-and-circumference-of-parts-of-circles",
+       "title": "扇形的面积"
+      }
+     ]
+    }
+   ],
+   "exercises": 26
+  },
+  {
+   "slug": "basic-geo-volume-sa",
+   "title": "体积",
+   "lessons": [
+    {
+     "title": "用单位立方体计算体积",
+     "exercises": [
+      {
+       "slug": "volume-with-unit-cubes",
+       "title": "用单位立方体计算体积"
+      },
+      {
+       "slug": "volume_with_unit_cubes",
+       "title": "单位立方体的长方形棱镜的体积"
+      }
+     ]
+    },
+    {
+     "title": "长方体的体积",
+     "exercises": [
+      {
+       "slug": "volume-as-area-of-base-times-height",
+       "title": "用底面积乘高求体积"
+      },
+      {
+       "slug": "volume_1",
+       "title": "长方体的体积"
+      }
+     ]
+    },
+    {
+     "title": "体积应用题",
+     "exercises": [
+      {
+       "slug": "volume_2",
+       "title": "体积应用题"
+      }
+     ]
+    }
+   ],
+   "exercises": 5
+  },
+  {
+   "slug": "basic-geometry-pythagorean-theorem",
+   "title": "勾股定理",
+   "lessons": [
+    {
+     "title": "勾股定理",
+     "exercises": [
+      {
+       "slug": "pythagorean_theorem_1",
+       "title": "用勾股定理求出直角三角形的边长"
+      },
+      {
+       "slug": "use-pythagorean-theorem-to-find-side-lengths-on-isosceles-triangles",
+       "title": "用勾股定理求出直角三角形的斜边长"
+      },
+      {
+       "slug": "right-triangle-side-lengths",
+       "title": "直角三角形的边长"
+      }
+     ]
+    },
+    {
+     "title": "勾股定理的应用",
+     "exercises": [
+      {
+       "slug": "use-pythagorean-theorem-to-find-area-and-perimeter",
+       "title": "用勾股定理找出周长"
+      },
+      {
+       "slug": "use-pythagorean-theorem-to-find-area",
+       "title": "用勾股定理求出面积."
+      },
+      {
+       "slug": "pythagorean-theorem-word-problems--basic",
+       "title": "勾股定理应用题"
+      },
+      {
+       "slug": "pythagorean-theorem-in-3d",
+       "title": "立体图形中的勾股定理."
+      }
+     ]
+    },
+    {
+     "title": "勾股定理和点之间的距离",
+     "exercises": [
+      {
+       "slug": "distance_formula",
+       "title": "两点之间的距离"
+      }
+     ]
+    }
+   ],
+   "exercises": 8
+  },
+  {
+   "slug": "basic-geo-transformations-congruence",
+   "title": "几何转换",
+   "lessons": [
+    {
+     "title": "变换入门",
+     "exercises": [
+      {
+       "slug": "identify-transformations",
+       "title": "识别变换"
+      }
+     ]
+    },
+    {
+     "title": "平移",
+     "exercises": [
+      {
+       "slug": "translations",
+       "title": "图形的平移"
+      },
+      {
+       "slug": "defining-translations",
+       "title": "确定平移"
+      }
+     ]
+    },
+    {
+     "title": "旋转",
+     "exercises": [
+      {
+       "slug": "rotate-points--basic-",
+       "title": "旋转点 (基本)"
+      },
+      {
+       "slug": "determine-rotations--basic-",
+       "title": "确定旋转 (基本)"
+      }
+     ]
+    },
+    {
+     "title": "反射",
+     "exercises": [
+      {
+       "slug": "reflections-1",
+       "title": "反射形状"
+      },
+      {
+       "slug": "determine-reflections",
+       "title": "确定反射"
+      }
+     ]
+    },
+    {
+     "title": "变换的性质和定义",
+     "exercises": [
+      {
+       "slug": "find-measures-using-rigid-transformations",
+       "title": "利用刚性变换求解未知值"
+      },
+      {
+       "slug": "transformation-preserved-properties",
+       "title": "刚性变换: 不变的量"
+      },
+      {
+       "slug": "mapping-shapes",
+       "title": "映射图形"
+      }
+     ]
+    },
+    {
+     "title": "缩放",
+     "exercises": [
+      {
+       "slug": "defining-dilations-2",
+       "title": "缩放: 比例系数"
+      },
+      {
+       "slug": "dilations",
+       "title": "对三角形进行缩放变换"
+      }
+     ]
+    },
+    {
+     "title": "全等和相似",
+     "exercises": [
+      {
+       "slug": "exploring-rigid-transformations-and-congruence",
+       "title": "全等和变换"
+      },
+      {
+       "slug": "exploring-angle-preserving-transformations-and-similarity",
+       "title": "相似和变换"
+      }
+     ]
+    }
+   ],
+   "exercises": 14
+  }
+ ]
+}

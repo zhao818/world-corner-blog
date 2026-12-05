@@ -1,0 +1,1571 @@
+{
+ "slug": "algebra",
+ "title": "代数1",
+ "url": "/math/algebra",
+ "source": "zh.khanacademy.org",
+ "units": [
+  {
+   "slug": "introduction-to-algebra",
+   "title": "代数的基础",
+   "lessons": [
+    {
+     "title": "变量的介绍",
+     "exercises": [
+      {
+       "slug": "evaluating_expressions_1",
+       "title": "计算一元表达式"
+      }
+     ]
+    },
+    {
+     "title": "替换并算出表达式",
+     "exercises": [
+      {
+       "slug": "evaluating_expressions_2",
+       "title": "用变量的乘积表达数式"
+      },
+      {
+       "slug": "evaluating-expressions-in-two-variables-2",
+       "title": "用多个变量计算表达式: 分数和小数"
+      }
+     ]
+    },
+    {
+     "title": "计算表达式应用题",
+     "exercises": [
+      {
+       "slug": "evaluating-expressions-3",
+       "title": "计算表达式应用题"
+      }
+     ]
+    },
+    {
+     "title": "写代数表达式简介",
+     "exercises": [
+      {
+       "slug": "writing-expressions-with-variables-1",
+       "title": "书写基本的变量表达式"
+      },
+      {
+       "slug": "writing_expressions_1",
+       "title": "书写含变量的表达式"
+      }
+     ]
+    },
+    {
+     "title": "因变量和自变量",
+     "exercises": [
+      {
+       "slug": "dependent-and-independent-variables",
+       "title": "自变量和因变量"
+      },
+      {
+       "slug": "complete-a-table-from-a-two-variable-equation",
+       "title": "二元方程表格"
+      },
+      {
+       "slug": "match-equations-to-coordinates-on-a-line",
+       "title": "将方程和图表上的坐标配对"
+      },
+      {
+       "slug": "create-two-variable-equations-from-real-world-contexts",
+       "title": "方程和图像中的量的关系"
+      }
+     ]
+    },
+    {
+     "title": "合并同类项",
+     "exercises": [
+      {
+       "slug": "combining_like_terms_1",
+       "title": "合并同类项: 负的系数"
+      },
+      {
+       "slug": "combining_like_terms_2",
+       "title": "合并同类项: 负的系数 & 乘法分配律"
+      },
+      {
+       "slug": "manipulating-linear-expressions-with-rational-coefficients",
+       "title": "合并同类项: 有理数作为系数"
+      }
+     ]
+    },
+    {
+     "title": "等价代数表达式简介",
+     "exercises": [
+      {
+       "slug": "equivalent-forms-of-expressions-1",
+       "title": "等价表达式"
+      }
+     ]
+    },
+    {
+     "title": "解读线性表达式",
+     "exercises": [
+      {
+       "slug": "interpreting-expressions",
+       "title": "解读线性表达式"
+      }
+     ]
+    }
+   ],
+   "exercises": 15
+  },
+  {
+   "slug": "one-variable-linear-equations",
+   "title": "解方程",
+   "lessons": [
+    {
+     "title": "代数方程基础知识",
+     "exercises": [
+      {
+       "slug": "testing-solutions-of-equations-inequalities",
+       "title": "检验方程的解"
+      }
+     ]
+    },
+    {
+     "title": "一步加法与减法方程",
+     "exercises": [
+      {
+       "slug": "one_step_equations",
+       "title": "一步加法与减法方程"
+      },
+      {
+       "slug": "one-step-add-sub-equations-2",
+       "title": "一步加法和减法方程:分数和小数"
+      }
+     ]
+    },
+    {
+     "title": "一步乘法和除法方程",
+     "exercises": [
+      {
+       "slug": "linear_equations_1",
+       "title": "一步乘法和除法方程"
+      },
+      {
+       "slug": "one-step-mult-div-equations-2",
+       "title": "一步乘法和除法方程：分数和小数"
+      }
+     ]
+    },
+    {
+     "title": "两步方程的介绍",
+     "exercises": [
+      {
+       "slug": "linear_equations_2",
+       "title": "两步方程"
+      }
+     ]
+    },
+    {
+     "title": "两步方程应用题",
+     "exercises": [
+      {
+       "slug": "linear-equation-world-problems-2",
+       "title": "两步方程应用题"
+      }
+     ]
+    },
+    {
+     "title": "两边都有变量的线性方程",
+     "exercises": [
+      {
+       "slug": "linear_equations_3",
+       "title": "方程两边都有变量"
+      },
+      {
+       "slug": "variables-on-both-sides-rational",
+       "title": "方程两边都有变量: 小数和分数"
+      }
+     ]
+    },
+    {
+     "title": "带括号的线性方程",
+     "exercises": [
+      {
+       "slug": "multistep_equations_with_distribution",
+       "title": "带括号的方程"
+      },
+      {
+       "slug": "multi-step-equations-rational",
+       "title": "带括号的方程: 小数和分数"
+      }
+     ]
+    },
+    {
+     "title": "分析线性方程解的个数",
+     "exercises": [
+      {
+       "slug": "solutions-to-linear-equations",
+       "title": "方程解的个数 "
+      },
+      {
+       "slug": "complete-equations-according-to-solutions",
+       "title": "方程解的个数挑战题"
+      }
+     ]
+    },
+    {
+     "title": "线性方程应用题",
+     "exercises": [
+      {
+       "slug": "integer_sums",
+       "title": "连续整数的和"
+      }
+     ]
+    },
+    {
+     "title": "含有未知系数的线性方程组",
+     "exercises": [
+      {
+       "slug": "solving_for_a_variable",
+       "title": "含有未知系数的线性方程组"
+      }
+     ]
+    }
+   ],
+   "exercises": 15
+  },
+  {
+   "slug": "one-variable-linear-inequalities",
+   "title": "解不等式",
+   "lessons": [
+    {
+     "title": "含变量的不等式简介",
+     "exercises": [
+      {
+       "slug": "testing-solutions-of-inequalities",
+       "title": "检验不等式的解"
+      },
+      {
+       "slug": "inequalities_on_a_number_line",
+       "title": "画出不等式"
+      },
+      {
+       "slug": "inequalities-in-one-variable-1",
+       "title": "不等式应用题"
+      }
+     ]
+    },
+    {
+     "title": "一个步骤的不等式",
+     "exercises": [
+      {
+       "slug": "one_step_inequalities",
+       "title": "一个步骤的不等式"
+      }
+     ]
+    },
+    {
+     "title": "两步计算不等式",
+     "exercises": [
+      {
+       "slug": "solving-2-step-inequalities",
+       "title": "两步计算不等式"
+      },
+      {
+       "slug": "interpretting-solving-linear-inequalities",
+       "title": "两步不等式应用题"
+      }
+     ]
+    },
+    {
+     "title": "多步不等式",
+     "exercises": [
+      {
+       "slug": "linear_inequalities",
+       "title": "多步线性不等式"
+      }
+     ]
+    },
+    {
+     "title": "复合不等式",
+     "exercises": [
+      {
+       "slug": "compound_inequalities",
+       "title": "复合不等式"
+      }
+     ]
+    }
+   ],
+   "exercises": 8
+  },
+  {
+   "slug": "units-in-modeling",
+   "title": "单位的使用",
+   "lessons": [
+    {
+     "title": "单位换算",
+     "exercises": [
+      {
+       "slug": "rate-conversion",
+       "title": "单位换算"
+      }
+     ]
+    },
+    {
+     "title": "合适的单位",
+     "exercises": [
+      {
+       "slug": "appropriate-units",
+       "title": "合适的单位"
+      },
+      {
+       "slug": "working-with-units",
+       "title": "在公式中解释单位"
+      }
+     ]
+    },
+    {
+     "title": "含有多个单位的应用题",
+     "exercises": [
+      {
+       "slug": "rate_problems_2",
+       "title": "比率问题 2"
+      },
+      {
+       "slug": "units",
+       "title": "用单位解决问题"
+      }
+     ]
+    }
+   ],
+   "exercises": 5
+  },
+  {
+   "slug": "two-var-linear-equations",
+   "title": "线性方程及绘图",
+   "lessons": [
+    {
+     "title": "双变量线性方程的介绍",
+     "exercises": [
+      {
+       "slug": "plugging_in_values",
+       "title": "双变量方程的解"
+      },
+      {
+       "slug": "graphing-solutions-to-two-variable-linear-equations",
+       "title": "计算双变量方程的解"
+      }
+     ]
+    },
+    {
+     "title": "坐标轴上的交点",
+     "exercises": [
+      {
+       "slug": "linear-function-intercepts",
+       "title": "看图求交点"
+      },
+      {
+       "slug": "solving_for_the_x-intercept",
+       "title": "与坐标轴交点的计算"
+      },
+      {
+       "slug": "intercepts-from-table",
+       "title": "看表求交点"
+      }
+     ]
+    },
+    {
+     "title": "斜率",
+     "exercises": [
+      {
+       "slug": "slope-from-a-graph",
+       "title": "从图中得出斜率"
+      },
+      {
+       "slug": "slope-from-two-points",
+       "title": "从两点中得出斜率"
+      }
+     ]
+    },
+    {
+     "title": "水平和垂直线",
+     "exercises": [
+      {
+       "slug": "horizontal-and-vertical-lines",
+       "title": "水平和垂直线"
+      }
+     ]
+    },
+    {
+     "title": "斜截式：入门",
+     "exercises": [
+      {
+       "slug": "slope-from-an-equation-in-slope-intercept-form",
+       "title": "斜截式：入门"
+      }
+     ]
+    },
+    {
+     "title": "画出斜截式方程",
+     "exercises": [
+      {
+       "slug": "graph-from-slope-intercept-equation",
+       "title": "用斜截式画出方程式图形"
+      }
+     ]
+    },
+    {
+     "title": "写出斜截式方程",
+     "exercises": [
+      {
+       "slug": "slope-intercept-equation-from-graph",
+       "title": "从图像中得出斜截式方程"
+      },
+      {
+       "slug": "slope-intercept-equation-from-two-points",
+       "title": "从两个点中得出斜截式"
+      }
+     ]
+    },
+    {
+     "title": "点斜式",
+     "exercises": [
+      {
+       "slug": "converting_between_point_slope_and_slope_intercept",
+       "title": "点斜式"
+      }
+     ]
+    },
+    {
+     "title": "标准式",
+     "exercises": [
+      {
+       "slug": "graph-from-standard-form-equation",
+       "title": "线性标准式的画图"
+      },
+      {
+       "slug": "converting_between_slope_intercept_and_standard_form",
+       "title": "把线性方程式转换为标准式"
+      }
+     ]
+    },
+    {
+     "title": "总结：二元一次方程式的形式",
+     "exercises": [
+      {
+       "slug": "slope-from-an-equation-in-standard-form",
+       "title": "从方程中得出斜率"
+      },
+      {
+       "slug": "writing-the-equation-of-a-line-in-any-form",
+       "title": "线性方程式的任何形式"
+      }
+     ]
+    }
+   ],
+   "exercises": 17
+  },
+  {
+   "slug": "algebra-functions",
+   "title": "函数",
+   "lessons": [
+    {
+     "title": "计算函数",
+     "exercises": [
+      {
+       "slug": "functions_1",
+       "title": "计算函数"
+      },
+      {
+       "slug": "evaluate-functions-from-their-graph",
+       "title": "通过图像计算函数"
+      },
+      {
+       "slug": "functions_2",
+       "title": "函数表达式的求解"
+      }
+     ]
+    },
+    {
+     "title": "一个函数的输入和输出",
+     "exercises": [
+      {
+       "slug": "functions_matching_inputs_outputs",
+       "title": "函数输入值&输出值：方程式"
+      },
+      {
+       "slug": "match-inputs-to-outputs-from-a-graph",
+       "title": "函数输入值&输出值：图表"
+      }
+     ]
+    },
+    {
+     "title": "函数与方程",
+     "exercises": [
+      {
+       "slug": "functions-from-equations",
+       "title": "从方程中得出函数规则"
+      }
+     ]
+    },
+    {
+     "title": "解读函数表达式",
+     "exercises": [
+      {
+       "slug": "function-notation-in-context",
+       "title": "函数表达式应用题"
+      }
+     ]
+    },
+    {
+     "title": "函数的定义域和取值范围",
+     "exercises": [
+      {
+       "slug": "domain_and_range_0.5",
+       "title": "图中的定义域和值域"
+      }
+     ]
+    },
+    {
+     "title": "求函数的域",
+     "exercises": [
+      {
+       "slug": "domain-of-algebraic-functions",
+       "title": "求函数的域"
+      },
+      {
+       "slug": "interpreting-domain",
+       "title": "函数域应用题"
+      }
+     ]
+    },
+    {
+     "title": "识别函数",
+     "exercises": [
+      {
+       "slug": "recog-func-2",
+       "title": "根据图像判断函数关系"
+      },
+      {
+       "slug": "recognizing_functions",
+       "title": "根据表格判断函数关系"
+      }
+     ]
+    },
+    {
+     "title": "最大和最小点",
+     "exercises": [
+      {
+       "slug": "recognize-maxima-and-minima",
+       "title": "相对极大值和极小值"
+      },
+      {
+       "slug": "recognize-absolute-maxima-and-minima",
+       "title": "绝对极大值和极小值"
+      }
+     ]
+    },
+    {
+     "title": "函数为正、负、递增或递减的区间",
+     "exercises": [
+      {
+       "slug": "positive_and_negative_parts_of_functions",
+       "title": "正与负区间"
+      },
+      {
+       "slug": "increasing-decreasing-intervals-of-functions",
+       "title": "递增与递减区间"
+      }
+     ]
+    },
+    {
+     "title": "解释图表的特征",
+     "exercises": [
+      {
+       "slug": "interpret-features-func-2",
+       "title": "函数图解应用题"
+      }
+     ]
+    },
+    {
+     "title": "平均变化率",
+     "exercises": [
+      {
+       "slug": "avg-rate-of-change-graphs-tables",
+       "title": "平均变化率: 图表与表格"
+      },
+      {
+       "slug": "avg-rate-of-change",
+       "title": "多项式的平均变化率"
+      }
+     ]
+    },
+    {
+     "title": "平均变化率应用题",
+     "exercises": [
+      {
+       "slug": "average-rate-of-change-word-problems",
+       "title": "平均变化率应用题"
+      }
+     ]
+    }
+   ],
+   "exercises": 20
+  },
+  {
+   "slug": "linear-word-problems",
+   "title": "线性方程应用题",
+   "lessons": [
+    {
+     "title": "理解线性方程和函数",
+     "exercises": [
+      {
+       "slug": "interpreting-tables",
+       "title": "线性方程应用题：表格"
+      },
+      {
+       "slug": "interpreting-linear-graphs",
+       "title": "线性方程应用题：图像"
+      },
+      {
+       "slug": "interpreting-features-of-linear-functions",
+       "title": "线性方程应用题"
+      }
+     ]
+    },
+    {
+     "title": "比较线性函数",
+     "exercises": [
+      {
+       "slug": "comparing-features-of-functions-0-5",
+       "title": "比较线性函数"
+      },
+      {
+       "slug": "comparing-features-of-functions-1",
+       "title": "比较线性函数应用题"
+      }
+     ]
+    },
+    {
+     "title": "为现实情况而构建线性模型",
+     "exercises": [
+      {
+       "slug": "graphing-linear-functions-word-problems",
+       "title": "线性函数作图应用题"
+      },
+      {
+       "slug": "constructing-linear-functions-word-problems",
+       "title": "解决线性函数应用题"
+      }
+     ]
+    },
+    {
+     "title": "线性模型应用题",
+     "exercises": [
+      {
+       "slug": "constructing-and-interpreting-linear-functions",
+       "title": "线性模型应用题"
+      }
+     ]
+    }
+   ],
+   "exercises": 8
+  },
+  {
+   "slug": "sequences",
+   "title": "数列",
+   "lessons": [
+    {
+     "title": "等差序列导论",
+     "exercises": [
+      {
+       "slug": "arithmetic_sequences_1",
+       "title": "扩展等差序列"
+      },
+      {
+       "slug": "arithmetic_sequences_2",
+       "title": "使用等差序列公式"
+      }
+     ]
+    },
+    {
+     "title": "构造等差数列",
+     "exercises": [
+      {
+       "slug": "recursive-formulas-for-arithmetic-sequences",
+       "title": "等差数列的递推公式"
+      },
+      {
+       "slug": "explicit-formulas-for-arithmetic-sequences",
+       "title": "学会如何找到等差数列的递推公式，比如说，找到3, 5, 7,...的递推公式"
+      },
+      {
+       "slug": "explicit-and-recursive-formulas-of-arithmetic-sequences",
+       "title": "等差数列显式和递归公式的转换"
+      }
+     ]
+    },
+    {
+     "title": "几何序列介绍",
+     "exercises": [
+      {
+       "slug": "geometric_sequences_1",
+       "title": "扩展几何序列"
+      },
+      {
+       "slug": "extend-geometric-sequences-negatives-fractions",
+       "title": "扩展几何序列：负数和分数"
+      },
+      {
+       "slug": "geometric_sequences_2",
+       "title": "使用几何序列公式"
+      }
+     ]
+    },
+    {
+     "title": "构造几何序列",
+     "exercises": [
+      {
+       "slug": "recursive-formulas-for-geometric-sequences",
+       "title": "几何数列的递推公式"
+      },
+      {
+       "slug": "sequences-as-functions",
+       "title": "几何序列的显式公式"
+      },
+      {
+       "slug": "explicit-and-recursive-formulas-of-geometric-sequences",
+       "title": "几何序列的递推和显式形式转换"
+      }
+     ]
+    },
+    {
+     "title": "序列建模",
+     "exercises": [
+      {
+       "slug": "recursive_explicit",
+       "title": "序列应用题"
+      }
+     ]
+    },
+    {
+     "title": "常规序列",
+     "exercises": [
+      {
+       "slug": "evaluating-sequences-in-recursive-form",
+       "title": "以递归形式评估序列"
+      }
+     ]
+    }
+   ],
+   "exercises": 13
+  },
+  {
+   "slug": "systems-of-linear-equations",
+   "title": "方程组",
+   "lessons": [
+    {
+     "title": "方程组介绍",
+     "exercises": [
+      {
+       "slug": "verifying-solutions-to-systems-of-equations",
+       "title": "方程组的解"
+      },
+      {
+       "slug": "graphing_systems_of_equations",
+       "title": "方程组及作图"
+      }
+     ]
+    },
+    {
+     "title": "等式的等价系统及消元法",
+     "exercises": [
+      {
+       "slug": "systems_of_equations_with_elimination_0.5",
+       "title": "消元法解方程"
+      },
+      {
+       "slug": "systems_of_equations_with_elimination",
+       "title": "消元法解方程组--挑战题"
+      },
+      {
+       "slug": "understanding-solution-methods-to-systems-of-equations",
+       "title": "方程组的推算"
+      }
+     ]
+    },
+    {
+     "title": "用代入法解方程组",
+     "exercises": [
+      {
+       "slug": "systems_of_equations_with_substitution",
+       "title": "方程组和代入法"
+      }
+     ]
+    },
+    {
+     "title": "操作未知变量的表达式",
+     "exercises": [
+      {
+       "slug": "structure-in-expressions-1",
+       "title": "使用结构操作表达式"
+      }
+     ]
+    },
+    {
+     "title": "方程组解的个数",
+     "exercises": [
+      {
+       "slug": "graphical-solutions-to-systems",
+       "title": "画图法找出方程组解的个数 "
+      },
+      {
+       "slug": "constructing-consistent-and-inconsistent-system",
+       "title": "代数法找出方程组解的个数"
+      }
+     ]
+    },
+    {
+     "title": "求解线性方程组",
+     "exercises": [
+      {
+       "slug": "systems_of_equations",
+       "title": "线性方程组整合"
+      }
+     ]
+    },
+    {
+     "title": "方程组应用题",
+     "exercises": [
+      {
+       "slug": "age_word_problems",
+       "title": "年龄的应用问题"
+      },
+      {
+       "slug": "understanding-systems-of-equations-word-problems",
+       "title": "方程组应用题"
+      },
+      {
+       "slug": "systems-of-equations-word-problems-capstone",
+       "title": "方程组应用题整合"
+      }
+     ]
+    }
+   ],
+   "exercises": 13
+  },
+  {
+   "slug": "two-variable-linear-inequalities",
+   "title": "不等式 (方程组 & 图像)",
+   "lessons": [
+    {
+     "title": "检验双变量不等式的解",
+     "exercises": [
+      {
+       "slug": "checking-solutions-to-two-var-inequalities",
+       "title": "不等式的解题方法: 代数法"
+      },
+      {
+       "slug": "graphically-check-solutions-to-inequalities",
+       "title": "不等式的解题方法：图形法"
+      },
+      {
+       "slug": "checking-solutions-to-systems-of-inequalities",
+       "title": "不等方程组的解"
+      }
+     ]
+    },
+    {
+     "title": "绘制双变量不等式",
+     "exercises": [
+      {
+       "slug": "graphing_inequalities_2",
+       "title": "绘制不等式图"
+      },
+      {
+       "slug": "graphs_of_inequalities",
+       "title": "图中的双变量不等式"
+      },
+      {
+       "slug": "graphing_systems_of_inequalities_2",
+       "title": "不等式组图"
+      }
+     ]
+    },
+    {
+     "title": "线性不等式的建模",
+     "exercises": [
+      {
+       "slug": "modeling-constraints",
+       "title": "双变量不等式文字题"
+      },
+      {
+       "slug": "modeling-systems-of-linear-inequalities",
+       "title": "不等式文字应用题"
+      },
+      {
+       "slug": "compare-expressions-with-unknown-variables-word-problems",
+       "title": "分析线性不等式结构"
+      }
+     ]
+    }
+   ],
+   "exercises": 9
+  },
+  {
+   "slug": "absolute-value-equations-functions",
+   "title": "绝对值 & 分段函数",
+   "lessons": [
+    {
+     "title": "绝对值函数图",
+     "exercises": [
+      {
+       "slug": "shift-absolute-value-graphs",
+       "title": "移动绝对值图像"
+      },
+      {
+       "slug": "stretch-and-shrink-absolute-value-graphs",
+       "title": "按比例缩放&翻转绝对值函数图像"
+      },
+      {
+       "slug": "graphs-of-absolute-value-functions",
+       "title": "作绝对值函数图像"
+      }
+     ]
+    },
+    {
+     "title": "分段函数",
+     "exercises": [
+      {
+       "slug": "evaluating-piecewise-functions",
+       "title": "分析分段函数"
+      },
+      {
+       "slug": "evaluate-step-functions-from-their-graph",
+       "title": "分析分段函数"
+      },
+      {
+       "slug": "piecewise-graphs-linear",
+       "title": "分段函数图"
+      }
+     ]
+    }
+   ],
+   "exercises": 6
+  },
+  {
+   "slug": "rational-exponents-and-radicals",
+   "title": "有理指数和根",
+   "lessons": [
+    {
+     "title": "指数特性复习",
+     "exercises": [
+      {
+       "slug": "exponent_rules",
+       "title": " 乘以和除以幂 (整数指数)"
+      },
+      {
+       "slug": "powers-of-powers-int-exp",
+       "title": "幂的乘积和商 (整数指数)"
+      },
+      {
+       "slug": "properties-of-integer-exponents",
+       "title": "指数的性质练习(整数指数)"
+      }
+     ]
+    },
+    {
+     "title": "根",
+     "exercises": [
+      {
+       "slug": "square_roots",
+       "title": "平方根"
+      },
+      {
+       "slug": "cube_roots",
+       "title": "立方根"
+      },
+      {
+       "slug": "roots-of-decimals-and-fractions",
+       "title": "小数和分数的根"
+      },
+      {
+       "slug": "radicals",
+       "title": "第四和第五根"
+      }
+     ]
+    },
+    {
+     "title": "有理指数介绍",
+     "exercises": [
+      {
+       "slug": "understanding-fractional-exponents",
+       "title": "分数指数"
+      },
+      {
+       "slug": "exponents_3",
+       "title": "分数指数"
+      },
+      {
+       "slug": "manipulating-fractional-exponents",
+       "title": "有理指数挑战"
+      }
+     ]
+    },
+    {
+     "title": "指数的性质 (有理指数)",
+     "exercises": [
+      {
+       "slug": "exponents_4",
+       "title": "指数的性质 (有理指数)"
+      },
+      {
+       "slug": "rational-exp-prop-challenge",
+       "title": "指数的性质 (有理指数)"
+      }
+     ]
+    },
+    {
+     "title": "高级指数和根数计算",
+     "exercises": [
+      {
+       "slug": "simplify-radicals-and-exponentials",
+       "title": "评估根式表达式挑战"
+      }
+     ]
+    },
+    {
+     "title": "简化平方根",
+     "exercises": [
+      {
+       "slug": "simplifying_radicals",
+       "title": "简化平方根"
+      },
+      {
+       "slug": "multiplying_radicals",
+       "title": "简化有未知数的平方根"
+      },
+      {
+       "slug": "adding_and_subtracting_radicals",
+       "title": "简化平方根式表达式"
+      }
+     ]
+    }
+   ],
+   "exercises": 16
+  },
+  {
+   "slug": "introduction-to-exponential-functions",
+   "title": "指数增长和衰变",
+   "lessons": [
+    {
+     "title": "指数增长 vs. 线性增长",
+     "exercises": [
+      {
+       "slug": "exponential-vs-linear-growth-warmup",
+       "title": "热身: 指数增长 vs. 线性增长"
+      },
+      {
+       "slug": "exponential-vs-linear-growth",
+       "title": "指数增长 vs. 线性增长"
+      },
+      {
+       "slug": "understanding-linear-and-exponential-models",
+       "title": "指数 vs. 线性模型"
+      }
+     ]
+    },
+    {
+     "title": "指数表达式",
+     "exercises": [
+      {
+       "slug": "exponential-expressions-word-problems",
+       "title": "指数表达式应用题(数值）"
+      },
+      {
+       "slug": "exponential-expressions-word-problems-algebraic",
+       "title": "指数表达式应用题 (代数)"
+      },
+      {
+       "slug": "interpret-exponential-expressions-word-problems",
+       "title": "解读指数表达式应用题"
+      }
+     ]
+    },
+    {
+     "title": "指数函数图像",
+     "exercises": [
+      {
+       "slug": "graphing-exponential-growth-intro",
+       "title": "指数函数图像"
+      }
+     ]
+    },
+    {
+     "title": "随着时间的推移, 指数增长 vs. 线性增长",
+     "exercises": [
+      {
+       "slug": "comparing-growth-rates-of-exponentials-and-polynomials",
+       "title": "随着时间的推移, 指数增长 vs. 线性增长"
+      }
+     ]
+    },
+    {
+     "title": "指数衰减",
+     "exercises": [
+      {
+       "slug": "exponential-growth-vs-decay",
+       "title": "指数增长vs衰变"
+      },
+      {
+       "slug": "graphs-of-basic-exponential-functions",
+       "title": "指数增长和衰变"
+      }
+     ]
+    },
+    {
+     "title": "表格和图像的指数函数",
+     "exercises": [
+      {
+       "slug": "construct-basic-exponential-functions-from-table-or-graph",
+       "title": "表格和图像的指数函数"
+      }
+     ]
+    }
+   ],
+   "exercises": 11
+  },
+  {
+   "slug": "introduction-to-polynomial-expressions",
+   "title": "多项式",
+   "lessons": [
+    {
+     "title": "多项式入门",
+     "exercises": [
+      {
+       "slug": "polynomials-intro",
+       "title": "多项式介绍"
+      }
+     ]
+    },
+    {
+     "title": "多项式的加减",
+     "exercises": [
+      {
+       "slug": "adding_and_subtracting_polynomials",
+       "title": "多项式加法（介绍）"
+      },
+      {
+       "slug": "subtract-polynomials",
+       "title": "多项式减法（介绍）"
+      },
+      {
+       "slug": "add---subtract-polynomials-challenge",
+       "title": "多项式加减"
+      }
+     ]
+    },
+    {
+     "title": "多项式加减：两个变量",
+     "exercises": [
+      {
+       "slug": "adding-and-subtracting-polynomials-2",
+       "title": "多项式加减: 两个变量 (入门)"
+      },
+      {
+       "slug": "add---subtract-polynomials--two-variables-challenge",
+       "title": "多项式加减：两个变量"
+      },
+      {
+       "slug": "add---subtract-polynomials--find-the-error",
+       "title": "多项式加减：找出错误"
+      }
+     ]
+    },
+    {
+     "title": "单项式乘法",
+     "exercises": [
+      {
+       "slug": "finding-the-product-of-two-monomials",
+       "title": "单项式乘法 "
+      },
+      {
+       "slug": "multiply-monomials-challenge",
+       "title": "单项式乘法"
+      }
+     ]
+    },
+    {
+     "title": "单项式乘以多项式",
+     "exercises": [
+      {
+       "slug": "multiply-monomials-by-polynomials-intuition",
+       "title": "单项式与多项式的乘积：面积模型"
+      },
+      {
+       "slug": "finding-the-product-of-a-monomial-and-a-polynomial",
+       "title": "单项式乘以多项式"
+      },
+      {
+       "slug": "multiply-monomials-by-polynomials-challenge",
+       "title": "单项式与多项式的乘积: 挑战题"
+      }
+     ]
+    },
+    {
+     "title": "二项式乘法",
+     "exercises": [
+      {
+       "slug": "multiply-binomials-area-model",
+       "title": "二项式乘法：面积模型"
+      },
+      {
+       "slug": "multiply-binomials-sp",
+       "title": "热身：二项式乘法入门"
+      },
+      {
+       "slug": "multiplying_expressions_0.5",
+       "title": "二项式乘法介绍"
+      },
+      {
+       "slug": "multiply-binomials-coefficient",
+       "title": "二项式乘法"
+      }
+     ]
+    },
+    {
+     "title": "多项式与二项式的乘积。",
+     "exercises": [
+      {
+       "slug": "multiplying_polynomials",
+       "title": "用多项式乘二项式"
+      }
+     ]
+    },
+    {
+     "title": "特殊的二项式乘积",
+     "exercises": [
+      {
+       "slug": "multiplying_expressions_1",
+       "title": "乘以平方差"
+      },
+      {
+       "slug": "finding-special-products",
+       "title": "多项式的特殊积：完全平方"
+      }
+     ]
+    }
+   ],
+   "exercises": 19
+  },
+  {
+   "slug": "polynomial-factorization",
+   "title": "因式分解",
+   "lessons": [
+    {
+     "title": "因式分解简介",
+     "exercises": [
+      {
+       "slug": "factors-and-divisibility",
+       "title": "因式和整除性"
+      }
+     ]
+    },
+    {
+     "title": "单项式因式分解",
+     "exercises": [
+      {
+       "slug": "factoring-monomials",
+       "title": "分解单项式"
+      },
+      {
+       "slug": "greatest-common-factor-of-monomials",
+       "title": "单项式的最大公因数"
+      }
+     ]
+    },
+    {
+     "title": "通过提取公因式来对多项式进行因式分解",
+     "exercises": [
+      {
+       "slug": "factoring-polynomials",
+       "title": "分解多项式: 公因式"
+      }
+     ]
+    },
+    {
+     "title": "为带有位置变量的表达式估值。",
+     "exercises": [
+      {
+       "slug": "expressions_with_unknown_variables",
+       "title": "使用结构计算表达式"
+      }
+     ]
+    },
+    {
+     "title": "因式分解二次多项式：简介",
+     "exercises": [
+      {
+       "slug": "factor-quadratics-sp",
+       "title": "预热：二次表达式因式分解介绍"
+      },
+      {
+       "slug": "factoring_polynomials_1",
+       "title": "因式分解二次多项式：简介"
+      }
+     ]
+    },
+    {
+     "title": "因式分解二次多项式：分组法",
+     "exercises": [
+      {
+       "slug": "factoring_polynomials_by_grouping_1",
+       "title": "分组法分解二次多项式"
+      }
+     ]
+    },
+    {
+     "title": "因式分解二次多项式",
+     "exercises": [
+      {
+       "slug": "factoring_polynomials_2",
+       "title": "多项式因式分解：二次多项式分解法"
+      },
+      {
+       "slug": "factoring_polynomials_with_two_variables",
+       "title": "分解多项式：二次分解法（挑战）"
+      }
+     ]
+    },
+    {
+     "title": "分解二次表达式：平方差",
+     "exercises": [
+      {
+       "slug": "factoring_difference_of_squares_1",
+       "title": "平方差简介"
+      },
+      {
+       "slug": "factoring_difference_of_squares_2",
+       "title": "平方差"
+      }
+     ]
+    },
+    {
+     "title": "分解二次表达式：完全平方",
+     "exercises": [
+      {
+       "slug": "intro-to-factoring-perfect-squares",
+       "title": "完全平方介绍"
+      },
+      {
+       "slug": "factoring-perfect-squares",
+       "title": "完全平方"
+      }
+     ]
+    },
+    {
+     "title": "对具有特殊乘积形式的多项式进行因式分解",
+     "exercises": [
+      {
+       "slug": "factoring_difference_of_squares_3",
+       "title": "用结构分解多项式"
+      }
+     ]
+    }
+   ],
+   "exercises": 15
+  },
+  {
+   "slug": "quadratics",
+   "title": "二次方程",
+   "lessons": [
+    {
+     "title": "抛物线简介",
+     "exercises": [
+      {
+       "slug": "parabolas-intro",
+       "title": "抛物线简介"
+      }
+     ]
+    },
+    {
+     "title": "二次分解形式",
+     "exercises": [
+      {
+       "slug": "zero-product-property",
+       "title": "乘积为0"
+      },
+      {
+       "slug": "graphing-quadratics-in-factored-form-warmup",
+       "title": "预热：绘制分解式二次方程图像"
+      },
+      {
+       "slug": "graph-quadratic-functions-in-factored-form",
+       "title": "分解式二次方程图像"
+      },
+      {
+       "slug": "quadratic-word-problems-factored-form",
+       "title": "用二次方程形式表达文字应用题（分解式）"
+      }
+     ]
+    },
+    {
+     "title": "用开根法求解二次方程",
+     "exercises": [
+      {
+       "slug": "solve-quadratics-by-taking-square-roots-intro",
+       "title": "用平方根求解二次方程（简介）"
+      },
+      {
+       "slug": "solving_quadratics_by_taking_the_square_root",
+       "title": "用开根法求解二次方程"
+      },
+      {
+       "slug": "understanding-the-equation-solving-process",
+       "title": "用开根法求解二次方程：方法"
+      },
+      {
+       "slug": "quadratics-by-taking-square-roots-with-steps",
+       "title": "用开根法求解二次方程：步骤"
+      }
+     ]
+    },
+    {
+     "title": "顶点式二次函数",
+     "exercises": [
+      {
+       "slug": "graphing-quadratics-in-vertex-form-warmup",
+       "title": "热身：绘制顶点式二次函数图形"
+      },
+      {
+       "slug": "graphing_parabolas_1",
+       "title": "顶点式二次方程图形"
+      },
+      {
+       "slug": "quadratic-word-problems-vertex-form",
+       "title": "二次方程文字应用题（顶点式）"
+      }
+     ]
+    },
+    {
+     "title": "利用因式分解求解二次表达式等式",
+     "exercises": [
+      {
+       "slug": "solving_quadratics_by_factoring",
+       "title": "二次方程的因式分解（简介）"
+      },
+      {
+       "slug": "solving_quadratics_by_factoring_2",
+       "title": "二次方程的因式分解"
+      },
+      {
+       "slug": "solving-quadratics-by-using-structure",
+       "title": "用结构求解等式"
+      }
+     ]
+    },
+    {
+     "title": "配方法",
+     "exercises": [
+      {
+       "slug": "completing_the_square_in_quadratic_expressions",
+       "title": "配方介绍"
+      },
+      {
+       "slug": "completing_the_square_1",
+       "title": "配方法介绍（中级）"
+      },
+      {
+       "slug": "completing_the_square_2",
+       "title": "配方法"
+      }
+     ]
+    },
+    {
+     "title": "二次方程公式",
+     "exercises": [
+      {
+       "slug": "quadratic_equation",
+       "title": "二次方程公式"
+      },
+      {
+       "slug": "determine-the-number-of-solutions-of-a-quadratic-equation",
+       "title": "二次方程解的个数"
+      }
+     ]
+    },
+    {
+     "title": "标准形式二次函数",
+     "exercises": [
+      {
+       "slug": "graphing_parabolas_0.5",
+       "title": "标准形式的二次函数图形"
+      },
+      {
+       "slug": "key-features-quadratics",
+       "title": "二次函数应用题（标准形式）"
+      }
+     ]
+    },
+    {
+     "title": "二次函数的特征与形式",
+     "exercises": [
+      {
+       "slug": "identifying-and-using-quadratic-forms",
+       "title": "二次函数的特征：解题策略"
+      },
+      {
+       "slug": "warmup-features-of-quadratic-functions",
+       "title": "热身：二次函数的特征"
+      },
+      {
+       "slug": "rewriting-expressions-to-reveal-information",
+       "title": "二次函数的特征"
+      },
+      {
+       "slug": "graphing_parabolas_2",
+       "title": "画出所有形式函数的抛物线"
+      },
+      {
+       "slug": "compare-properties-quadratic-functions",
+       "title": "对比二次函数"
+      }
+     ]
+    },
+    {
+     "title": "改变抛物线",
+     "exercises": [
+      {
+       "slug": "shift-parabolas",
+       "title": "移动抛物线"
+      },
+      {
+       "slug": "stretch-and-shrink-parabolas",
+       "title": "缩放和反射抛物线"
+      }
+     ]
+    }
+   ],
+   "exercises": 29
+  },
+  {
+   "slug": "rational-and-irrational-numbers",
+   "title": "无理数",
+   "lessons": [
+    {
+     "title": "无理数",
+     "exercises": [
+      {
+       "slug": "recognizing-rational-and-irrational-numbers",
+       "title": "对数字分类: 有理数和无理数"
+      }
+     ]
+    },
+    {
+     "title": "有理数和无理数的和与积",
+     "exercises": [
+      {
+       "slug": "recognizing-rational-and-irrational-expressions",
+       "title": "有理数和无理数表达式"
+      }
+     ]
+    }
+   ],
+   "exercises": 2
+  }
+ ]
+}

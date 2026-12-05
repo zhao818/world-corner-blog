@@ -1,0 +1,219 @@
+{
+ "slug": "cc-kindergarten-math",
+ "title": "幼儿园",
+ "url": "/math/cc-kindergarten-math",
+ "source": "zh.khanacademy.org",
+ "units": [
+  {
+   "slug": "cc-kindergarten-counting",
+   "title": "计数和数位",
+   "lessons": [
+    {
+     "title": "20以内的数数",
+     "exercises": [
+      {
+       "slug": "counting-out-1-20-objects",
+       "title": "20以内的数数"
+      },
+      {
+       "slug": "counting-objects",
+       "title": "按顺序数数"
+      },
+      {
+       "slug": "one-more--one-less",
+       "title": "比一个数多1（或者少1）的数"
+      }
+     ]
+    },
+    {
+     "title": "数字从0 到 100",
+     "exercises": [
+      {
+       "slug": "count-from-any-number",
+       "title": "缺失的数字"
+      },
+      {
+       "slug": "count-to-100",
+       "title": "100以内的数字"
+      },
+      {
+       "slug": "counting-tens",
+       "title": "整十数的数数"
+      }
+     ]
+    },
+    {
+     "title": "看图数数",
+     "exercises": [
+      {
+       "slug": "counting-in-scenes",
+       "title": "看图数数"
+      },
+      {
+       "slug": "how-many-objects-1",
+       "title": "数数1"
+      },
+      {
+       "slug": "how-many-objects-2",
+       "title": "数数2"
+      }
+     ]
+    },
+    {
+     "title": "比较数的大小",
+     "exercises": [
+      {
+       "slug": "compare-groups-through-10",
+       "title": "数量的比较（1）"
+      },
+      {
+       "slug": "comparing-numbers-through-10",
+       "title": "10以内的数比较大小"
+      },
+      {
+       "slug": "sort-groups-by-count",
+       "title": "数量的比较（2）"
+      }
+     ]
+    },
+    {
+     "title": "10-20的认识",
+     "exercises": [
+      {
+       "slug": "teen-numbers-1",
+       "title": "11~20各数的认识"
+      }
+     ]
+    }
+   ],
+   "exercises": 13
+  },
+  {
+   "slug": "cc-kindergarten-add-subtract",
+   "title": "加法和减法",
+   "lessons": [
+    {
+     "title": "什么是加法？什么是减法？\n",
+     "exercises": [
+      {
+       "slug": "addition_1",
+       "title": "5以内的加法"
+      },
+      {
+       "slug": "subtraction_1",
+       "title": "5以内的减法"
+      }
+     ]
+    },
+    {
+     "title": "凑数",
+     "exercises": [
+      {
+       "slug": "making-five",
+       "title": "5的分与合"
+      },
+      {
+       "slug": "making-totals-in-different-ways-within-10",
+       "title": "1-10的分与合"
+      }
+     ]
+    },
+    {
+     "title": "凑 “10”",
+     "exercises": [
+      {
+       "slug": "making-ten",
+       "title": "10的分与合"
+      },
+      {
+       "slug": "making-ten-2",
+       "title": "和是10的加法"
+      }
+     ]
+    },
+    {
+     "title": "分与合",
+     "exercises": [
+      {
+       "slug": "put-together",
+       "title": "10以内的加法"
+      },
+      {
+       "slug": "take-apart",
+       "title": "10以内的减法"
+      }
+     ]
+    },
+    {
+     "title": "加法和减法应用题",
+     "exercises": [
+      {
+       "slug": "addition-word-problems-within-10",
+       "title": "10以内的加法应用题"
+      },
+      {
+       "slug": "subtraction-word-problems-within-10",
+       "title": "10以内的减法应用题"
+      }
+     ]
+    }
+   ],
+   "exercises": 10
+  },
+  {
+   "slug": "cc-kindergarten-geometry",
+   "title": "测量和几何",
+   "lessons": [
+    {
+     "title": "比较大小",
+     "exercises": [
+      {
+       "slug": "which-has-more-",
+       "title": "比较大小"
+      },
+      {
+       "slug": "compare-length",
+       "title": "长度的比较"
+      }
+     ]
+    },
+    {
+     "title": "基本图形",
+     "exercises": [
+      {
+       "slug": "naming-shapes",
+       "title": "识别图形（1）"
+      },
+      {
+       "slug": "naming-shapes-2",
+       "title": "识别图形（2）"
+      }
+     ]
+    },
+    {
+     "title": "图形的比较",
+     "exercises": [
+      {
+       "slug": "relative-position",
+       "title": "位置与方位"
+      },
+      {
+       "slug": "compare-shapes",
+       "title": "图形的比较"
+      }
+     ]
+    },
+    {
+     "title": "几何图形的拼组",
+     "exercises": [
+      {
+       "slug": "compose-shapes",
+       "title": "拼接图形"
+      }
+     ]
+    }
+   ],
+   "exercises": 7
+  }
+ ]
+}

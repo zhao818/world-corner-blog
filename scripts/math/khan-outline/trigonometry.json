@@ -1,0 +1,287 @@
+{
+ "slug": "trigonometry",
+ "title": "三角函数",
+ "url": "/math/trigonometry",
+ "source": "zh.khanacademy.org",
+ "units": [
+  {
+   "slug": "trigonometry-right-triangles",
+   "title": "直角三角形和三角学",
+   "lessons": [
+    {
+     "title": "直角三角形的比例",
+     "exercises": [
+      {
+       "slug": "use-ratios-in-right-triangles",
+       "title": "利用直角三角形的比例"
+      }
+     ]
+    },
+    {
+     "title": "三角函数入门简介",
+     "exercises": [
+      {
+       "slug": "trigonometry_1",
+       "title": "直角三角形里的三角函数"
+      }
+     ]
+    },
+    {
+     "title": "用三角比求直角三角形的一边",
+     "exercises": [
+      {
+       "slug": "trigonometry_2",
+       "title": "求直角三角形的一边"
+      }
+     ]
+    },
+    {
+     "title": "使用三角比求解直角三角形中的角度",
+     "exercises": [
+      {
+       "slug": "solve-for-an-angle-in-a-right-triangle",
+       "title": "求直角三角形的一个角"
+      }
+     ]
+    },
+    {
+     "title": "互余角的正弦与余弦",
+     "exercises": [
+      {
+       "slug": "relate-ratios-in-right-triangles",
+       "title": "直角三角形的相关比"
+      }
+     ]
+    },
+    {
+     "title": "直角三角形的视图化",
+     "exercises": [
+      {
+       "slug": "applying-right-triangles",
+       "title": "直角三角形的三角函数应用题"
+      }
+     ]
+    },
+    {
+     "title": "三角函数的倒数",
+     "exercises": [
+      {
+       "slug": "reciprocal_trig_funcs",
+       "title": "三角比率倒数"
+      }
+     ]
+    }
+   ],
+   "exercises": 7
+  },
+  {
+   "slug": "unit-circle-trig-func",
+   "title": "三角函数",
+   "lessons": [
+    {
+     "title": "单位圆简介",
+     "exercises": [
+      {
+       "slug": "unit-circle",
+       "title": "单位圆"
+      }
+     ]
+    },
+    {
+     "title": "弧度",
+     "exercises": [
+      {
+       "slug": "degrees_to_radians",
+       "title": "弧度&度数"
+      },
+      {
+       "slug": "unit-circle-with-radians",
+       "title": "单位圆（用弧度）"
+      }
+     ]
+    },
+    {
+     "title": "毕达哥拉斯恒等式",
+     "exercises": [
+      {
+       "slug": "circles-and-pythagorean-identities",
+       "title": "使用三角恒等式"
+      }
+     ]
+    },
+    {
+     "title": "特殊角的三角函数值",
+     "exercises": [
+      {
+       "slug": "trigonometric-functions-of-special-angles",
+       "title": "特殊角的三角函数值"
+      }
+     ]
+    },
+    {
+     "title": "振幅，中线，以及周期",
+     "exercises": [
+      {
+       "slug": "midline-of-trig-functions",
+       "title": "图表中的正弦函数中线"
+      },
+      {
+       "slug": "amplitude-of-trig-functions",
+       "title": "图表中的正弦函数振幅"
+      },
+      {
+       "slug": "period-of-trig-functions",
+       "title": "图表中的正弦函数周期"
+      }
+     ]
+    },
+    {
+     "title": "转换正弦图像",
+     "exercises": [
+      {
+       "slug": "find-amplitude-of-a-sinusoid-from-formula",
+       "title": "正弦函数式中的振幅"
+      },
+      {
+       "slug": "find-midline-of-a-sinusoid-from-formula",
+       "title": "正弦函数式中的中线"
+      },
+      {
+       "slug": "find-period-of-a-sinusoid-from-formula",
+       "title": "方程式中的正弦函数周期"
+      }
+     ]
+    },
+    {
+     "title": "绘制正弦函数图",
+     "exercises": [
+      {
+       "slug": "graphs_of_sine_and_cosine",
+       "title": "绘制正弦函数图"
+      },
+      {
+       "slug": "construct-sinusoidal-functions",
+       "title": "绘制正弦函数图"
+      },
+      {
+       "slug": "graphs-of-trigonometric-functions",
+       "title": "画出正弦曲线: 相移"
+      }
+     ]
+    },
+    {
+     "title": "正弦模型",
+     "exercises": [
+      {
+       "slug": "interpreting-trigonometric-graphs-in-context",
+       "title": "根据现实情形解释三角形的应用"
+      },
+      {
+       "slug": "modeling-with-periodic-functions",
+       "title": "正弦函数建模"
+      },
+      {
+       "slug": "modeling-with-periodic-functions-2",
+       "title": "正弦函数建模：相移"
+      }
+     ]
+    }
+   ],
+   "exercises": 17
+  },
+  {
+   "slug": "trig-with-general-triangles",
+   "title": "三角函数和一般三角形",
+   "lessons": [
+    {
+     "title": "正弦定理",
+     "exercises": [
+      {
+       "slug": "law_of_sines",
+       "title": "用正弦定理求三角形有关问题"
+      }
+     ]
+    },
+    {
+     "title": "余弦定理",
+     "exercises": [
+      {
+       "slug": "law_of_cosines",
+       "title": "用余弦定理解决三角形问题"
+      }
+     ]
+    },
+    {
+     "title": "解三角形",
+     "exercises": [
+      {
+       "slug": "law-of-sines-and-cosines-word-problems",
+       "title": "三角形文字题"
+      }
+     ]
+    }
+   ],
+   "exercises": 3
+  },
+  {
+   "slug": "trig-equations-and-identities",
+   "title": "三角函数等式和三角恒等式",
+   "lessons": [
+    {
+     "title": "反三角函数",
+     "exercises": [
+      {
+       "slug": "inverse_trig_functions",
+       "title": "计算反三角函数"
+      }
+     ]
+    },
+    {
+     "title": "正弦方程",
+     "exercises": [
+      {
+       "slug": "solve-basic-sinusoidal-equations",
+       "title": "求解平方根方程 (基本)"
+      },
+      {
+       "slug": "solve-advanced-sinusoidal-equations",
+       "title": "正弦方程求解"
+      }
+     ]
+    },
+    {
+     "title": "正弦模型",
+     "exercises": [
+      {
+       "slug": "interpret-solutions-of-trigonometric-equations-in-context",
+       "title": "根据上下文解释三角方程的解"
+      },
+      {
+       "slug": "inverse-trig-word-problems",
+       "title": "正弦函数应用题"
+      }
+     ]
+    },
+    {
+     "title": "角加法恒等式",
+     "exercises": [
+      {
+       "slug": "trig_addition_identities",
+       "title": "使用三角恒等式"
+      }
+     ]
+    },
+    {
+     "title": "使用三角恒等式",
+     "exercises": [
+      {
+       "slug": "applying-angle-addition-formulas",
+       "title": "用两角正弦和差公式计算出精确值"
+      }
+     ]
+    }
+   ],
+   "exercises": 7
+  }
+ ]
+}

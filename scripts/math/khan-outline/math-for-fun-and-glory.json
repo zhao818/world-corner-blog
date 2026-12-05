@@ -1,0 +1,66 @@
+{
+ "slug": "math-for-fun-and-glory",
+ "title": "趣味数学和竞赛数学",
+ "url": "/math/math-for-fun-and-glory",
+ "source": "zh.khanacademy.org",
+ "units": [
+  {
+   "slug": "vi-hart",
+   "title": "在数学中涂鸦和更多",
+   "lessons": [],
+   "exercises": 0
+  },
+  {
+   "slug": "puzzles",
+   "title": "谜题",
+   "lessons": [],
+   "exercises": 0
+  },
+  {
+   "slug": "amc-10",
+   "title": "美国10年级数学竞赛(AMC 10)",
+   "lessons": [],
+   "exercises": 0
+  },
+  {
+   "slug": "aime",
+   "title": "美国国际数学邀请赛(AIME)",
+   "lessons": [],
+   "exercises": 0
+  },
+  {
+   "slug": "math-warmup",
+   "title": "数学热身",
+   "lessons": [
+    {
+     "title": "期望值预热",
+     "exercises": [
+      {
+       "slug": "expectation-warmups",
+       "title": "期望值预热"
+      }
+     ]
+    },
+    {
+     "title": "随机采样预热",
+     "exercises": [
+      {
+       "slug": "random-sample-warmup",
+       "title": "随机采样预热"
+      }
+     ]
+    },
+    {
+     "title": "分布预热",
+     "exercises": [
+      {
+       "slug": "distribution-warmup",
+       "title": "分布预热"
+      }
+     ]
+    }
+   ],
+   "exercises": 3
+  }
+ ]
+}

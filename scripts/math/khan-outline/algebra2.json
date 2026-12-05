@@ -1,0 +1,1016 @@
+{
+ "slug": "algebra2",
+ "title": "代数2",
+ "url": "/math/algebra2",
+ "source": "zh.khanacademy.org",
+ "units": [
+  {
+   "slug": "manipulating-functions",
+   "title": "函数",
+   "lessons": [
+    {
+     "title": "复合函数",
+     "exercises": [
+      {
+       "slug": "evaluate-composite-functions-from-formulas",
+       "title": "复合函数的求值"
+      },
+      {
+       "slug": "evaluate-composite-functions-from-graphs-and-tables",
+       "title": "用图像与图表来计算复合函数的值"
+      },
+      {
+       "slug": "compose-functions",
+       "title": "计算复合函数"
+      }
+     ]
+    },
+    {
+     "title": "通过函数组合和复合为实际问题建立模型",
+     "exercises": [
+      {
+       "slug": "combining-functions-with-arithmetic-operations",
+       "title": "函数组合建模"
+      },
+      {
+       "slug": "modeling-with-composite-functions",
+       "title": "复合函数建模"
+      }
+     ]
+    },
+    {
+     "title": "移位函数",
+     "exercises": [
+      {
+       "slug": "shift-functions",
+       "title": "函数移位"
+      }
+     ]
+    },
+    {
+     "title": "函数的拉伸",
+     "exercises": [
+      {
+       "slug": "shifting_and_reflecting_functions",
+       "title": "识别方程的变换"
+      }
+     ]
+    },
+    {
+     "title": "反函数简介",
+     "exercises": [
+      {
+       "slug": "understanding-inverse-functions",
+       "title": "求反函数"
+      }
+     ]
+    },
+    {
+     "title": "求出反函数",
+     "exercises": [
+      {
+       "slug": "algebraically-finding-inverses",
+       "title": "求一次线性函数的反函数"
+      }
+     ]
+    },
+    {
+     "title": "验证函数的反函数",
+     "exercises": [
+      {
+       "slug": "inverses_of_functions",
+       "title": "证明反函数"
+      }
+     ]
+    },
+    {
+     "title": "确定函数是否可逆",
+     "exercises": [
+      {
+       "slug": "inverse-domain-range",
+       "title": "确定函数是否可逆"
+      },
+      {
+       "slug": "restrict-the-domains-of-functions",
+       "title": "限制函数域使其可逆"
+      }
+     ]
+    }
+   ],
+   "exercises": 12
+  },
+  {
+   "slug": "introduction-to-complex-numbers-algebra-2",
+   "title": "复数",
+   "lessons": [
+    {
+     "title": "什么是虚数？",
+     "exercises": [
+      {
+       "slug": "simplify-square-roots-of-negative-numbers",
+       "title": "简化负数的根"
+      },
+      {
+       "slug": "imaginary_unit_powers",
+       "title": "虚数单位的幂"
+      }
+     ]
+    },
+    {
+     "title": "什么是复数？",
+     "exercises": [
+      {
+       "slug": "real-and-imaginary-parts-of-complex-numbers",
+       "title": "复数的组成部分"
+      },
+      {
+       "slug": "the-imaginary-unit-and-complex-numbers",
+       "title": "复数的分类"
+      }
+     ]
+    },
+    {
+     "title": "复平面",
+     "exercises": [
+      {
+       "slug": "the_complex_plane",
+       "title": "在复平面上绘制数字"
+      }
+     ]
+    },
+    {
+     "title": "复数的加减",
+     "exercises": [
+      {
+       "slug": "adding_and_subtracting_complex_numbers",
+       "title": "复数的加减"
+      },
+      {
+       "slug": "complex_plane_operations",
+       "title": "图形化复数的加减 "
+      }
+     ]
+    },
+    {
+     "title": "复数乘法",
+     "exercises": [
+      {
+       "slug": "multiply-complex-numbers-by-real-or-imaginary-numbers",
+       "title": "复数乘法（基础）"
+      },
+      {
+       "slug": "multiplying_complex_numbers",
+       "title": "复数乘法"
+      }
+     ]
+    }
+   ],
+   "exercises": 9
+  },
+  {
+   "slug": "arithmetic-with-polynomials",
+   "title": "多项式算术",
+   "lessons": [
+    {
+     "title": "多项式的加减",
+     "exercises": [
+      {
+       "slug": "adding_and_subtracting_polynomials",
+       "title": "多项式加法（介绍）"
+      },
+      {
+       "slug": "adding-and-subtracting-polynomials-2",
+       "title": "多项式加减: 两个变量 (入门)"
+      }
+     ]
+    },
+    {
+     "title": "多项式乘法",
+     "exercises": [
+      {
+       "slug": "multiplying_polynomials",
+       "title": "用多项式乘二项式"
+      },
+      {
+       "slug": "finding-special-products",
+       "title": "多项式的特殊积：完全平方"
+      }
+     ]
+    },
+    {
+     "title": "带余数的多项式除法练习",
+     "exercises": [
+      {
+       "slug": "divide-polynomials-by-monomials",
+       "title": "多项式除以单项式（带有余数） "
+      },
+      {
+       "slug": "divide-polynomials-by-binomials",
+       "title": "多项式除以线性表达式"
+      },
+      {
+       "slug": "dividing-polynomials-with-remainders",
+       "title": "带余数的多项式除法"
+      }
+     ]
+    },
+    {
+     "title": "多项式余数定理",
+     "exercises": [
+      {
+       "slug": "remainder-theorem-of-polynomials",
+       "title": "余式定理"
+      }
+     ]
+    }
+   ],
+   "exercises": 8
+  },
+  {
+   "slug": "polynomial-functions",
+   "title": "多项式",
+   "lessons": [
+    {
+     "title": "二项式定理",
+     "exercises": [
+      {
+       "slug": "binomial-theorem",
+       "title": "扩展二项式"
+      }
+     ]
+    },
+    {
+     "title": "因式分解--二次多项式",
+     "exercises": [
+      {
+       "slug": "factoring_polynomials_1",
+       "title": "因式分解二次多项式：简介"
+      },
+      {
+       "slug": "factoring_polynomials_by_grouping_1",
+       "title": "分组法分解二次多项式"
+      },
+      {
+       "slug": "factoring_polynomials_2",
+       "title": "多项式因式分解：二次多项式分解法"
+      },
+      {
+       "slug": "factoring_polynomials_with_two_variables",
+       "title": "分解多项式：二次分解法（挑战）"
+      }
+     ]
+    },
+    {
+     "title": "分解多项式 -- 特殊乘积形式",
+     "exercises": [
+      {
+       "slug": "factoring_difference_of_squares_1",
+       "title": "平方差简介"
+      },
+      {
+       "slug": "factoring_difference_of_squares_2",
+       "title": "平方差"
+      },
+      {
+       "slug": "factoring-perfect-squares",
+       "title": "完全平方"
+      },
+      {
+       "slug": "factoring_difference_of_squares_3",
+       "title": "用结构分解多项式"
+      }
+     ]
+    },
+    {
+     "title": "证明多项式恒等式",
+     "exercises": [
+      {
+       "slug": "polynomial-identities",
+       "title": "多项式恒等式"
+      }
+     ]
+    },
+    {
+     "title": "复数的多项式恒等式",
+     "exercises": [
+      {
+       "slug": "equivalent-forms-of-expressions-with-complex-numbers",
+       "title": "因式分解多项式: 复数"
+      }
+     ]
+    },
+    {
+     "title": "含有复数解的二次方程式",
+     "exercises": [
+      {
+       "slug": "quadratic-formula-with-complex-solutions",
+       "title": "求解二次方程：复数解"
+      }
+     ]
+    },
+    {
+     "title": "求多项式的零点",
+     "exercises": [
+      {
+       "slug": "find-the-zeros-of-polynomials",
+       "title": "多项式的零（带因式分解）"
+      }
+     ]
+    },
+    {
+     "title": "多项式的零点及其图像",
+     "exercises": [
+      {
+       "slug": "using-zeros-to-graph-polynomials",
+       "title": "多项式零点（因式形式）"
+      },
+      {
+       "slug": "positive-and-negative-intervals-of-polynomials",
+       "title": "多项式的正, 负区间"
+      }
+     ]
+    },
+    {
+     "title": "多项式函数的末端走向",
+     "exercises": [
+      {
+       "slug": "determine-the-end-behavior-of-polynomials",
+       "title": "多项式的末端走向"
+      }
+     ]
+    },
+    {
+     "title": "函数的对称介绍",
+     "exercises": [
+      {
+       "slug": "even_and_odd_functions",
+       "title": "偶函数和奇函数的图像和表格"
+      }
+     ]
+    },
+    {
+     "title": "多项式函数的对称",
+     "exercises": [
+      {
+       "slug": "determine-if-a-polynomial-is-even-or-odd",
+       "title": "偶函数和奇函数的解析式"
+      }
+     ]
+    }
+   ],
+   "exercises": 18
+  },
+  {
+   "slug": "radical-equations-and-functions",
+   "title": "根函数的关系",
+   "lessons": [
+    {
+     "title": "求解平方根方程",
+     "exercises": [
+      {
+       "slug": "solve-square-root-equations-basic",
+       "title": "平方根方程简介"
+      },
+      {
+       "slug": "solve-square-root-equations-advanced",
+       "title": "平方根方程"
+      }
+     ]
+    },
+    {
+     "title": "根式方程的增根",
+     "exercises": [
+      {
+       "slug": "extraneous-solutions-to-radical-equations",
+       "title": "方程的伪解"
+      }
+     ]
+    },
+    {
+     "title": "根式函数的图像",
+     "exercises": [
+      {
+       "slug": "graphs-of-radical-functions",
+       "title": "平方根与立方根函数的图像"
+      }
+     ]
+    }
+   ],
+   "exercises": 4
+  },
+  {
+   "slug": "rational-expressions-equations-and-functions",
+   "title": "有理函数的关系",
+   "lessons": [
+    {
+     "title": "简化有理表达式",
+     "exercises": [
+      {
+       "slug": "simplifying_rational_expressions_1",
+       "title": "化简有理式：单项公因式"
+      },
+      {
+       "slug": "simplifying_rational_expressions_2",
+       "title": "化简有理式：双项公因式"
+      },
+      {
+       "slug": "simplifying_rational_expressions_3",
+       "title": "简化有理表达式 (高级)"
+      }
+     ]
+    },
+    {
+     "title": "有理表达式的乘除法",
+     "exercises": [
+      {
+       "slug": "multiplying_and_dividing_rational_expressions_1",
+       "title": "有理表达式的乘法与除法 (基本)"
+      },
+      {
+       "slug": "multiplying_and_dividing_rational_expressions_2",
+       "title": "有理表达式的乘除法"
+      },
+      {
+       "slug": "multiplying_and_dividing_rational_expressions_3",
+       "title": "有理表达式的乘除法(高级)"
+      }
+     ]
+    },
+    {
+     "title": "有理表达式的加减",
+     "exercises": [
+      {
+       "slug": "adding_and_subtracting_rational_expressions",
+       "title": "有理表达式的加减法: 分母相同"
+      },
+      {
+       "slug": "adding_and_subtracting_rational_expressions_2",
+       "title": "有理表达式的加减法: 分母不相同"
+      },
+      {
+       "slug": "least_common_multiple",
+       "title": "最小公倍数"
+      },
+      {
+       "slug": "adding_and_subtracting_rational_expressions_3",
+       "title": "加减法有理表达式: 分解分母"
+      },
+      {
+       "slug": "adding_and_subtracting_rational_expressions_5",
+       "title": "有理表达式的加减"
+      }
+     ]
+    },
+    {
+     "title": "嵌套的分数",
+     "exercises": [
+      {
+       "slug": "nested-fractions",
+       "title": "嵌套的分数"
+      }
+     ]
+    },
+    {
+     "title": "有理方程的求解",
+     "exercises": [
+      {
+       "slug": "linear_equations_4",
+       "title": "有理方程简介"
+      },
+      {
+       "slug": "solving_rational_equations_2",
+       "title": "含有一个有理表达式的等式 (高级)"
+      },
+      {
+       "slug": "rational-equations-3",
+       "title": "有理方程式"
+      }
+     ]
+    },
+    {
+     "title": "正比和反比",
+     "exercises": [
+      {
+       "slug": "direct_and_inverse_variation",
+       "title": "识别正比与反比"
+      }
+     ]
+    },
+    {
+     "title": "有理函数的末端行为",
+     "exercises": [
+      {
+       "slug": "end-behavior-of-rational-functions",
+       "title": "有理函数的末端行为"
+      }
+     ]
+    },
+    {
+     "title": "有理函数的不连续性",
+     "exercises": [
+      {
+       "slug": "points-of-discontinuity-of-rational-functions",
+       "title": "不连续的有理函数点"
+      },
+      {
+       "slug": "analyze-vertical-asymptotes-of-rational-functions",
+       "title": "分析有理函数的竖向渐近线"
+      }
+     ]
+    },
+    {
+     "title": "有理函数图",
+     "exercises": [
+      {
+       "slug": "graphs-of-rational-functions",
+       "title": "有理函数图"
+      }
+     ]
+    }
+   ],
+   "exercises": 20
+  },
+  {
+   "slug": "exponential-growth-and-decay-alg-2",
+   "title": "指数增长和衰变",
+   "lessons": [
+    {
+     "title": "指数表达式的等价形式",
+     "exercises": [
+      {
+       "slug": "equivalent-forms-of-expressions-with-variable-exponents",
+       "title": "指数表达式的等价形式"
+      },
+      {
+       "slug": "rewrite-exponential-expressions",
+       "title": "改写指数表达式"
+      }
+     ]
+    },
+    {
+     "title": "用指数的特性来解指数方程",
+     "exercises": [
+      {
+       "slug": "solve-exponential-equations-using-properties-of-exponents--basic-",
+       "title": "用指数的特性来解指数方程"
+      },
+      {
+       "slug": "solve-exponential-equations-using-properties-of-exponents-advanced",
+       "title": "用指数的特性来解指数方程（进阶）"
+      }
+     ]
+    },
+    {
+     "title": "解释指数模型的变化率",
+     "exercises": [
+      {
+       "slug": "modeling-with-exponential-functions",
+       "title": "解释指数模型中的变化"
+      },
+      {
+       "slug": "rewriting-and-interpreting-exponential-functions",
+       "title": "解释指数模型中的时间"
+      }
+     ]
+    },
+    {
+     "title": "根据变化率构造指数模型",
+     "exercises": [
+      {
+       "slug": "construct-exponential-models-according-to-rate-of-change",
+       "title": "构造指数方程模型"
+      }
+     ]
+    },
+    {
+     "title": "指数模型的进阶解释",
+     "exercises": [
+      {
+       "slug": "interpret-rate-of-change-of-exponential-models-with-manipulation",
+       "title": "解释指数模型中的变化：与操控"
+      },
+      {
+       "slug": "interpret-rate-of-change-of-exponential-models-for-a-different-unit",
+       "title": "解释指数模型中的变化：变换单位"
+      }
+     ]
+    },
+    {
+     "title": "区分指数与线性增长",
+     "exercises": [
+      {
+       "slug": "distinguish-between-linear-and-exponential-growth-from-tables",
+       "title": "线性与指数增长：从数据入手"
+      }
+     ]
+    }
+   ],
+   "exercises": 10
+  },
+  {
+   "slug": "exponential-and-logarithmic-functions",
+   "title": "指数和对数",
+   "lessons": [
+    {
+     "title": "对数简介",
+     "exercises": [
+      {
+       "slug": "logarithms_1",
+       "title": "求对数的值"
+      },
+      {
+       "slug": "logarithms_1.5",
+       "title": "求对数的值（进阶）"
+      },
+      {
+       "slug": "understanding-logs-as-inverse-exponentials",
+       "title": "指数与对数的关系"
+      }
+     ]
+    },
+    {
+     "title": "对数的特性",
+     "exercises": [
+      {
+       "slug": "logarithms_2",
+       "title": "使用对数的属性"
+      }
+     ]
+    },
+    {
+     "title": "对数基本公式变形",
+     "exercises": [
+      {
+       "slug": "evaluate-logarithms-using-the-change-of-base-rule",
+       "title": "求对数值：基变换规则"
+      },
+      {
+       "slug": "rewrite-logarithmic-expressions-using-the-change-of-base-rule",
+       "title": "使用对数基变换规则"
+      }
+     ]
+    },
+    {
+     "title": "用对数解指数方程",
+     "exercises": [
+      {
+       "slug": "using-logarithms-to-solve-exponential-equations",
+       "title": "用对数解指数方程：基数为10与基数为e"
+      },
+      {
+       "slug": "solve-exponential-equations-using-logarithms-base-2",
+       "title": "用对数解指数方程：基数为2与其他"
+      }
+     ]
+    },
+    {
+     "title": "解指数方程模型",
+     "exercises": [
+      {
+       "slug": "exponential-models-word-problems",
+       "title": "指数模型应用题"
+      }
+     ]
+    },
+    {
+     "title": "指数函数的图形",
+     "exercises": [
+      {
+       "slug": "graphs-of-exponential-functions",
+       "title": "指数函数的图形"
+      }
+     ]
+    },
+    {
+     "title": "对数函数的图像",
+     "exercises": [
+      {
+       "slug": "graphs-of-exponentials-and-logarithms",
+       "title": "对数函数的图像\n"
+      }
+     ]
+    }
+   ],
+   "exercises": 11
+  },
+  {
+   "slug": "trig-functions",
+   "title": "三角函数",
+   "lessons": [
+    {
+     "title": "弧度简介",
+     "exercises": [
+      {
+       "slug": "degrees_to_radians",
+       "title": "弧度&度数"
+      }
+     ]
+    },
+    {
+     "title": "特殊角的三角函数值",
+     "exercises": [
+      {
+       "slug": "trigonometric-functions-of-special-angles",
+       "title": "特殊角的三角函数值"
+      }
+     ]
+    },
+    {
+     "title": "毕达哥拉斯特性",
+     "exercises": [
+      {
+       "slug": "circles-and-pythagorean-identities",
+       "title": "使用三角恒等式"
+      }
+     ]
+    },
+    {
+     "title": "正弦函数的振幅，中线，和极值导论",
+     "exercises": [
+      {
+       "slug": "midline-of-trig-functions",
+       "title": "图表中的正弦函数中线"
+      },
+      {
+       "slug": "amplitude-of-trig-functions",
+       "title": "图表中的正弦函数振幅"
+      }
+     ]
+    },
+    {
+     "title": "从正弦函数公式中求它们的振幅和中线。",
+     "exercises": [
+      {
+       "slug": "find-midline-of-a-sinusoid-from-formula",
+       "title": "正弦函数式中的中线"
+      },
+      {
+       "slug": "find-amplitude-of-a-sinusoid-from-formula",
+       "title": "正弦函数式中的振幅"
+      }
+     ]
+    },
+    {
+     "title": "正弦函数周期",
+     "exercises": [
+      {
+       "slug": "period-of-trig-functions",
+       "title": "图表中的正弦函数周期"
+      },
+      {
+       "slug": "find-period-of-a-sinusoid-from-formula",
+       "title": "方程式中的正弦函数周期"
+      }
+     ]
+    },
+    {
+     "title": "绘制正弦函数图",
+     "exercises": [
+      {
+       "slug": "graphs_of_sine_and_cosine",
+       "title": "绘制正弦函数图"
+      }
+     ]
+    },
+    {
+     "title": "绘制正弦函数图",
+     "exercises": [
+      {
+       "slug": "construct-sinusoidal-functions",
+       "title": "绘制正弦函数图"
+      },
+      {
+       "slug": "modeling-with-periodic-functions",
+       "title": "正弦函数建模"
+      }
+     ]
+    }
+   ],
+   "exercises": 12
+  },
+  {
+   "slug": "advanced-functions",
+   "title": "高等方程和函数",
+   "lessons": [
+    {
+     "title": "通过作图求解方程",
+     "exercises": [
+      {
+       "slug": "systems-of-nonlinear-equations",
+       "title": "用图表解释方程"
+      },
+      {
+       "slug": "intersecting-functions",
+       "title": "用图像解方程"
+      }
+     ]
+    },
+    {
+     "title": "解释代数模型的极端情况",
+     "exercises": [
+      {
+       "slug": "recog-features-func-2",
+       "title": "代数模型的极端情况"
+      }
+     ]
+    },
+    {
+     "title": "解释代数模型的周期性",
+     "exercises": [
+      {
+       "slug": "interpret-the-periodicity-of-modeling-functions",
+       "title": "代数模型的周期性"
+      }
+     ]
+    },
+    {
+     "title": "比较函数的特质",
+     "exercises": [
+      {
+       "slug": "comparing-features-of-functions-2",
+       "title": "比较函数的特质"
+      }
+     ]
+    }
+   ],
+   "exercises": 5
+  },
+  {
+   "slug": "sequences-and-series",
+   "title": "级数",
+   "lessons": [
+    {
+     "title": "等差数列",
+     "exercises": [
+      {
+       "slug": "arithmetic_sequences_1",
+       "title": "扩展等差序列"
+      },
+      {
+       "slug": "arithmetic_sequences_2",
+       "title": "使用等差序列公式"
+      },
+      {
+       "slug": "recursive-formulas-for-arithmetic-sequences",
+       "title": "等差数列的递推公式"
+      },
+      {
+       "slug": "explicit-formulas-for-arithmetic-sequences",
+       "title": "学会如何找到等差数列的递推公式，比如说，找到3, 5, 7,...的递推公式"
+      }
+     ]
+    },
+    {
+     "title": "Sigma求和符号的基本介绍",
+     "exercises": [
+      {
+       "slug": "evaluating-basic-sigma-notation",
+       "title": "求和符号的介绍"
+      }
+     ]
+    },
+    {
+     "title": "有限等差级数",
+     "exercises": [
+      {
+       "slug": "arithmetic_series",
+       "title": "等差级数（算术级数）"
+      }
+     ]
+    },
+    {
+     "title": "等比数列",
+     "exercises": [
+      {
+       "slug": "geometric_sequences_1",
+       "title": "扩展几何序列"
+      },
+      {
+       "slug": "extend-geometric-sequences-negatives-fractions",
+       "title": "扩展几何序列：负数和分数"
+      },
+      {
+       "slug": "geometric_sequences_2",
+       "title": "使用几何序列公式"
+      },
+      {
+       "slug": "sequences-as-functions",
+       "title": "几何序列的显式公式"
+      },
+      {
+       "slug": "recursive-formulas-for-geometric-sequences",
+       "title": "几何数列的递推公式"
+      },
+      {
+       "slug": "recursive_explicit",
+       "title": "序列应用题"
+      }
+     ]
+    },
+    {
+     "title": "有限的几何级数",
+     "exercises": [
+      {
+       "slug": "geometric-series--1",
+       "title": "有限的几何级数"
+      }
+     ]
+    },
+    {
+     "title": "有限等比数列应用",
+     "exercises": [
+      {
+       "slug": "geometric-series",
+       "title": "有限等比数列应用题"
+      }
+     ]
+    }
+   ],
+   "exercises": 14
+  },
+  {
+   "slug": "modeling-with-algebra",
+   "title": "建模",
+   "lessons": [
+    {
+     "title": "用一元方程和不等式建立模型",
+     "exercises": [
+      {
+       "slug": "modeling-with-one-variable-equations-and-inequalities",
+       "title": "方程 & 不等式文字问题"
+      }
+     ]
+    },
+    {
+     "title": "变换摆布公式",
+     "exercises": [
+      {
+       "slug": "manipulating-formulas",
+       "title": "操作与调整公式"
+      }
+     ]
+    }
+   ],
+   "exercises": 2
+  },
+  {
+   "slug": "intro-to-conics-alg2",
+   "title": "圆锥曲线",
+   "lessons": [
+    {
+     "title": "圆的特征",
+     "exercises": [
+      {
+       "slug": "graph-a-circle-according-to-its-features",
+       "title": "用指定特征来绘制圆的图像"
+      },
+      {
+       "slug": "find-the-features-of-a-circle-from-its-graph",
+       "title": "从图像中识别圆的特征"
+      }
+     ]
+    },
+    {
+     "title": "圆的标准方程式",
+     "exercises": [
+      {
+       "slug": "equation_of_a_circle_1",
+       "title": "从圆的标准方程，得出其特征"
+      },
+      {
+       "slug": "graphing_circles",
+       "title": "通过标准方程式来画出一个圆"
+      },
+      {
+       "slug": "write-the-equation-of-a-circle",
+       "title": "写出圆的标准方程式"
+      }
+     ]
+    },
+    {
+     "title": "一个圆的展开方程",
+     "exercises": [
+      {
+       "slug": "equation_of_a_circle_2",
+       "title": "从其展开方程得到的圆的特征"
+      },
+      {
+       "slug": "graphing_circles_2",
+       "title": "通过圆的展开方程画出该圆"
+      }
+     ]
+    },
+    {
+     "title": "抛物线的焦点和准线",
+     "exercises": [
+      {
+       "slug": "equation-of-parabola-from-focus-and-directrix",
+       "title": "焦点 & 准线的双曲线方程"
+      }
+     ]
+    }
+   ],
+   "exercises": 8
+  }
+ ]
+}

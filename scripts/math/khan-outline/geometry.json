@@ -1,0 +1,701 @@
+{
+ "slug": "geometry",
+ "title": "高中几何",
+ "url": "/math/geometry",
+ "source": "zh.khanacademy.org",
+ "units": [
+  {
+   "slug": "hs-geo-transformations",
+   "title": "进行图形变换",
+   "lessons": [
+    {
+     "title": "欧几里德几何简介",
+     "exercises": [
+      {
+       "slug": "geometric-definitions",
+       "title": "几何定义"
+      }
+     ]
+    },
+    {
+     "title": "刚体变换入门简介",
+     "exercises": [
+      {
+       "slug": "identify-transformations",
+       "title": "识别变换"
+      }
+     ]
+    },
+    {
+     "title": "平移",
+     "exercises": [
+      {
+       "slug": "performing-translations-on-the-coordinate-plane",
+       "title": "点的平移"
+      },
+      {
+       "slug": "defining-translations",
+       "title": "确定平移"
+      },
+      {
+       "slug": "translations",
+       "title": "图形的平移"
+      }
+     ]
+    },
+    {
+     "title": "旋转",
+     "exercises": [
+      {
+       "slug": "performing-rotations-on-the-coordinate-plane",
+       "title": "点的旋转"
+      },
+      {
+       "slug": "defining-rotations",
+       "title": "计算旋转"
+      },
+      {
+       "slug": "rotations-1",
+       "title": "旋转图像"
+      }
+     ]
+    },
+    {
+     "title": "反射",
+     "exercises": [
+      {
+       "slug": "performing-reflections-on-the-coordinate-plane",
+       "title": "点的反射"
+      },
+      {
+       "slug": "determine-reflections",
+       "title": "确定反射"
+      },
+      {
+       "slug": "defining-reflections",
+       "title": "求反射（高级）"
+      },
+      {
+       "slug": "reflections-1",
+       "title": "反射形状"
+      }
+     ]
+    },
+    {
+     "title": "缩放",
+     "exercises": [
+      {
+       "slug": "performing-dilations",
+       "title": "对点进行缩放"
+      },
+      {
+       "slug": "defining-dilations-2",
+       "title": "缩放: 比例系数"
+      },
+      {
+       "slug": "dilations-center",
+       "title": "缩放变换: 中心"
+      },
+      {
+       "slug": "dilations",
+       "title": "对三角形进行缩放变换"
+      }
+     ]
+    }
+   ],
+   "exercises": 16
+  },
+  {
+   "slug": "xff63fac4:hs-geo-transformation-properties-and-proofs",
+   "title": "变换的性质和证明",
+   "lessons": [
+    {
+     "title": "刚性变换总结",
+     "exercises": [
+      {
+       "slug": "find-measures-using-rigid-transformations",
+       "title": "利用刚性变换求解未知值"
+      },
+      {
+       "slug": "transformation-preserved-properties",
+       "title": "刚性变换: 不变的量"
+      },
+      {
+       "slug": "mapping-shapes",
+       "title": "映射图形"
+      }
+     ]
+    },
+    {
+     "title": "扩张保留属性",
+     "exercises": [
+      {
+       "slug": "dilations-preserved-properties",
+       "title": "缩放变换和性质"
+      }
+     ]
+    },
+    {
+     "title": "变换的性质和定义",
+     "exercises": [
+      {
+       "slug": "analyze-sequences-of-transformations",
+       "title": "图像变换的步骤"
+      },
+      {
+       "slug": "qualitatively-defining-rigid-transformations",
+       "title": "变换的定义"
+      }
+     ]
+    },
+    {
+     "title": "对称",
+     "exercises": [
+      {
+       "slug": "symmetry-of-two-dimensional-shapes",
+       "title": "2D图形的对称理论"
+      },
+      {
+       "slug": "rotational-symmetry-of-2d-shapes",
+       "title": "二维图形的旋转对称性"
+      }
+     ]
+    },
+    {
+     "title": "用变换来做证明",
+     "exercises": [
+      {
+       "slug": "proofs-with-transformations",
+       "title": "用变换来做证明"
+      }
+     ]
+    }
+   ],
+   "exercises": 9
+  },
+  {
+   "slug": "hs-geo-congruence",
+   "title": "全等",
+   "lessons": [
+    {
+     "title": "变换和全等",
+     "exercises": [
+      {
+       "slug": "exploring-rigid-transformations-and-congruence",
+       "title": "全等和变换"
+      }
+     ]
+    },
+    {
+     "title": "通过三角形的变换来证明全等",
+     "exercises": [
+      {
+       "slug": "justify-triangle-congruence",
+       "title": "证明三角形的全等"
+      }
+     ]
+    },
+    {
+     "title": "全等三角形\n",
+     "exercises": [
+      {
+       "slug": "congruent_triangles_1",
+       "title": "确定全等三角形"
+      },
+      {
+       "slug": "prove-triangle-congruence",
+       "title": "证明三角形全等"
+      }
+     ]
+    },
+    {
+     "title": "关于三角形性质的定理",
+     "exercises": [
+      {
+       "slug": "prove-triangle-properties",
+       "title": "验证三角形属性"
+      }
+     ]
+    },
+    {
+     "title": "解三角形",
+     "exercises": [
+      {
+       "slug": "congruent_triangles_2",
+       "title": "求全等三角形里的角度"
+      },
+      {
+       "slug": "find-angles-in-isosceles-triangles",
+       "title": "找出等腰三角形的角"
+      }
+     ]
+    },
+    {
+     "title": "关于四边形性质的定理",
+     "exercises": [
+      {
+       "slug": "prove-quadrilateral-properties",
+       "title": "证明平行四边形属性"
+      }
+     ]
+    },
+    {
+     "title": "一般定理的证明",
+     "exercises": [
+      {
+       "slug": "line-and-angle-proofs",
+       "title": "线条和角度证明"
+      }
+     ]
+    },
+    {
+     "title": "直线与角的构建",
+     "exercises": [
+      {
+       "slug": "justify-constructions-using-triangle-congruence",
+       "title": "证明结构的合理性"
+      }
+     ]
+    }
+   ],
+   "exercises": 10
+  },
+  {
+   "slug": "hs-geo-similarity",
+   "title": "相似",
+   "lessons": [
+    {
+     "title": "相似的定义",
+     "exercises": [
+      {
+       "slug": "exploring-angle-preserving-transformations-and-similarity",
+       "title": "相似和变换"
+      },
+      {
+       "slug": "linear_equations_4",
+       "title": "有理方程简介"
+      }
+     ]
+    },
+    {
+     "title": "三角形相似的定义",
+     "exercises": [
+      {
+       "slug": "similar_triangles_1",
+       "title": "证明相似三角形：角度"
+      },
+      {
+       "slug": "similar_triangles_2",
+       "title": "证明相似三角形：SSS"
+      },
+      {
+       "slug": "prove-triangle-similarity",
+       "title": "证明三角形相似"
+      }
+     ]
+    },
+    {
+     "title": "解相似三角形",
+     "exercises": [
+      {
+       "slug": "solving_similar_triangles_1",
+       "title": "求解相似三角形（基础）"
+      },
+      {
+       "slug": "solving_similar_triangles_2",
+       "title": "求解相似三角形（高级）"
+      }
+     ]
+    },
+    {
+     "title": "角平分线定律",
+     "exercises": [
+      {
+       "slug": "angle_bisector_theorem",
+       "title": "求解三角形：角平分线定律"
+      }
+     ]
+    },
+    {
+     "title": "用相似和全等三角形理论求解习题",
+     "exercises": [
+      {
+       "slug": "solving-problems-with-similar-and-congruent-triangles",
+       "title": "利用相似三角形"
+      }
+     ]
+    },
+    {
+     "title": "运用相似证明关系",
+     "exercises": [
+      {
+       "slug": "prove-length-theorems-using-similarity",
+       "title": "利用相似证明定理"
+      }
+     ]
+    }
+   ],
+   "exercises": 10
+  },
+  {
+   "slug": "hs-geo-trig",
+   "title": "直角三角形和三角学",
+   "lessons": [
+    {
+     "title": "勾股定理",
+     "exercises": [
+      {
+       "slug": "pythagorean-theorem-in-3d",
+       "title": "立体图形中的勾股定理."
+      },
+      {
+       "slug": "pythagorean-theorem-word-problems",
+       "title": "勾股定理挑战赛"
+      }
+     ]
+    },
+    {
+     "title": "特殊的直角三角形",
+     "exercises": [
+      {
+       "slug": "pythagorean_theorem_2",
+       "title": "特殊的直角三角形"
+      }
+     ]
+    },
+    {
+     "title": "直角三角形的比例",
+     "exercises": [
+      {
+       "slug": "use-ratios-in-right-triangles",
+       "title": "利用直角三角形的比例"
+      }
+     ]
+    },
+    {
+     "title": "三角函数入门简介",
+     "exercises": [
+      {
+       "slug": "trigonometry_1",
+       "title": "直角三角形里的三角函数"
+      }
+     ]
+    },
+    {
+     "title": "用三角比求直角三角形的一边",
+     "exercises": [
+      {
+       "slug": "trigonometry_2",
+       "title": "求直角三角形的一边"
+      }
+     ]
+    },
+    {
+     "title": "使用三角比求解直角三角形中的角度",
+     "exercises": [
+      {
+       "slug": "solve-for-an-angle-in-a-right-triangle",
+       "title": "求直角三角形的一个角"
+      }
+     ]
+    },
+    {
+     "title": "互余角的正弦与余弦",
+     "exercises": [
+      {
+       "slug": "relate-ratios-in-right-triangles",
+       "title": "直角三角形的相关比"
+      }
+     ]
+    },
+    {
+     "title": "直角三角形的视图化",
+     "exercises": [
+      {
+       "slug": "applying-right-triangles",
+       "title": "直角三角形的三角函数应用题"
+      }
+     ]
+    }
+   ],
+   "exercises": 9
+  },
+  {
+   "slug": "hs-geo-analytic-geometry",
+   "title": "解析几何",
+   "lessons": [
+    {
+     "title": "距离与中点",
+     "exercises": [
+      {
+       "slug": "distance_formula",
+       "title": "两点之间的距离"
+      },
+      {
+       "slug": "midpoint_formula",
+       "title": "中点公式"
+      }
+     ]
+    },
+    {
+     "title": "分割线段",
+     "exercises": [
+      {
+       "slug": "dividing-line-segments",
+       "title": "分割线段"
+      }
+     ]
+    },
+    {
+     "title": "有关坐标平面上距离的问题求解",
+     "exercises": [
+      {
+       "slug": "find-area-and-perimeter-on-the-coordinate-plane",
+       "title": "坐标平面上的面积和周长"
+      },
+      {
+       "slug": "geometry-problems-on-the-coordinate-plane",
+       "title": "圆内／外／上的点"
+      },
+      {
+       "slug": "coordinate-plane-word-problems-with-polygons",
+       "title": "坐标平面应用题：多边形"
+      }
+     ]
+    },
+    {
+     "title": "坐标平面上的平行线和垂直线",
+     "exercises": [
+      {
+       "slug": "classifying-lines-as-parallel--perpendicular--or-neither",
+       "title": "图像上的平行和垂直线"
+      },
+      {
+       "slug": "classify-figures-by-coordinates",
+       "title": "用坐标将图形分类"
+      }
+     ]
+    },
+    {
+     "title": "平行线和垂直线的方程",
+     "exercises": [
+      {
+       "slug": "line_relationships",
+       "title": "方程中的平行线和垂直线"
+      },
+      {
+       "slug": "writing-equations-for-parallel-or-perpendicular-lines",
+       "title": "列出平行线和垂直线的方程式"
+      }
+     ]
+    }
+   ],
+   "exercises": 10
+  },
+  {
+   "slug": "xff63fac4:hs-geo-conic-sections",
+   "title": "圆锥曲线",
+   "lessons": [
+    {
+     "title": "圆图形简介",
+     "exercises": [
+      {
+       "slug": "graph-a-circle-according-to-its-features",
+       "title": "用指定特征来绘制圆的图像"
+      },
+      {
+       "slug": "find-the-features-of-a-circle-from-its-graph",
+       "title": "从图像中识别圆的特征"
+      }
+     ]
+    },
+    {
+     "title": "圆的标准方程式",
+     "exercises": [
+      {
+       "slug": "equation_of_a_circle_1",
+       "title": "从圆的标准方程，得出其特征"
+      },
+      {
+       "slug": "graphing_circles",
+       "title": "通过标准方程式来画出一个圆"
+      },
+      {
+       "slug": "write-the-equation-of-a-circle",
+       "title": "写出圆的标准方程式"
+      }
+     ]
+    },
+    {
+     "title": "一个圆的展开方程",
+     "exercises": [
+      {
+       "slug": "equation_of_a_circle_2",
+       "title": "从其展开方程得到的圆的特征"
+      },
+      {
+       "slug": "graphing_circles_2",
+       "title": "通过圆的展开方程画出该圆"
+      }
+     ]
+    },
+    {
+     "title": "抛物线的焦点和准线",
+     "exercises": [
+      {
+       "slug": "equation-of-parabola-from-focus-and-directrix",
+       "title": "焦点 & 准线的双曲线方程"
+      }
+     ]
+    }
+   ],
+   "exercises": 8
+  },
+  {
+   "slug": "hs-geo-circles",
+   "title": "圆形",
+   "lessons": [
+    {
+     "title": "弧度",
+     "exercises": [
+      {
+       "slug": "arc-measure",
+       "title": "弧度"
+      },
+      {
+       "slug": "arc-measure-with-equations",
+       "title": "有关弧度的方程"
+      }
+     ]
+    },
+    {
+     "title": "弧长（用角度做单位）",
+     "exercises": [
+      {
+       "slug": "circles_and_arcs",
+       "title": "弧长"
+      }
+     ]
+    },
+    {
+     "title": "弧度简介",
+     "exercises": [
+      {
+       "slug": "degrees_to_radians",
+       "title": "弧度&度数"
+      }
+     ]
+    },
+    {
+     "title": "弧的长度（用弧度做单位）",
+     "exercises": [
+      {
+       "slug": "cc-radians-and-arc-length",
+       "title": "弧度和弧长"
+      }
+     ]
+    },
+    {
+     "title": "扇形",
+     "exercises": [
+      {
+       "slug": "areas_of_circles_and_sectors",
+       "title": "扇形的面积"
+      }
+     ]
+    },
+    {
+     "title": "圆周角",
+     "exercises": [
+      {
+       "slug": "inscribed_angles_1",
+       "title": "圆周角"
+      }
+     ]
+    },
+    {
+     "title": "解内接图形问题",
+     "exercises": [
+      {
+       "slug": "inscribed-angle-problem-solving",
+       "title": "内接形状"
+      }
+     ]
+    },
+    {
+     "title": "切线的特性",
+     "exercises": [
+      {
+       "slug": "central--inscribed--and-circumscribed-angles",
+       "title": "圆的切线问题"
+      }
+     ]
+    }
+   ],
+   "exercises": 9
+  },
+  {
+   "slug": "hs-geo-solids",
+   "title": "立体几何",
+   "lessons": [
+    {
+     "title": "2D和3D物体",
+     "exercises": [
+      {
+       "slug": "slicing-3d-figures",
+       "title": "立体图形的横截面 (基础)"
+      },
+      {
+       "slug": "cross-sections-of-3d-shapes",
+       "title": "三维物体的横截面"
+      },
+      {
+       "slug": "rotate-2d-shapes-to-make-3d-objects",
+       "title": "在3D图像中旋转2D物体"
+      }
+     ]
+    },
+    {
+     "title": "卡瓦列里原理和分割方法",
+     "exercises": [
+      {
+       "slug": "explain-related-volumes",
+       "title": "卡瓦列里原理的应用"
+      },
+      {
+       "slug": "use-related-volumes",
+       "title": "使用相关体积"
+      },
+      {
+       "slug": "volume-of-prisms-and-pyramids",
+       "title": "棱柱和棱锥的体积"
+      }
+     ]
+    },
+    {
+     "title": "体积和表面积",
+     "exercises": [
+      {
+       "slug": "solid_geometry",
+       "title": "圆柱体的体积和表面积"
+      },
+      {
+       "slug": "apply-volume-of-solids",
+       "title": "立体体积的应用"
+      }
+     ]
+    },
+    {
+     "title": "密度",
+     "exercises": [
+      {
+       "slug": "surface-and-volume-density-word-problems",
+       "title": "密度应用题"
+      }
+     ]
+    }
+   ],
+   "exercises": 9
+  }
+ ]
+}

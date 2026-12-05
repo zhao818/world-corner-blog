@@ -1,0 +1,1279 @@
+{
+ "slug": "arithmetic-home",
+ "title": "算术 （所有内容）",
+ "url": "/math/arithmetic-home",
+ "source": "zh.khanacademy.org",
+ "units": [
+  {
+   "slug": "xb3517320:arith-place-value",
+   "title": "数位",
+   "lessons": [
+    {
+     "title": "120以内数的认识",
+     "exercises": [
+      {
+       "slug": "numbers-to-120",
+       "title": "120以内的数字"
+      }
+     ]
+    },
+    {
+     "title": "个位与十位",
+     "exercises": [
+      {
+       "slug": "groups-of-tens",
+       "title": "整十数是由几个十组成的"
+      },
+      {
+       "slug": "tens-and-ones",
+       "title": "十位与个位"
+      },
+      {
+       "slug": "understanding-2-digit-numbers",
+       "title": "两位数的组成"
+      }
+     ]
+    },
+    {
+     "title": "比较两位数的大小",
+     "exercises": [
+      {
+       "slug": "comparing_whole_numbers",
+       "title": "两位数的大小比较"
+      },
+      {
+       "slug": "comparing-two-digit-numbers-1",
+       "title": "两位数的大小比较（2）"
+      }
+     ]
+    },
+    {
+     "title": "重组整数",
+     "exercises": [
+      {
+       "slug": "hundreds--tens--and-ones",
+       "title": "个位、十位与百位"
+      },
+      {
+       "slug": "writing-numbers-to-1000",
+       "title": "用不同形式表示数字"
+      }
+     ]
+    },
+    {
+     "title": "比较三位数的大小",
+     "exercises": [
+      {
+       "slug": "comparing-numbers-within-1000",
+       "title": "三位数的大小比较"
+      }
+     ]
+    },
+    {
+     "title": "四舍五入",
+     "exercises": [
+      {
+       "slug": "rounding-to-the-nearest-ten-or-hundred",
+       "title": "四舍五入到十位或百位"
+      },
+      {
+       "slug": "rounding-to-the-nearest-10-or-100-on-the-number-line",
+       "title": "利用数轴把数四舍五入到十位或百位"
+      },
+      {
+       "slug": "rounding-challenge",
+       "title": "四舍五入到十位或百位的挑战题"
+      }
+     ]
+    },
+    {
+     "title": "认识数位",
+     "exercises": [
+      {
+       "slug": "place-value-blocks-within-1000",
+       "title": "1000以内的数位方块"
+      },
+      {
+       "slug": "place-value-tables-within-1000",
+       "title": "1000以内的数位表"
+      },
+      {
+       "slug": "place_value",
+       "title": "识别数位的值"
+      },
+      {
+       "slug": "create-the-largest-number",
+       "title": "创建最大数字"
+      },
+      {
+       "slug": "creating-largest-or-smallest-number",
+       "title": "从大到小创建数字"
+      },
+      {
+       "slug": "place-value-blocks",
+       "title": "用方块表示数位和数位上的数"
+      }
+     ]
+    },
+    {
+     "title": "10和数位有什么关系",
+     "exercises": [
+      {
+       "slug": "multiplying-by-10",
+       "title": "将整数乘以10"
+      },
+      {
+       "slug": "dividing-whole-numbers-by-10",
+       "title": "将整数除以10"
+      },
+      {
+       "slug": "multiplying-and-dividing-by-10",
+       "title": "乘以和除以10  "
+      },
+      {
+       "slug": "understanding-place-value-1",
+       "title": "当乘以和除以10的时候的数位变化"
+      }
+     ]
+    },
+    {
+     "title": "整数的书写方式(展开式和书面形式)",
+     "exercises": [
+      {
+       "slug": "write-numbers-between-standard-and-expanded-form",
+       "title": "将数字写成数字和扩展形式"
+      },
+      {
+       "slug": "write-numbers-between-standard-and-written-form",
+       "title": "将数字写成数字和文字形式"
+      },
+      {
+       "slug": "write-numbers-between-written-and-expanded-form",
+       "title": "将数字写成数字和扩展形式"
+      },
+      {
+       "slug": "writing-numbers-to-1000",
+       "title": "用不同形式表示数字"
+      },
+      {
+       "slug": "numbers-in-expanded-form",
+       "title": "将整数写成扩展形式"
+      },
+      {
+       "slug": "numbers-in-written-form",
+       "title": "文字形式的整数"
+      }
+     ]
+    },
+    {
+     "title": "重组整数",
+     "exercises": [
+      {
+       "slug": "regrouping-whole-numbers",
+       "title": "重组整数"
+      }
+     ]
+    },
+    {
+     "title": "比较多位数的大小",
+     "exercises": [
+      {
+       "slug": "comparing-multi-digit-numbers",
+       "title": "比较多位数的大小"
+      },
+      {
+       "slug": "comparing-multi-digit-numbers-pv-challenge",
+       "title": "比较数字： 数位问题挑战赛"
+      },
+      {
+       "slug": "compare-multi-digit-numbers-word-problems",
+       "title": "多位整数比较应用题"
+      }
+     ]
+    },
+    {
+     "title": "舍入整数",
+     "exercises": [
+      {
+       "slug": "rounding_whole_numbers",
+       "title": "四舍五入取整数"
+      },
+      {
+       "slug": "rounding-whole-numbers-2",
+       "title": "整数四舍五入挑战赛"
+      },
+      {
+       "slug": "round-whole-numbers-word-problems",
+       "title": "整数四舍五入应用题"
+      }
+     ]
+    },
+    {
+     "title": "罗马数字",
+     "exercises": [
+      {
+       "slug": "convert-roman-numerals",
+       "title": "转换为罗马数字"
+      }
+     ]
+    }
+   ],
+   "exercises": 36
+  },
+  {
+   "slug": "addition-subtraction",
+   "title": "加法和减法",
+   "lessons": [
+    {
+     "title": "基本的加减运算",
+     "exercises": [
+      {
+       "slug": "addition_1",
+       "title": "5以内的加法"
+      },
+      {
+       "slug": "subtraction_1",
+       "title": "5以内的减法"
+      },
+      {
+       "slug": "put-together",
+       "title": "10以内的加法"
+      },
+      {
+       "slug": "take-apart",
+       "title": "10以内的减法"
+      },
+      {
+       "slug": "relate-addition-and-subtraction",
+       "title": "加法与减法的关系"
+      }
+     ]
+    },
+    {
+     "title": "凑 “10”",
+     "exercises": [
+      {
+       "slug": "making-ten",
+       "title": "10的分与合"
+      },
+      {
+       "slug": "making-ten-2",
+       "title": "和是10的加法"
+      }
+     ]
+    },
+    {
+     "title": "20以内的加减",
+     "exercises": [
+      {
+       "slug": "add-within-20-visually",
+       "title": "用视觉方法计算20以内的加法"
+      },
+      {
+       "slug": "addition_2",
+       "title": "20以内的加法"
+      },
+      {
+       "slug": "repeated-addition",
+       "title": "用数组做加法"
+      },
+      {
+       "slug": "subtract-within-20-visually",
+       "title": "用视觉方法计算20以内的减法"
+      },
+      {
+       "slug": "subtraction_2",
+       "title": "20以内的减法"
+      },
+      {
+       "slug": "missing-number-within-20--add-and-subtract-",
+       "title": "填空（20以内的加减）"
+      }
+     ]
+    },
+    {
+     "title": "20以内的应用题",
+     "exercises": [
+      {
+       "slug": "addition-and-subtraction-word-problems-within-20--level-1",
+       "title": "加减法应用题（1）"
+      },
+      {
+       "slug": "addition-and-subtraction-word-problems-within-20--level-2",
+       "title": "加减法应用题（2）"
+      },
+      {
+       "slug": "addition-and-subtraction-word-problems-within-20--level-3",
+       "title": "20之内的加法和减法应用题"
+      }
+     ]
+    },
+    {
+     "title": "应用题：“多”和“少”",
+     "exercises": [
+      {
+       "slug": "addition-and-subtraction-word-problems-within-20--level-3",
+       "title": "20之内的加法和减法应用题"
+      },
+      {
+       "slug": "addition-and-subtraction-word-problems-within-20--level-4",
+       "title": "“多”和“少”应用题（2）"
+      }
+     ]
+    },
+    {
+     "title": "两位数加法",
+     "exercises": [
+      {
+       "slug": "add-within-100--level-2",
+       "title": "最多为四个两位数的加法"
+      },
+      {
+       "slug": "breaking-apart-two-digit-addition-problems",
+       "title": "两位数加法的分解"
+      },
+      {
+       "slug": "regroup-two-digit-plus-one-digit",
+       "title": "两位数加一位数的进位加法"
+      }
+     ]
+    },
+    {
+     "title": "两位数减法",
+     "exercises": [
+      {
+       "slug": "subtraction_3",
+       "title": "用数字方块计算100以内的减法"
+      },
+      {
+       "slug": "subtract-within-100-level-2",
+       "title": "用数轴计算100以内的减法"
+      },
+      {
+       "slug": "regroup-two-dig-minus-one-dig",
+       "title": "退位减法"
+      }
+     ]
+    },
+    {
+     "title": "100以内加减法的计算方法",
+     "exercises": [
+      {
+       "slug": "making-100",
+       "title": "使用 “凑十法” 进行两位数加法计算（1）"
+      },
+      {
+       "slug": "making-100-level-2",
+       "title": "使用 “凑十法” 进行两位数加法计算（2）"
+      },
+      {
+       "slug": "select-strategies-for-adding-within-100",
+       "title": "选择合适的计算方法进行两位数加法计算"
+      },
+      {
+       "slug": "add-sub-within-100-w-num-line",
+       "title": "用数轴做100以内加法"
+      },
+      {
+       "slug": "subtract-within-100-level-2",
+       "title": "用数轴计算100以内的减法"
+      }
+     ]
+    },
+    {
+     "title": "100以内的加法",
+     "exercises": [
+      {
+       "slug": "addition_3",
+       "title": "通过位值方块来计算100以内的加法"
+      }
+     ]
+    },
+    {
+     "title": "100以内的减法",
+     "exercises": [
+      {
+       "slug": "subtraction_3",
+       "title": "用数字方块计算100以内的减法"
+      }
+     ]
+    },
+    {
+     "title": "100 以内的应用题",
+     "exercises": [
+      {
+       "slug": "adding-and-subtracting-on-the-number-line-word-problems",
+       "title": "利用数轴解答加减法应用题"
+      },
+      {
+       "slug": "addition-and-subtraction-word-problems-within-100--level-1",
+       "title": "100以内加减应用题（1）"
+      },
+      {
+       "slug": "addition-and-subtraction-word-problems-within-100--level-2",
+       "title": "100以内的减法应用题"
+      },
+      {
+       "slug": "addition-and-subtraction-word-problems-within-100--level-3",
+       "title": "100以内的两步加法应用题"
+      },
+      {
+       "slug": "addition-and-subtraction-word-problems-within-100--level-4",
+       "title": "100以内的两步减法应用题"
+      }
+     ]
+    },
+    {
+     "title": "三位数加法的运算法则",
+     "exercises": [
+      {
+       "slug": "add-within-1000--level-1",
+       "title": "十位与百位上的加法运算法则（不涉及进位）"
+      },
+      {
+       "slug": "add-within-1000--level-2",
+       "title": "用位值方块计算1,000以内的加法"
+      }
+     ]
+    },
+    {
+     "title": "减法的运算法则",
+     "exercises": [
+      {
+       "slug": "subtract-within-1000--level-1",
+       "title": "十位与百位上的减法运算法则（不涉及借位）"
+      },
+      {
+       "slug": "subtract-within-1000--level-2",
+       "title": "通过位值方块来计算1,000以内的减法"
+      }
+     ]
+    },
+    {
+     "title": "两位数与三位数的加法计算技巧",
+     "exercises": [
+      {
+       "slug": "break-apart-three-dig-add",
+       "title": "三位数加法的分解"
+      },
+      {
+       "slug": "making-100-and-1000",
+       "title": "使用“凑十法” 、“凑百法”计算加法"
+      },
+      {
+       "slug": "adding-and-subtracting-within-1000-using-a-number-line",
+       "title": "数轴上的加减法"
+      },
+      {
+       "slug": "select-strategies-for-adding-within-1000",
+       "title": "选择1000以内的加法策略"
+      }
+     ]
+    },
+    {
+     "title": "加减法的填空问题",
+     "exercises": [
+      {
+       "slug": "find-the-missing-number-add-sub-within-100",
+       "title": "填空(100以内的加减)"
+      },
+      {
+       "slug": "find-the-missing-number--addition-and-subtraction-within-1000-",
+       "title": "填空(1000以内的加减)"
+      }
+     ]
+    }
+   ],
+   "exercises": 46
+  },
+  {
+   "slug": "multiply-divide",
+   "title": "乘法和除法",
+   "lessons": [
+    {
+     "title": "乘法入门",
+     "exercises": [
+      {
+       "slug": "meaning-of-multiplication",
+       "title": "使用对象组理解倍增效应"
+      },
+      {
+       "slug": "multiplying-with-arrays",
+       "title": "用点子图计算乘法"
+      },
+      {
+       "slug": "number_line",
+       "title": "在数值线上进行乘法计算"
+      }
+     ]
+    },
+    {
+     "title": "乘法表",
+     "exercises": [
+      {
+       "slug": "multiplying-by-0-or-1",
+       "title": "0和1的乘法"
+      },
+      {
+       "slug": "multiplying-by-2",
+       "title": "2的乘法"
+      },
+      {
+       "slug": "multiplying-by-3",
+       "title": "3的乘法"
+      },
+      {
+       "slug": "multiplying-by-4",
+       "title": "4的乘法"
+      },
+      {
+       "slug": "multiplying-by-5",
+       "title": "5的乘法"
+      },
+      {
+       "slug": "multiplying-by-6",
+       "title": "6的乘法"
+      },
+      {
+       "slug": "multiplying-by-7",
+       "title": "7的乘法"
+      },
+      {
+       "slug": "multiplying-by-8",
+       "title": "8的乘法"
+      },
+      {
+       "slug": "multiplying-by-9",
+       "title": "9的乘法"
+      },
+      {
+       "slug": "multiplication_0.5",
+       "title": "基本乘法运算"
+      }
+     ]
+    },
+    {
+     "title": "乘法的性质 ",
+     "exercises": [
+      {
+       "slug": "commutative-property-of-multiplication",
+       "title": "乘法交换律"
+      },
+      {
+       "slug": "associative-property-of-multiplication-",
+       "title": "乘法结合律"
+      },
+      {
+       "slug": "distributive-property-of-multiplication-",
+       "title": "分配律"
+      }
+     ]
+    },
+    {
+     "title": "整十数的乘法",
+     "exercises": [
+      {
+       "slug": "multiplication_1",
+       "title": "整十数的乘法"
+      },
+      {
+       "slug": "multiply-by-tens-word-problems",
+       "title": "整十数乘法应用题2"
+      }
+     ]
+    },
+    {
+     "title": "乘以十位数,百位数,千位数",
+     "exercises": [
+      {
+       "slug": "multiplying-tens",
+       "title": "整十数相乘"
+      },
+      {
+       "slug": "multiply-1-digit-number-by-multiple-of-10-100-1000",
+       "title": "一位数乘以 10, 100, 和 1000的倍数"
+      },
+      {
+       "slug": "multiply-1-digit-number-by-10--100-1000",
+       "title": "一位数乘以 10，100和 1000"
+      }
+     ]
+    },
+    {
+     "title": "乘法: 数位和面积模型",
+     "exercises": [
+      {
+       "slug": "multiplication-with-place-value-understanding",
+       "title": "用分配律来将二位数与一位数相乘"
+      },
+      {
+       "slug": "multiplying-2-digit-numbers-with-area-models",
+       "title": "用面积模型计算两位数的乘法"
+      }
+     ]
+    },
+    {
+     "title": "多位数的乘法",
+     "exercises": [
+      {
+       "slug": "multiplication_1.5",
+       "title": "无进位的乘法"
+      },
+      {
+       "slug": "multiplication_2",
+       "title": "进位乘法"
+      },
+      {
+       "slug": "multiplication_3",
+       "title": "两位数乘法"
+      },
+      {
+       "slug": "multiplication_4",
+       "title": "多位数乘法"
+      }
+     ]
+    },
+    {
+     "title": "乘法和除法之间的关系",
+     "exercises": [
+      {
+       "slug": "relate-division-to-multiplication",
+       "title": "乘法与除法的联系"
+      },
+      {
+       "slug": "relate-division-to-multiplication-word-problems",
+       "title": "用乘法与除法的联系解决问题"
+      }
+     ]
+    },
+    {
+     "title": "介绍除法",
+     "exercises": [
+      {
+       "slug": "meaning-of-division",
+       "title": "与物体组做除法"
+      },
+      {
+       "slug": "dividing-with-visuals",
+       "title": "看图做除法"
+      }
+     ]
+    },
+    {
+     "title": "除法的性质",
+     "exercises": [
+      {
+       "slug": "dividing-by-1",
+       "title": "除数是1的除法"
+      },
+      {
+       "slug": "dividing-by-2",
+       "title": "除数是2的除法"
+      },
+      {
+       "slug": "dividing-by-3",
+       "title": "除数是3的除法"
+      },
+      {
+       "slug": "dividing-by-4",
+       "title": "除数是4的除法"
+      },
+      {
+       "slug": "dividing-by-5",
+       "title": "除数是5的除法"
+      },
+      {
+       "slug": "dividing-by-6",
+       "title": "除数是6的除法"
+      },
+      {
+       "slug": "dividing-by-7",
+       "title": "除数是7的除法"
+      },
+      {
+       "slug": "dividing-by-8",
+       "title": "除数是8的除法"
+      },
+      {
+       "slug": "dividing-by-9",
+       "title": "除数是9的除法"
+      },
+      {
+       "slug": "dividing-by-10",
+       "title": "除数是10的除法"
+      },
+      {
+       "slug": "division_0.5",
+       "title": "基础除法"
+      }
+     ]
+    },
+    {
+     "title": "除法: 数位和面积",
+     "exercises": [
+      {
+       "slug": "division-using-place-value-understanding",
+       "title": "用数位做除法"
+      },
+      {
+       "slug": "multi-digit-division-with-visual-models",
+       "title": "除数是一位数的除法（视觉模型）"
+      }
+     ]
+    },
+    {
+     "title": "多位数除法（没有余数）",
+     "exercises": [
+      {
+       "slug": "division_1.5",
+       "title": "用多位数除以2、3、4和5（带余数）"
+      },
+      {
+       "slug": "zeros-in-the-dividend-no-remainders",
+       "title": "被除数中有0的除法（无余数）"
+      },
+      {
+       "slug": "zeros-in-the-quotient-no-remainders",
+       "title": "商中有0的除法（无余数）"
+      }
+     ]
+    },
+    {
+     "title": "余数",
+     "exercises": [
+      {
+       "slug": "division-with-remainders-1",
+       "title": "有余数的除法（两位数除以一位数）"
+      },
+      {
+       "slug": "division_2",
+       "title": "用多位数除以6、7、8和9（有余数）"
+      },
+      {
+       "slug": "division_4",
+       "title": "多位数除法"
+      }
+     ]
+    },
+    {
+     "title": "多位数除法（有余数）",
+     "exercises": [
+      {
+       "slug": "dividing-by-taking-out-factors-of-10",
+       "title": "通过提取 10 的因数的方法来做除法"
+      },
+      {
+       "slug": "basic-multi-digit-division",
+       "title": "多位数除法"
+      },
+      {
+       "slug": "division_3",
+       "title": "除数是两位数的除法"
+      }
+     ]
+    },
+    {
+     "title": "乘除法应用题",
+     "exercises": [
+      {
+       "slug": "arithmetic_word_problems",
+       "title": "乘除法应用题"
+      },
+      {
+       "slug": "multi-step-word-problems-with-whole-numbers",
+       "title": "带整数的多步应用题"
+      }
+     ]
+    }
+   ],
+   "exercises": 55
+  },
+  {
+   "slug": "negative-numbers",
+   "title": "负数",
+   "lessons": [
+    {
+     "title": "负数入门",
+     "exercises": [
+      {
+       "slug": "negative_number_word_problems",
+       "title": "理解负数"
+      },
+      {
+       "slug": "number_line_2",
+       "title": "负数在数轴上"
+      }
+     ]
+    },
+    {
+     "title": "相反数",
+     "exercises": [
+      {
+       "slug": "number-opposites",
+       "title": "相反数"
+      },
+      {
+       "slug": "opposites-on-the-number-line",
+       "title": "相反数提高题"
+      }
+     ]
+    },
+    {
+     "title": "绝对值",
+     "exercises": [
+      {
+       "slug": "absolute_value",
+       "title": "寻找绝对值"
+      },
+      {
+       "slug": "comparing_absolute_values",
+       "title": "绝对值的比较和排序"
+      },
+      {
+       "slug": "absolute-value-to-find-distance",
+       "title": "用绝对值寻找距离"
+      }
+     ]
+    },
+    {
+     "title": "负数加法的介绍",
+     "exercises": [
+      {
+       "slug": "signs-of-sums",
+       "title": "和的正负"
+      },
+      {
+       "slug": "adding_negative_numbers",
+       "title": "负数加法"
+      }
+     ]
+    },
+    {
+     "title": "负数减法的介绍",
+     "exercises": [
+      {
+       "slug": "understand-subtraction-as-adding-the-opposite",
+       "title": "理解减法是加法的逆运算"
+      },
+      {
+       "slug": "adding_and_subtracting_negative_numbers",
+       "title": "减负数"
+      }
+     ]
+    },
+    {
+     "title": "负数的加减法",
+     "exercises": [
+      {
+       "slug": "integer-addition-and-subtraction-2",
+       "title": "负数的加减法"
+      },
+      {
+       "slug": "integer-addition-and-subtraction",
+       "title": "加法&减法：找到未知数"
+      }
+     ]
+    },
+    {
+     "title": "负数的乘法和除法",
+     "exercises": [
+      {
+       "slug": "signs-of-expressions",
+       "title": "表达式的符号"
+      },
+      {
+       "slug": "multiplying_and_dividing_negative_numbers",
+       "title": "负数的乘法"
+      },
+      {
+       "slug": "complex-fractions",
+       "title": "化简复杂分数"
+      }
+     ]
+    }
+   ],
+   "exercises": 16
+  },
+  {
+   "slug": "arith-review-fractions",
+   "title": "分数",
+   "lessons": [
+    {
+     "title": "分数入门",
+     "exercises": [
+      {
+       "slug": "that-s-not-fair-",
+       "title": "等分图形"
+      },
+      {
+       "slug": "cutting-shapes-into-equal-parts",
+       "title": "判断单位分数"
+      }
+     ]
+    },
+    {
+     "title": "什么是分数的意义？",
+     "exercises": [
+      {
+       "slug": "recognizing_fractions_0.5",
+       "title": "识别分数"
+      },
+      {
+       "slug": "fractions-greater-than-one",
+       "title": "识别大于1的分数"
+      },
+      {
+       "slug": "recognizing_fractions",
+       "title": "识别分子和分母"
+      }
+     ]
+    },
+    {
+     "title": "数轴上的分数",
+     "exercises": [
+      {
+       "slug": "fractions_on_the_number_line_1",
+       "title": "数轴上的分数 "
+      },
+      {
+       "slug": "fractions_on_the_number_line_2",
+       "title": "数轴上的单位分数"
+      }
+     ]
+    },
+    {
+     "title": "分数和整数",
+     "exercises": [
+      {
+       "slug": "finding-1-on-the-number-line",
+       "title": "在数轴上找 1"
+      },
+      {
+       "slug": "writing-fractions-as-whole-numbers",
+       "title": "把分数写成整数"
+      }
+     ]
+    },
+    {
+     "title": "分数的比较",
+     "exercises": [
+      {
+       "slug": "comparing_fractions_1",
+       "title": "比较含相同分子或分母的分数"
+      },
+      {
+       "slug": "comparing_fractions_2",
+       "title": "比较分母和分子不同的分数"
+      },
+      {
+       "slug": "ordering_fractions",
+       "title": "分数的排序"
+      }
+     ]
+    },
+    {
+     "title": "在数轴上表示等值分数",
+     "exercises": [
+      {
+       "slug": "equivalent-fraction-models",
+       "title": "在数轴上表示等值分数"
+      }
+     ]
+    },
+    {
+     "title": "公分母",
+     "exercises": [
+      {
+       "slug": "common-denominators",
+       "title": "公分母"
+      }
+     ]
+    },
+    {
+     "title": "分解分数",
+     "exercises": [
+      {
+       "slug": "decomposing-fractions",
+       "title": "分解分数"
+      }
+     ]
+    },
+    {
+     "title": "不同分母的加减",
+     "exercises": [
+      {
+       "slug": "adding_fractions_with_common_denominators",
+       "title": "分母相同的分数相加"
+      },
+      {
+       "slug": "subtracting_fractions_with_common_denominators",
+       "title": "分母相同的分数的减法"
+      }
+     ]
+    },
+    {
+     "title": "混合数字",
+     "exercises": [
+      {
+       "slug": "converting_mixed_numbers_and_improper_fractions",
+       "title": "写代分数和假分数"
+      },
+      {
+       "slug": "comparing_improper_fractions_and_mixed_numbers",
+       "title": "比较分数和带分数"
+      }
+     ]
+    },
+    {
+     "title": "带分数的加减法",
+     "exercises": [
+      {
+       "slug": "adding_subtracting_mixed_numbers_0.5",
+       "title": "加减带分数（不重组）"
+      },
+      {
+       "slug": "adding-and-subtracting-mixed-numbers-with-like-denominators-2",
+       "title": "加减带分数（重组）"
+      }
+     ]
+    },
+    {
+     "title": "不同分母的分数的加减法",
+     "exercises": [
+      {
+       "slug": "adding_fractions",
+       "title": "不同分母的分数加法"
+      },
+      {
+       "slug": "subtracting_fractions",
+       "title": "不同分母的分数减法"
+      },
+      {
+       "slug": "adding-and-subtracting-fractions-with-unlike-denominators",
+       "title": "分数的加减法"
+      }
+     ]
+    },
+    {
+     "title": "不同分母的混合数的加减法",
+     "exercises": [
+      {
+       "slug": "adding_subtracting_mixed_numbers_1",
+       "title": "不同分母的混合数的加减运算（不重组）"
+      },
+      {
+       "slug": "adding-and-subtracting-mixed-numbers-with-unlike-denominators-2",
+       "title": "不同分母的混合数的加减运算（重组）"
+      }
+     ]
+    },
+    {
+     "title": "整数和分数的乘法",
+     "exercises": [
+      {
+       "slug": "multiplying_fractions_by_integers",
+       "title": "分数乘整数"
+      },
+      {
+       "slug": "multiplying-fractions-and-whole-numbers-intuition",
+       "title": "通过分数模型将分数与整数相乘"
+      },
+      {
+       "slug": "understanding-multiplying-fractions-and-whole-numbers",
+       "title": "等值单位分数和整数相乘的表达式"
+      }
+     ]
+    },
+    {
+     "title": "通过乘法缩放",
+     "exercises": [
+      {
+       "slug": "fraction-multiplication-as-scaling",
+       "title": "通过分数乘法来缩放"
+      }
+     ]
+    },
+    {
+     "title": "分数相乘",
+     "exercises": [
+      {
+       "slug": "understanding-multiplying-fractions-by-fractions",
+       "title": "利用图形理解分数相乘"
+      },
+      {
+       "slug": "multiplying_fractions_0.5",
+       "title": "分数相乘"
+      },
+      {
+       "slug": "area-of-rectangles-with-fractional-side-lengths",
+       "title": "有分数的边长的长方形面积"
+      }
+     ]
+    },
+    {
+     "title": "带分数相乘",
+     "exercises": [
+      {
+       "slug": "multiplying_mixed_numbers_1",
+       "title": "带分数乘法"
+      }
+     ]
+    },
+    {
+     "title": "分数相乘的应用题",
+     "exercises": [
+      {
+       "slug": "multiplying-fractions-by-fractions-word-problems",
+       "title": "分数乘法应用题"
+      }
+     ]
+    },
+    {
+     "title": "分数作为除法",
+     "exercises": [
+      {
+       "slug": "understanding-fractions-as-division",
+       "title": "分数作为除法"
+      },
+      {
+       "slug": "understanding-fractions-as-division--word-problems",
+       "title": "含分数的除法应用题"
+      }
+     ]
+    },
+    {
+     "title": "单位分数除以整数",
+     "exercises": [
+      {
+       "slug": "dividing-fractions-by-whole-numbers-introduction",
+       "title": "用图形表示单位分数除以整数"
+      },
+      {
+       "slug": "dividing_fractions_0.5",
+       "title": "单位分数除以整数"
+      }
+     ]
+    },
+    {
+     "title": "分数除以分数",
+     "exercises": [
+      {
+       "slug": "dividing_fractions_1.5",
+       "title": "分数除法"
+      },
+      {
+       "slug": "divide-mixed-numbers",
+       "title": "带分数相除"
+      }
+     ]
+    },
+    {
+     "title": "分数除法应用题",
+     "exercises": [
+      {
+       "slug": "dividing-fractions-by-fractions-word-problems",
+       "title": "分数除法应用题"
+      }
+     ]
+    }
+   ],
+   "exercises": 42
+  },
+  {
+   "slug": "arith-review-decimals",
+   "title": "小数",
+   "lessons": [
+    {
+     "title": "小数简介",
+     "exercises": [
+      {
+       "slug": "decimals-in-words",
+       "title": "将小数用文字表示"
+      },
+      {
+       "slug": "decimal-intuition-with-grids",
+       "title": "写下格子里大于一的小数和分数。"
+      }
+     ]
+    },
+    {
+     "title": "在数轴上的小数",
+     "exercises": [
+      {
+       "slug": "decimals-on-the-number-line-1",
+       "title": "数轴上的小数: 一位小数"
+      },
+      {
+       "slug": "decimals_on_the_number_line_1",
+       "title": "数轴上的小数: 十分之几"
+      },
+      {
+       "slug": "decimals-on-the-number-line--hundredths-0-1",
+       "title": "在数轴上的小数: 0-0.1之间的百分数"
+      },
+      {
+       "slug": "decimals_on_the_number_line_2",
+       "title": "在数轴上的小数: 百分数"
+      }
+     ]
+    },
+    {
+     "title": "将小数转换为分数",
+     "exercises": [
+      {
+       "slug": "converting_fractions_to_decimals_0.5",
+       "title": "用分数来表示小数（分母为 10 和 100）"
+      },
+      {
+       "slug": "fraction-decimal-intuition",
+       "title": "以小数和分数的形式把数轴上的数写下来。"
+      },
+      {
+       "slug": "converting_decimals_to_fractions_1",
+       "title": "用分数来表示小数"
+      }
+     ]
+    },
+    {
+     "title": "小数加法",
+     "exercises": [
+      {
+       "slug": "adding-decimals-without-the-standard-algorithm-1",
+       "title": "小数相加, 如 0.7+0.5"
+      },
+      {
+       "slug": "adding-decimals-without-the-standard-algorithm-2",
+       "title": "小数和整数相加（十分位）"
+      },
+      {
+       "slug": "adding-decimals-without-the-standard-algorithm-3",
+       "title": "小数相加（十分位）"
+      },
+      {
+       "slug": "adding-decimals-without-the-standard-algorithm-6",
+       "title": "小数相加 < 1（百分位）"
+      },
+      {
+       "slug": "adding-decimals-without-the-standard-algorithm-4",
+       "title": "小数和整数相加（百分位）"
+      },
+      {
+       "slug": "adding-decimals-without-the-standard-algorithm-5",
+       "title": "小数相加（百分位）"
+      }
+     ]
+    },
+    {
+     "title": "小数加减法应用题",
+     "exercises": [
+      {
+       "slug": "adding_and_subtracting_decimals_word_problems",
+       "title": "小数相加和相减应用题"
+      }
+     ]
+    }
+   ],
+   "exercises": 16
+  }
+ ]
+}
