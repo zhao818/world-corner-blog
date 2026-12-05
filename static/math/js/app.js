@@ -93,6 +93,7 @@
       map3dCtrl = null;
     }
     activeTab = tabName;
+    if (global.WCMathTiming) global.WCMathTiming(tabName);
     document.querySelectorAll('.tab-panel').forEach(function (sec) {
       sec.classList.toggle('active', sec.getAttribute('data-tab') === tabName);
     });
@@ -998,6 +999,7 @@
 
   /* ====== 闯关主流程 ====== */
   function showPlayStage(stageId) {
+    if (global.WCMathTiming) global.WCMathTiming(stageId.slice(6));
     ['stage-lesson', 'stage-quiz', 'stage-complete', 'stage-out-of-hearts'].forEach(function (id) {
       $(id).hidden = (id !== stageId);
     });
@@ -1975,6 +1977,7 @@
     renderCloudCard();
     trackMathEvent('pv', {});
     global.MathAppBridge = {
+      getActiveTab: function () { return activeTab; },
       syncTopbar: syncTopbar,
       showToast: showToast,
       trackEvent: trackMathEvent,

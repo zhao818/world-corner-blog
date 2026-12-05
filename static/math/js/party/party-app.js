@@ -149,6 +149,7 @@
     stopRoomPoll();
     cleanupRace(false);
     if (overlayEl) overlayEl.hidden = true;
+    if (root.WCMathTiming && root.MathAppBridge && root.MathAppBridge.getActiveTab) root.WCMathTiming(root.MathAppBridge.getActiveTab());
     root.MathPartyVO.stop();
     syncAppUI();
   }
@@ -162,6 +163,7 @@
 
   /* ====== 大厅渲染 ====== */
   function renderLobby() {
+    if (root.WCMathTiming) root.WCMathTiming("party-lobby");
     if (bodyEl) {
       bodyEl.classList.remove('in-race');
       bodyEl.style.padding = '';
@@ -838,6 +840,7 @@
   }
 
   function renderArenaShell() {
+    if (root.WCMathTiming) root.WCMathTiming("party-race");
     var topTeam = race.myTeam === 'blue' ? race.red : race.blue;
     var bottomTeam = race.myTeam === 'blue' ? race.blue : race.red;
     var topCls = race.myTeam === 'blue' ? 'red' : 'blue';
@@ -1593,6 +1596,7 @@
   }
 
   function renderPodiumPage(resultStr, myScore, oppScore, me, opp, correctCount, durationSec, reward) {
+    if (root.WCMathTiming) root.WCMathTiming("party-result");
     updateCandyPill();
     syncAppUI();
     if (bodyEl) bodyEl.classList.remove('in-race');
