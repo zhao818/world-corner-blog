@@ -13,6 +13,8 @@ build:
 <style>
 .app-downloads {display:grid;gap:0}
 .app-downloads article {display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 0;border-bottom:1px solid var(--border,#ccc)}
+.app-downloads .app-icon {width:42px;height:42px;border-radius:10px;flex:none;margin:0;display:block}
+.app-downloads article > div {flex:1;min-width:0}
 .app-downloads article strong {font-size:1.08em}
 .app-downloads article p {margin:3px 0;font-size:.92em}
 .app-downloads article small {color:var(--secondary)}
@@ -21,10 +23,10 @@ build:
 </style>
 
 <div class="app-downloads">
-<article><div><strong>世界一隅</strong><p>阅读文章，收听有声书。</p><small>1.0.5 · 6.19 MiB</small></div><a href="/downloads/apps/worldcorner-v1.0.5.apk" download aria-label="下载世界一隅 APK">下载 APK</a></article>
-<article><div><strong>工程填报</strong><p>在工地用手机填写、提交工程记录。</p><small>1.0.3 · 3.39 MiB</small></div><a href="/downloads/apps/collect-v1.0.3.apk" download aria-label="下载工程填报 APK">下载 APK</a></article>
-<article><div><strong>电熔焊机</strong><p>通过蓝牙连接配套焊机，查看设备状态。</p><small>1.0.6 · 3.19 MiB</small></div><a href="/downloads/apps/welder-v1.0.6.apk" download aria-label="下载电熔焊机 APK">下载 APK</a></article>
-<article><div><strong>数学冒险</strong><p>按可汗学院顺序闯关学数学，含 3D 地图与 AI 助教。</p><small>1.0.4 · 3.06 MiB</small></div><a href="/downloads/apps/math-v1.0.4.apk" download aria-label="下载数学冒险 APK">下载 APK</a></article>
+<article><img class="app-icon" width="42" height="42" alt="" src="/icon-512.png"><div><strong>世界一隅</strong><p>阅读文章，收听有声书。</p><small>1.0.5 · 6.19 MiB</small></div><a href="/downloads/apps/worldcorner-v1.0.5.apk" download aria-label="下载世界一隅 APK">下载 APK</a></article>
+<article><img class="app-icon" width="42" height="42" alt="" src="/downloads/apps/icons/collect-brand.png"><div><strong>工程填报</strong><p>在工地用手机填写、提交工程记录。</p><small>1.0.3 · 3.39 MiB</small></div><a href="/downloads/apps/collect-v1.0.3.apk" download aria-label="下载工程填报 APK">下载 APK</a></article>
+<article><img class="app-icon" width="42" height="42" alt="" src="/downloads/apps/icons/welder-brand.png"><div><strong>电熔焊机</strong><p>通过蓝牙连接配套焊机，查看设备状态。</p><small>1.0.6 · 3.19 MiB</small></div><a href="/downloads/apps/welder-v1.0.6.apk" download aria-label="下载电熔焊机 APK">下载 APK</a></article>
+<article><img class="app-icon" width="42" height="42" alt="" src="/downloads/apps/icons/math-brand.png"><div><strong>数学冒险</strong><p>按可汗学院顺序闯关学数学，含 3D 地图与 AI 助教。</p><small>1.0.4 · 3.06 MiB</small></div><a href="/downloads/apps/math-v1.0.4.apk" download aria-label="下载数学冒险 APK">下载 APK</a></article>
 </div>
 
 如果微信里点下载没有反应，点右上角「…」，选择「在浏览器打开」。
