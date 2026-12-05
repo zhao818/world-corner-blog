@@ -1654,6 +1654,17 @@
         '<button type="button" class="btn-3d btn-blue" style="flex:1;" id="btn-save-ghost">👻 生成幽灵蛋分享</button>' +
         '<button type="button" class="btn-3d btn-outline" style="flex:1;" id="btn-party-again">🔁 再来一局</button>' +
       '</div>' +
+      '<div id="ghost-share-panel" hidden style="margin:0 0 12px;padding:10px;border:1px solid #cbd5e1;border-radius:12px;">' +
+        '<div id="ghost-share-link-row" hidden>' +
+          '<label for="ghost-share-url">挑战链接</label>' +
+          '<input id="ghost-share-url" type="text" readonly style="display:block;width:100%;box-sizing:border-box;font-size:16px;margin:6px 0;padding:8px;">' +
+          '<div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:6px;">' +
+            '<button type="button" class="btn-3d btn-outline" id="btn-copy-ghost">复制链接</button>' +
+            '<button type="button" class="btn-3d btn-outline" id="btn-share-ghost" hidden>分享</button>' +
+          '</div>' +
+        '</div>' +
+        '<div id="ghost-share-status" role="status" aria-live="polite" style="font-size:13px;"></div>' +
+      '</div>' +
       '<button type="button" class="btn-3d btn-outline full-btn" id="btn-back-lobby">返回派对大厅</button>';
 
     var candyBtn = $('btn-podium-candy');
@@ -1672,23 +1683,65 @@
       });
     }
 
-    $('btn-save-ghost').addEventListener('click', function () {
+    var ghostButton = $('btn-save-ghost');
+    var sharePanel = $('ghost-share-panel');
+    var linkRow = $('ghost-share-link-row');
+    var linkField = $('ghost-share-url');
+    var shareStatus = $('ghost-share-status');
+    var shareButton = $('btn-share-ghost');
+    var shareText = '我跑出了 ' + myScore + ' 分！敢来追我的数学派对幽灵蛋吗？';
+    var savedLocally = false;
+
+    ghostButton.addEventListener('click', async function () {
+      if (ghostButton.disabled) return;
       root.MathSound.tap();
-      root.MathStorage.saveLocalGhost(ghostRecord);
-      track('party_ghost_share', {});
-      root.MathPartyAPI.uploadGhost(ghostRecord).then(function (up) {
-        var gid = (up && up.ghostId) || ghostRecord.ghostId;
-        var shareUrl = location.origin + '/math/?ghost=' + encodeURIComponent(gid);
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText('我跑出了 ' + myScore + ' 分！敢来追我的数学派对幽灵蛋吗？ ' + shareUrl).then(function () {
-            toast('✅ 幽灵蛋已保存，挑战链接已复制！');
-          });
-        } else {
-          toast('✅ 幽灵蛋已保存到本地！');
+      ghostButton.disabled = true;
+      sharePanel.hidden = false;
+      shareStatus.textContent = '正在生成挑战链接…';
+      try {
+        if (!savedLocally) {
+          root.MathStorage.saveLocalGhost(ghostRecord);
+          savedLocally = true;
+          track('party_ghost_share', {});
         }
-      }).catch(function () {
-        toast('✅ 幽灵蛋已保存到「幽灵挑战」录像库！');
-      });
+        var up = await root.MathPartyAPI.uploadGhost(ghostRecord);
+        if (!up || typeof up.ghostId !== 'string' || !up.ghostId.trim()) {
+          throw new Error('Missing published ghost ID');
+        }
+        linkField.value = location.origin + '/math/?ghost=' + encodeURIComponent(up.ghostId);
+        linkRow.hidden = false;
+        shareButton.hidden = typeof navigator.share !== 'function';
+        shareStatus.textContent = '挑战链接已生成，可复制发给朋友。';
+        ghostButton.textContent = '挑战链接已生成';
+      } catch (err) {
+        shareStatus.textContent = savedLocally
+          ? '录像已保存在本机，但挑战链接未生成。可点上方按钮重试。'
+          : '未能保存录像。可点上方按钮重试。';
+        ghostButton.disabled = false;
+        ghostButton.textContent = '重试生成链接';
+      }
+    });
+
+    $('btn-copy-ghost').addEventListener('click', async function () {
+      if (!linkField.value) return;
+      try {
+        if (!navigator.clipboard || !navigator.clipboard.writeText) throw new Error('Clipboard unavailable');
+        await navigator.clipboard.writeText(linkField.value);
+        shareStatus.textContent = '挑战链接已复制。';
+      } catch (err) {
+        linkField.focus();
+        linkField.select();
+        shareStatus.textContent = '无法自动复制，长按或选中上方链接即可手动复制。';
+      }
+    });
+
+    shareButton.addEventListener('click', async function () {
+      if (!linkField.value || typeof navigator.share !== 'function') return;
+      try {
+        await navigator.share({ title: '数学派对 · 幽灵蛋挑战', text: shareText, url: linkField.value });
+      } catch (err) {
+        if (!err || err.name !== 'AbortError') shareStatus.textContent = '暂时无法调起分享，可复制链接发送。';
+      }
     });
 
     $('btn-party-again').addEventListener('click', function () {
