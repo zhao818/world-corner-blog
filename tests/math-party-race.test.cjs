@@ -58,7 +58,7 @@ function harness(opts = {}) {
     setInterval: (fn, delay) => timer(fn, delay, true),
     clearTimeout: id => jobs.delete(id), clearInterval: id => jobs.delete(id),
     document: { getElementById: node, createElement: stubNode },
-    MathEngine: { checkAnswer: opts.check || (() => ({ correct: true })) },
+    MathEngine: { checkAnswer: opts.check || (() => ({ correct: true })), typesetFractions: none, mathPlainText: value => value || '' },
     MathPartyScoring: { TIME_LIMIT: { keypad: 15 }, questionScore: () => ({ total: 100 }) },
     MathPartyAPI: {
       submitAnswer: opts.submit || (() => Promise.reject(new Error('Unexpected submission'))),

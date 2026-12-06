@@ -656,6 +656,7 @@
         '</a>';
     }
     openModal('📖 ' + unit.title + ' · 概念速览', html);
+    $('modal-body').querySelectorAll('.guide-block').forEach(global.MathEngine.typesetFractions);
   }
 
   function openUnlockConfirmModal(levelId) {
@@ -756,6 +757,7 @@
       });
       var list = $('mistake-list');
       list.innerHTML = mHtml;
+      list.querySelectorAll('.mistake-q, .mistake-tip').forEach(global.MathEngine.typesetFractions);
       list.querySelectorAll('[data-remove-mistake]').forEach(function(btn){
         var row=mistakes[Number(btn.dataset.removeMistake)];
         if(row)btn.addEventListener('click',function(){removeReviewedMistake(row.skillId);});
@@ -1329,7 +1331,7 @@
     var activeCat = defaultCategory || cats[0];
     var ctxLine = '';
     if (session && session.currentQ && !$('play-overlay').hidden) {
-      var cleanQ = String(session.currentQ.promptHtml || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+      var cleanQ = global.MathEngine.mathPlainText(session.currentQ.promptHtml).replace(/\s+/g, ' ').trim();
       ctxLine = '当前关卡：' + (session.level ? session.level.title : '') + ' | 题干：' + cleanQ.slice(0, 80);
     } else {
       var st = Storage.get();
@@ -1570,6 +1572,9 @@
         return '<div style="margin-bottom:4px;">' + s + '</div>';
       }).join('');
     $('lesson-tip').innerHTML = '💡 ' + les.tip;
+    ['lesson-intro', 'lesson-formula', 'lesson-example', 'lesson-tip'].forEach(function (id) {
+      global.MathEngine.typesetFractions($(id));
+    });
   }
 
   function beginQuizPhase() {
@@ -1625,6 +1630,8 @@
     checkBtn.disabled = true;
 
     renderQuestionInteract(q);
+    global.MathEngine.typesetFractions($('quiz-prompt'));
+    $('quiz-interact').querySelectorAll('button').forEach(global.MathEngine.typesetFractions);
     $('quiz-scroll').scrollTop = 0;
   }
 
@@ -2013,6 +2020,8 @@
           bank.appendChild(btn);
         });
 
+        global.MathEngine.typesetFractions(zone);
+        global.MathEngine.typesetFractions(bank);
         $('btn-check-answer').disabled = (picked.length < q.answerOrder.length);
       }
 
@@ -2114,6 +2123,7 @@
         ? ('🔥 ' + session.combo + ' 连击！' + praises[session.combo % praises.length])
         : praises[session.correctCount % praises.length];
       $('feedback-detail').innerHTML = res.feedbackHtml || q.explanationHtml || '';
+      global.MathEngine.typesetFractions($('feedback-detail'));
       if ($('btn-feedback-tutor')) $('btn-feedback-tutor').hidden = true;
       if (mastery) {
         var progress = document.createElement('p');
@@ -2138,7 +2148,7 @@
         q._reviewSkill || q.skillId,
         q._reviewLevelTitle || (session.level && session.level.title) || '综合练习',
         q.promptHtml,
-        (res.feedbackHtml || q.explanationHtml || '').replace(/<[^>]+>/g, '').slice(0, 110)
+        global.MathEngine.mathPlainText(res.feedbackHtml || q.explanationHtml).slice(0, 110)
       );
 
       // 像多邻国一样：本关末尾自动追加一道“同知识点换新数”的重练题！
@@ -2155,6 +2165,7 @@
       $('feedback-ico').textContent = '!';
       $('feedback-title').textContent = '差一点点，看看解析：';
       $('feedback-detail').innerHTML = res.feedbackHtml || q.explanationHtml || '';
+      global.MathEngine.typesetFractions($('feedback-detail'));
       if (mistake) {
         var recorded = document.createElement('p');
         recorded.className = 'mistake-record-status';
@@ -2467,6 +2478,7 @@
       session.questionAssisted = true;
       var box = $('quiz-hint-box');
       box.innerHTML = '💡 提示：' + session.currentQ.hint;
+      global.MathEngine.typesetFractions(box);
       box.hidden = false;
     });
 

@@ -1150,6 +1150,8 @@
     }
 
     renderPartyInteract(q);
+    root.MathEngine.typesetFractions($('pq-prompt'));
+    $('pq-interact').querySelectorAll('button').forEach(root.MathEngine.typesetFractions);
     $('party-quiz-area').scrollTop = 0;
 
     if (race.seq === 7) {
@@ -1316,6 +1318,8 @@
           });
           bank.appendChild(btn);
         });
+        root.MathEngine.typesetFractions(zone);
+        root.MathEngine.typesetFractions(bank);
         $('btn-pq-submit').disabled = picked.length === 0;
       };
       renderBlocks();
@@ -1416,7 +1420,7 @@
       me.progress = Math.min(8, me.progress + 1);
     } else {
       // Preserve already-graded mistakes even when the player leaves before settlement.
-      root.MathStorage.recordMistake(q.skillId, '数学派对', q.promptHtml, res.feedbackHtml);
+      root.MathStorage.recordMistake(q.skillId, '数学派对', q.promptHtml, root.MathEngine.mathPlainText(res.feedbackHtml));
     }
 
     race.timeline.push({
@@ -1468,6 +1472,7 @@
       var flash = $('pq-mistake');
       if (flash) {
         flash.innerHTML = '<strong>再稳一下：</strong>' + (res.feedbackHtml || '注意检查运算符号与步骤');
+        root.MathEngine.typesetFractions(flash);
         flash.hidden = false;
       }
       updateArenaHud();

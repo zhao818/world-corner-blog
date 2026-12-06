@@ -14,32 +14,20 @@
   function sum(a,b) { return signed(a) + (b < 0 ? ' − ' : ' + ') + Math.abs(b); }
   function term(n, v) { return n === 1 ? v : n === -1 ? '−' + v : signed(n) + v; }
   function math(s) { return String(s).replace(/-/g, '−'); }
-  // Only typeset display fields; keep keypad answers and numeric grading unchanged.
-  function displayMath(s) {
-    var helpers = global.MathQuestHelpers;
-    var value = math(s);
-    if (!helpers) return value;
-    return value.replace(/(^|[^\d./])(−?)(\d+)[ \t]*\/[ \t]*(\d+)(?![\d./])/g,
-      function (_, prefix, sign, top, bottom) {
-        return prefix + '<span class="lesson-fraction" role="math" aria-label="' +
-          (sign ? '负' : '') + bottom + '分之' + top + '">' +
-          sign + helpers.fmt(top + '/' + bottom) + '</span>';
-      });
-  }
   function task(title, rule, hint, make) { return { title:title, rule:rule, hint:hint, make:make }; }
   function q(prompt, answer, explain, kind, extra) { return { prompt:prompt, answer:answer, explain:explain, kind:kind, extra:extra }; }
   function lesson(t) {
     var v = t.make(7, 5, 3, 2);
-    var sample = displayMath(v.prompt);
+    var sample = math(v.prompt);
     if ((v.kind === 'svg' || v.kind === 'chart') && global.MathQuestHelpers) {
       sample += global.MathQuestHelpers.svg(v.extra, '根据题目已知条件绘制的例题示意图。');
     }
     return { intro:t.hint + ' ' + t.rule, formulaHtml:t.rule, exampleTitle:t.title + '例题',
-      exampleSteps:[sample, '判断方法：' + t.hint, displayMath(v.explain)], tip:t.hint };
+      exampleSteps:[sample, '判断方法：' + t.hint, math(v.explain)], tip:t.hint };
   }
   function question(h, id, t) {
     var v = t.make(h.int(id + '_a', 2, 16), h.int(id + '_b', 2, 13), h.int(id + '_c', 2, 11), h.int(id + '_d', 1, 12));
-    var o = { hint:t.hint, explanationHtml:displayMath(v.explain) }, p = displayMath(v.prompt), ans = v.answer, e = v.extra;
+    var o = { hint:t.hint, explanationHtml:math(v.explain) }, p = math(v.prompt), ans = v.answer, e = v.extra;
     if (v.kind === 'choice') return h.choice(id, p, math(ans), e.map(math), o);
     if (v.kind === 'multi') return h.multi(id, p, ans.map(math), e.map(math), o);
     if (v.kind === 'sort') return h.sort(id, p, ans.map(math), o);

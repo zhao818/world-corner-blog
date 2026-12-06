@@ -20,6 +20,7 @@ async function main() {
           ? route.fulfill({ path: file }) : route.fulfill({ status: 404 });
       });
       await page.addInitScript(() => {
+        if (localStorage.getItem('wc_math_quest_v1')) return;
         const completed = {};
         for (let i = 1; i <= 6; i++) completed['g7_u1_l'+i] = { stars: 3, perfect: true, bestAcc: 100 };
         localStorage.setItem('wc_math_quest_v1', JSON.stringify({ completed, settings: { mapView: '2d' } }));
@@ -45,15 +46,38 @@ async function main() {
       const result = await page.evaluate(() => {
         const E = MathEngine;
         const checks = Array.from({length: 40}, () => E.generateSkillQuestion('g7_u1_l7_s1'));
+        const box = document.createElement('div');
+        function rendered(html) {
+          box.innerHTML = html;
+          E.typesetFractions(box);
+          return box.querySelectorAll('.lesson-fraction').length;
+        }
         return {
-          all: checks.every(q => q.promptHtml.includes('m-frac') && q.explanationHtml.includes('m-frac') &&
+          all: checks.every(q => rendered(q.promptHtml) >= 2 && rendered(q.explanationHtml) >= 3 &&
             /^-?\d+(?:\/\d+)?$/.test(q.answer) && E.checkAnswer(q, q.answer).correct),
           signed: checks.some(q => q.answer.startsWith('-'))
         };
       });
       assert.deepEqual(result, {all:true,signed:true});
+      const safety = await page.evaluate(() => {
+        const E = MathEngine, node = document.createElement('div');
+        node.innerHTML = '<b>−5/6</b>；3:5；2026/12/7；1.5/2；https://example.com/?q=1/2 <code>7/8</code>' +
+          '<svg viewBox="0 0 12 12"><text>1/3</text></svg>' + E.formatMath('-7/6');
+        E.typesetFractions(node);
+        E.typesetFractions(node);
+        const old = E.formatMath('-7/6');
+        MathStorage.recordMistake('g7_u1_l7_s1', 'fractions', old, 'answer: -1/3');
+        const saved = MathStorage.get().mistakes.find(m => m.skillId === 'g7_u1_l7_s1');
+        return { count: node.querySelectorAll('.lesson-fraction').length, text: E.mathPlainText(node.innerHTML), saved: saved.promptText };
+      });
+      assert.deepEqual(safety, { count: 2, text: '−5/6；3:5；2026/12/7；1.5/2；https://example.com/?q=1/2 7/81/3−7/6', saved: '-7/6' });
       if (process.env.FRACTION_QA_SCREENSHOT && width === 390) await page.screenshot({path:process.env.FRACTION_QA_SCREENSHOT});
       console.log('PASS: '+width+'px negative fraction lesson, aligned signs and fraction bars, answer grading');
+      await page.reload();
+      await page.locator('[data-target=review]').tap();
+      await page.locator('.mistake-q .lesson-fraction').waitFor({ state: 'visible' });
+      assert.equal(await page.locator('.mistake-q .lesson-fraction').getAttribute('aria-label'), '负6分之7');
+      assert.equal(await page.locator('.mistake-tip .lesson-fraction').getAttribute('aria-label'), '负3分之1');
       await page.close();
     }
   } finally { await browser.close(); }
