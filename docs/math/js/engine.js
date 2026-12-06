@@ -20,41 +20,64 @@
     return html;
   }
 
-  // Typeset only rendered math text, never the stored answer or source markup.
+  // A slash is a fraction only between recognized operands. Do not turn units,
+  // dates, URL paths, or the pieces of decimal values into algebra.
+  var fractionAtom = '(?:\\d+|[abcdknpqrtuvwxyz])';
+  var fractionOperand = '(?:\\([+−-]?[ \\t]*' + fractionAtom +
+    '(?:[ \\t]*[+−-][ \\t]*' + fractionAtom + ')*[ \\t]*\\)|' + fractionAtom + ')';
+  var visibleFractionRegex = '(?:https?://|www\\.)\\S+|(^|[^\\da-z./_])([−-]?)(' +
+    fractionOperand + ')[ \\t]*/[ \\t]*(' + fractionOperand + ')(?![\\da-z./_])';
+
+  function renderFractionText(source, doc) {
+    var pattern = new RegExp(visibleFractionRegex, 'gi');
+    var part = doc.createDocumentFragment();
+    var at = 0;
+    var match;
+    while ((match = pattern.exec(source))) {
+      if (match[2] == null) continue;
+      var sign = match[2];
+      var numerator = match[3];
+      var denominator = match[4];
+      part.appendChild(doc.createTextNode(source.slice(at, match.index) + match[1]));
+      var wrap = doc.createElement('span');
+      wrap.className = 'lesson-fraction';
+      wrap.setAttribute('role', 'math');
+      wrap.setAttribute('aria-label', (sign ? '负' : '') + denominator + '分之' + numerator);
+      wrap.innerHTML = (sign ? '−' : '') + '<span class="m-frac"><span class="m-num">' +
+        escapeHtml(numerator) + '</span><span class="m-den">' + escapeHtml(denominator) + '</span></span>';
+      part.appendChild(wrap);
+      at = pattern.lastIndex;
+    }
+    if (!at) return null;
+    part.appendChild(doc.createTextNode(source.slice(at)));
+    return part;
+  }
+
+  // Only change displayed math. Do not replace entire buttons or their listeners.
   function typesetFractions(root) {
     var doc = root.ownerDocument;
+    var excluded = '.m-frac, .lesson-fraction, a, svg, math, code, pre, script, style, textarea';
+    var parents = [];
+    root.querySelectorAll('.m-var').forEach(function (variable) {
+      var parent = variable.parentElement;
+      if (!parent.closest(excluded) && parent.textContent.indexOf('/') >= 0 && parents.indexOf(parent) === -1) parents.push(parent);
+    });
+    parents.forEach(function (parent) {
+      if (!Array.from(parent.childNodes).every(function (child) {
+        return child.nodeType === 3 || (child.nodeType === 1 && child.matches('span.m-var') && /^[xyz]$/.test(child.textContent));
+      })) return;
+      var rendered = renderFractionText(parent.textContent, doc);
+      if (rendered) parent.replaceChildren(rendered);
+    });
     var walker = doc.createTreeWalker(root, 4);
     var nodes = [];
     var node;
     while ((node = walker.nextNode())) {
-      if (node.nodeValue.indexOf('/') !== -1 &&
-          !node.parentElement.closest('.m-frac, .lesson-fraction, a, svg, math, code, pre, script, style, textarea')) nodes.push(node);
+      if (node.nodeValue.indexOf('/') !== -1 && !node.parentElement.closest(excluded)) nodes.push(node);
     }
     nodes.forEach(function (textNode) {
-      var source = textNode.nodeValue;
-      // Exclude URLs, chained dates and decimal fragments. Leave ratios and input untouched.
-      var pattern = /(?:https?:\/\/|www\.)\S+|(^|[^\d./])([−-]?)(\d+)[ \t]*\/[ \t]*(\d+)(?![\d./])/gi;
-      var part = doc.createDocumentFragment();
-      var at = 0;
-      var match;
-      while ((match = pattern.exec(source))) {
-        if (match[2] == null) continue;
-        var sign = match[2];
-        var numerator = match[3];
-        var denominator = match[4];
-        part.appendChild(doc.createTextNode(source.slice(at, match.index) + match[1]));
-        var wrap = doc.createElement('span');
-        wrap.className = 'lesson-fraction';
-        wrap.setAttribute('role', 'math');
-        wrap.setAttribute('aria-label', (sign ? '负' : '') + denominator + '分之' + numerator);
-        wrap.innerHTML = (sign ? '−' : '') + formatMath(numerator + '/' + denominator);
-        part.appendChild(wrap);
-        at = pattern.lastIndex;
-      }
-      if (at) {
-        part.appendChild(doc.createTextNode(source.slice(at)));
-        textNode.replaceWith(part);
-      }
+      var rendered = renderFractionText(textNode.nodeValue, doc);
+      if (rendered) textNode.replaceWith(rendered);
     });
     root.querySelectorAll('.m-frac').forEach(function (frac) {
       if (frac.closest('.lesson-fraction, svg, math, code, pre')) return;
