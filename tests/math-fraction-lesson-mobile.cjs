@@ -81,6 +81,16 @@ async function main() {
       await page.locator('[data-target=map]').tap();
       await page.locator('[data-course=g7]').tap();
       await page.locator('[data-view="2d"]').tap();
+      await page.evaluate(() => {
+        const E=MathEngine, previous=E.generateLevelQuestions;
+        const params={a:15,b:11,c:8,d:2};
+        E.generateLevelQuestions=function(level){
+          if(level.id!=='g7_u1_l9')return previous.apply(this,arguments);
+          return [MathContent.get('g7').skills.g7_u1_l9_s3.make(Object.assign({},MathQuestHelpers, {
+            int: id => params[id.slice(-1)]
+          }))];
+        };
+      });
       await page.locator('[data-m2d-level=g7_u1_l9]').tap();
       const formula = page.locator('#lesson-formula');
       await formula.waitFor({state:'visible'});
@@ -101,6 +111,17 @@ async function main() {
       assert.deepEqual(pair,[1,'(x+1)/(x−2)；m/s；kg/m；2026/12/7；3:5']);
       if(process.env.SYMBOL_QA_SCREENSHOT && width===390) await page.screenshot({path:process.env.SYMBOL_QA_SCREENSHOT});
       console.log('PASS: '+width+'px grade 7 level 9 symbolic formula and untouched units/dates');
+      await page.locator('#btn-start-quiz').tap();
+      const prompt=page.locator('#quiz-prompt');
+      const mix=prompt.locator('.mixedNumber');
+      assert.equal(await mix.evaluate(el=>getComputedStyle(el).whiteSpace),'nowrap');
+      assert.equal(await mix.locator('.m-num').innerText(),'1');
+      assert.equal(await mix.locator('.m-den').innerText(),'10');
+      assert.equal(await prompt.evaluate(el=>MathEngine.mathPlainText(el.innerHTML)),'计算：−15 1/10 ÷ 11/10 = ？');
+      for (const key of ['-','1','5','1','/','1','1']) await page.locator('[data-key="'+key+'"]').tap();
+      await page.locator('#btn-check-answer').tap();
+      await page.locator('.feedback-drawer.is-correct').waitFor({ state:'visible' });
+      console.log('PASS: '+width+'px reported mixed-number example, exact input -151/11 accepted');
       await page.close();
     }
   } finally { await browser.close(); }

@@ -130,7 +130,11 @@
     level('正负分数乘除','negative-signs-in-numerators-and-denominators negative-signs-in-fractions--with-variables- multiplying_fractions dividing_fractions_2 dividing-mixed-numbers',[
       task('负号的位置','(−a)/(−b) = a/b，a/(−b) = −a/b。','先数整个分数的负号，再化简。',function(a,b){return q('给与 '+a+'、'+b+' 相关的两个分数配上等值式（分母非零）。',[['(−'+a+')/(−'+b+')',frac(a,b)],[a+'/(−'+b+')',frac(-a,b)]],'两个负号抵消；一个负号表示负分数。','match');}),
       task('分数相乘','(a/b) × (c/d) = ac/bd。','先确定结果符号，再看乘积能否约分。',function(a,b,c){return q('求 '+frac(-a,b)+' × '+frac(c,a)+'。',frac(-c,b),'约去 '+a+'，保留一个负号，所以结果是 '+frac(-c,b)+'。');}),
-      task('带分数相除','带分数先化为假分数；除一个非零数等于乘它的倒数。','把整数部分按分母换成分子份数；负号属于整个带分数。',function(a,b,c){var d=c+2;return q('负的带分数 −('+a+' 又 1/'+d+') 除以 '+frac(b,d)+' 等于多少？',frac(-(a*d+1),b),'先化为 '+frac(-(a*d+1),d)+' 再乘 '+frac(d,b)+'，约分得 '+frac(-(a*d+1),b)+'。');})
+      task('带分数相除','带分数先化为假分数；除以一个非零数，等于乘这个数的倒数。','负号管整个带分数。把带分数化为假分数，再乘除数的倒数。',function(a,b,c){
+        var d=c+2, dividend=frac(-(a*d+1),d), divisor=frac(b,d), reciprocal=frac(d,b), answer=frac(-(a*d+1),b);
+        return q('计算：<span class="mixedNumber">−'+a+' 1/'+d+'</span> ÷ '+divisor+' = ？',answer,
+          '先把负带分数化为 '+dividend+'。把除法改成乘倒数：'+dividend+' × '+reciprocal+' = '+answer+'。');
+      })
     ]),
     level('乘方与运算顺序','positive_and_zero_exponents exponents exponents_1.5 exponents-with-negative-fractional-bases order_of_operations evaluating-numerical-expressions-with-exponents',[
       task('零次幂的来历','非零数的零次幂等于 1。','两个相同的非零幂相除，一方面商为 1，另一方面指数相减为 0。',function(a,b){return q('利用 '+a+' 的 '+b+' 次幂除以自身，判断 '+a+' 的零次幂。',1,'分子分母相同且不为零，所以商是 1；按同底数幂相除指数相减，正是零次幂。');}),

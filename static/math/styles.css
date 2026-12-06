@@ -1294,6 +1294,7 @@ a {
   padding: 0 1px;
 }
 
+.mixedNumber { display: inline-block; white-space: nowrap; }
 .lesson-fraction { white-space: nowrap; }
 .lesson-fraction .m-frac { margin-left: 0; }
 
