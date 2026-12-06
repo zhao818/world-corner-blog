@@ -672,6 +672,31 @@
   }
 
   /* ====== Tab 2: 错题复盘与每日任务 ====== */
+  var reviewRemovalSync = Promise.resolve();
+  var reviewRemovalRevision = 0;
+  function removeReviewedMistake(skillId) {
+    if (!Storage.get().mistakes.some(function(m){ return m.skillId === skillId; })) return;
+    if (!global.confirm('移出这道错题？不会改动学习进度，再做错时它会重新加入。')) return;
+    var rev = ++reviewRemovalRevision;
+    Storage.resolveMistakeSkill(skillId);
+    syncTopbar();
+    renderReviewTab();
+    var status = $('mistake-remove-status');
+    var auth = global.WorldCornerAuth;
+    status.hidden = false;
+    if (!auth || !auth.getCurrentUser()) {
+      status.textContent = '已从本机错题本移出。登录后可同步。';
+      return;
+    }
+    status.textContent = '已移出，正在同步到云端…';
+    reviewRemovalSync = reviewRemovalSync.catch(function(){}).then(function(){
+      return pushMathToCloud(true);
+    }).then(function(ok){
+      if (rev !== reviewRemovalRevision) return;
+      status.textContent = ok ? '已移出，并已同步到云端。' : '已在本机移出。云端暂未确认，联网后可点「立即同步」。';
+    });
+  }
+
   function renderReviewTab() {
     if (global.MathRetryInsight) global.MathRetryInsight.notes();
     if (global.MathPeerHints) global.MathPeerHints.mine();
@@ -715,18 +740,25 @@
       $('mistake-list').innerHTML = '<div class="empty-state">目前干干净净，还没有错题记录 ✨</div>';
     } else {
       var mHtml = '';
-      mistakes.forEach(function (m) {
+      mistakes.forEach(function (m, index) {
         mHtml +=
           '<div class="mistake-item">' +
             '<div class="mistake-head">' +
               '<span class="mistake-skill">' + escapeHtml(m.levelTitle || m.skillId) + '</span>' +
               '<span class="pill-tag">已巩固 ' + Storage.reviewProgress(m.skillId) + '/2</span>' +
+              '<button type="button" class="text-btn" data-remove-mistake="' + index + '" aria-label="移出错题：' +
+                escapeHtml(m.levelTitle || m.skillId) + '">移出</button>' +
             '</div>' +
             '<div class="mistake-q">' + escapeHtml(m.promptText) + '</div>' +
             (m.tip ? '<div class="mistake-tip">' + escapeHtml(m.tip) + '</div>' : '') +
           '</div>';
       });
-      $('mistake-list').innerHTML = mHtml;
+      var list = $('mistake-list');
+      list.innerHTML = mHtml;
+      list.querySelectorAll('[data-remove-mistake]').forEach(function(btn){
+        var row=mistakes[Number(btn.dataset.removeMistake)];
+        if(row)btn.addEventListener('click',function(){removeReviewedMistake(row.skillId);});
+      });
     }
   }
 
@@ -1143,13 +1175,14 @@
 
   async function pushMathToCloud(silent) {
     var Auth = global.WorldCornerAuth;
-    if (!Auth || !Auth.getCurrentUser()) return;
+    if (!Auth || !Auth.getCurrentUser()) return false;
     try {
       var res = await Auth.pushSync('math', Storage.get(), cloudSyncState.version);
       if (res && typeof res.version === 'number') cloudSyncState.version = res.version;
       cloudSyncState.lastSyncText = '刚刚已同步';
       renderCloudCard();
       if (!silent) showToast('☁️ 进度已同步到云端！');
+      return true;
     } catch (err) {
       if (err && err.status === 409 && err.serverState) {
         Storage.mergeFromCloud(err.serverState);
@@ -1159,6 +1192,7 @@
           if (retry && typeof retry.version === 'number') cloudSyncState.version = retry.version;
           cloudSyncState.lastSyncText = '刚刚已合并同步';
           syncTopbar();
+          if (activeTab === 'review') renderReviewTab();
           renderMapTab();
           if ($('tab-profile').classList.contains('active')) {
             renderProfileProgress(Storage.get());
@@ -1166,11 +1200,13 @@
           }
           renderCloudCard();
           if (!silent) showToast('☁️ 已合并云端与本地进度！');
+          return true;
         } catch (_) {}
       } else if (!silent) {
         showToast('云同步暂未完成：' + ((err && err.message) || '网络异常'));
       }
     }
+    return false;
   }
 
   async function syncMathWithCloud(showFeedback) {
@@ -1183,6 +1219,7 @@
       if (pulled && pulled.state) {
         Storage.mergeFromCloud(pulled.state);
         syncTopbar();
+        if (activeTab === 'review') renderReviewTab();
         renderMapTab();
         if ($('tab-profile').classList.contains('active')) {
           renderProfileProgress(Storage.get());
