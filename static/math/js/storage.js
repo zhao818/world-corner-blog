@@ -325,8 +325,8 @@
       } else {
         xpEarned = isPerfect && !prev.perfect ? 15 : 5;
         xpNote = (isPerfect && !prev.perfect)
-          ? '刷新满分皇冠奖励 (+15 XP)'
-          : '已通关复习奖励 (+5 XP)，推进新关或练错题可拿更高 XP';
+          ? '刷新满分皇冠奖励 (+15 点经验)'
+          : '已通关复习奖励 (+5 点经验)，闯新关或练错题可获得更多经验';
       }
 
       state.xp += xpEarned;
@@ -383,7 +383,7 @@
       save();
       return {
         xpEarned: xpEarned,
-        xpNote: '认真复习错题，获得全额巩固 XP！',
+        xpNote: '认真复习错题，获得错题复习经验！',
         unlockedBadges: []
       };
     },

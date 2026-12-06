@@ -58,6 +58,8 @@ def battle(page, selector='#btn-continue-play'):
         page.locator('#btn-check-answer').tap()
         page.locator('#btn-next-question').tap()
     expect(page.locator('#stage-complete')).to_be_visible()
+    expect(page.locator('#comp-xp')).to_contain_text('点经验')
+    expect(page.locator('#comp-xp')).not_to_contain_text('XP')
 with sync_playwright() as pw:
     browser = pw.chromium.launch()
     page = browser.new_page(viewport={'width':360,'height':680}, is_mobile=True, has_touch=True)
@@ -139,7 +141,15 @@ with sync_playwright() as pw:
     for width in (320, 412):
         narrow = browser.new_page(viewport={'width':width,'height':700}, is_mobile=True, has_touch=True)
         narrow.route('**/*',route_request)
+        narrow.add_init_script("""window.Capacitor = {isNativePlatform:()=>true,Plugins:{App:{getInfo:async()=>({id:'xyz.worldcorner.math',version:'1.0.6',build:'7'})}}};
+        localStorage.setItem('wc_math_quest_v1',JSON.stringify({xp:987654}));""")
         narrow.goto(origin+'/math/')
+        expect(narrow.locator('#btn-xp')).to_contain_text('经验')
+        expect(narrow.locator('#stat-xp')).to_have_text('987654')
+        expect(narrow.locator('#math-app-update-btn')).to_be_visible()
+        assert narrow.locator('#btn-hearts').bounding_box()['x'] + narrow.locator('#btn-hearts').bounding_box()['width'] <= width
+        narrow.locator('#btn-xp').tap()
+        expect(narrow.get_by_text('闯关经验用来升段位、上榜；学习积分另算，用来开通学习会员。',exact=True)).to_be_visible()
         narrow.locator('[data-target=profile]').tap()
         narrow_summary = narrow.locator('#math-outfit-card > summary')
         expect(narrow.locator('#outfit-options')).to_be_hidden()
