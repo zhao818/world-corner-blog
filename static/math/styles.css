@@ -1297,6 +1297,8 @@ a {
 .mixedNumber { display: inline-block; white-space: nowrap; }
 .lesson-fraction { white-space: nowrap; }
 .lesson-fraction .m-frac { margin-left: 0; }
+.typedFraction { font-size: 0.86em; }
+.typedDenomEmpty { color: var(--text-sub); }
 
 .m-frac {
   display: inline-flex;

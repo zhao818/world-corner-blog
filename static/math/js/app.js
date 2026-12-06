@@ -2044,6 +2044,8 @@
         if (cur.charAt(0) === '-') cur = cur.slice(1);
         else if (cur.length < 12) cur = '-' + cur;
       }
+    } else if (key === '/') {
+      if (/^-?\d+(?:\.\d+)?$/.test(cur) && cur.length < 12) cur += key;
     } else if (cur.length < 12) {
       cur += key;
     }
@@ -2057,8 +2059,8 @@
       $('btn-check-answer').disabled = true;
     } else {
       disp.classList.remove('empty');
-      valEl.textContent = cur;
-      $('btn-check-answer').disabled = (cur === '-');
+      global.MathEngine.renderKeypadValue(valEl, cur);
+      $('btn-check-answer').disabled = (cur === '-' || /\/$/.test(cur));
     }
   }
 

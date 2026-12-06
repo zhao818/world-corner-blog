@@ -109,6 +109,21 @@ async function main() {
         return [e.querySelectorAll('.lesson-fraction').length,MathEngine.mathPlainText(e.innerHTML)];
       });
       assert.deepEqual(pair,[1,'(x+1)/(x−2)；m/s；kg/m；2026/12/7；3:5']);
+      const polish=await page.evaluate(()=>{
+        const root=document.createElement('div');
+        root.innerHTML='<p>化简 (x² − 9)/(x − 3)，再看 (x + 1)/((x − 1)(x + 2))、16x / 11x。</p>'+
+          '<p>2 又 3/5 和 −3 又 1/4；x^7；3/4x；100 km/h；m/s；2026/12/7；3:5。</p>';
+        MathEngine.typesetFractions(root);
+        MathEngine.typesetFractions(root);
+        return {
+          fractions:Array.from(root.querySelectorAll('p:first-child .lesson-fraction'),e=>MathEngine.mathPlainText(e.outerHTML)),
+          mixed:Array.from(root.querySelectorAll('.mixedNumber'),e=>MathEngine.mathPlainText(e.outerHTML)),
+          text:MathEngine.mathPlainText(root.innerHTML)
+        };
+      });
+      assert.deepEqual(polish.fractions,['(x² − 9)/(x − 3)','(x + 1)/((x − 1)(x + 2))','16x/11x']);
+      assert.deepEqual(polish.mixed,['2 3/5','−3 1/4']);
+      assert.match(polish.text,/x⁷；3\/4x；100 km\/h；m\/s；2026\/12\/7；3:5/);
       if(process.env.SYMBOL_QA_SCREENSHOT && width===390) await page.screenshot({path:process.env.SYMBOL_QA_SCREENSHOT});
       console.log('PASS: '+width+'px grade 7 level 9 symbolic formula and untouched units/dates');
       await page.locator('#btn-start-quiz').tap();
@@ -118,7 +133,19 @@ async function main() {
       assert.equal(await mix.locator('.m-num').innerText(),'1');
       assert.equal(await mix.locator('.m-den').innerText(),'10');
       assert.equal(await prompt.evaluate(el=>MathEngine.mathPlainText(el.innerHTML)),'计算：−15 1/10 ÷ 11/10 = ？');
-      for (const key of ['-','1','5','1','/','1','1']) await page.locator('[data-key="'+key+'"]').tap();
+      const keyTap=key=>page.locator('[data-key="'+key+'"]').tap();
+      for (const key of ['-','1','5','1','/']) await keyTap(key);
+      const preview=page.locator('#keypad-value .typedFraction');
+      assert.equal(await preview.locator('.m-num').innerText(),'151');
+      assert.equal(await preview.locator('.typedDenomEmpty').innerText(),'□');
+      assert.equal(await page.locator('#btn-check-answer').isEnabled(),false);
+      await keyTap('1'); await keyTap('1');
+      assert.equal(await preview.locator('.m-den').innerText(),'11');
+      assert.equal(await preview.evaluate(el=>MathEngine.mathPlainText(el.outerHTML)),'−151/11');
+      assert.equal(await preview.evaluate(el=>el.querySelector('.m-num').getBoundingClientRect().top < el.querySelector('.m-den').getBoundingClientRect().top), true);
+      await keyTap('BACK');
+      assert.equal(await preview.locator('.m-den').innerText(),'1');
+      await keyTap('1');
       await page.locator('#btn-check-answer').tap();
       await page.locator('.feedback-drawer.is-correct').waitFor({ state:'visible' });
       console.log('PASS: '+width+'px reported mixed-number example, exact input -151/11 accepted');

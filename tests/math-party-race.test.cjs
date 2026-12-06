@@ -9,7 +9,7 @@ const source = fs.readFileSync(path.join(__dirname, '../static/math/js/party/par
 const injected = source.replace('  root.MathPartyApp = {', `
   root.harness = {
     setup(value) { race = value; bodyEl = $('party-body'); },
-    showCurrentQuestion, submitPartyAnswer, startOnlineRacePoll, cleanupRace,
+    showCurrentQuestion, submitPartyAnswer, startOnlineRacePoll, cleanupRace, bindPartyKeypad,
     enterWaiting(room) { bodyEl = root.document.getElementById("party-body"); overlayEl = {hidden:false}; lobbyState.tab = 'room'; lobbyState.room = room; renderLobby(); },
     refreshLobby() { renderLobby(); },
     lobbyVersion() { return lobbyState.room.version; },
@@ -52,13 +52,15 @@ function harness(opts = {}) {
     if (!nodes.has(id)) nodes.set(id, stubNode());
     return nodes.get(id);
   }
+  const runtime={window:{}};
+  vm.runInNewContext(fs.readFileSync(path.join(__dirname,'../static/math/js/engine.js'),'utf8'),runtime);
   const root = {
     Date: class extends Date { static now() { return now; } },
     setTimeout: (fn, delay) => timer(fn, delay, false),
     setInterval: (fn, delay) => timer(fn, delay, true),
     clearTimeout: id => jobs.delete(id), clearInterval: id => jobs.delete(id),
     document: { getElementById: node, createElement: stubNode },
-    MathEngine: { checkAnswer: opts.check || (() => ({ correct: true })), typesetFractions: none, mathPlainText: value => value || '' },
+    MathEngine: { checkAnswer: opts.check || (() => ({ correct: true })), typesetFractions: none, mathPlainText: value => value || '', renderKeypadValue: runtime.window.MathEngine.renderKeypadValue },
     MathPartyScoring: { TIME_LIMIT: { keypad: 15 }, questionScore: () => ({ total: 100 }) },
     MathPartyAPI: {
       submitAnswer: opts.submit || (() => Promise.reject(new Error('Unexpected submission'))),
@@ -271,4 +273,26 @@ test('a failed online request is not a mistake until the retry confirms the wron
   h.cleanupRace(true);
   h.tick(2000);
   assert.equal(h.mistakes.length,1);
+});
+
+test('party keypad previews numerator and denominator without changing graded answer', () => {
+  const h=harness(), race=makeRace('solo'), keys=new Map();
+  race.userAnswer='';
+  h.setup(race);
+  h.node('pq-keypad').querySelectorAll=()=>['-','3','/','4','BACK','CLEAR'].map(key=>({
+    getAttribute:()=>key, addEventListener:(type, fn)=>keys.set(key,fn)
+  }));
+  h.bindPartyKeypad();
+  for(const key of ['-','3','/'])keys.get(key)();
+  assert.equal(race.userAnswer,'-3/');
+  assert.match(h.node('pq-keypad-value').innerHTML,/typedDenomEmpty/);
+  assert.equal(h.node('btn-pq-submit').disabled,true);
+  keys.get('4')();
+  assert.equal(race.userAnswer,'-3/4');
+  assert.match(h.node('pq-keypad-value').innerHTML,/4分之3/);
+  assert.equal(h.node('btn-pq-submit').disabled,false);
+  keys.get('BACK')();
+  assert.equal(h.node('btn-pq-submit').disabled,true);
+  keys.get('CLEAR')();
+  assert.equal(race.userAnswer,'');
 });

@@ -962,15 +962,17 @@
             if (val.charAt(0) === '-') val = val.slice(1);
             else if (val.length < 16) val = '-' + val;
           }
+        } else if (key === '/') {
+          if (/^-?\d+(?:\.\d+)?$/.test(val) && val.length < 16) val += key;
         } else if (val.length < 16) val += key;
         race.userAnswer = val;
         var disp = $('pq-keypad-display');
         var textEl = $('pq-keypad-value');
         if (disp && textEl) {
           disp.classList.toggle('empty', !val);
-          textEl.textContent = val || '请点击下方数字输入';
+          root.MathEngine.renderKeypadValue(textEl, val || '请点击下方数字输入');
         }
-        $('btn-pq-submit').disabled = (!val || val === '-');
+        $('btn-pq-submit').disabled = (!val || val === '-' || /\/$/.test(val));
       });
     });
   }

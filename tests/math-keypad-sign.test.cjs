@@ -16,7 +16,10 @@ function keypad(value = '') {
     'btn-check-answer': { disabled: true }
   };
   const session = { checked: false, currentQ: { type: 'keypad' }, userAnswer: value };
-  const c = { session, Sound: { tap() {} }, $: key => buttons[key] };
+  const code = fs.readFileSync(path.join(__dirname, '../static/math/js/engine.js'), 'utf8');
+  const browser = { window: {} };
+  vm.runInNewContext(code, browser);
+  const c = { session, global: browser.window, Sound: { tap() {} }, $: key => buttons[key] };
   vm.runInNewContext(source.slice(start, end), c);
   return { session, press: c.handleKeypadPress, display: buttons['keypad-value'], check: buttons['btn-check-answer'] };
 }
@@ -33,7 +36,16 @@ test('negative sign can be entered first but sign alone is not an answer', () =>
 });
 test('negative fraction, backspace, clear, and ratio logic remain intact', () => {
   const x = keypad();
-  for (const key of ['-', '3', '/', '4']) x.press(key);
+  x.press('/');
+  assert.equal(x.session.userAnswer, '');
+  for (const key of ['-', '3', '/']) x.press(key);
+  assert.equal(x.check.disabled, true);
+  assert.match(x.display.innerHTML, /typedDenomEmpty/);
+  x.press('/');
+  assert.equal(x.session.userAnswer, '-3/');
+  x.press('4');
+  assert.equal(x.check.disabled, false);
+  assert.match(x.display.innerHTML, /4分之3/);
   assert.equal(x.session.userAnswer, '-3/4');
   x.press('CLEAR');
   x.press('-');
