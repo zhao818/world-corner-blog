@@ -776,20 +776,28 @@
   }
 
   function renderOutfitOptions(focusedSlot, focusedId) {
-    var root = $('outfit-options'), st = Storage.get();
-    root.textContent = '';
+    var st = Storage.get(), rewards = global.MathRewards;
+    var badge = rewards.active(st, 'badge'), skin = rewards.active(st, 'skin');
+    $('outfit-current').textContent = (badge ? badge.icon + ' ' + badge.name : '未佩戴称号') +
+      ' · ' + (skin ? skin.name : '经典外观');
+    var focused = document.activeElement;
+    if (!focusedSlot && focused && $('outfit-options').contains(focused)) {
+      focusedSlot = focused.dataset.outfitSlot;
+      focusedId = focused.dataset.outfitId;
+    }
     ['badge','skin'].forEach(function (slot) {
-      var label = document.createElement('h4'), grid = document.createElement('div');
-      label.textContent = slot === 'badge' ? '称号与角标' : '头像皮肤';
-      grid.className = 'outfit-grid';
-      root.append(label, grid);
-      var current = global.MathRewards.active(st, slot);
+      var prefix = 'outfit-' + slot + '-';
+      var ready = $(prefix+'ready'), locked = $(prefix+'list'), count = 0;
+      ready.textContent = locked.textContent = '';
+      var current = slot === 'badge' ? badge : skin;
       [{ id:'', icon:'◯', name:slot === 'badge' ? '不佩戴' : '经典外观', unlocked:true }]
-        .concat(global.MathRewards.catalog(st, slot)).forEach(function (item) {
+        .concat(rewards.catalog(st, slot)).forEach(function (item) {
           var button = document.createElement('button'), note = document.createElement('small');
           var selected = item.id === (current ? current.id : '');
           button.type = 'button';
           button.className = 'outfit-option';
+          button.dataset.outfitSlot = slot;
+          button.dataset.outfitId = item.id;
           button.setAttribute('aria-pressed', String(selected));
           if (slot === 'skin') button.dataset.skin = item.palette || '';
           button.disabled = !item.unlocked;
@@ -799,9 +807,12 @@
           button.onclick = function () {
             if (equipOutfit(slot,item.id,item.name)) renderOutfitOptions(slot,item.id);
           };
-          grid.append(button);
+          (item.unlocked ? ready : locked).append(button);
+          if (!item.unlocked) count++;
           if (slot === focusedSlot && item.id === focusedId) button.focus({ preventScroll:true });
         });
+      $(prefix+'count').textContent = '（' + count + '）';
+      $(prefix+'locked').hidden = !count;
     });
   }
 
