@@ -1,6 +1,6 @@
 from pathlib import Path
 import json
-from urllib.parse import urlsplit
+from urllib.parse import parse_qs, urlsplit
 from playwright.sync_api import sync_playwright, expect
 
 root = Path('static').resolve()
@@ -52,6 +52,7 @@ with sync_playwright() as pw:
         page.locator('[data-target=profile]').tap()
         expect(page.locator('#study-member-status')).to_have_text('90 / 100 分')
         expect(page.locator('#study-plan-settings')).to_be_hidden()
+        expect(page.locator('#study-developer-contact')).to_be_hidden()
         page.locator('[data-target=map]').tap()
         page.locator('#btn-continue-play').tap()
         page.locator('#btn-start-quiz').tap()
@@ -65,6 +66,15 @@ with sync_playwright() as pw:
         page.locator('#complete-open-study').tap()
         expect(page.locator('#study-member-status')).to_have_text('已开通 · 100 分')
         expect(page.locator('#study-plan-settings')).to_be_visible()
+        contact=page.locator('#study-developer-contact')
+        expect(contact).to_be_visible()
+        expect(page.locator('#study-developer-note')).to_contain_text('为你的账号定制学习方案')
+        draft=urlsplit(contact.get_attribute('href'))
+        assert draft.scheme=='mailto' and draft.path=='tianbingzhao1@gmail.com'
+        fields=parse_qs(draft.query)
+        assert fields['subject']==['数学冒险｜会员定制学习']
+        assert '想学的课程或知识点' in fields['body'][0] and '希望怎么学' in fields['body'][0]
+        assert 'isolated@example.invalid' not in fields['body'][0]
         page.locator('#study-course').select_option('core')
         page.locator('#study-unit').select_option('u2_negatives')
         page.locator('#study-level').select_option('u2_l1')
