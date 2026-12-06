@@ -1979,14 +1979,14 @@
       cur = cur.slice(0, -1);
     } else if (key === 'CLEAR') {
       cur = '';
-    } else if (cur.length < 12) {
-      // 「−」只切换整体正负：没有负号就加在最前面，已有前导负号则去掉（分数同样适用，如 -3/4）
-      if (key === '-') {
-        if (cur.length > 0 && cur.indexOf(':') === -1 && cur.indexOf('-') === -1) cur = '-' + cur;
-        else if (cur.length > 0 && cur.indexOf(':') === -1 && cur.charAt(0) === '-' && cur.indexOf('-') === 0) cur = cur.slice(1);
-      } else {
-        cur += key;
+    } else if (key === '-') {
+      // 空白也能先输负号；填完数字再按仍可切换整体符号（包括分数）。
+      if (cur.indexOf(':') === -1) {
+        if (cur.charAt(0) === '-') cur = cur.slice(1);
+        else if (cur.length < 12) cur = '-' + cur;
       }
+    } else if (cur.length < 12) {
+      cur += key;
     }
     session.userAnswer = cur;
     var disp = $('keypad-display');
@@ -1999,7 +1999,7 @@
     } else {
       disp.classList.remove('empty');
       valEl.textContent = cur;
-      $('btn-check-answer').disabled = false;
+      $('btn-check-answer').disabled = (cur === '-');
     }
   }
 
@@ -2425,9 +2425,9 @@
         return;
       }
       if (session.currentQ && session.currentQ.type === 'keypad' && !session.checked) {
-        if (/^[0-9\-\/\.:%]$/.test(e.key)) {
+        if (/^[0-9\-−－\/\.:%]$/.test(e.key)) {
           e.preventDefault();
-          handleKeypadPress(e.key);
+          handleKeypadPress(e.key === '−' || e.key === '－' ? '-' : e.key);
         } else if (e.key === 'Backspace') {
           e.preventDefault();
           handleKeypadPress('BACK');
