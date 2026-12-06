@@ -654,7 +654,6 @@
       red: [{ slot: 0, name: '我', costumeId: party.costumeId, score: 0, progress: 0, combo: 0, maxCombo: 0, state: 'idle', isMe: true }],
       blue: [{ slot: 1, name: aiSession.persona.name + ' [AI]', costumeId: aiSession.persona.costumeId, score: 0, progress: 0, combo: 0, maxCombo: 0, state: 'idle', isAI: true }],
       timeline: [],
-      mistakes: [],
       userAnswer: null,
       locked: true,
       ended: false,
@@ -686,7 +685,6 @@
       red: [{ slot: 0, name: '我', costumeId: party.costumeId, score: 0, progress: 0, combo: 0, maxCombo: 0, state: 'idle', isMe: true }],
       blue: [{ slot: 1, name: (ghost.owner && ghost.owner.nick ? ghost.owner.nick : '幽灵蛋'), costumeId: (ghost.owner && ghost.owner.costumeId) || 'S0', score: 0, progress: 0, combo: 0, maxCombo: 0, state: 'idle', isGhost: true }],
       timeline: [],
-      mistakes: [],
       userAnswer: null,
       locked: true,
       ended: false,
@@ -746,7 +744,6 @@
       blue: blue,
       myTeam: (red.some(function (r) { return r.isMe; })) ? 'red' : 'blue',
       timeline: [],
-      mistakes: [],
       userAnswer: null,
       locked: true,
       ended: false,
@@ -1413,7 +1410,8 @@
     if (res.correct) {
       me.progress = Math.min(8, me.progress + 1);
     } else {
-      race.mistakes.push({ skillId: q.skillId, levelTitle: '数学派对', promptText: q.promptHtml, tip: res.feedbackHtml });
+      // Preserve already-graded mistakes even when the player leaves before settlement.
+      root.MathStorage.recordMistake(q.skillId, '数学派对', q.promptHtml, res.feedbackHtml);
     }
 
     race.timeline.push({
@@ -1531,11 +1529,6 @@
     clearInterval(race.countdownTimer);
     clearTimeout(race.advanceTimer);
     (race.aiTimers || []).forEach(clearTimeout);
-
-    // 批量将派对错题写入原有错题本
-    race.mistakes.forEach(function (m) {
-      root.MathStorage.recordMistake(m.skillId, m.levelTitle, m.promptText, m.tip);
-    });
 
     // Live animations can lag settlement. Compare completed, not partially animated, runs.
     var redScore = sumScore(race.red);
