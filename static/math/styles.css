@@ -3246,3 +3246,11 @@ a {
   color: #26364c; background: #fff; border: 1px solid #8096ac; border-radius: .4rem; font: inherit;
 }
 .peer-hints button { min-height: 2.75rem; }
+
+/* 纠错思路提示不拦住原来的继续按钮。 */
+.feedback-drawer:has(.retry-insight form) {max-height:82%;overflow-y:auto;overscroll-behavior:contain}
+.retry-insight{margin:.55rem 0;padding:.6rem .72rem;background:#fff;color:#26364c;border:1px solid #acbcd0;border-radius:.7rem}
+.retry-insight p{margin:.35rem 0;font-size:.9rem;line-height:1.45;overflow-wrap:anywhere}
+.retry-insight label{display:block;margin:.4rem 0;font-weight:600}
+.retry-insight textarea{display:block;width:100%;min-height:4rem;padding:.4rem;margin-top:.3rem;font:inherit;color:#26364c;background:white;border:1px solid #8096ac;border-radius:.4rem}
+.retry-insight button{min-height:2.75rem;margin:.2rem .45rem .1rem 0}

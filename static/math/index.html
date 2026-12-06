@@ -13,7 +13,7 @@
   <link rel="manifest" href="manifest.json?v=wc-brand1">
   <link rel="icon" href="/math/icon-192.png?v=wc-brand1" type="image/png" sizes="192x192">
   <link rel="apple-touch-icon" sizes="180x180" href="/math/apple-touch-icon.png?v=wc-brand1">
-  <link rel="stylesheet" href="styles.css?v=math-20261206-peer1">
+  <link rel="stylesheet" href="styles.css?v=math-20261206-insight1">
   <link rel="stylesheet" href="party.css?v=20261204qa2">
 </head>
 <body>
@@ -239,6 +239,10 @@
           </div>
           <p><a id="math-forum-link" href="/math/forum/" hidden>打开数学互助区：搜题、找思路 →</a></p>
           <div id="mistake-list" class="mistake-list"></div>
+          <details class="peer-hints" id="math-retry-notes" hidden>
+            <summary>我记下的纠错思路（仅本机）</summary>
+            <div id="math-retry-notes-list"></div>
+          </details>
           <details class="peer-hints" id="math-peer-mine" hidden>
             <summary>我分享的思路</summary>
             <div id="math-peer-mine-list"></div>
@@ -582,6 +586,7 @@
           <summary>💡 同题型互助 · 看看别人怎么想通</summary>
           <div id="math-peer-hints-content"></div>
         </details>
+        <section class="retry-insight" id="math-retry-insight" hidden aria-label="整理纠错思路"></section>
         <p id="math-forum-question-row" hidden><a id="math-forum-question" href="/math/forum/">去互助区找这类题 →</a></p>
         <div class="feedback-actions">
           <button type="button" class="btn-3d btn-outline feedback-tutor-btn" id="btn-feedback-tutor" hidden>🦊 助教讲讲</button>
@@ -713,7 +718,8 @@
   <script src="/js/engagement.v1.js"></script>
   <script src="js/peer-hints.js?v=20261206-peer1"></script>
   <script src="js/forum-entry.js?v=20261206-forum1"></script>
-  <script src="js/app.js?v=math-20261206-sign1"></script>
+  <script src="js/retry-insight.js?v=20261206-insight1"></script>
+  <script src="js/app.js?v=math-20261206-insight1"></script>
 <script defer src="/js/android-device.v1.js"></script>
 </body>
 </html>

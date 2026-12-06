@@ -673,6 +673,7 @@
 
   /* ====== Tab 2: 错题复盘与每日任务 ====== */
   function renderReviewTab() {
+    if (global.MathRetryInsight) global.MathRetryInsight.notes();
     if (global.MathPeerHints) global.MathPeerHints.mine();
     if (global.MathForumEntry) global.MathForumEntry.check();
     var C = global.MathCurriculum;
@@ -1481,6 +1482,7 @@
     var questions = picked.map(function (m) {
       var q = E.generateSkillQuestion(m.skillId);
       q._reviewSkill = m.skillId;
+      q._reviewLevelTitle = m.levelTitle;
       return q;
     });
 
@@ -1530,6 +1532,7 @@
 
   function nextQuestion() {
     if (global.MathForumEntry) global.MathForumEntry.reset();
+    if (global.MathRetryInsight) global.MathRetryInsight.reset();
     if (global.MathPeerHints) global.MathPeerHints.reset();
     $('feedback-drawer').hidden = true;
     $('quiz-hint-box').hidden = true;
@@ -2070,6 +2073,7 @@
         session.retrySkillsQueued[q.skillId] = true;
         var retryQ = global.MathEngine.generateSkillQuestion(q.skillId);
         retryQ._isRetry = true;
+        retryQ._reviewLevelTitle = q._reviewLevelTitle || (session.level && session.level.title);
         session.queue.push(retryQ);
         session.totalGoal += 1;
       }
@@ -2086,6 +2090,18 @@
     updatePlayHeader();
     syncTopbar();
     drawer.hidden = false;
+    if (global.MathRetryInsight && res.correct &&
+        (session.mode === 'review' || (session.mode === 'level' && q._isRetry)) &&
+        (q._reviewSkill || q._isRetry)) {
+      var insightSkill = q._reviewSkill || q.skillId;
+      if (insightSkill) {
+        if (!session.retryInsightSeen) session.retryInsightSeen = Object.create(null);
+        if (!session.retryInsightSeen[insightSkill]) {
+          session.retryInsightSeen[insightSkill] = true;
+          global.MathRetryInsight.show(insightSkill, q, session);
+        }
+      }
+    }
     if (global.MathForumEntry && session.mode === 'review' && !res.correct) {
       var skill = q._reviewSkill || q.skillId;
       global.MathForumEntry.question(global.MathCurriculum.getCourseIdOfSkill(skill),
