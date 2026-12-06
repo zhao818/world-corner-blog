@@ -31,6 +31,7 @@
       badges: [],
       outfit: normalizeOutfit(null),
       mistakes: [],
+      reviewMastery: {},
       studyMembership: Study ? Study.normalize() : null,
       daily: {
         date: todayStr(),
@@ -107,6 +108,68 @@
     return { badge:slot('badge'), skin:slot('skin') };
   }
 
+
+  function reviewTime(value) {
+    return Number.isSafeInteger(value) && value > 0 ? value : 0;
+  }
+
+  function mergeReviewEntry(a, b, rowMissAt) {
+    a = a || {}; b = b || {};
+    var missAt = Math.max(reviewTime(a.missAt), reviewTime(b.missAt), reviewTime(rowMissAt));
+    var clearedAt = Math.max(reviewTime(a.clearedAt), reviewTime(b.clearedAt));
+    var answers = Object.create(null);
+    [a, b].forEach(function(entry) {
+      if (!Array.isArray(entry.answers)) return;
+      entry.answers.slice(0, 2).forEach(function(x) {
+        if (!x || typeof x.id !== 'string' || !/^[a-z0-9]{1,12}$/.test(x.id)) return;
+        var at = reviewTime(x.at);
+        if (at > Math.max(missAt, clearedAt)) answers[x.id] = Math.max(answers[x.id] || 0, at);
+      });
+    });
+    return {missAt:missAt, clearedAt:clearedAt, answers:Object.keys(answers)
+      .map(id=>({id:id,at:answers[id]})).sort((x,y)=>y.at-x.at||x.id.localeCompare(y.id)).slice(0,2)};
+  }
+
+  function masteryCleared(entry) {
+    return entry.answers.length >= 2 || (entry.clearedAt > 0 && entry.clearedAt >= entry.missAt);
+  }
+
+  function combineReviews(ours, theirs, rows) {
+    var map=Object.create(null), recent=Object.create(null);
+    [ours, theirs].forEach(function(record) {
+      if (!record || typeof record !== 'object') return;
+      Object.keys(record).slice(0,3000).forEach(function(key) {
+        if (!/^[A-Za-z0-9_.-]{1,96}$/.test(key) || !record[key] || typeof record[key] !== 'object') return;
+        map[key]=mergeReviewEntry(map[key], record[key]);
+      });
+    });
+    rows.forEach(function(row) {
+      if (!row || typeof row.skillId !== 'string' || !/^[A-Za-z0-9_.-]{1,96}$/.test(row.skillId)) return;
+      var key=row.skillId, at=reviewTime(row.updatedAt), previous=recent[key];
+      if (!previous || at>reviewTime(previous.updatedAt) ||
+          (at===reviewTime(previous.updatedAt) && String(row.id||'')>String(previous.id||''))) recent[key]=row;
+      if (map[key]) map[key]=mergeReviewEntry(map[key],null,at);
+    });
+    var visible=Object.values(recent).filter(m=>!map[m.skillId]||!masteryCleared(map[m.skillId]));
+    visible.sort((a,b)=>reviewTime(b.updatedAt)-reviewTime(a.updatedAt)||a.skillId.localeCompare(b.skillId));
+    return {map:map,mistakes:visible.slice(0,30)};
+  }
+
+  function nextReviewTime(entry, missAt) {
+    return Math.max(Date.now(), reviewTime(missAt)+1, entry.missAt+1, entry.clearedAt+1,
+      (entry.answers[0]?.at || 0)+1);
+  }
+
+  function dismissMistake(skillId) {
+    var old=state.mistakes.find(m=>m.skillId===skillId);
+    if (!old) return;
+    var before=mergeReviewEntry(state.reviewMastery[skillId],null,old.updatedAt);
+    before.clearedAt=nextReviewTime(before,old.updatedAt);
+    before.answers=[];
+    state.reviewMastery[skillId]=before;
+    state.mistakes=state.mistakes.filter(m=>m.skillId!==skillId);
+  }
+
   function normalize(raw) {
     var base = defaultState();
     if (!raw || typeof raw !== 'object') return base;
@@ -123,7 +186,9 @@
       }
     });
     merged.badges = Array.isArray(raw.badges) ? raw.badges : [];
-    merged.mistakes = Array.isArray(raw.mistakes) ? raw.mistakes : [];
+    var reviews=combineReviews(raw.reviewMastery,null,Array.isArray(raw.mistakes)?raw.mistakes:[]);
+    merged.mistakes=reviews.mistakes;
+    merged.reviewMastery=reviews.map;
     merged.settings = Object.assign(base.settings, raw.settings || {});
     merged.party = normalizeParty(raw.party);
     merged.outfit = normalizeOutfit(raw.outfit);
@@ -259,6 +324,7 @@
       return state.hearts;
     },
     recordMistake: function (skillId, levelTitle, promptText, tip) {
+      if (typeof skillId !== 'string' || !/^[A-Za-z0-9_.-]{1,96}$/.test(skillId)) return;
       var cleanPrompt = String(promptText || '').replace(/<[^>]+>/g, '').slice(0, 80);
       var existing = null;
       for (var i = 0; i < state.mistakes.length; i++) {
@@ -267,11 +333,15 @@
           break;
         }
       }
+      var mark=state.reviewMastery[skillId];
+      var previous=mergeReviewEntry(mark,null,existing && existing.updatedAt);
+      var missAt=nextReviewTime(previous,existing && existing.updatedAt);
+      if(mark)state.reviewMastery[skillId]={missAt:missAt,clearedAt:previous.clearedAt,answers:[]};
       if (existing) {
         existing.count = (existing.count || 1) + 1;
         existing.promptText = cleanPrompt;
         existing.tip = tip || existing.tip;
-        existing.updatedAt = Date.now();
+        existing.updatedAt = missAt;
       } else {
         state.mistakes.unshift({
           id: 'm_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
@@ -280,7 +350,7 @@
           promptText: cleanPrompt,
           tip: tip || '',
           count: 1,
-          updatedAt: Date.now()
+          updatedAt: missAt
         });
       }
       if (state.mistakes.length > 30) {
@@ -288,14 +358,31 @@
       }
       save();
     },
+    reviewProgress: function (skillId) {
+      return mergeReviewEntry(state.reviewMastery[skillId],null).answers.length;
+    },
+    reviewFingerprints: function(skillId) {
+      return mergeReviewEntry(state.reviewMastery[skillId],null).answers.map(x=>x.id);
+    },
+    recordReviewCorrect: function (skillId, id) {
+      if (typeof id!=='string'||!/^[a-z0-9]{1,12}$/.test(id)) return null;
+      var row=state.mistakes.find(m=>m.skillId===skillId);
+      if(!row)return null;
+      var entry=mergeReviewEntry(state.reviewMastery[skillId],null,row.updatedAt);
+      if(entry.answers.some(e=>e.id===id))return {count:entry.answers.length,cleared:false,fresh:false};
+      entry.answers.unshift({id:id, at:nextReviewTime(entry,row.updatedAt)});
+      state.reviewMastery[skillId]=entry;
+      var cleared=masteryCleared(entry);
+      if(cleared)state.mistakes=state.mistakes.filter(m=>m.skillId!==skillId);
+      save();
+      return {count:entry.answers.length,cleared:cleared,fresh:true};
+    },
     resolveMistakeSkill: function (skillId) {
-      state.mistakes = state.mistakes.filter(function (m) {
-        return m.skillId !== skillId;
-      });
+      dismissMistake(skillId);
       save();
     },
     clearAllMistakes: function () {
-      state.mistakes = [];
+      state.mistakes.slice().forEach(m=>dismissMistake(m.skillId));
       save();
     },
     equipReward: function (slot, id) {
@@ -363,20 +450,13 @@
         unlockedBadges: unlockedBadges
       };
     },
-    completeReviewSession: function (accuracy, resolvedSkills) {
+    completeReviewSession: function (accuracy) {
       ensureTodayDaily();
       touchStreak();
       var xpEarned = accuracy >= 80 ? 15 : 10;
       state.xp += xpEarned;
       state.daily.xpToday += xpEarned;
       state.daily.reviewsToday += 1;
-      if (Array.isArray(resolvedSkills)) {
-        resolvedSkills.forEach(function (sk) {
-          state.mistakes = state.mistakes.filter(function (m) {
-            return m.skillId !== sk;
-          });
-        });
-      }
       if (state.badges.indexOf('mistake_hunter') === -1) {
         state.badges.push('mistake_hunter');
       }
@@ -445,15 +525,10 @@
         if (r.at > l.at || (r.at === l.at && r.id > l.id)) local.outfit[slot] = r;
       });
 
-      // 合并错题（按 skillId 去重）
-      var seenSkills = {};
-      local.mistakes.forEach(function (m) { if (m && m.skillId) seenSkills[m.skillId] = true; });
-      (remote.mistakes || []).forEach(function (m) {
-        if (m && m.skillId && !seenSkills[m.skillId]) {
-          seenSkills[m.skillId] = true;
-          local.mistakes.push(m);
-        }
-      });
+      // 保留巩固证据，防止旧设备把已掌握的错题加回来。
+      var reviews=combineReviews(local.reviewMastery,remote.reviewMastery,local.mistakes.concat(remote.mistakes));
+      local.reviewMastery=reviews.map;
+      local.mistakes=reviews.mistakes;
 
       // 今日统计若同天取较大值
       if (remote.daily && local.daily && remote.daily.date === local.daily.date) {

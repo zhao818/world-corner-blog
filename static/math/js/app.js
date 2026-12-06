@@ -685,7 +685,7 @@
     var startBtn = $('btn-start-review');
     if (mistakes.length > 0) {
       $('review-hero-title').textContent = '发现 ' + mistakes.length + ' 个薄弱知识点';
-      $('review-hero-sub').textContent = '系统会用全新数字重新出题，答对后自动移出错题本！';
+      $('review-hero-sub').textContent = '同一知识点连续独立答对两道不同的题，就会自动移出错题本。';
       startBtn.disabled = false;
     } else {
       $('review-hero-title').textContent = '太棒了，目前没有积压错题！';
@@ -720,7 +720,7 @@
           '<div class="mistake-item">' +
             '<div class="mistake-head">' +
               '<span class="mistake-skill">' + escapeHtml(m.levelTitle || m.skillId) + '</span>' +
-              '<span class="pill-tag">出错 ' + (m.count || 1) + ' 次</span>' +
+              '<span class="pill-tag">已巩固 ' + Storage.reviewProgress(m.skillId) + '/2</span>' +
             '</div>' +
             '<div class="mistake-q">' + escapeHtml(m.promptText) + '</div>' +
             (m.tip ? '<div class="mistake-tip">' + escapeHtml(m.tip) + '</div>' : '') +
@@ -1457,6 +1457,14 @@
     }
   }
 
+  function makeReviewVariant(skillId) {
+    var E=global.MathEngine, Study=global.MathStudyMembership;
+    var known=Storage.reviewFingerprints(skillId), q=E.generateSkillQuestion(skillId);
+    if(!Study||!Study.fingerprint)return q;
+    for(var i=0;i<16&&known.indexOf(Study.fingerprint(q))!==-1;i++)q=E.generateSkillQuestion(skillId);
+    return q;
+  }
+
   function startReviewSession() {
     var E = global.MathEngine;
     var st = Storage.get();
@@ -1480,7 +1488,7 @@
 
     var picked = mistakes.slice(0, 5);
     var questions = picked.map(function (m) {
-      var q = E.generateSkillQuestion(m.skillId);
+      var q = makeReviewVariant(m.skillId);
       q._reviewSkill = m.skillId;
       q._reviewLevelTitle = m.levelTitle;
       return q;
@@ -1501,6 +1509,7 @@
       userAnswer: null,
       checked: false,
       resolvedSkills: [],
+      masteryFollowUps: Object.create(null),
       retrySkillsQueued: {}
     };
 
@@ -2036,9 +2045,28 @@
       session.combo += 1;
       Sound.correct(session.combo);
 
-      if (session.mode === 'review' && q._reviewSkill && independent &&
-          Storage.get().studyMembership.skills[q._reviewSkill]?.reviewed) {
-        session.resolvedSkills.push(q._reviewSkill);
+      var mastery = null;
+      // A fresh retry without help counts for mastery, not for the separate learning-points rules.
+      if (!session.questionAssisted && (session.mode === 'review' || session.mode === 'level') && global.MathStudyMembership) {
+        var skill = q._reviewSkill || q.skillId;
+        mastery = Storage.recordReviewCorrect(skill, global.MathStudyMembership.fingerprint(q));
+        if (mastery && mastery.fresh) {
+          session.reviewMasteryChanged = true;
+          if (session.mode === 'review') {
+            if (mastery.cleared) session.resolvedSkills.push(skill);
+            else if (!session.masteryFollowUps[skill]) {
+              session.masteryFollowUps[skill] = true;
+              var nextMastery = makeReviewVariant(skill);
+              if (Storage.reviewFingerprints(skill).indexOf(global.MathStudyMembership.fingerprint(nextMastery)) === -1) {
+                nextMastery._reviewSkill = skill;
+                nextMastery._reviewLevelTitle = q._reviewLevelTitle;
+                nextMastery._isRetry = true;
+                session.queue.push(nextMastery);
+                session.totalGoal += 1;
+              }
+            }
+          }
+        }
       }
 
       var praises = ['太棒了！', '漂亮，完全正确！', '思路很清晰！', '干得漂亮！'];
@@ -2049,6 +2077,12 @@
         : praises[session.correctCount % praises.length];
       $('feedback-detail').innerHTML = res.feedbackHtml || q.explanationHtml || '';
       if ($('btn-feedback-tutor')) $('btn-feedback-tutor').hidden = true;
+      if (mastery) {
+        var progress = document.createElement('p');
+        progress.textContent = mastery.cleared ? '已独立答对两道不同的题，自动移出错题本。' :
+          '错题巩固 ' + mastery.count + '/2，继续独立做对一道不同的题。';
+        $('feedback-detail').append(progress);
+      }
       nextBtn.className = 'btn-3d btn-green full-btn';
       nextBtn.textContent = session.queue.length === 0 ? '查看通关结算 →' : '继续';
     } else {
@@ -2060,7 +2094,8 @@
       Sound.wrong();
       if (session.mode !== 'personal') Storage.loseHeart();
 
-      // 记入错题本
+      // 记入错题本；提前退出时也要保存本次巩固重置。
+      if (session.mode === 'review' || session.mode === 'level') session.reviewMasteryChanged = true;
       Storage.recordMistake(
         q.skillId,
         session.level ? session.level.title : '综合练习',
@@ -2154,9 +2189,11 @@
       $('complete-sub').textContent = isChallenge ? (passed ? '本次全对且未使用提示，可到我的装扮查看新称号。' : '独立全对才会获得称号，准备好再来。') :
         diagnostic ? '路线已根据答题结果调整，下次先练容易卡住的地方。' : '回到专属路线查看下一步，或调整学习重点。';
     } else if (session.mode === 'review') {
-      result = Storage.completeReviewSession(acc, session.resolvedSkills);
+      result = Storage.completeReviewSession(acc);
       $('complete-title').textContent = '错题特训完成！';
-      $('complete-sub').textContent = '攻克了 ' + session.resolvedSkills.length + ' 个薄弱点，记忆更牢了！';
+      $('complete-sub').textContent = session.resolvedSkills.length ?
+        '已巩固 ' + session.resolvedSkills.length + ' 个知识点，自动移出了错题本。' :
+        '没有移除题目。每个知识点的巩固进度会保留，下次接着练。';
     } else {
       result = Storage.completeLevel(
         session.level.id,
@@ -2244,6 +2281,7 @@
   }
 
   function closePlayOverlay() {
+    if (session && !session.finished && session.reviewMasteryChanged) pushMathToCloud(true);
     $('play-overlay').hidden = true;
     $('play-overlay').classList.remove('study-focus');
     session = null;
@@ -2511,14 +2549,6 @@
     $('btn-start-review').addEventListener('click', function () {
       Sound.tap();
       startReviewSession();
-    });
-
-    $('btn-clear-mistakes').addEventListener('click', function () {
-      if (Storage.get().mistakes.length === 0) return;
-      Storage.clearAllMistakes();
-      syncTopbar();
-      renderReviewTab();
-      showToast('已清空错题记录');
     });
 
     $('toggle-sound').addEventListener('change', function (e) {
