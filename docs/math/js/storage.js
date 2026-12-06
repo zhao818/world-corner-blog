@@ -234,8 +234,9 @@
   function save() {
     try {
       global.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      return true;
     } catch (e) {
-      // ignore quota/private mode errors
+      return false;
     }
   }
 
@@ -342,6 +343,8 @@
         existing.promptText = cleanPrompt;
         existing.tip = tip || existing.tip;
         existing.updatedAt = missAt;
+        state.mistakes.splice(i, 1);
+        state.mistakes.unshift(existing);
       } else {
         state.mistakes.unshift({
           id: 'm_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
@@ -356,7 +359,7 @@
       if (state.mistakes.length > 30) {
         state.mistakes = state.mistakes.slice(0, 30);
       }
-      save();
+      return { saved: save(), updated: Boolean(existing) };
     },
     reviewProgress: function (skillId) {
       return mergeReviewEntry(state.reviewMastery[skillId],null).answers.length;

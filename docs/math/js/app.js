@@ -2133,9 +2133,9 @@
 
       // 记入错题本；提前退出时也要保存本次巩固重置。
       if (session.mode === 'review' || session.mode === 'level') session.reviewMasteryChanged = true;
-      Storage.recordMistake(
-        q.skillId,
-        session.level ? session.level.title : '综合练习',
+      var mistake = Storage.recordMistake(
+        q._reviewSkill || q.skillId,
+        q._reviewLevelTitle || (session.level && session.level.title) || '综合练习',
         q.promptHtml,
         (res.feedbackHtml || q.explanationHtml || '').replace(/<[^>]+>/g, '').slice(0, 110)
       );
@@ -2154,6 +2154,14 @@
       $('feedback-ico').textContent = '!';
       $('feedback-title').textContent = '差一点点，看看解析：';
       $('feedback-detail').innerHTML = res.feedbackHtml || q.explanationHtml || '';
+      if (mistake) {
+        var recorded = document.createElement('p');
+        recorded.className = 'mistake-record-status';
+        recorded.textContent = mistake.saved
+          ? (mistake.updated ? '已更新错题本：同一知识点合并记录，已放到最上方。' : '已记入错题本。')
+          : '错题暂未能保存到本机，刷新后可能会丢失。';
+        $('feedback-detail').append(recorded);
+      }
       if ($('btn-feedback-tutor')) $('btn-feedback-tutor').hidden = false;
       nextBtn.className = 'btn-3d btn-red full-btn';
       nextBtn.textContent = '明白了，继续';
