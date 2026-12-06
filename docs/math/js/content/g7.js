@@ -115,7 +115,12 @@
       task('减去负数','a − (−b) = a + b。','先把减法改成加相反数。',function(a,b){return q('选出与 '+a+' − (−'+b+') 相等的式子。',a+' + '+b,'被减数不变，减去 −'+b+' 就等于加 '+b+'。','choice',[a+' − '+b,'−'+a+' + '+b,'−'+a+' − '+b]);})
     ]),
     level('分数加减与应用','adding_and_subtracting_fractions negative-number-addition-and-subtraction--interpretation-problems adding-negative-numbers-word-problems',[
-      task('负分数加减','同分母分数相加减，只加减分子。','把减去负分数换成加正分数。',function(a,b,c){var d=c+3;return q('求 '+frac(-a,d)+' − ('+frac(-b,d)+') 的值。',frac(b-a,d),'通分到 '+d+'，分子为 −'+a+' + '+b+'，化成 '+frac(b-a,d)+'。');}),
+      task('负分数加减','同分母分数相加减，分母不变，只加减分子。','把减去负分数换成加对应的正分数。',function(a,b,c){
+        var d=c+3, first='−'+a+'/'+d, second=b+'/'+d, merged=signed(b-a)+'/'+d, answer=frac(b-a,d);
+        return q('求 '+first+' − (−'+second+') 的值。', answer,
+          '先改写：'+first+' + '+second+'。分母都是 '+d+'，不用通分；分子是 −'+a+' + '+b+
+          '，得到 '+merged+(merged === answer ? '。' : '，化简得 '+answer+'。'));
+      }),
       task('实际读数的变化','变化量等于终值减初值。','下降是负的变化；变化的绝对值才是下降量。',function(a,b){return q('清晨 −'+a+' ℃，午间 '+b+' ℃。下列说法哪项正确？','升温 '+(a+b)+' ℃','终值减初值：'+b+' − (−'+a+') = '+(a+b)+'。','choice',['降温 '+(a+b)+' ℃','升温 '+b+' ℃','降温 '+a+' ℃']);})
     ]),
     level('有理数乘除','signs-of-expressions multiplying_and_dividing_negative_numbers dividing-negative-numbers one-step-equations-with-negatives--multiply---divide- negative-number-word-problems-1',[

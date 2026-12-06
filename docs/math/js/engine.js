@@ -20,6 +20,77 @@
     return html;
   }
 
+  // Typeset only rendered math text, never the stored answer or source markup.
+  function typesetFractions(root) {
+    var doc = root.ownerDocument;
+    var walker = doc.createTreeWalker(root, 4);
+    var nodes = [];
+    var node;
+    while ((node = walker.nextNode())) {
+      if (node.nodeValue.indexOf('/') !== -1 &&
+          !node.parentElement.closest('.m-frac, .lesson-fraction, a, svg, math, code, pre, script, style, textarea')) nodes.push(node);
+    }
+    nodes.forEach(function (textNode) {
+      var source = textNode.nodeValue;
+      // Exclude URLs, chained dates and decimal fragments. Leave ratios and input untouched.
+      var pattern = /(?:https?:\/\/|www\.)\S+|(^|[^\d./])([−-]?)(\d+)[ \t]*\/[ \t]*(\d+)(?![\d./])/gi;
+      var part = doc.createDocumentFragment();
+      var at = 0;
+      var match;
+      while ((match = pattern.exec(source))) {
+        if (match[2] == null) continue;
+        var sign = match[2];
+        var numerator = match[3];
+        var denominator = match[4];
+        part.appendChild(doc.createTextNode(source.slice(at, match.index) + match[1]));
+        var wrap = doc.createElement('span');
+        wrap.className = 'lesson-fraction';
+        wrap.setAttribute('role', 'math');
+        wrap.setAttribute('aria-label', (sign ? '负' : '') + denominator + '分之' + numerator);
+        wrap.innerHTML = (sign ? '−' : '') + formatMath(numerator + '/' + denominator);
+        part.appendChild(wrap);
+        at = pattern.lastIndex;
+      }
+      if (at) {
+        part.appendChild(doc.createTextNode(source.slice(at)));
+        textNode.replaceWith(part);
+      }
+    });
+    root.querySelectorAll('.m-frac').forEach(function (frac) {
+      if (frac.closest('.lesson-fraction, svg, math, code, pre')) return;
+      var num = frac.querySelector('.m-num');
+      var den = frac.querySelector('.m-den');
+      if (!num || !den) return;
+      var n = num.textContent.trim();
+      var d = den.textContent.trim();
+      if (!/^[−-]?\d+$/.test(n) || !/^\d+$/.test(d)) return;
+      var wrap = doc.createElement('span');
+      var sign = /^[−-]/.test(n);
+      wrap.className = 'lesson-fraction';
+      wrap.setAttribute('role', 'math');
+      wrap.setAttribute('aria-label', (sign ? '负' : '') + d + '分之' + n.replace(/^[−-]/, ''));
+      frac.replaceWith(wrap);
+      if (sign) {
+        wrap.appendChild(doc.createTextNode('−'));
+        num.textContent = n.slice(1);
+      }
+      wrap.appendChild(frac);
+    });
+  }
+
+  function mathPlainText(html) {
+    var text = String(html || '');
+    if (typeof document === 'undefined' || text.indexOf('<') === -1) return text.replace(/<[^>]+>/g, '');
+    var template = document.createElement('template');
+    template.innerHTML = text;
+    template.content.querySelectorAll('.m-frac').forEach(function (frac) {
+      var num = frac.querySelector('.m-num');
+      var den = frac.querySelector('.m-den');
+      if (num && den) frac.replaceWith(num.textContent.trim() + '/' + den.textContent.trim());
+    });
+    return template.content.textContent;
+  }
+
   function nextInt(skillId, min, max) {
     var n = calls[skillId] || 0;
     calls[skillId] = n + 1;
@@ -858,6 +929,8 @@
 
   global.MathEngine = {
     formatMath: formatMath,
+    typesetFractions: typesetFractions,
+    mathPlainText: mathPlainText,
     parseNumeric: parseNumeric,
     generateSkillQuestion: generateSkillQuestion,
     generateLevelQuestions: generateLevelQuestions,

@@ -326,7 +326,8 @@
     },
     recordMistake: function (skillId, levelTitle, promptText, tip) {
       if (typeof skillId !== 'string' || !/^[A-Za-z0-9_.-]{1,96}$/.test(skillId)) return;
-      var cleanPrompt = String(promptText || '').replace(/<[^>]+>/g, '').slice(0, 80);
+      var plain = global.MathEngine && global.MathEngine.mathPlainText;
+      var cleanPrompt = (plain ? plain(promptText) : String(promptText || '').replace(/<[^>]+>/g, '')).slice(0, 80);
       var existing = null;
       for (var i = 0; i < state.mistakes.length; i++) {
         if (state.mistakes[i].skillId === skillId) {
