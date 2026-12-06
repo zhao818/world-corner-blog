@@ -153,17 +153,62 @@
     });
   }
 
-  // The keypad string is the grading value; only its visible preview is stacked.
+  // A space separates the whole part from the fraction during entry.
+  function mixedParts(value) {
+    return /^(-?)(\d+) (\d*)(?:\/(\d*))?$/.exec(value);
+  }
+
+  function mixedAsFraction(value) {
+    var m = mixedParts(value);
+    if (!m || !m[3] || !m[4] || +m[3] <= 0 || +m[3] >= +m[4]) return null;
+    var d = +m[4], n = +m[2] * d + +m[3];
+    if (!Number.isSafeInteger(n) || !Number.isSafeInteger(d)) return null;
+    var a = n, b = d;
+    while (b) { var remainder = a % b; a = b; b = remainder; }
+    return m[1] + (n / a) + '/' + (d / a);
+  }
+
+  function answerForTransport(value) {
+    return typeof value === 'string' ? mixedAsFraction(value) || value : value;
+  }
+
+  function nextKeypadValue(value, key, limit) {
+    if (key === 'BACK') return value.slice(0, -1);
+    if (key === 'CLEAR') return '';
+    if (key === '-') {
+      if (value.indexOf(':') !== -1) return value;
+      if (value.charAt(0) === '-') return value.slice(1);
+      return value.length < limit ? '-' + value : value;
+    }
+    if (value.length >= limit) return value;
+    if (key === 'MIXED') return /^-?\d+$/.test(value) ? value + ' ' : value;
+    if (key === '/') return /^-?(?:\d+(?:\.\d+)?|\d+ \d+)$/.test(value) ? value + '/' : value;
+    if (value.indexOf(' ') !== -1 && !/^\d$/.test(key)) return value;
+    if (value.indexOf('/') !== -1 &&
+        (!/^[\d.]$/.test(key) || (key === '.' && /\/(?:|\d*\.\d*)$/.test(value)))) return value;
+    return value + key;
+  }
+
+  function keypadValueReady(value) {
+    if (value.indexOf(' ') !== -1) return mixedAsFraction(value) !== null;
+    return !!value && value !== '-' && !/\/$/.test(value);
+  }
+
   function renderKeypadValue(element, value) {
+    var mixed = mixedParts(value);
     var fraction = /^(-?)(\d+(?:\.\d+)?)\/(\d*(?:\.\d*)?)$/.exec(value);
-    if (!fraction) { element.textContent = value; return; }
-    var denominator = fraction[3];
-    var label = (fraction[1] ? '负' : '') + (denominator
-      ? denominator + '分之' + fraction[2] : '分子 ' + fraction[2] + '，尚未输入分母');
-    element.innerHTML = '<span class="lesson-fraction typedFraction" role="math" aria-label="' + label + '">' +
-      (fraction[1] ? '−' : '') + '<span class="m-frac"><span class="m-num">' + fraction[2] +
-      '</span><span class="m-den' + (denominator ? '' : ' typedDenomEmpty') + '">' +
-      (denominator || '□') + '</span></span></span>';
+    if (!mixed && !fraction) { element.textContent = value; return; }
+    var sign = mixed ? mixed[1] : fraction[1];
+    var num = mixed ? mixed[3] : fraction[2];
+    var den = mixed ? mixed[4] : fraction[3];
+    var label = (sign ? '负' : '') + (mixed ? mixed[2] + '又' : '') +
+      (den ? den + '分之' + num : (num ? '分子 ' + num + '，未填写分母' : '请填写分子'));
+    element.innerHTML = '<span class="lesson-fraction typedFraction' +
+      (mixed ? ' mixedNumber' : '') + '" role="math" aria-label="' + label + '">' +
+      (sign ? '−' : '') + (mixed ? '<span class="typedWhole">' + mixed[2] + '</span>' : '') +
+      '<span class="m-frac"><span class="m-num' + (num ? '' : ' typedDenomEmpty') + '">' +
+      (num || '□') + '</span><span class="m-den' + (den ? '' : ' typedDenomEmpty') + '">' +
+      (den || '□') + '</span></span></span>';
   }
 
   function mathPlainText(html) {
@@ -933,7 +978,10 @@
   }
 
   function parseNumeric(raw) {
-    var str = String(raw == null ? '' : raw).trim().replace(/\s+/g, '').replace(/−/g, '-').replace(/,/g, '');
+    var entered = String(raw == null ? '' : raw).trim().replace(/−/g, '-');
+    var mixed = mixedAsFraction(entered);
+    if (!mixed && mixedParts(entered)) return NaN;
+    var str = (mixed || entered).replace(/\s+/g, '').replace(/,/g, '');
     if (!str) return NaN;
     var ratio = str.match(/^(-?\d+(?:\.\d+)?):(-?\d+(?:\.\d+)?)$/);
     if (ratio) {
@@ -960,13 +1008,20 @@
       return { correct: false, feedbackHtml: wrong ? escapeHtml(wrong) : (question.explanationHtml || '再看一眼数量关系和运算符号。') };
     }
     if (question.type === 'keypad') {
-      var input = String(raw == null ? '' : raw).trim().replace(/\s+/g, '').replace(/−/g, '-').replace(/：/g, ':');
+      var entered = String(raw == null ? '' : raw).trim().replace(/−/g, '-').replace(/：/g, ':');
+      var mixed = mixedAsFraction(entered);
+      var invalidMixed = mixedParts(entered) && !mixed;
+      var input = invalidMixed ? '' : mixed ? entered : entered.replace(/\s+/g, '');
       if (question.unit === '%' && input.endsWith('%')) input = input.slice(0, -1);
       var accepted = question.accepted || [];
       correct = input === String(question.answer).trim();
       if (!correct && !question.requireExactRatio) {
         for (var i = 0; i < accepted.length; i++) if (input === String(accepted[i]).trim()) correct = true;
-        if (!correct && typeof question.numericValue === 'number') {
+        if (!correct && mixed && !question.unit) {
+          var expected = parseNumeric(question.answer);
+          correct = Number.isFinite(expected) && Math.abs(parseNumeric(mixed) - expected) < 1e-12;
+        }
+        if (!correct && !invalidMixed && (!mixed || !question.unit) && typeof question.numericValue === 'number') {
           var parsed = parseNumeric(input);
           correct = isFinite(parsed) && Math.abs(parsed - question.numericValue) <= 1e-4;
         }
@@ -1038,6 +1093,9 @@
     formatMath: formatMath,
     typesetFractions: typesetFractions,
     renderKeypadValue: renderKeypadValue,
+    nextKeypadValue: nextKeypadValue,
+    keypadValueReady: keypadValueReady,
+    answerForTransport: answerForTransport,
     mathPlainText: mathPlainText,
     parseNumeric: parseNumeric,
     generateSkillQuestion: generateSkillQuestion,

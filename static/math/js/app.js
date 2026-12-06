@@ -1631,7 +1631,7 @@
 
     renderQuestionInteract(q);
     global.MathEngine.typesetFractions($('quiz-prompt'));
-    $('quiz-interact').querySelectorAll('button').forEach(global.MathEngine.typesetFractions);
+    if (q.type !== 'match') $('quiz-interact').querySelectorAll('button').forEach(global.MathEngine.typesetFractions);
     $('quiz-scroll').scrollTop = 0;
   }
 
@@ -1892,6 +1892,7 @@
           });
           rightEl.appendChild(rbtn);
         });
+        global.MathEngine.typesetFractions(mwrap);
         ro.textContent = doneCount === q.left.length ? '全部配对完成，点「检查」验证 ✅'
           : ('已配对 ' + doneCount + ' / ' + q.left.length + (session.matchPick ? ' · 再点右侧对应项' : ' · 点左侧一项开始'));
         $('btn-check-answer').disabled = doneCount !== q.left.length;
@@ -2033,22 +2034,7 @@
   function handleKeypadPress(key) {
     if (!session || session.checked || !session.currentQ || session.currentQ.type !== 'keypad') return;
     Sound.tap();
-    var cur = String(session.userAnswer || '');
-    if (key === 'BACK') {
-      cur = cur.slice(0, -1);
-    } else if (key === 'CLEAR') {
-      cur = '';
-    } else if (key === '-') {
-      // 空白也能先输负号；填完数字再按仍可切换整体符号（包括分数）。
-      if (cur.indexOf(':') === -1) {
-        if (cur.charAt(0) === '-') cur = cur.slice(1);
-        else if (cur.length < 12) cur = '-' + cur;
-      }
-    } else if (key === '/') {
-      if (/^-?\d+(?:\.\d+)?$/.test(cur) && cur.length < 12) cur += key;
-    } else if (cur.length < 12) {
-      cur += key;
-    }
+    var cur = global.MathEngine.nextKeypadValue(String(session.userAnswer || ''), key, 12);
     session.userAnswer = cur;
     var disp = $('keypad-display');
     var valEl = $('keypad-value');
@@ -2060,7 +2046,7 @@
     } else {
       disp.classList.remove('empty');
       global.MathEngine.renderKeypadValue(valEl, cur);
-      $('btn-check-answer').disabled = (cur === '-' || /\/$/.test(cur));
+      $('btn-check-answer').disabled = !global.MathEngine.keypadValueReady(cur);
     }
   }
 
@@ -2546,6 +2532,9 @@
         if (/^[0-9\-−－\/\.:%]$/.test(e.key)) {
           e.preventDefault();
           handleKeypadPress(e.key === '−' || e.key === '－' ? '-' : e.key);
+        } else if (e.key === ' ' && (!target || !target.closest || !target.closest('button, a, summary'))) {
+          e.preventDefault();
+          handleKeypadPress('MIXED');
         } else if (e.key === 'Backspace') {
           e.preventDefault();
           handleKeypadPress('BACK');

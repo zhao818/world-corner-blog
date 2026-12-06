@@ -918,7 +918,7 @@
               '<button type="button" class="k-btn" data-pkey="4">4</button>' +
               '<button type="button" class="k-btn" data-pkey="5">5</button>' +
               '<button type="button" class="k-btn" data-pkey="6">6</button>' +
-              '<button type="button" class="k-btn k-op" data-pkey="/">/</button>' +
+              '<button type="button" class="k-btn k-op k-fraction" data-pkey="/" aria-label="分数线，接着输入分母">分数线</button>' +
               '<button type="button" class="k-btn k-op" data-pkey=":">:</button>' +
             '</div>' +
             '<div class="keypad-row">' +
@@ -930,6 +930,7 @@
             '</div>' +
             '<div class="keypad-row">' +
               '<button type="button" class="k-btn k-wide" data-pkey="0">0</button>' +
+              '<button type="button" class="k-btn k-op k-mixed" data-pkey="MIXED" aria-label="带分数，输完整数后按此键">带分数</button>' +
               '<button type="button" class="k-btn k-clear" data-pkey="CLEAR">清空</button>' +
             '</div>' +
           '</div>' +
@@ -954,17 +955,7 @@
         if (!race || race.locked || race.pendingAnswer) return;
         root.MathSound.tap();
         var key = btn.getAttribute('data-pkey');
-        var val = String(race.userAnswer || '');
-        if (key === 'BACK') val = val.slice(0, -1);
-        else if (key === 'CLEAR') val = '';
-        else if (key === '-') {
-          if (val.indexOf(':') === -1) {
-            if (val.charAt(0) === '-') val = val.slice(1);
-            else if (val.length < 16) val = '-' + val;
-          }
-        } else if (key === '/') {
-          if (/^-?\d+(?:\.\d+)?$/.test(val) && val.length < 16) val += key;
-        } else if (val.length < 16) val += key;
+        var val = root.MathEngine.nextKeypadValue(String(race.userAnswer || ''), key, 16);
         race.userAnswer = val;
         var disp = $('pq-keypad-display');
         var textEl = $('pq-keypad-value');
@@ -972,7 +963,7 @@
           disp.classList.toggle('empty', !val);
           root.MathEngine.renderKeypadValue(textEl, val || '请点击下方数字输入');
         }
-        $('btn-pq-submit').disabled = (!val || val === '-' || /\/$/.test(val));
+        $('btn-pq-submit').disabled = !root.MathEngine.keypadValueReady(val);
       });
     });
   }
@@ -1346,7 +1337,7 @@
         payload: {
           seq: answeredSeq,
           requestId: 'r_' + answeredSeq + '_' + Date.now(),
-          answer: isTimeout ? null : active.userAnswer,
+          answer: isTimeout ? null : root.MathEngine.answerForTransport(active.userAnswer),
           elapsedMs: isTimeout ? 99999 : elapsedMs
         },
       };

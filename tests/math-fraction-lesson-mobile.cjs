@@ -83,12 +83,14 @@ async function main() {
       await page.locator('[data-view="2d"]').tap();
       await page.evaluate(() => {
         const E=MathEngine, previous=E.generateLevelQuestions;
-        const params={a:15,b:11,c:8,d:2};
+        const params={a:6,b:3,c:7,d:2};
         E.generateLevelQuestions=function(level){
           if(level.id!=='g7_u1_l9')return previous.apply(this,arguments);
-          return [MathContent.get('g7').skills.g7_u1_l9_s3.make(Object.assign({},MathQuestHelpers, {
-            int: id => params[id.slice(-1)]
-          }))];
+          const skills = MathContent.get('g7').skills;
+          const make = (id, args) => skills[id].make(Object.assign({}, MathQuestHelpers, {
+            int: key => args[key.slice(-1)]
+          }));
+          return [make('g7_u1_l9_s3',params), make('g7_u1_l9_s1',{a:11,b:7,c:4,d:2})];
         };
       });
       await page.locator('[data-m2d-level=g7_u1_l9]').tap();
@@ -131,24 +133,71 @@ async function main() {
       const mix=prompt.locator('.mixedNumber');
       assert.equal(await mix.evaluate(el=>getComputedStyle(el).whiteSpace),'nowrap');
       assert.equal(await mix.locator('.m-num').innerText(),'1');
-      assert.equal(await mix.locator('.m-den').innerText(),'10');
-      assert.equal(await prompt.evaluate(el=>MathEngine.mathPlainText(el.innerHTML)),'计算：−15 1/10 ÷ 11/10 = ？');
+      assert.equal(await mix.locator('.m-den').innerText(),'9');
+      assert.equal(await prompt.evaluate(el=>MathEngine.mathPlainText(el.innerHTML)),'计算：−6 1/9 ÷ 1/3 = ？');
       const keyTap=key=>page.locator('[data-key="'+key+'"]').tap();
-      for (const key of ['-','1','5','1','/']) await keyTap(key);
+      for (const key of ['-','5','5','/']) await keyTap(key);
       const preview=page.locator('#keypad-value .typedFraction');
-      assert.equal(await preview.locator('.m-num').innerText(),'151');
+      assert.equal(await preview.locator('.m-num').innerText(),'55');
       assert.equal(await preview.locator('.typedDenomEmpty').innerText(),'□');
       assert.equal(await page.locator('#btn-check-answer').isEnabled(),false);
-      await keyTap('1'); await keyTap('1');
-      assert.equal(await preview.locator('.m-den').innerText(),'11');
-      assert.equal(await preview.evaluate(el=>MathEngine.mathPlainText(el.outerHTML)),'−151/11');
+      await keyTap('3');
+      assert.equal(await preview.locator('.m-den').innerText(),'3');
+      assert.equal(await preview.evaluate(el=>MathEngine.mathPlainText(el.outerHTML)),'−55/3');
       assert.equal(await preview.evaluate(el=>el.querySelector('.m-num').getBoundingClientRect().top < el.querySelector('.m-den').getBoundingClientRect().top), true);
       await keyTap('BACK');
-      assert.equal(await preview.locator('.m-den').innerText(),'1');
-      await keyTap('1');
+      assert.equal(await preview.locator('.m-den').innerText(),'□');
+      await keyTap('CLEAR');
+      for(const key of ['-','1','8','MIXED']) await keyTap(key);
+      assert.equal(await preview.locator('.typedWhole').innerText(),'18');
+      assert.equal(await preview.locator('.typedDenomEmpty').count(),2);
+      for(const key of ['1','/','0']) await keyTap(key);
+      assert.equal(await page.locator('#btn-check-answer').isEnabled(),false);
+      for(const key of ['BACK','3']) await keyTap(key);
+      assert.equal(await preview.getAttribute('aria-label'),'负18又3分之1');
+      assert.equal(await preview.locator('.m-den').innerText(),'3');
       await page.locator('#btn-check-answer').tap();
       await page.locator('.feedback-drawer.is-correct').waitFor({ state:'visible' });
-      console.log('PASS: '+width+'px reported mixed-number example, exact input -151/11 accepted');
+      await page.locator('#btn-next-question').tap();
+      await page.evaluate(()=>{
+        const grade=MathEngine.checkAnswer;
+        MathEngine.checkAnswer=(q, answer)=>{
+          const result=grade(q,answer);
+          window.__matchGrade={left:q.left,right:q.right,expected:q.answer,answer,result};
+          return result;
+        };
+      });
+      const match = page.locator('.match-item');
+      const stacked = async () => {
+        assert.equal(await match.count(),4);
+        assert.equal(await match.locator('.m-frac').count(),4);
+        assert.equal(await match.evaluateAll(nodes=>nodes.every(n=>!n.textContent.includes('/'))),true);
+      };
+      await stacked();
+      const left = page.locator('.match-item.left');
+      const right = page.locator('.match-item.right');
+      for (let i=0;i<2;i++) {
+        await left.nth(i).tap();
+        await stacked();
+        const matchSign = (i === 0 ? '11/7' : '−11/7');
+        const texts = await right.evaluateAll(nodes=>nodes.map(n=>{
+          const label=n.cloneNode(true);
+          label.querySelector('.match-badge')?.remove();
+          return MathEngine.mathPlainText(label.innerHTML);
+        }));
+        const target = texts.indexOf(matchSign);
+        assert.notEqual(target, -1, JSON.stringify(texts));
+        await right.nth(target).tap();
+        await stacked();
+      }
+      await left.first().tap();
+      await stacked();
+      await right.locator('xpath=./self::button[not(contains(@class,"paired"))]').tap();
+      await stacked();
+      await page.locator('#btn-check-answer').tap();
+      assert.equal(await page.evaluate(()=>window.__matchGrade?.result.correct), true, JSON.stringify(await page.evaluate(()=>window.__matchGrade)));
+      await page.locator('.feedback-drawer.is-correct').waitFor({ state:'visible' });
+      console.log('PASS: '+width+'px mixed-number entry and scoring; fraction cards stay stacked through pairing and re-pairing');
       await page.close();
     }
   } finally { await browser.close(); }

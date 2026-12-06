@@ -60,7 +60,7 @@ function harness(opts = {}) {
     setInterval: (fn, delay) => timer(fn, delay, true),
     clearTimeout: id => jobs.delete(id), clearInterval: id => jobs.delete(id),
     document: { getElementById: node, createElement: stubNode },
-    MathEngine: { checkAnswer: opts.check || (() => ({ correct: true })), typesetFractions: none, mathPlainText: value => value || '', renderKeypadValue: runtime.window.MathEngine.renderKeypadValue },
+    MathEngine: { ...runtime.window.MathEngine, checkAnswer: opts.check || (() => ({ correct: true })), typesetFractions: none, mathPlainText: value => value || '', renderKeypadValue: runtime.window.MathEngine.renderKeypadValue },
     MathPartyScoring: { TIME_LIMIT: { keypad: 15 }, questionScore: () => ({ total: 100 }) },
     MathPartyAPI: {
       submitAnswer: opts.submit || (() => Promise.reject(new Error('Unexpected submission'))),
@@ -295,4 +295,18 @@ test('party keypad previews numerator and denominator without changing graded an
   assert.equal(h.node('btn-pq-submit').disabled,true);
   keys.get('CLEAR')();
   assert.equal(race.userAnswer,'');
+});
+
+test('mixed-answer multiplayer requests use the existing signed fraction wire format', async () => {
+  const sent = [];
+  const h = harness({ submit: (room, payload) => {
+    sent.push(payload.answer);
+    return Promise.resolve({ correct: true, scoreDelta: 100 });
+  } });
+  const active = makeRace('pvp1v1');
+  active.userAnswer = '-18 1/3';
+  h.setup(active);
+  h.submitPartyAnswer();
+  await flush();
+  assert.deepEqual(sent, ['-55/3']);
 });
