@@ -62,3 +62,17 @@ test('distinct proof merges across devices but later wrong invalidates old proof
   assert.equal(c.snapshot().mistakes.length,1);
   assert.equal(c.s.reviewProgress(skill),0);
 });
+
+test('repeated mistakes move to the top immediately and count as the same skill',()=>{
+  const recent=Array.from({length:29},(_,i)=>({id:'n'+i,skillId:'new'+i,updatedAt:200-i}));
+  const a=device({mistakes:[...recent,...seed.mistakes]});
+  const r=a.s.recordMistake(skill,'Number line','New miss','');
+  assert.equal(r.saved,true);
+  assert.equal(r.updated,true);
+  const rows=a.snapshot().mistakes;
+  assert.equal(rows.length,30);
+  assert.equal(rows[0].skillId,skill);
+  assert.equal(rows[0].promptText,'New miss');
+  assert.equal(rows[0].count,2);
+  assert.equal(device(a.snapshot()).snapshot().mistakes[0].skillId,skill);
+});
