@@ -22,7 +22,7 @@ async function main() {
       await page.addInitScript(() => {
         if (localStorage.getItem('wc_math_quest_v1')) return;
         const completed = {};
-        for (let i = 1; i <= 6; i++) completed['g7_u1_l'+i] = { stars: 3, perfect: true, bestAcc: 100 };
+        for (let i = 1; i <= 8; i++) completed['g7_u1_l'+i] = { stars: 3, perfect: true, bestAcc: 100 };
         localStorage.setItem('wc_math_quest_v1', JSON.stringify({ completed, settings: { mapView: '2d' } }));
       });
       await page.goto(origin + '/math/');
@@ -78,6 +78,29 @@ async function main() {
       await page.locator('.mistake-q .lesson-fraction').waitFor({ state: 'visible' });
       assert.equal(await page.locator('.mistake-q .lesson-fraction').getAttribute('aria-label'), '负6分之7');
       assert.equal(await page.locator('.mistake-tip .lesson-fraction').getAttribute('aria-label'), '负3分之1');
+      await page.locator('[data-target=map]').tap();
+      await page.locator('[data-course=g7]').tap();
+      await page.locator('[data-view="2d"]').tap();
+      await page.locator('[data-m2d-level=g7_u1_l9]').tap();
+      const formula = page.locator('#lesson-formula');
+      await formula.waitFor({state:'visible'});
+      const terms = await formula.locator('.lesson-fraction').evaluateAll(nodes => nodes.map(el => {
+        const num=el.querySelector('.m-num'), den=el.querySelector('.m-den');
+        return [num.textContent,den.textContent,num.getBoundingClientRect().top<den.getBoundingClientRect().top,
+          num.getBoundingClientRect().width===den.getBoundingClientRect().width];
+      }));
+      assert.deepEqual(terms,[['(−a)','(−b)',true,true],['a','b',true,true],['a','(−b)',true,true],['a','b',true,true]]);
+      assert.equal(await page.locator('#lesson-intro .lesson-fraction').count(),4);
+      assert.equal(await formula.evaluate(el=>el.scrollWidth<=el.clientWidth),true);
+      const pair = await page.evaluate(()=>{
+        const e=document.createElement('div');
+        e.innerHTML=MathEngine.formatMath('(x+1)/(x−2)')+'；m/s；kg/m；2026/12/7；3:5';
+        MathEngine.typesetFractions(e);
+        return [e.querySelectorAll('.lesson-fraction').length,MathEngine.mathPlainText(e.innerHTML)];
+      });
+      assert.deepEqual(pair,[1,'(x+1)/(x−2)；m/s；kg/m；2026/12/7；3:5']);
+      if(process.env.SYMBOL_QA_SCREENSHOT && width===390) await page.screenshot({path:process.env.SYMBOL_QA_SCREENSHOT});
+      console.log('PASS: '+width+'px grade 7 level 9 symbolic formula and untouched units/dates');
       await page.close();
     }
   } finally { await browser.close(); }
