@@ -706,7 +706,8 @@
     var mistakes = st.mistakes || [];
 
     $('review-count-num').textContent = mistakes.length;
-    $('daily-date-label').textContent = Storage.todayStr();
+    var dailyTasks=C.DAILY_QUESTS;
+    $('daily-date-label').textContent = dailyTasks.filter(function(task){ return (st.daily[task.metric] || 0) >= task.target; }).length + '/' + dailyTasks.length + ' 完成';
     var startBtn = $('btn-start-review');
     if (mistakes.length > 0) {
       $('review-hero-title').textContent = '发现 ' + mistakes.length + ' 个薄弱知识点';
@@ -2336,6 +2337,10 @@
 
   /* ====== 事件绑定与启动 ====== */
   function bindEvents() {
+    var reviewAI = $('btn-review-ai');
+    if (reviewAI) reviewAI.addEventListener('click', function () {
+      if (global.MathTutor) global.MathTutor.open();
+    });
     document.querySelectorAll('.nav-item').forEach(function (btn) {
       btn.addEventListener('click', function () {
         Sound.tap();

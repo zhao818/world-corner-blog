@@ -13,7 +13,7 @@
   <link rel="manifest" href="manifest.json?v=wc-brand1">
   <link rel="icon" href="/math/icon-192.png?v=wc-brand1" type="image/png" sizes="192x192">
   <link rel="apple-touch-icon" sizes="180x180" href="/math/apple-touch-icon.png?v=wc-brand1">
-  <link rel="stylesheet" href="styles.css?v=math-20261206-ime1">
+  <link rel="stylesheet" href="styles.css?v=math-20261206-ui1">
   <link rel="stylesheet" href="party.css?v=20261204qa2">
 </head>
 <body>
@@ -204,8 +204,8 @@
       <!-- Tab 2: 错题复盘与每日任务 -->
       <section class="tab-panel" id="tab-review" data-tab="review">
         <div class="section-head">
-          <h2>错题回炉与每日任务</h2>
-          <p>攻克错题和首次通关都能获得闯关经验</p>
+          <h2>错题与复习</h2>
+          <p>重练做错的题，记下想通的那一步。</p>
         </div>
 
         <div class="card review-hero-card" id="review-hero-card">
@@ -224,36 +224,42 @@
           </button>
         </div>
 
-        <div class="card">
+        <div class="card review-book">
           <div class="card-title-row">
-            <h3>🎯 今日小任务</h3>
-            <span class="pill-tag" id="daily-date-label">今日</span>
+            <h3>错题记录本</h3>
+            <span class="pill-tag">错题巩固</span>
           </div>
-          <div id="daily-quests-list" class="quest-list"></div>
-        </div>
-
-        <div class="card">
-          <div class="card-title-row">
-            <h3>📌 错题记录本</h3>
-            <span class="pill-tag">独立做对两题自动移出</span>
-          </div>
-          <p><a id="math-forum-link" href="/math/forum/" hidden>打开数学互助区：搜题、找思路 →</a></p>
+          <p class="review-rule">同一知识点独立答对两道不同的题后，自动移出。</p>
           <p id="mistake-remove-status" class="backup-tip" role="status" hidden></p>
           <div id="mistake-list" class="mistake-list"></div>
-          <details class="peer-hints" id="math-retry-notes" hidden>
-            <summary>我记下的纠错思路（仅本机）</summary>
-            <div id="math-retry-notes-list"></div>
-          </details>
-          <details class="peer-hints" id="math-forum-mine" hidden open>
-            <summary>我分享的思路 · 数学互助区</summary>
+        </div>
+
+        <section class="card review-ideas" aria-label="解题思路">
+          <div class="card-title-row"><h3>解题思路</h3><button type="button" class="review-ai" id="btn-review-ai">问 AI 助教</button></div>
+          <a id="math-forum-link" class="review-forum-link" href="/math/forum/" hidden>
+            <span class="review-link-icon" aria-hidden="true">💬</span>
+            <span><strong>数学互助区</strong><small>搜同类题，看别人怎么想</small></span>
+            <span class="review-link-arrow" aria-hidden="true">›</span>
+          </a>
+          <details class="peer-hints" id="math-forum-mine" hidden>
+            <summary><span>我分享的思路</span><small>数学互助区</small></summary>
             <div id="math-forum-mine-list" aria-live="polite"></div>
-            <p><a href="/math/forum/?mode=editor#mine">查看我的投稿全文或撤回 →</a></p>
+            <a class="review-text-link" href="/math/forum/?mode=editor#mine">查看全文和投稿管理 <span aria-hidden="true">›</span></a>
           </details>
           <details class="peer-hints" id="math-peer-mine" hidden>
-            <summary>同题型互助 · 我分享的提示</summary>
+            <summary><span>我分享的提示</span><small>同题型互助</small></summary>
             <div id="math-peer-mine-list"></div>
           </details>
-        </div>
+          <details class="peer-hints" id="math-retry-notes" hidden>
+            <summary><span>我记下的思路</span><small>仅本机</small></summary>
+            <div id="math-retry-notes-list"></div>
+          </details>
+        </section>
+
+        <details class="card review-daily">
+          <summary><span>今日小任务</span><span class="pill-tag" id="daily-date-label">今天</span></summary>
+          <div id="daily-quests-list" class="quest-list"></div>
+        </details>
       </section>
 
       <!-- Tab 3: 可汗初高中完整大纲 -->
@@ -723,10 +729,10 @@
   <script src="js/party/party-app.js?v=math-20261206-experience1"></script>
   <script src="/js/engagement.v1.js"></script>
   <script src="js/peer-hints.js?v=20261206-mine1"></script>
-  <script src="js/forum-entry.js?v=20261206-mine1"></script>
+  <script src="js/forum-entry.js?v=20261206-ui1"></script>
   <script src="js/feedback-viewport.js?v=20261206-ime1"></script>
-  <script src="js/retry-insight.js?v=20261206-mine1"></script>
-  <script src="js/app.js?v=math-20261206-mistake1"></script>
+  <script src="js/retry-insight.js?v=20261206-ui1"></script>
+  <script src="js/app.js?v=math-20261206-ui1"></script>
 <script defer src="/js/android-device.v1.js"></script>
 </body>
 </html>

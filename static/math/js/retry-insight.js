@@ -71,21 +71,25 @@
     var auth=global.WorldCornerAuth;
     var canShare=Boolean(ctx.grade&&auth&&auth.isDeveloper&&auth.isDeveloper()&&auth.mathForum);
     root.hidden=false;
-    node('strong','这次做对了！'+(canShare?'愿意分享你怎么想通的吗？':'要不要记下你怎么想通的？'),root);
+    var header=node('div',undefined,root);header.className='insight-head';
+    node('strong','把思路记下来',header);
+    node('p',canShare?'给后来卡在这类题上的同学一个提示。':'为下次遇到同类题留个提示。',header);
     var open=button(root,canShare?'写下解题思路':'记下我的思路');
     open.onclick=function(){
       open.remove();
       var form=node('form',undefined,root);
-      node('p',ctx.where,form);
-      node('p','这次做对的题：'+ctx.prompt,form);
+      var recap=node('div',undefined,form);recap.className='insight-recap';
+      node('small',ctx.where,recap);
+      node('p',ctx.prompt,recap);
       var label=node('label','我是怎么想通的？',form);
       var entry=node('textarea','',label);
       entry.name='insight';entry.rows=2;entry.required=true;entry.minLength=3;entry.maxLength=150;
-      entry.placeholder='例：我发现等式两边都要乘，而且括号里的每一项都要乘。';
+      entry.placeholder='例：我一开始以为……后来发现……，所以改用……';
       node('p',canShare?'写数学思路即可，不填姓名、学校或联系方式；审核通过才会公开。':'这条思路只保存在当前设备，不会发到互助区。',form);
-      var save=node('button',canShare?'提交思路审核':'保存到本机',form);
-      save.type='submit';save.className='btn-outline';
-      button(form,'暂不写').onclick=reset;
+      var actions=node('div',undefined,form);actions.className='insight-actions';
+      var save=node('button',canShare?'提交思路审核':'保存到本机',actions);
+      save.type='submit';save.className='btn-outline insight-primary';
+      button(actions,'暂不写').onclick=reset;
       var status=node('p','',form);status.setAttribute('role','status');
       form.onsubmit=async function(e){
         e.preventDefault();

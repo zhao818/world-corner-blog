@@ -15,6 +15,7 @@
   var mineBox=document.getElementById('math-forum-mine');
   var mineList=document.getElementById('math-forum-mine-list');
   var mineRequest;
+  var mineHeading=mineBox?.querySelector('summary small');
   function add(tag,text,root){
     var el=document.createElement(tag); el.textContent=text; root.append(el); return el;
   }
@@ -27,6 +28,7 @@
     var timeout=setTimeout(()=>current.abort(),6500);
     var developer=auth.isDeveloper && auth.isDeveloper();
     mineList.replaceChildren();
+    if(mineHeading)mineHeading.textContent='数学互助区';
     if(developer){mineBox.hidden=false;add('p','正在读取你的投稿…',mineList);}
     else mineBox.hidden=true;
     try {
@@ -40,10 +42,12 @@
       mineBox.hidden=false;
       var rows=r.data.items.filter(x=>x&&(x.status==='pending'||x.status==='approved'));
       if(!rows.length){add('p','你还没有在数学互助区投稿。',mineList);return;}
+      if(mineHeading)mineHeading.textContent=rows.length+' 条投稿';
       rows.forEach(function(item){
         var article=add('article','',mineList);
         add('strong',item.parent_id?'我的回复':(item.title||'我的思路'),article);
-        add('p',item.status==='pending'?'待审核 · 仅你和审核人员可见':'审核通过 · 已公开',article);
+        var status=add('p',item.status==='pending'?'待审核 · 仅你和审核人员可见':'审核通过 · 已公开',article);
+        status.className='review-post-state '+item.status;
       });
     } catch (_) {
       if(mineRequest===current && developer){

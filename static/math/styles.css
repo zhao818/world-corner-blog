@@ -3269,3 +3269,55 @@ a {
   overscroll-behavior: contain;
   animation: none;
 }
+
+/* Review and sharing: keep the learning task ahead of secondary activity. */
+#tab-review .section-head h2 { font-size: clamp(1.25rem, 5vw, 1.6rem); }
+#tab-review .card { margin-bottom: 12px; }
+#tab-review .review-hero-card .review-count-box { flex: 0 0 58px; height: 58px; }
+#tab-review .review-hero-card .review-count-label { font-size: 10px; }
+#tab-review .review-hero-text { min-width: 0; }
+.review-book .card-title-row, .review-ideas .card-title-row { gap: 8px; margin-bottom: .45rem; }
+.review-book h3, .review-ideas h3 { font-size: 1.04rem; }
+.review-book .pill-tag { white-space: nowrap; }
+.review-rule { color: #475569; font-size: .81rem; line-height: 1.55; margin: 0 0 .75rem; }
+.review-book .empty-state { font-size: .875rem; padding: .9rem .75rem; border: 1px dashed #cbd8e7; border-radius: .7rem; background: #f8fafc; }
+.review-book .mistake-item { border: 1px solid #dbe6f0; border-radius: .8rem; background: #f8fafc; }
+.review-book .mistake-head { display: grid; grid-template-columns: minmax(0,1fr) auto auto; gap: .35rem; }
+.review-book .mistake-skill { border-radius: .45rem; padding: .2rem .38rem; overflow-wrap: anywhere; }
+.review-book .mistake-head .pill-tag { white-space: nowrap; }
+.review-book .mistake-head button { min-height: 44px; padding-inline: .45rem; }
+.review-book .mistake-q, .review-book .mistake-tip { overflow-wrap: anywhere; }
+body:has(#tab-review.active) .tutor-fab { display: none; }
+.review-ai { min-height: 44px; padding: 0 .6rem; border: 1px solid #cedff3; border-radius: .55rem; background: #f4f8fd; color: #214f86; font: inherit; font-size: .8rem; font-weight: 750; flex-shrink: 0; }
+.review-forum-link { display: grid; grid-template-columns: 38px minmax(0,1fr) auto; align-items: center; gap: .7rem; min-height: 60px; padding: .6rem .7rem; border: 1px solid #cbdffc; border-radius: .75rem; background: #edf5ff; color: #174b8a; text-decoration: none; }
+.review-link-icon { width: 36px; height: 36px; display: grid; place-items: center; border-radius: .62rem; background: #dceaff; }
+.review-forum-link strong, .review-forum-link small { display: block; }
+.review-forum-link small { margin-top: .12rem; font-size: .76rem; color: #425c78; }
+.review-link-arrow { font-size: 1.4rem; line-height: 1; }
+.review-ideas .peer-hints { margin: .55rem 0 0; border: 1px solid #dce6f0; border-radius: .7rem; background: #fff; }
+.review-ideas summary, .review-daily summary { display: flex; align-items: center; gap: .5rem; min-height: 44px; cursor: pointer; list-style: none; font-size: .88rem; }
+.review-ideas summary::-webkit-details-marker, .review-daily summary::-webkit-details-marker { display: none; }
+.review-ideas summary::after, .review-daily summary::after { content: ''; width: 7px; height: 7px; border: solid #526881; border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); margin: 0 .25rem .2rem .1rem; flex: 0 0 auto; }
+.review-ideas details[open] summary::after, .review-daily[open] summary::after { transform: rotate(225deg); margin-bottom: -.2rem; }
+.review-ideas summary > span, .review-daily summary > span:first-child { flex: 1; font-weight: 750; }
+.review-ideas summary small { color: #4e647c; margin-left: auto; font-size: .73rem; white-space: nowrap; font-weight: 650; }
+.review-ideas article { border-color: #e4edf5; font-size: .88rem; }
+.review-ideas p, .review-ideas article { overflow-wrap: anywhere; }
+.review-ideas .review-post-state { width: fit-content; font-size: .72rem; padding: .18rem .45rem; border-radius: .38rem; background: #edf7ef; color: #24593e; }
+.review-ideas .review-post-state.pending { background: #fff5df; color: #745414; }
+.review-text-link { display: inline-flex; align-items: center; gap: .3rem; min-height: 44px; font-size: .81rem; font-weight: 700; color: #174b8a; }
+#tab-review .review-daily { padding-block: .25rem; }
+.review-daily .quest-list { padding-bottom: .65rem; }
+.review-daily .quest-item { border-width: 1px; padding: .55rem .7rem; }
+.review-daily .quest-top { margin-bottom: .3rem; font-size: .8rem; gap: .5rem; }
+.retry-insight { border-color: #d4e3f4; border-radius: .8rem; padding: .65rem .75rem; }
+.retry-insight .insight-head strong { color: #173b66; font-size: 1rem; }
+.retry-insight .insight-head p, .retry-insight .insight-recap small { color: #496079; font-size: .78rem; }
+.retry-insight .insight-recap { padding: .45rem .55rem; border-radius: .55rem; background: #edf5ff; margin-top: .5rem; }
+.retry-insight .insight-recap p { margin-bottom: 0; }
+.retry-insight textarea { font-size: 16px; font-weight: 500; border-color: #9db2ca; }
+.retry-insight textarea::placeholder { color: #52667d; }
+.retry-insight .insight-actions { display: flex; flex-wrap: wrap; gap: .35rem; }
+.retry-insight .insight-actions button { margin: 0; }
+.retry-insight .insight-actions .insight-primary { background: #214f86; border-color: #214f86; color: #fff; }
+.retry-insight form > [role="status"]:empty { display: none; }
