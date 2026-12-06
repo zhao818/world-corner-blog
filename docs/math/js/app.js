@@ -1243,6 +1243,9 @@
 
   /* ====== V4.1: 用户反馈与题目纠错 ====== */
   var FB_KEY = 'wc_math_feedback_v1';
+  var FB_DRAFT_KEY = 'wc_math_feedback_draft_v1';
+  var feedbackDraft = null;
+  var feedbackInFlight = false;
   var MATH_TELEMETRY_EP = 'https://site.worldcorner.xyz/api/analytics/collect';
 
   function trackMathEvent(eventName, meta) {
@@ -1338,6 +1341,16 @@
       ctxLine = '当前进度：已通 ' + Object.keys(st.completed).length + ' 关 · 视图：' + (st.settings.mapView || '3d') + ' · 屏幕：' + window.innerWidth + '×' + window.innerHeight;
     }
 
+    try {
+      feedbackDraft = feedbackDraft || JSON.parse(global.localStorage.getItem(FB_DRAFT_KEY) || 'null');
+    } catch (_) {}
+    var restored = feedbackDraft && typeof feedbackDraft.text === 'string' &&
+      typeof feedbackDraft.context === 'string' && cats.indexOf(feedbackDraft.category) !== -1;
+    if (restored) {
+      activeCat = feedbackDraft.category;
+      ctxLine = feedbackDraft.context;
+    }
+
     var html =
       '<div class="fb-cat-row" id="fb-cat-row">' +
         cats.map(function (c) {
@@ -1345,12 +1358,9 @@
         }).join('') +
       '</div>' +
       '<div class="fb-ctx-preview">📌 自动附带上下文：' + escapeHtml(ctxLine) + '</div>' +
-      '<textarea id="fb-text" class="fb-textarea" placeholder="写下你遇到的问题、纠错细节或想要的改进…"></textarea>' +
-      '<button type="button" class="btn-3d btn-green full-btn" id="btn-fb-save">保存反馈到本机并复制内容</button>' +
-      '<div class="fb-btn-grid">' +
-        '<button type="button" class="btn-3d btn-blue" id="btn-fb-github" style="font-size:13px;padding:10px 8px;">去 GitHub 提交 ↗</button>' +
-        '<button type="button" class="btn-3d btn-outline" id="btn-fb-copy" style="font-size:13px;padding:10px 8px;">仅复制反馈文本</button>' +
-      '</div>';
+      '<textarea id="fb-text" class="fb-textarea" maxlength="300" aria-label="反馈内容" placeholder="写下你遇到的问题或建议（最多 300 字）"></textarea>' +
+      '<button type="button" class="btn-3d btn-green full-btn" id="btn-fb-submit">提交反馈</button>' +
+      '<p id="fb-status" role="status" aria-live="polite" hidden></p>';
 
     openModal('📮 用户反馈与题目纠错', html);
 
@@ -1364,62 +1374,75 @@
       });
     });
 
-    function buildFormatted() {
-      var content = ($('fb-text').value || '').trim();
+    var field = $('fb-text');
+    var submit = $('btn-fb-submit');
+    var status = $('fb-status');
+    if (restored) field.value = feedbackDraft.text;
+    function setStatus(message) {
+      status.textContent = message;
+      status.hidden = !message;
+    }
+
+    submit.addEventListener('click', async function () {
+      if (feedbackInFlight) {
+        setStatus('上一条反馈正在提交，请稍候。');
+        return;
+      }
+      var content = (field.value || '').trim();
       if (!content) {
-        showToast('请先写一点反馈内容哦');
-        return null;
+        setStatus('请先填写反馈内容。');
+        field.focus();
+        return;
       }
-      var timeStr = new Date().toLocaleString('zh-CN', { hour12: false });
-      var body = '【数学冒险 · 用户反馈】\n分类：' + activeCat + '\n时间：' + timeStr + '\n' + ctxLine + '\n\n反馈内容：\n' + content;
-      return { category: activeCat, text: content, time: timeStr, body: body };
-    }
+      var data = {
+        category: activeCat, text: content.slice(0, 300),
+        context: ctxLine.slice(0, 200),
+        time: new Date().toLocaleString('zh-CN', { hour12: false })
+      };
+      feedbackDraft = data;
+      var savedOnDevice = false;
+      try {
+        global.localStorage.setItem(FB_DRAFT_KEY, JSON.stringify(data));
+        savedOnDevice = true;
+      } catch (_) {}
 
-    var lastReportedKey = '';
-    function reportFeedbackOnce(data) {
-      var key = data.category + '|' + data.text;
-      if (key === lastReportedKey) return;
-      lastReportedKey = key;
-      trackMathEvent('feedback_submit', { category: data.category, text: data.text.slice(0, 300), context: ctxLine.slice(0, 200) });
-    }
-
-    $('btn-fb-save').addEventListener('click', function () {
-      var data = buildFormatted();
-      if (!data) return;
-      saveFeedbackItem({ category: data.category, text: data.text, time: data.time });
-      reportFeedbackOnce(data);
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(data.body).catch(function () {});
-      }
-      closeModal();
-      showToast('✅ 反馈已记录并复制，感谢你的建议！');
-    });
-
-    $('btn-fb-copy').addEventListener('click', function () {
-      var data = buildFormatted();
-      if (!data) return;
-      saveFeedbackItem({ category: data.category, text: data.text, time: data.time });
-      reportFeedbackOnce(data);
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(data.body).then(function () {
-          showToast('📋 已复制反馈文本！');
-        }).catch(function () {
-          showToast('✅ 已保存到反馈历史');
+      feedbackInFlight = true;
+      submit.disabled = true;
+      field.readOnly = true;
+      var categoryButtons = Array.from($('fb-cat-row').querySelectorAll('.fb-cat-btn'));
+      categoryButtons.forEach(function (button) { button.disabled = true; });
+      submit.textContent = '提交中…';
+      setStatus('');
+      var controller = new AbortController();
+      var timer = setTimeout(function () { controller.abort(); }, 12000);
+      try {
+        var response = await fetch(MATH_TELEMETRY_EP, {
+          method: 'POST',
+          credentials: 'omit',
+          headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
+          signal: controller.signal,
+          body: JSON.stringify({
+            app: 'math', event: 'feedback_submit', path: location.pathname || '/math/',
+            meta: { category: data.category, text: data.text, context: data.context }
+          })
         });
+        if (!response.ok || (await response.json())?.ok !== true) throw new Error('feedback not confirmed');
+        feedbackDraft = null;
+        try { global.localStorage.removeItem(FB_DRAFT_KEY); } catch (_) {}
+        saveFeedbackItem({ category: data.category, text: data.text, time: data.time });
+        if ($('btn-fb-submit') === submit) closeModal();
+        else if ($('fb-text') && $('fb-text').value === data.text) $('fb-text').value = '';
+        showToast('✅ 提交成功，后台已收到反馈。');
+      } catch (_) {
+        setStatus(savedOnDevice ? '未能确认收到，内容已保存在本机，可重试。' : '未能确认收到，请保留此窗口并重试。');
+        submit.textContent = '重试提交';
+      } finally {
+        clearTimeout(timer);
+        feedbackInFlight = false;
+        submit.disabled = false;
+        field.readOnly = false;
+        categoryButtons.forEach(function (button) { button.disabled = false; });
       }
-    });
-
-    $('btn-fb-github').addEventListener('click', function () {
-      var data = buildFormatted();
-      if (!data) return;
-      saveFeedbackItem({ category: data.category, text: data.text, time: data.time });
-      reportFeedbackOnce(data);
-      var title = '[数学冒险] ' + data.category + '：' + data.text.slice(0, 28);
-      var url = 'https://github.com/zhao818/world-corner-blog/issues/new?title=' +
-        encodeURIComponent(title) + '&body=' + encodeURIComponent(data.body);
-      window.open(url, '_blank', 'noopener');
-      closeModal();
-      showToast('✅ 已打开 GitHub 反馈页并本地留档');
     });
   }
 
