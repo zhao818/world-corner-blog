@@ -1651,7 +1651,7 @@
       (reward.candyPending > 0 ? '<button type="button" class="btn-3d btn-green full-btn" style="margin-bottom:10px;" id="btn-podium-candy">🎁 剥糖纸拆开盲盒（待拆 ' + reward.candyPending + '）</button>' : '') +
       '<div id="podium-candy-out" style="text-align:center;font-size:13px;font-weight:800;color:#b45309;margin-bottom:8px;"></div>' +
       '<div style="display:flex;gap:8px;margin-bottom:10px;">' +
-        '<button type="button" class="btn-3d btn-blue" style="flex:1;" id="btn-save-ghost">👻 生成幽灵蛋分享</button>' +
+        '<button type="button" class="btn-3d btn-blue" style="flex:1;" id="btn-save-ghost">👻 分享幽灵蛋</button>' +
         '<button type="button" class="btn-3d btn-outline" style="flex:1;" id="btn-party-again">🔁 再来一局</button>' +
       '</div>' +
       '<div id="ghost-share-panel" hidden style="margin:0 0 12px;padding:10px;border:1px solid #cbd5e1;border-radius:12px;">' +

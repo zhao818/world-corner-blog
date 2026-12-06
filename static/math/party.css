@@ -1,16 +1,16 @@
 /* 数学派对：Q 弹糖果风竞速跑道、六状态果冻物理动画、领奖台与盲盒样式 */
 
 .party-map-banner {
-  margin: 12px 0 14px;
-  padding: 14px 16px;
-  border-radius: 20px;
+  margin: 10px 0 14px;
+  padding: 12px 14px;
+  border-radius: 18px;
   background: linear-gradient(135deg, #fff7ed 0%, #fef3c7 52%, #ecfeff 100%);
   border: 2px solid #fbbf24;
-  box-shadow: 0 6px 0 #d97706, 0 12px 24px rgba(245, 158, 11, 0.16);
+  box-shadow: 0 5px 0 #d97706, 0 10px 22px rgba(245, 158, 11, 0.15);
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: 10px;
 }
 
 .party-map-banner-left {
@@ -62,8 +62,11 @@
 .party-overlay {
   position: fixed;
   inset: 0;
+  max-width: var(--max-w, 520px);
+  margin: 0 auto;
   z-index: 1200;
   background: linear-gradient(180deg, #eff6ff 0%, #fffbeb 100%);
+  box-shadow: 0 0 36px rgba(15, 23, 42, 0.12);
   display: flex;
   flex-direction: column;
   padding-top: env(safe-area-inset-top);
@@ -157,10 +160,15 @@
   color: #475569;
   cursor: pointer;
   text-align: center;
+  transition: transform 0.12s ease, box-shadow 0.12s ease, border-color 0.12s ease;
+}
+
+.party-subtab:active {
+  transform: scale(0.97);
 }
 
 .party-subtab.active {
-  background: #ffedd5;
+  background: linear-gradient(180deg, #fff1e6 0%, #ffedd5 100%);
   border-color: #f97316;
   color: #c2410c;
   box-shadow: 0 3px 0 #fb923c;
@@ -214,7 +222,12 @@
   flex-direction: column;
   align-items: center;
   text-align: center;
-  transition: transform 0.12s ease;
+  box-shadow: 0 3px 0 #e2e8f0;
+  transition: transform 0.12s ease, box-shadow 0.12s ease, border-color 0.12s ease;
+}
+
+.party-persona-card:active {
+  transform: scale(0.97);
 }
 
 .party-persona-card.active {
@@ -344,6 +357,12 @@
   padding: 10px;
   text-align: center;
   cursor: pointer;
+  box-shadow: 0 3px 0 #e2e8f0;
+  transition: transform 0.12s ease, box-shadow 0.12s ease, border-color 0.12s ease;
+}
+
+.party-costume-card:active {
+  transform: scale(0.97);
 }
 
 .party-costume-card.equipped {
@@ -668,6 +687,43 @@
   padding-top: 0;
 }
 
+.block-chip {
+  border: 2px solid var(--border-strong, #cbd5e1);
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 9px 12px;
+  font-size: 13.5px;
+  font-weight: 800;
+  line-height: 1.35;
+  text-align: left;
+  color: #1e293b;
+  box-shadow: 0 3px 0 #cbd5e1;
+  cursor: pointer;
+  transition: transform 0.1s ease;
+}
+
+.block-chip:active:not(:disabled) {
+  transform: translateY(2px);
+}
+
+.block-chip.in-answer {
+  width: 100%;
+  border-color: #1cb0f6;
+  background: #e6f7ff;
+  color: #0369a1;
+  box-shadow: 0 3px 0 #7dd3fc;
+}
+
+.block-chip:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+.block-chip .step-idx {
+  color: #0284c7;
+  font-weight: 900;
+}
+
 .party-mistake-flash {
   margin-top: 8px;
   padding: 10px 12px;
@@ -726,12 +782,17 @@
   color: #fff;
   font-weight: 900;
   text-align: center;
-  padding: 8px 4px;
+  padding: 8px 6px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2px;
+  line-height: 1.25;
 }
 
-.party-podium-step.first { height: 74px; background: linear-gradient(180deg, #f59e0b, #d97706); }
-.party-podium-step.second { height: 52px; background: linear-gradient(180deg, #64748b, #475569); }
-.party-podium-step.tied { height: 62px; background: linear-gradient(180deg, #64748b, #475569); }
+.party-podium-step.first { min-height: 78px; height: auto; background: linear-gradient(180deg, #f59e0b, #d97706); }
+.party-podium-step.second { min-height: 58px; height: auto; background: linear-gradient(180deg, #64748b, #475569); }
+.party-podium-step.tied { min-height: 64px; height: auto; background: linear-gradient(180deg, #64748b, #475569); }
 
 @keyframes partyIdleBounce {
   0%, 100% { transform: translateY(0) scale(1.12, 0.88); }
