@@ -68,6 +68,7 @@ async function run() {
     assert.equal(await feedback.isVisible(), true);
     console.log('PASS: tutor Enter, open report dialog, IME and ordinary quiz Enter');
     await checkShortLandscape(browser);
+    await testFeedbackSubmission(browser);
   } finally {
     await browser.close();
   }
@@ -108,5 +109,75 @@ async function checkShortLandscape(browser) {
   await check.waitFor({ state: 'visible' });
   console.log('PASS: 640×320 landscape shows question, keypad and submit; touch answer grades correctly');
 }
+
+async function testFeedbackSubmission(browser) {
+  const page = await browser.newPage({ viewport: { width: 360, height: 640 }, isMobile: true, hasTouch: true });
+  await mockSite(page);
+  const messages = [];
+  let reply;
+  let mode = 'offline';
+  await page.route('https://site.worldcorner.xyz/api/analytics/collect', async route => {
+    const body = route.request().postDataJSON();
+    if (body.event !== 'feedback_submit') return route.abort();
+    messages.push(body);
+    if (mode === 'offline') return route.abort('internetdisconnected');
+    const approved = mode === 'confirmed';
+    if (approved) await new Promise(resolve => { reply = resolve; });
+    return route.fulfill({
+      status: 200,
+      json: { ok: approved },
+      headers: { 'access-control-allow-origin': origin },
+    });
+  });
+  await page.goto(origin + '/math/');
+  await page.locator('#btn-continue-play').tap();
+  await page.locator('#btn-start-quiz').tap();
+  const open = () => page.locator('#btn-quiz-report').tap();
+  await open();
+  const submit = page.locator('#btn-fb-submit');
+  const field = page.locator('#fb-text');
+  const status = page.locator('#fb-status');
+  const draftKey = 'wc_math_feedback_draft_v1';
+  const historyKey = 'wc_math_feedback_v1';
+  const waitText = (selector, text) => page.waitForFunction(([selector,text]) =>
+    document.querySelector(selector)?.textContent.includes(text), [selector,text]);
+  const report = '离线测试：题目文字建议';
+  assert.equal(await page.locator('#btn-fb-copy,#btn-fb-github,#btn-fb-save').count(), 0);
+  await submit.tap();
+  assert.equal(messages.length, 0);
+  await page.locator('.fb-cat-btn').nth(1).tap();
+  await field.fill(report);
+  await submit.tap();
+  await waitText('#fb-status', '未能确认收到');
+  assert.equal(await field.inputValue(), report);
+  assert.equal(await page.evaluate(k => localStorage.getItem(k), historyKey), null);
+  const originalContext = messages[0].meta.context;
+  assert.match(originalContext, /题干/);
+  await page.locator('#btn-modal-close').tap();
+  await open();
+  assert.equal(await field.inputValue(), report);
+  mode = 'not-confirmed';
+  await submit.tap();
+  await waitText('#fb-status', '未能确认收到');
+  assert.equal(await page.evaluate(k => JSON.parse(localStorage.getItem(k)).text, draftKey), report);
+  mode = 'confirmed';
+  await submit.tap();
+  await waitText('#btn-fb-submit', '提交中');
+  assert.equal(await submit.isEnabled(), false);
+  assert.equal(await field.isEditable(), false);
+  assert.equal(await page.evaluate(k => localStorage.getItem(k), historyKey), null);
+  for (let i = 0; !reply && i < 200; i++) await new Promise(resolve => setTimeout(resolve, 10));
+  assert.equal(typeof reply, "function");
+  reply();
+  await submit.waitFor({ state: 'hidden' });
+  assert.equal(messages.length, 3);
+  assert.deepEqual(messages.map(m => m.meta.text), [report, report, report]);
+  assert.deepEqual(messages.map(m => m.meta.context), [originalContext, originalContext, originalContext]);
+  assert.equal(await page.evaluate(k => localStorage.getItem(k), draftKey), null);
+  assert.equal(await page.evaluate(k => JSON.parse(localStorage.getItem(k))[0].text, historyKey), report);
+  await page.close();
+  console.log('PASS: feedback has one action; offline and unconfirmed responses keep the draft; server receipt clears it');
+}
+
 
 run().catch(error => { console.error(error); process.exitCode = 1; });
