@@ -138,7 +138,7 @@ async function thread(id,success){
  ordered.forEach(reply=>{
   var article=make('article','',viewNode);
   if(reply.accepted)make('p','这条帮楼主想通了',article).className='solved';
-  output(article,'匿名同学的提示',reply.body);
+  output(article,post.title.startsWith('【官方示例】')?'示例提示':'匿名回复',reply.body);
   var actions=make('div','',article);actions.className='row-actions';
   if(post.own&&!reply.own){
    var btn=button(actions,reply.accepted?'取消标记':'这条帮我想通了',async()=>{
