@@ -2,6 +2,7 @@
 (function (global) {
   'use strict';
 
+  var Study = global.MathStudyMembership;
   var STORAGE_KEY = 'wc_math_quest_v1';
 
   function todayStr() {
@@ -30,6 +31,7 @@
       badges: [],
       outfit: normalizeOutfit(null),
       mistakes: [],
+      studyMembership: Study ? Study.normalize() : null,
       daily: {
         date: todayStr(),
         xpToday: 0,
@@ -125,6 +127,7 @@
     merged.settings = Object.assign(base.settings, raw.settings || {});
     merged.party = normalizeParty(raw.party);
     merged.outfit = normalizeOutfit(raw.outfit);
+    merged.studyMembership = Study ? Study.merge(null, raw.studyMembership) : null;
     var today = todayStr();
     if (!raw.daily || raw.daily.date !== today) {
       merged.daily = {
@@ -208,6 +211,37 @@
     },
     save: save,
     todayStr: todayStr,
+    recordStudyAnswer: function (q, res, independent) {
+      if (!Study || !q || !q.skillId) return;
+      var m = state.studyMembership, old = Study.summary(m);
+      var legacy = state.mistakes.find(function (entry) { return entry.skillId === q.skillId; });
+      var d = legacy && Number.isFinite(legacy.updatedAt) ? new Date(legacy.updatedAt) : null;
+      var prior = d && !isNaN(d.getTime()) ? d.getFullYear() + '-' +
+        String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0') : '';
+      Study.record(m, {skill:q.skillId, correct:res, independent:independent,
+        fingerprint:res && independent ? Study.fingerprint(q) : ''}, todayStr(), prior);
+      var cur = Study.summary(m);
+      if (cur.unlocked) m.unlocked = true;
+      if (!res || independent) save();
+      return {earned:cur.points-old.points, unlocked:!old.unlocked && cur.unlocked};
+    },
+    setStudyPlan: function (p) {
+      if (!Study || !Study.summary(state.studyMembership).unlocked) return false;
+      var m = state.studyMembership;
+      var sameTopic = m.plan && m.plan.unit === p.unit && m.plan.level === p.level;
+      var valid = Study.normalize({plan:Object.assign({},p,{at:Math.max(Date.now(), m.plan ? m.plan.at+1 : 1),
+        since:sameTopic && m.plan.since ? m.plan.since : todayStr()})}).plan;
+      if (!valid) return false;
+      m.plan = valid;
+      save();
+      return true;
+    },
+    completePersonalStudy: function (key, challenge) {
+      var m = state.studyMembership;
+      if (key) m.done[key] = todayStr();
+      if (challenge === 3 || challenge === 4) m.challenge = Math.max(m.challenge,challenge);
+      save();
+    },
     setSetting: function (key, val) {
       state.settings[key] = val;
       save();
@@ -375,6 +409,7 @@
 
       // XP 取更高值；连击取有效最新日期与更高连击
       local.xp = Math.max(Number(local.xp) || 0, Number(remote.xp) || 0);
+      if (Study) local.studyMembership = Study.merge(local.studyMembership,remote.studyMembership);
       if (remote.lastStudyDate && (!local.lastStudyDate || remote.lastStudyDate > local.lastStudyDate)) {
         local.lastStudyDate = remote.lastStudyDate;
         local.streak = Math.max(Number(local.streak) || 0, Number(remote.streak) || 0);
