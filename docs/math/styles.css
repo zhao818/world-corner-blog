@@ -3162,6 +3162,8 @@ a {
 .outfit-summary::-webkit-details-marker { display:none; }
 .outfit-summary::after { content:''; grid-column:2; grid-row:1 / 3; width:8px; height:8px; margin-right:3px; border:solid var(--text-sub); border-width:0 2px 2px 0; transform:rotate(45deg); }
 .outfit-card[open] > .outfit-summary::after { transform:rotate(225deg); }
+#math-outfit-card > .outfit-summary::after { grid-row:1 / span 3; }
+#outfit-current { font-size:.76em; }
 .outfit-summary-title { grid-column:1; font-weight:800; }
 .outfit-summary-current { grid-column:1; color:var(--text-sub); font-size:.82em; overflow-wrap:anywhere; }
 .outfit-summary:focus-visible, .outfit-locked > summary:focus-visible { outline:2px solid #227957; outline-offset:-2px; }
