@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-06T13:50:17+08:00",
+  "updatedAt": "2026-12-06T14:12:14+08:00",
   "apps": {
     "welder": {
       "appId": "xyz.worldcorner.welder",
@@ -16,14 +16,14 @@
     "worldcorner": {
       "appId": "xyz.worldcorner.audio",
       "appName": "世界一隅",
-      "versionCode": 6,
-      "versionName": "1.0.5",
-      "fileName": "worldcorner-v1.0.5.apk",
-      "sizeBytes": 6494041,
-      "sizeMB": 6.19,
-      "sha256": "19d6ed87ab9dac968c1dd677dacd5a74830502d07d49c77dc5fd0039a0c1b1cc",
+      "versionCode": 8,
+      "versionName": "1.0.7",
+      "fileName": "worldcorner-v1.0.7.apk",
+      "sizeBytes": 6496581,
+      "sizeMB": 6.2,
+      "sha256": "64657d732804f0ced5b053a599d128980816f16c1d7ae5ed1b313a531cbcc46b",
       "forceUpdate": false,
-      "changelog": "升级系统浏览器统一账号中心，彻底免疫华为/小米后台拦截，一次登录全端互通"
+      "changelog": "新增可选的手机品牌统计（默认关闭）；具体机型仅在主动确认发送设备诊断时提交。"
     },
     "collect": {
       "appId": "xyz.worldcorner.collect",
@@ -40,14 +40,14 @@
     "math": {
       "appId": "xyz.worldcorner.math",
       "appName": "数学冒险",
-      "versionCode": 7,
-      "versionName": "1.0.6",
-      "fileName": "math-v1.0.6.apk",
-      "sizeBytes": 3231121,
+      "versionCode": 8,
+      "versionName": "1.0.7",
+      "fileName": "math-v1.0.7.apk",
+      "sizeBytes": 3233945,
       "sizeMB": 3.08,
-      "sha256": "e12fb967a8738165ae1dc32914e16a1ac54f224d3445e702f02eb7849bbce438",
+      "sha256": "3137f7d219371ebaf8f6dd750807777afca82c8957b6bf0d8d0117d876db227e",
       "forceUpdate": false,
-      "changelog": "支持在应用内检查、下载并覆盖更新；网页内容可独立刷新。"
+      "changelog": "新增可选的手机品牌统计（默认关闭）；具体机型仅在主动确认发送设备诊断时提交。"
     },
     "litecadPreview": {
       "appId": "xyz.worldcorner.litecad.preview",
