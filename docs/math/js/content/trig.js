@@ -482,14 +482,14 @@
     var t = 4 * h.int(id + '_t', 4, 7);
     var p = '某水槽水位呈正弦变化，中线 ' + d + ' 米，振幅 ' + a + ' 米，每 ' + t + ' 小时重复。' +
       '从 t = 0 起，首次最低水位出现在 t = ' + first + ' 小时。';
-    var model = 'y = ' + d + ' − ' + a + ' cos(2π(t − C)/' + t + ')';
+    var model = 'y = ' + d + ' − ' + (a === 1 ? '' : a + ' ') + 'cos(<span class="m-frac"><span class="m-num">2π(t − C)</span><span class="m-den">' + t + '</span></span>)';
     var why = '负余弦在括号内为 0 时达到最低水位，因为 cos 0 = 1。令 t − C = 0，所以取 C = ' +
       first + '。之后每隔 ' + t + ' 小时重复。';
     if (h.pick([true, false])) {
-      return number(h, id, p + '在 ' + h.fmt(model) + ' 中，若 0 ≤ C &lt; ' + t + '，求 C。',
+      return number(h, id, p + '在 ' + model + ' 中，若 0 ≤ C &lt; ' + t + '，求 C。',
         first, opts('负余弦在自变量为 0 时取最小值。', why));
     }
-    return choose(h, id, p + '用 ' + h.fmt(model) + ' 建模，为什么可以取 C 为首次最低水位的时刻？',
+    return choose(h, id, p + '用 ' + model + ' 建模，为什么可以取 C 为首次最低水位的时刻？',
       't = C 时 cos 取最大值，负号使水位取最小值',
       ['t = C 时 cos 取最小值，负号使水位取最大值', 't = C 时 cos 等于 0，水位等于中线高度'],
       opts('先在式中代入 t = C。', why));
@@ -839,7 +839,7 @@
           ]],
           ['三角函数的倒数', '↔️', 'sec csc cot', ['reciprocal_trig_funcs'], [
             '同一对边长可以反过来相除，得到原比值的倒数。取倒数只交换分子、分母，参考角保持不变。',
-            'sec A = 1/cos A，csc A = 1/sin A，cot A = 1/tan A（对应的分母非零）。',
+            'sec A = <span class="m-frac"><span class="m-num">1</span><span class="m-den">cos A</span></span>，csc A = <span class="m-frac"><span class="m-num">1</span><span class="m-den">sin A</span></span>，cot A = <span class="m-frac"><span class="m-num">1</span><span class="m-den">tan A</span></span>（对应的分母非零）。',
             '已知对边 3、邻边 4、斜边 5，求三个倒数函数值',
             ['由 cos A = 4/5，得 sec A = 5/4。',
               '由 sin A = 3/5，得 csc A = 5/3。',
@@ -932,11 +932,11 @@
           ]],
           ['用正弦函数建模', '🌊', 'wave_context wave_model wave_shift_model', ['interpreting-trigonometric-graphs-in-context', 'modeling-with-periodic-functions', 'modeling-with-periodic-functions-2'], [
             '用正弦型函数描述规律的涨落时，先用峰谷确定中线和振幅，再用重复时间确定周期。起始状态决定选哪个特征点对齐模型。',
-            '若 t = C 时取最高值，可用 y = D + A cos[2π(t − C)/T]（A > 0，T > 0）。',
+            '若 t = C 时取最高值，可用 y = D + A cos[<span class="m-frac"><span class="m-num">2π(t − C)</span><span class="m-den">T</span></span>]（A > 0，T > 0）。',
             '水位在 2 至 8 米之间，每 12 小时重复，第 3 小时达峰值',
             ['峰谷平均值得到中线 D = 5，峰谷差的一半得到振幅 A = 3。',
               '每隔 12 小时括号内须增加 2π，因此系数为 π/6。',
-              '余弦在自变量 0 时最大，所以令 C = 3，得 y = 5 + 3 cos[π(t − 3)/6]。'],
+              '余弦在自变量 0 时最大，所以令 C = 3，得 y = 5 + 3 cos[<span class="m-frac"><span class="m-num">π(t − 3)</span><span class="m-den">6</span></span>]。'],
             '解释振幅用纵轴单位，解释周期和相移用横轴单位。'
           ]],
           ['单位圆与曲线挑战', '🏆', 'circle_radians identity_cos special_sin graph_0 phase wave_shift_model', [], [
@@ -945,7 +945,7 @@
             '峰值 9、谷值 3，波峰在第 2 小时和第 10 小时',
             ['先算中线 (9 + 3) ÷ 2 = 6，振幅 (9 − 3) ÷ 2 = 3。',
               '相邻波峰相隔 8 小时，故括号内 t 的系数为 2π/8 = π/4。',
-              '用余弦最大值对齐第 2 小时的波峰，得 y = 6 + 3 cos[π(t − 2)/4]。',
+              '用余弦最大值对齐第 2 小时的波峰，得 y = 6 + 3 cos[<span class="m-frac"><span class="m-num">π(t − 2)</span><span class="m-den">4</span></span>]。',
               '代入第 10 小时，余弦自变量为 2π，再次得到峰值 9。'],
             '相位相差一个整周仍能给出同一条曲线，选题目指定的特征点。'
           ]]

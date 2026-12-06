@@ -1134,7 +1134,7 @@
         level('分配律与恒等', '👐', 'distribute factor_linear equivalent', ['distributive-property-with-variables', 'factor-with-distributive-property--variables-', 'equivalent-forms-of-expressions-1'],
           card('去括号实际上是在逐项分配。将公因数提回括号外，也是同一个等式反过来读。', 'a(b + c) = ab + ac', '将 12x + 8 写成积', ['找两个系数的最大公因数 4。', '分别除以 4 得 3x、2。', '写成 4(3x + 2) 并展开检查。'], '括号内不能漏项。')),
         level('化简繁分数', '🪜', 'nested fraction_divide', ['nested-fractions'],
-          card('繁分数的主分数线代表一次除法。先分别弄清整条分数线的分子与分母，再改成乘倒数。', 'A/B 表示 A ÷ B，且 B ≠ 0。', '化简 (3/4)/(9/10)', ['主分数线分母为 9/10。', '改乘 10/9。', '约分得 5/6。'], '不能把上下两个分数的分母直接相减。')),
+          card('繁分数的主分数线代表一次除法。先分别弄清整条分数线的分子与分母，再改成乘倒数。', 'A/B 表示 A ÷ B，且 B ≠ 0。', '化简繁分数', ['原式：<span class="m-frac"><span class="m-num"><span class="m-frac"><span class="m-num">3</span><span class="m-den">4</span></span></span><span class="m-den"><span class="m-frac"><span class="m-num">9</span><span class="m-den">10</span></span></span></span>。主分数线下面是 9/10。', '改乘 10/9。', '约分得 5/6。'], '不能把上下两个分数的分母直接相减。')),
         level('表达式整形挑战', '🏆', 'evaluate write_context collect_signed distribute equivalent nested', [],
           card('有些题要读式，有些题要把式子写得更简洁。去括号后再合并同类项，方便看出两个式子是否恒等。', 'a(x + b) + cx = (a + c)x + ab', '整理 2(x + 3) − x', ['展开得 2x + 6 − x。', '合并 x 项得 x + 6。', '代入 x = 4，前后都是 10。'], '代值相同只能辅助检验，不能单凭一个数证明恒等。'))
       ]),

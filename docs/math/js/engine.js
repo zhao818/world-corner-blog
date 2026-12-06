@@ -22,14 +22,32 @@
 
   // A slash is a fraction only between recognized operands. Do not turn units,
   // dates, URL paths, or the pieces of decimal values into algebra.
-  var fractionAtom = '(?:\\d+|[abcdknpqrtuvwxyz])';
-  var fractionOperand = '(?:\\([+−-]?[ \\t]*' + fractionAtom +
-    '(?:[ \\t]*[+−-][ \\t]*' + fractionAtom + ')*[ \\t]*\\)|' + fractionAtom + ')';
-  var visibleFractionRegex = '(?:https?://|www\\.)\\S+|(^|[^\\da-z./_])([−-]?)(' +
-    fractionOperand + ')[ \\t]*/[ \\t]*(' + fractionOperand + ')(?![\\da-z./_])';
+  var fractionLetter = '[abcdiknpqrtuvwxyzA-ZπΔθαβγ]';
+  var fractionIndex = '[₀₁₂₃₄₅₆₇₈₉ₙᵤᵥ₊₋]*';
+  var fractionPower = '(?:[⁰¹²³⁴⁵⁶⁷⁸⁹⁻]+|\\^[−-]?\\d+)?';
+  var fracVariable = fractionLetter + fractionIndex + fractionPower;
+  var fracTerm = '(?:\\d+(?:' + fracVariable + '){0,2}|(?:' + fracVariable + '){1,3})';
+  var fracOp = '[ \\t]*[+−±×·-][ \\t]*';
+  var fracLeaf = '(?:√[ \\t]*)?' + fracTerm;
+  var fracInner = '\\([ \\t]*[+−-]?[ \\t]*' + fracLeaf + '(?:' + fracOp + fracLeaf + ')*[ \\t]*\\)' + fractionPower;
+  var fracFactor = '(?:' + fracLeaf + ')?(?:' + fracInner + '){1,3}|' + fracLeaf;
+  var fracGroup = '\\([ \\t]*[+−-]?[ \\t]*(?:' + fracFactor + ')(?:' + fracOp + '(?:' + fracFactor + '))*[ \\t]*\\)' + fractionPower;
+  var fractionOperand = '(?:' + fracGroup + '|' + fracInner + '|' + fracTerm + ')';
+  var visibleFractionRegex = '(?:https?://|www\\.)\\S+|(^|[^\\da-zA-ZπΔθαβγ₀-₉⁰¹²³⁴⁵⁶⁷⁸⁹./_^])([−-]?)(' +
+    fractionOperand + ')[ \\t]*/[ \\t]*(' + fractionOperand + ')(?![\\da-zA-ZπΔθαβγ₀-₉⁰¹²³⁴⁵⁶⁷⁸⁹./_])';
+
+  function displayPowers(source) {
+    return source.replace(/(?:https?:\/\/|www\.)\S+|([a-zA-ZπΔθαβγ0-9)])\^([−-]?\d+)(?![\d.])/g,
+      function (all, base, exponent) {
+        if (!base) return all;
+        return base + exponent.replace(/[0-9−-]/g, function (ch) { return /[−-]/.test(ch) ? '⁻' : '⁰¹²³⁴⁵⁶⁷⁸⁹'[Number(ch)]; });
+      });
+  }
 
   function renderFractionText(source, doc) {
-    var pattern = new RegExp(visibleFractionRegex, 'gi');
+    var original = source;
+    source = displayPowers(source);
+    var pattern = new RegExp(visibleFractionRegex, 'g');
     var part = doc.createDocumentFragment();
     var at = 0;
     var match;
@@ -38,6 +56,10 @@
       var sign = match[2];
       var numerator = match[3];
       var denominator = match[4];
+      if (/^(?:sin|cos|tan|cot|sec|csc|log|ln|exp|min|max)$/i.test(numerator) ||
+          /^(?:sin|cos|tan|cot|sec|csc|log|ln|exp|min|max)$/i.test(denominator)) continue;
+      // A bare form like 3/4x is ambiguous; the author must use (3/4)x or 3/(4x).
+      if (/^\d+$/.test(numerator) && /^\d+[a-zA-Zπ]/.test(denominator)) continue;
       part.appendChild(doc.createTextNode(source.slice(at, match.index) + match[1]));
       var wrap = doc.createElement('span');
       wrap.className = 'lesson-fraction';
@@ -48,7 +70,7 @@
       part.appendChild(wrap);
       at = pattern.lastIndex;
     }
-    if (!at) return null;
+    if (!at && source === original) return null;
     part.appendChild(doc.createTextNode(source.slice(at)));
     return part;
   }
@@ -60,20 +82,32 @@
     var parents = [];
     root.querySelectorAll('.m-var').forEach(function (variable) {
       var parent = variable.parentElement;
-      if (!parent.closest(excluded) && parent.textContent.indexOf('/') >= 0 && parents.indexOf(parent) === -1) parents.push(parent);
+      if (!parent.closest(excluded) && /[\/^]/.test(parent.textContent) && parents.indexOf(parent) === -1) parents.push(parent);
     });
     parents.forEach(function (parent) {
-      if (!Array.from(parent.childNodes).every(function (child) {
-        return child.nodeType === 3 || (child.nodeType === 1 && child.matches('span.m-var') && /^[xyz]$/.test(child.textContent));
-      })) return;
-      var rendered = renderFractionText(parent.textContent, doc);
-      if (rendered) parent.replaceChildren(rendered);
+      var run = [];
+      function flush() {
+        if (run.length > 1) {
+          var combined = run.map(function (child) { return child.textContent; }).join('');
+          var rendered = /[\/^]/.test(combined) && renderFractionText(combined, doc);
+          if (rendered) {
+            parent.insertBefore(rendered, run[0]);
+            run.forEach(function (child) { child.remove(); });
+          }
+        }
+        run = [];
+      }
+      Array.from(parent.childNodes).forEach(function (child) {
+        if (child.nodeType === 3 || (child.nodeType === 1 && child.matches('span.m-var') && /^[xyz]$/.test(child.textContent))) run.push(child);
+        else flush();
+      });
+      flush();
     });
     var walker = doc.createTreeWalker(root, 4);
     var nodes = [];
     var node;
     while ((node = walker.nextNode())) {
-      if (node.nodeValue.indexOf('/') !== -1 && !node.parentElement.closest(excluded)) nodes.push(node);
+      if (/[\/^]/.test(node.nodeValue) && !node.parentElement.closest(excluded)) nodes.push(node);
     }
     nodes.forEach(function (textNode) {
       var rendered = renderFractionText(textNode.nodeValue, doc);
@@ -99,6 +133,37 @@
       }
       wrap.appendChild(frac);
     });
+    // Legacy teaching text writes 2 又 3/5; display the two parts as one mixed number.
+    root.querySelectorAll('.lesson-fraction').forEach(function (fraction) {
+      if (fraction.parentElement.closest('.mixedNumber, a, code, pre, svg')) return;
+      if (fraction.firstChild && fraction.firstChild.nodeType === 3) return;
+      var before = fraction.previousSibling;
+      if (!before || before.nodeType !== 3) return;
+      var match = /(^|[^0-9.])([−-]?\d+)[ \t]*又[ \t]*$/.exec(before.nodeValue);
+      if (!match) return;
+      var numerator = fraction.querySelector('.m-num').textContent.trim();
+      var denominator = fraction.querySelector('.m-den').textContent.trim();
+      if (!/^\d+$/.test(numerator) || !/^\d+$/.test(denominator) || +numerator <= 0 || +numerator >= +denominator) return;
+      before.nodeValue = before.nodeValue.slice(0, match.index) + match[1];
+      var mixed = doc.createElement('span');
+      mixed.className = 'mixedNumber';
+      mixed.textContent = match[2].replace('-', '−') + ' ';
+      fraction.replaceWith(mixed);
+      mixed.appendChild(fraction);
+    });
+  }
+
+  // The keypad string is the grading value; only its visible preview is stacked.
+  function renderKeypadValue(element, value) {
+    var fraction = /^(-?)(\d+(?:\.\d+)?)\/(\d*(?:\.\d*)?)$/.exec(value);
+    if (!fraction) { element.textContent = value; return; }
+    var denominator = fraction[3];
+    var label = (fraction[1] ? '负' : '') + (denominator
+      ? denominator + '分之' + fraction[2] : '分子 ' + fraction[2] + '，尚未输入分母');
+    element.innerHTML = '<span class="lesson-fraction typedFraction" role="math" aria-label="' + label + '">' +
+      (fraction[1] ? '−' : '') + '<span class="m-frac"><span class="m-num">' + fraction[2] +
+      '</span><span class="m-den' + (denominator ? '' : ' typedDenomEmpty') + '">' +
+      (denominator || '□') + '</span></span></span>';
   }
 
   function mathPlainText(html) {
@@ -106,10 +171,27 @@
     if (typeof document === 'undefined' || text.indexOf('<') === -1) return text.replace(/<[^>]+>/g, '');
     var template = document.createElement('template');
     template.innerHTML = text;
-    template.content.querySelectorAll('.m-frac').forEach(function (frac) {
+    template.content.querySelectorAll('sup, sub').forEach(function (modifier) {
+      var value = modifier.textContent.trim();
+      var isSup = modifier.tagName.toLowerCase() === 'sup';
+      if (isSup && /^[−-]?\d+$/.test(value)) {
+        modifier.replaceWith(displayPowers('x^' + value).slice(1));
+      } else if (!isSup && /^\d+$/.test(value)) {
+        modifier.replaceWith(value.replace(/\d/g, function (ch) { return '₀₁₂₃₄₅₆₇₈₉'[Number(ch)]; }));
+      } else {
+        modifier.replaceWith((isSup ? '^' : '_') + '(' + value + ')');
+      }
+    });
+    Array.from(template.content.querySelectorAll('.m-frac')).reverse().forEach(function (frac) {
       var num = frac.querySelector('.m-num');
       var den = frac.querySelector('.m-den');
-      if (num && den) frac.replaceWith(num.textContent.trim() + '/' + den.textContent.trim());
+      if (num && den) {
+        function operand(element) {
+          var value = element.textContent.trim();
+          return value.indexOf('/') !== -1 && !/^\(.*\)$/.test(value) ? '(' + value + ')' : value;
+        }
+        frac.replaceWith(operand(num) + '/' + operand(den));
+      }
     });
     return template.content.textContent;
   }
@@ -695,7 +777,8 @@
     var y1 = b, y2 = k + b;
     return keypadQuestion('slope_intercept', '直线上两点为 (0, ' + y1 + ') 和 (1, ' + y2 + ')。求这条直线的斜率。', k, {
       numericValue: k, visualHtml: visual, hint: '斜率 = 纵坐标变化量 ÷ 横坐标变化量。',
-      explanationHtml: '( ' + y2 + ' − ' + y1 + ' ) ÷ (1 − 0) = <strong>' + k + '</strong>。'
+      explanationHtml: '(' + String(y2).replace('-', '−') + ' − ' + (y1 < 0 ? '(−' + Math.abs(y1) + ')' : y1) +
+        ') ÷ (1 − 0) = <strong>' + String(k).replace('-', '−') + '</strong>。'
     });
   }
 
@@ -783,7 +866,8 @@
       var wrongC = quadraticFactors(-p, q);
       return choiceQuestion('quadratic_factor', '将 <strong>' + formatMath(poly) + '</strong> 因式分解。', factor, [wrongA, wrongB, wrongC], {
         hint: '找两个数，它们的和是 x 的系数，积是常数项。',
-        explanationHtml: p + ' + ' + q + ' = ' + coefficient + '，且 ' + p + ' × ' + q + ' = ' + constant + '，所以为 <strong>' + formatMath(factor) + '</strong>。'
+        explanationHtml: (p < 0 ? '(−' + Math.abs(p) + ')' : p) + ' + ' + (q < 0 ? '(−' + Math.abs(q) + ')' : q) + ' = ' + coefficient +
+          '，且 ' + (p < 0 ? '(−' + Math.abs(p) + ')' : p) + ' × ' + (q < 0 ? '(−' + Math.abs(q) + ')' : q) + ' = ' + constant + '，所以为 <strong>' + formatMath(factor) + '</strong>。'
       });
     }
     var largerRoot = Math.max(root1, root2);
@@ -953,6 +1037,7 @@
   global.MathEngine = {
     formatMath: formatMath,
     typesetFractions: typesetFractions,
+    renderKeypadValue: renderKeypadValue,
     mathPlainText: mathPlainText,
     parseNumeric: parseNumeric,
     generateSkillQuestion: generateSkillQuestion,
