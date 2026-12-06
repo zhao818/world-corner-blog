@@ -6,6 +6,7 @@ var boards={help:'求思路',methods:'分享解法',correction:'题目纠错'};
 var topics={numbers:'数与运算',fractions:'分数与小数',problems:'应用题',geometry:'图形与几何',equations:'方程与不等式',functions:'函数',data:'统计与概率',other:'其他'};
 var next=0,view='browse',activeThread=null,readController, stamp=0;
 var auth=window.WorldCornerAuth, suggestedTopic='';
+var editor=new URLSearchParams(location.search).get('mode')==='editor', canWrite=false;
 var message=text=>$('status').textContent=text||'';
 function make(tag,text,parent){
  var el=document.createElement(tag);
@@ -29,7 +30,13 @@ function switchTo(to){
 async function request(action,payload,signal) {
  if(!auth || !auth.mathForum) return {ok:false,error:'暂时无法连接互助区'};
  try{
-  var r=await auth.mathForum(action,payload,signal||(typeof AbortSignal.timeout==='function'?AbortSignal.timeout(9000):undefined));
+  var timeout=signal||(typeof AbortSignal.timeout==='function'?AbortSignal.timeout(9000):undefined);
+  var r;
+  if (!editor && (action==='list'||action==='thread')) {
+    var res=await fetch('https://site.worldcorner.xyz/api/math-forum/v1/'+action+'?'+new URLSearchParams(payload),
+      {credentials:'omit',cache:'no-store',referrerPolicy:'no-referrer',signal:timeout});
+    r={ok:res.ok,status:res.status,data:await res.json()};
+  } else r=await auth.mathForum(action,payload,timeout);
   if(!r.ok||!r.data||!r.data.ok)return {ok:false,error:r.data && r.data.error || '暂时无法连接互助区',status:r.status};
   return r.data;
  }catch(_){return {ok:false,error:'网络暂不可用，请稍后重试'};}
@@ -55,6 +62,9 @@ async function search(reset=true){
  if(gate.id!==stamp||view!=='browse')return;
  if(!r.ok){message(r.error);return;}
  message(''); $('grade').value=r.grade || '';
+ canWrite=editor&&r.signedIn;
+ $('compose').hidden=!canWrite; $('my').hidden=!canWrite;
+ if(editor&&!canWrite)button(rs,'使用开发者账号登录',()=>byLogin(()=>search()));
  var old=$('more');if(old)old.remove();
  function card(item){
   var art=make('article','',rs);
@@ -66,7 +76,7 @@ async function search(reset=true){
   if(suggestedTopic && $('search').value.trim()!==suggestedTopic) {
     button(rs,'换成知识点「'+suggestedTopic+'」搜索',()=>{$('search').value=suggestedTopic;search();});
   }
-  button(rs,'写下我的卡点',openWrite);
+  if(canWrite)button(rs,'写下我的卡点',openWrite);
   if(r.similar && r.similar.length){
     make('h3','同知识点参考（不是原题）',rs);
     r.similar.forEach(card);
@@ -80,6 +90,7 @@ function byLogin(nextStep){
  auth.openModal({app:'math',title:'登录数学冒险',subtitle:'登录后才能发帖、回复和管理投稿，公开内容不显示账号。',onSuccess:nextStep});
 }
 function openWrite(){
+ if(!canWrite){message('试运行期间仅开发者可发帖。');return;}
  ++stamp;switchTo('writing');message('');
  var g=$('grade').value; if(g && !$('post-grade').value) $('post-grade').value=g;
  if($('board').value && !$('post-board').value)$('post-board').value=$('board').value;
@@ -139,7 +150,7 @@ async function thread(id,success){
   }
   if(r.signedIn&&!reply.own)report(actions,reply.id);
  });
- if(!r.signedIn){button(viewNode,'登录后给个提示',()=>byLogin(()=>thread(id)));return;}
+ if(!r.signedIn||!editor){make('p','试运行期间仅开发者可回复。',viewNode);return;}
  var form=make('form','',viewNode);
  var label=make('label','给一个能接着想的提示',form), body=make('textarea','',label);
  body.minLength=5;body.maxLength=300;body.required=true;body.rows=3;

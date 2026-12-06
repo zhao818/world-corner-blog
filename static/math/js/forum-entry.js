@@ -6,8 +6,10 @@
   var general=document.getElementById('math-forum-link');
   function ready(){
     if(!win.WorldCornerAuth || !win.WorldCornerAuth.mathForum)return Promise.resolve(false);
-    if(!check)check=win.WorldCornerAuth.mathForum('list',{},typeof AbortSignal.timeout==='function'?AbortSignal.timeout(5000):undefined)
-      .then(r=>r.ok && !!r.data && r.data.ok).catch(()=>false);
+    if(!check)check=fetch('https://site.worldcorner.xyz/api/math-forum/v1/list',{
+      credentials:'omit',cache:'no-store',referrerPolicy:'no-referrer',
+      signal:typeof AbortSignal.timeout==='function'?AbortSignal.timeout(5000):undefined
+    }).then(r=>r.ok).catch(()=>false);
     return check;
   }
   win.MathForumEntry={

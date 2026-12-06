@@ -7,6 +7,7 @@ header p{margin:.4rem 0}.tag{font-size:.8rem;color:#def0ff}h1,h2,h3{line-height:
 h1{font-size:clamp(1.9rem,6vw,2.7rem)}
 button,select,input,textarea{font:inherit;color:inherit}a{color:var(--blue)}button{padding:.42rem .72rem;min-height:44px;border:1px solid #a3b8cd;border-radius:.55rem;background:#fff;cursor:pointer}button:disabled{opacity:.6}
 .primary{background:var(--blue);border-color:var(--blue);color:#fff}
+.bulletin{border-left:4px solid #678ac1;background:#e2edff;border-radius:.45rem;padding:.55rem .7rem;margin:.65rem 0;color:#274b76}
 .toolbar,.row-actions{display:flex;gap:.45rem;flex-wrap:wrap;margin:.7rem 0}
 .card{background:#fff;padding:1rem;border-radius:1rem;box-shadow:0 1px 4px #23476a1b}
 .filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(8.7rem,1fr));gap:.6rem}
