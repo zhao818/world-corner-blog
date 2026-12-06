@@ -1477,7 +1477,10 @@ a {
   box-shadow: 0 3px 0 #fca5a5;
 }
 
-.k-btn.k-wide { flex: 3; }
+.k-btn.k-wide { flex: 2; }
+.k-btn.k-mixed { flex: 1.6; font-size: 14px; }
+.k-btn.k-fraction { font-size: clamp(11px, 3.5vw, 14px); padding-inline: 0; }
+.typedWhole { margin-inline-end: 0.12em; }
 .k-btn.k-clear {
   flex: 2;
   font-size: 14px;
