@@ -705,6 +705,15 @@
 
   global.WorldCornerAuth = {
     mathPeerHints: mathPeerHints,
+    mathForum: function(action, payload, signal) {
+      var base='/api/math-forum/v1/';
+      if (['list','thread','mine'].indexOf(action)!==-1) {
+        var query = new URLSearchParams(payload || {}).toString();
+        return apiFetch(base+action+(query?'?'+query:''),{cache:'no-store',signal:signal});
+      }
+      if (['post','reply','withdraw','resolve','report'].indexOf(action)===-1) return Promise.reject(new Error('Unknown forum action'));
+      return apiFetch(base+action,{method:'POST',body:payload,signal:signal});
+    },
     getCurrentUser: function () { return cachedUser; },
     isDeveloper: function () { return Boolean(cachedUser && cachedIsDeveloper); },
     getSession: getSession,

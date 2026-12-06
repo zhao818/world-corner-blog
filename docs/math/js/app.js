@@ -674,6 +674,7 @@
   /* ====== Tab 2: 错题复盘与每日任务 ====== */
   function renderReviewTab() {
     if (global.MathPeerHints) global.MathPeerHints.mine();
+    if (global.MathForumEntry) global.MathForumEntry.check();
     var C = global.MathCurriculum;
     var st = Storage.get();
     var mistakes = st.mistakes || [];
@@ -1528,6 +1529,7 @@
   }
 
   function nextQuestion() {
+    if (global.MathForumEntry) global.MathForumEntry.reset();
     if (global.MathPeerHints) global.MathPeerHints.reset();
     $('feedback-drawer').hidden = true;
     $('quiz-hint-box').hidden = true;
@@ -2084,6 +2086,11 @@
     updatePlayHeader();
     syncTopbar();
     drawer.hidden = false;
+    if (global.MathForumEntry && session.mode === 'review' && !res.correct) {
+      var skill = q._reviewSkill || q.skillId;
+      global.MathForumEntry.question(global.MathCurriculum.getCourseIdOfSkill(skill),
+        $('quiz-prompt').textContent, function () { return session && session.currentQ === q && !$('play-overlay').hidden; });
+    }
     if (global.MathPeerHints && session.mode === 'review') {
       var activeSession = session;
       global.MathPeerHints.show(q._reviewSkill || q.skillId, res.correct, function () {
