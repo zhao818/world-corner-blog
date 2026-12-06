@@ -785,13 +785,16 @@
       focusedSlot = focused.dataset.outfitSlot;
       focusedId = focused.dataset.outfitId;
     }
+    var total = 0, pending = 0;
     ['badge','skin'].forEach(function (slot) {
       var prefix = 'outfit-' + slot + '-';
       var ready = $(prefix+'ready'), locked = $(prefix+'list'), count = 0;
       ready.textContent = locked.textContent = '';
       var current = slot === 'badge' ? badge : skin;
+      var items = rewards.catalog(st, slot);
+      total += items.length;
       [{ id:'', icon:'◯', name:slot === 'badge' ? '不佩戴' : '经典外观', unlocked:true }]
-        .concat(rewards.catalog(st, slot)).forEach(function (item) {
+        .concat(items).forEach(function (item) {
           var button = document.createElement('button'), note = document.createElement('small');
           var selected = item.id === (current ? current.id : '');
           button.type = 'button';
@@ -813,7 +816,9 @@
         });
       $(prefix+'count').textContent = '（' + count + '）';
       $(prefix+'locked').hidden = !count;
+      pending += count;
     });
+    $('outfit-progress').textContent = '已获得 ' + (total - pending) + ' / ' + total + ' · 未解锁 ' + pending;
   }
 
   function unlockedOutfit() {

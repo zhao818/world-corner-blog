@@ -41,6 +41,15 @@ def route_request(route):
     if p.name == 'sound.js':
         return route.fulfill(body=p.read_text(encoding='utf8')+sound_probe, content_type='text/javascript; charset=utf-8')
     return route.fulfill(path=str(p))
+def assert_progress(page):
+    got,total = page.evaluate("""() => {
+        const all = ['badge','skin'].flatMap(key=>MathRewards.catalog(MathStorage.get(),key));
+        return [all.filter(a=>a.unlocked).length,all.length];
+    }""")
+    expect(page.locator('#outfit-progress')).to_have_text(f'已获得 {got} / {total} · 未解锁 {total-got}')
+    expect(page.locator('#outfit-progress')).to_be_visible()
+    return got
+
 def battle(page, selector='#btn-continue-play'):
     page.locator(selector).tap()
     if page.locator('#btn-start-quiz').is_visible(): page.locator('#btn-start-quiz').tap()
@@ -65,6 +74,7 @@ with sync_playwright() as pw:
     summary = wardrobe.locator(':scope > summary')
     expect(wardrobe).not_to_have_attribute('open','')
     expect(page.locator('#outfit-options')).to_be_hidden()
+    start_rewards = assert_progress(page)
     assert wardrobe.bounding_box()['height'] < 110
     summary.tap()
     expect(page.locator('#outfit-badge-ready')).to_be_visible()
@@ -101,6 +111,7 @@ with sync_playwright() as pw:
     expect(wardrobe).not_to_have_attribute('open','')
     expect(page.locator('#outfit-current')).to_contain_text('勾股建筑师')
     expect(page.locator('#outfit-current')).to_contain_text('书山青玉')
+    assert assert_progress(page) == start_rewards + 2
     summary.tap()
     page.locator('#outfit-skin-locked > summary').tap()
     expect(page.get_by_role('button',name='代数星辉',exact=False)).to_be_disabled()
@@ -132,6 +143,7 @@ with sync_playwright() as pw:
         narrow.locator('[data-target=profile]').tap()
         narrow_summary = narrow.locator('#math-outfit-card > summary')
         expect(narrow.locator('#outfit-options')).to_be_hidden()
+        assert assert_progress(narrow) == 0
         narrow_summary.focus()
         narrow.keyboard.press('Space')
         expect(narrow.locator('#outfit-options')).to_be_visible()
