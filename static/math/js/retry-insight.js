@@ -111,7 +111,7 @@
           root.replaceChildren(node('p','已保存在本机，可到「错题记录本」查看。'));
         }
       };
-      entry.focus();
+      entry.focus({preventScroll:true});
     };
   }
   global.MathRetryInsight={reset:reset,show:show,notes:notes};
