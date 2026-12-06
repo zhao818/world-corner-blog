@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-05T17:58:47+08:00",
+  "updatedAt": "2026-12-06T08:14:15+08:00",
   "apps": {
     "welder": {
       "appId": "xyz.worldcorner.welder",
@@ -40,14 +40,14 @@
     "math": {
       "appId": "xyz.worldcorner.math",
       "appName": "数学冒险",
-      "versionCode": 6,
-      "versionName": "1.0.5",
-      "fileName": "math-v1.0.5.apk",
-      "sizeBytes": 3227117,
+      "versionCode": 7,
+      "versionName": "1.0.6",
+      "fileName": "math-v1.0.6.apk",
+      "sizeBytes": 3231121,
       "sizeMB": 3.08,
-      "sha256": "6cf81a849bc7fce1ba3e326627e29fa850668b42e36862b10af76e10f23b3cff",
+      "sha256": "e12fb967a8738165ae1dc32914e16a1ac54f224d3445e702f02eb7849bbce438",
       "forceUpdate": false,
-      "changelog": "应用图标新增世界一隅金星角标，保留原有应用标识。"
+      "changelog": "支持在应用内检查、下载并覆盖更新；网页内容可独立刷新。"
     },
     "litecadPreview": {
       "appId": "xyz.worldcorner.litecad.preview",
