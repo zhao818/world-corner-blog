@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-06T08:14:15+08:00",
+  "updatedAt": "2026-12-06T13:50:17+08:00",
   "apps": {
     "welder": {
       "appId": "xyz.worldcorner.welder",
@@ -52,14 +52,14 @@
     "litecadPreview": {
       "appId": "xyz.worldcorner.litecad.preview",
       "appName": "轻图 CAD 安卓试用",
-      "versionCode": 15,
-      "versionName": "0.1.15",
-      "fileName": "litecad-preview-v0.1.15.apk",
-      "sizeBytes": 2349374,
+      "versionCode": 16,
+      "versionName": "0.1.16",
+      "fileName": "litecad-preview-v0.1.16.apk",
+      "sizeBytes": 2344918,
       "sizeMB": 2.24,
-      "sha256": "4b36e249097860d1ab6537bcc2df99da5f3687e48362fdf2f18d348befacff51",
+      "sha256": "6083fbb5070bd3c1aee3ea36a01e73bfef9622b7eba723c3d2820658dbc8ccd3",
       "forceUpdate": false,
-      "changelog": "手机端不再自动打开示例图，新增本机最近打开、空白图绘制、尺寸输入、云线调整、可拖夹点。选中普通图块才显示「分解」。改善安卓开图和大图另存 DXF。"
+      "changelog": "支持应用内下载和校验后续安装包，覆盖安装仍由 Android 确认。请先保存图纸。"
     }
   }
 }
