@@ -21,7 +21,7 @@ const question = seq => ({ seq, type: 'keypad', promptHtml: 'Question ' + seq, s
 
 function harness(opts = {}) {
   let now = 10000, timerId = 0;
-  const jobs = new Map(), nodes = new Map(), results = [], replies = [];
+  const jobs = new Map(), nodes = new Map(), results = [], replies = [], mistakes = [];
   const none = () => {};
   function timer(fn, delay, every) {
     const id = ++timerId;
@@ -58,7 +58,7 @@ function harness(opts = {}) {
     setInterval: (fn, delay) => timer(fn, delay, true),
     clearTimeout: id => jobs.delete(id), clearInterval: id => jobs.delete(id),
     document: { getElementById: node, createElement: stubNode },
-    MathEngine: { checkAnswer: () => ({ correct: true }) },
+    MathEngine: { checkAnswer: opts.check || (() => ({ correct: true })) },
     MathPartyScoring: { TIME_LIMIT: { keypad: 15 }, questionScore: () => ({ total: 100 }) },
     MathPartyAPI: {
       submitAnswer: opts.submit || (() => Promise.reject(new Error('Unexpected submission'))),
@@ -70,21 +70,21 @@ function harness(opts = {}) {
       get: () => ({ settings: {}, xp: 0 }),
       getParty: () => ({ candyPending: 0 }),
       recordPartyResult: result => { results.push(result); return { xpEarned: 0 }; },
-      recordMistake: none
+      recordMistake: (...args) => mistakes.push(args)
     },
     MathPartyAI: { generateNick: () => 'Opponent' },
     MathPartyCostumes: { renderEggSvg: () => '', getById: () => ({id:'S0',name:'Test'}), isUnlocked: () => true },
     MathWorld: { getRankInfo: () => ({ current: { id: 'rank' } }) },
   };
   vm.runInNewContext(injected, root);
-  return { ...root.harness, node, tick, results, replies };
+  return { ...root.harness, node, tick, results, replies, mistakes };
 }
 
 function makeRace(mode, seq = 0) {
   return {
     mode, seq, questions: Array.from({ length: 8 }, (_, i) => question(i)),
     qStartAt: 9000, startedAt: 9000, locked: false, ended: false, aiTimers: [],
-    suspiciousCount: 0, userAnswer: '1', timeline: [], mistakes: [],
+    suspiciousCount: 0, userAnswer: '1', timeline: [],
     red: [{ slot: 0, isMe: true, score: 0, progress: 0, combo: 0, maxCombo: 0, name: 'Player' }],
     blue: [{ slot: 1, score: 0, progress: 0, combo: 0, maxCombo: 0, name: 'Opponent' }],
     roomId: 'fixture-room', roomVersion: 1, myTeam: 'red',
@@ -225,4 +225,50 @@ test('both online players see a shared podium order with no first place on a dra
   assert.match(html,/平局/);
   assert.match(html,/并列 Red[\s\S]*并列 Blue/);
   assert.doesNotMatch(html,/🥇|🥈/);
+});
+
+test('a graded solo mistake is recorded before leaving and never awards a result', () => {
+  const h = harness({check: () => ({correct:false, feedbackHtml:'Test explanation'})});
+  const r = makeRace('ai');
+  r.aiSession = {isCoach:false, events:[]};
+  h.setup(r);
+  h.submitPartyAnswer();
+  h.submitPartyAnswer();
+  assert.equal(h.mistakes.length,1);
+  assert.equal(h.mistakes[0][0],'ratio');
+  h.cleanupRace(true);
+  h.tick(2000);
+  assert.equal(h.mistakes.length,1);
+  assert.equal(h.results.length,0);
+});
+
+test('finishing after a graded wrong answer does not record it twice', () => {
+  const h = harness({check: () => ({correct:false})});
+  const r = makeRace('ai',7);
+  r.aiSession = {isCoach:false, events:[]};
+  h.setup(r);
+  h.submitPartyAnswer();
+  assert.equal(h.mistakes.length,1);
+  h.tick(1200);
+  assert.equal(h.results.length,1);
+  assert.equal(h.mistakes.length,1);
+});
+
+test('a failed online request is not a mistake until the retry confirms the wrong answer', async () => {
+  let n=0;
+  const h=harness({submit:()=>++n===1?Promise.reject(new Error('offline')):
+    Promise.resolve({seq:0, correct:false, comboAfter:0, nextQuestion:question(1)})});
+  const r=makeRace('pvp1v1');
+  h.setup(r);
+  h.submitPartyAnswer();
+  await flush();
+  assert.equal(h.mistakes.length,0);
+  h.submitPartyAnswer();
+  h.submitPartyAnswer();
+  await flush();
+  assert.equal(h.mistakes.length,1);
+  assert.equal(n,2);
+  h.cleanupRace(true);
+  h.tick(2000);
+  assert.equal(h.mistakes.length,1);
 });
