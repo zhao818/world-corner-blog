@@ -3227,3 +3227,22 @@ a {
 #study-plan-preview { font-size:.88rem; }
 .study-focus .quiz-combo-tag, .study-focus .lesson-mascot, .study-focus .complete-mascot,
 .study-focus .confetti-layer, .study-focus #play-hearts-box { display:none; }
+
+/* 同题型互助在答题反馈中默认收起。 */
+.peer-hints[hidden] { display: none; }
+.feedback-drawer:has(.peer-hints[open]) {
+  max-height: 82%; overflow-y: auto; overscroll-behavior: contain;
+}
+.peer-hints {
+  margin: .6rem 0; border: 1px solid currentColor; border-radius: .75rem;
+  padding: .45rem .65rem; color: #26364c; background: #fff;
+}
+.peer-hints summary { cursor: pointer; font-weight: 700; min-height: 2.5rem; padding: .55rem 0; }
+.peer-hints article { border-top: 1px solid #dde6ee; padding: .4rem 0; overflow-wrap: anywhere; }
+.peer-hints p { margin: .4rem 0; font-size: .9rem; line-height: 1.45; }
+.peer-hints label { display: block; margin: .45rem 0; font-weight: 600; }
+.peer-hints textarea {
+  display: block; width: 100%; min-height: 3.5rem; padding: .4rem;
+  color: #26364c; background: #fff; border: 1px solid #8096ac; border-radius: .4rem; font: inherit;
+}
+.peer-hints button { min-height: 2.75rem; }
