@@ -13,8 +13,8 @@
   <link rel="manifest" href="manifest.json?v=wc-brand1">
   <link rel="icon" href="/math/icon-192.png?v=wc-brand1" type="image/png" sizes="192x192">
   <link rel="apple-touch-icon" sizes="180x180" href="/math/apple-touch-icon.png?v=wc-brand1">
-  <link rel="stylesheet" href="styles.css?v=math-20261206-ui2">
-  <link rel="stylesheet" href="party.css?v=math-20261206-ui2">
+  <link rel="stylesheet" href="styles.css?v=math-20261206-ui3">
+  <link rel="stylesheet" href="party.css?v=math-20261206-ui3">
 </head>
 <body>
   <div id="app" class="app-shell">
@@ -95,6 +95,12 @@
           </button>
         </div>
 
+        <!-- 课程选择条：按可汗学院目录顺序排列的课程世界 -->
+        <div class="course-rail-wrap">
+          <div class="course-rail-head">选课程 · 左右滑动切换</div>
+          <div class="course-rail" id="course-rail" role="group" aria-label="课程选择"></div>
+        </div>
+
         <!-- 今日小任务条 -->
         <div class="daily-strip" id="daily-strip"></div>
 
@@ -108,13 +114,10 @@
               <p class="party-map-sub">元气中文配音 · 4种AI陪练 · 1v1/2v2好友房 · 幽灵挑战</p>
             </div>
           </div>
-          <button type="button" class="btn-3d btn-green party-launch-btn" id="btn-open-party">
+          <button type="button" class="btn-3d btn-blue party-launch-btn" id="btn-open-party">
             🎉 开跑
           </button>
         </div>
-
-        <!-- 课程选择条：按可汗学院目录顺序排列的课程世界 -->
-        <div class="course-rail" id="course-rail" role="group" aria-label="课程选择"></div>
 
         <!-- V3: 3D/2D 视图切换与三维交互世界沙盘 -->
         <div class="map-mode-bar">
@@ -219,9 +222,14 @@
               <p id="review-hero-sub">继续推进新关卡，做错的知识点会自动收进这里，随时可换新数重练。</p>
             </div>
           </div>
-          <button type="button" class="btn-3d btn-blue" id="btn-start-review" disabled>
+          <button type="button" class="btn-3d btn-blue full-btn" id="btn-start-review" disabled>
             开始错题特训 (+15 点经验)
           </button>
+          <div class="review-quick-bar" id="review-quick-bar">
+            <button type="button" class="review-quick-link" id="btn-jump-forum-mine" hidden>📝 我的投稿</button>
+            <a class="review-quick-link" id="btn-jump-forum-home" href="/math/forum/" hidden>💬 数学互助区</a>
+            <button type="button" class="review-quick-link" id="btn-jump-retry-notes" hidden>🗒️ 我记下的思路</button>
+          </div>
         </div>
 
         <div class="card review-book">
@@ -242,7 +250,7 @@
             <span class="review-link-arrow" aria-hidden="true">›</span>
           </a>
           <details class="peer-hints" id="math-forum-mine" hidden>
-            <summary><span>我分享的思路</span><small>数学互助区</small></summary>
+            <summary><span>我的投稿 · 我分享的思路</span><small>数学互助区</small></summary>
             <div id="math-forum-mine-list" aria-live="polite"></div>
             <a class="review-text-link" href="/math/forum/?mode=editor#mine">查看全文和投稿管理 <span aria-hidden="true">›</span></a>
           </details>
@@ -726,12 +734,12 @@
   <script src="js/party/vo.js?v=20261202p2"></script>
   <script src="js/party/ai-eggs.js?v=20261202p2"></script>
   <script src="js/party/api.js?v=20261202p2"></script>
-  <script src="js/party/party-app.js?v=math-20261206-partywrong1"></script>
+  <script src="js/party/party-app.js?v=math-20261206-ui3"></script>
   <script src="/js/engagement.v1.js"></script>
   <script src="js/peer-hints.js?v=20261206-mine1"></script>
-  <script src="js/forum-entry.js?v=20261206-ui1"></script>
-  <script src="js/feedback-viewport.js?v=20261206-ime1"></script>
-  <script src="js/retry-insight.js?v=20261206-ui1"></script>
+  <script src="js/forum-entry.js?v=20261206-ui3"></script>
+  <script src="js/feedback-viewport.js?v=20261206-ui3"></script>
+  <script src="js/retry-insight.js?v=20261206-ui3"></script>
   <script src="js/app.js?v=math-20261206-ui1"></script>
 <script defer src="/js/android-device.v1.js"></script>
 </body>

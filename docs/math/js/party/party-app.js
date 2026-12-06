@@ -911,7 +911,7 @@
               '<button type="button" class="k-btn" data-pkey="1">1</button>' +
               '<button type="button" class="k-btn" data-pkey="2">2</button>' +
               '<button type="button" class="k-btn" data-pkey="3">3</button>' +
-              '<button type="button" class="k-btn k-op" data-pkey="-">−</button>' +
+              '<button type="button" class="k-btn k-op" data-pkey="-" aria-label="负号，切换正负">−</button>' +
               '<button type="button" class="k-btn k-del" data-pkey="BACK">⌫</button>' +
             '</div>' +
             '<div class="keypad-row">' +
@@ -957,7 +957,12 @@
         var val = String(race.userAnswer || '');
         if (key === 'BACK') val = val.slice(0, -1);
         else if (key === 'CLEAR') val = '';
-        else if (val.length < 16) val += key;
+        else if (key === '-') {
+          if (val.indexOf(':') === -1) {
+            if (val.charAt(0) === '-') val = val.slice(1);
+            else if (val.length < 16) val = '-' + val;
+          }
+        } else if (val.length < 16) val += key;
         race.userAnswer = val;
         var disp = $('pq-keypad-display');
         var textEl = $('pq-keypad-value');
@@ -965,7 +970,7 @@
           disp.classList.toggle('empty', !val);
           textEl.textContent = val || '请点击下方数字输入';
         }
-        $('btn-pq-submit').disabled = !val;
+        $('btn-pq-submit').disabled = (!val || val === '-');
       });
     });
   }
@@ -1287,7 +1292,7 @@
           var btn = document.createElement('button');
           btn.type = 'button';
           btn.className = 'step-chip in-answer';
-          btn.innerHTML = '<span>' + (idx + 1) + '. ' + chipLabelHtml(chip) + '</span><span aria-hidden="true">✕</span>';
+          btn.innerHTML = '<span><span class="step-idx">' + (idx + 1) + '.</span> ' + chipLabelHtml(chip) + '</span><span aria-hidden="true">✕</span>';
           btn.addEventListener('click', function () {
             if (race.locked || race.pendingAnswer) return;
             race.userAnswer = race.userAnswer.filter(function (id) { return id !== cid; });
@@ -1625,11 +1630,11 @@
       '<div class="party-podium-stage">' +
         '<div class="party-podium-col">' +
           '<div class="party-podium-egg first"><div class="party-runner-inner state-podium">' + Costumes.renderEggSvg(firstRunner ? firstRunner.costumeId : 'S0', 'celebrate', { crown: resultStr !== 'draw' }) + '</div></div>' +
-          '<div class="party-podium-step first' + (isDraw ? ' tied' : '') + '"><div>' + firstPlace + esc(firstRunner ? firstRunner.name : '选手') + '</div><div style="font-size:18px;">' + firstScore + '</div></div>' +
+          '<div class="party-podium-step first' + (isDraw ? ' tied' : '') + '"><div class="party-podium-name">' + firstPlace + esc(firstRunner ? firstRunner.name : '选手') + '</div><div class="party-podium-score">' + firstScore + '</div></div>' +
         '</div>' +
         '<div class="party-podium-col">' +
           '<div class="party-podium-egg"><div class="party-runner-inner state-idle">' + Costumes.renderEggSvg(secondRunner ? secondRunner.costumeId : 'S0', 'idle') + '</div></div>' +
-          '<div class="party-podium-step second' + (isDraw ? ' tied' : '') + '"><div>' + secondPlace + esc(secondRunner ? secondRunner.name : '选手') + '</div><div style="font-size:16px;">' + secondScore + '</div></div>' +
+          '<div class="party-podium-step second' + (isDraw ? ' tied' : '') + '"><div class="party-podium-name">' + secondPlace + esc(secondRunner ? secondRunner.name : '选手') + '</div><div class="party-podium-score">' + secondScore + '</div></div>' +
         '</div>' +
       '</div>' +
       '<div class="party-card" style="text-align:center;">' +
@@ -1643,15 +1648,15 @@
       '</div>' +
       (reward.candyPending > 0 ? '<button type="button" class="btn-3d btn-green full-btn" style="margin-bottom:10px;" id="btn-podium-candy">🎁 剥糖纸拆开盲盒（待拆 ' + reward.candyPending + '）</button>' : '') +
       '<div id="podium-candy-out" style="text-align:center;font-size:13px;font-weight:800;color:#b45309;margin-bottom:8px;"></div>' +
-      '<div style="display:flex;gap:8px;margin-bottom:10px;">' +
-        '<button type="button" class="btn-3d btn-blue" style="flex:1;" id="btn-save-ghost">👻 分享幽灵蛋</button>' +
-        '<button type="button" class="btn-3d btn-outline" style="flex:1;" id="btn-party-again">🔁 再来一局</button>' +
+      '<div class="party-podium-actions">' +
+        '<button type="button" class="btn-3d btn-blue" id="btn-save-ghost">👻 分享幽灵蛋</button>' +
+        '<button type="button" class="btn-3d btn-outline" id="btn-party-again">🔁 再来一局</button>' +
       '</div>' +
-      '<div id="ghost-share-panel" hidden style="margin:0 0 12px;padding:10px;border:1px solid #cbd5e1;border-radius:12px;">' +
+      '<div id="ghost-share-panel" class="party-share-panel" hidden>' +
         '<div id="ghost-share-link-row" hidden>' +
           '<label for="ghost-share-url">挑战链接</label>' +
-          '<input id="ghost-share-url" type="text" readonly style="display:block;width:100%;box-sizing:border-box;font-size:16px;margin:6px 0;padding:8px;">' +
-          '<div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:6px;">' +
+          '<input id="ghost-share-url" class="party-share-url" type="text" readonly>' +
+          '<div class="party-share-btns">' +
             '<button type="button" class="btn-3d btn-outline" id="btn-copy-ghost">复制链接</button>' +
             '<button type="button" class="btn-3d btn-outline" id="btn-share-ghost" hidden>分享</button>' +
           '</div>' +

@@ -28,10 +28,30 @@
 
   function adjust() {
     frame = 0;
+    var normalZoom = !viewport || Math.abs(viewport.scale - 1) <= 0.02;
+    if (!overlay.hidden && normalZoom) {
+      var vvHeight = viewport ? viewport.height : innerHeight;
+      var vvTop = viewport ? viewport.offsetTop : 0;
+      var kbdOpen = Boolean(viewport && vvHeight < innerHeight - 60);
+      var compact = vvHeight <= 520;
+      overlay.classList.toggle('vv-active', kbdOpen);
+      overlay.classList.toggle('vv-compact', compact);
+      if (kbdOpen) {
+        overlay.style.setProperty('--vv-height', vvHeight + 'px');
+        overlay.style.setProperty('--vv-top', vvTop + 'px');
+      } else {
+        overlay.style.removeProperty('--vv-height');
+        overlay.style.removeProperty('--vv-top');
+      }
+    } else {
+      overlay.classList.remove('vv-active', 'vv-compact');
+      overlay.style.removeProperty('--vv-height');
+      overlay.style.removeProperty('--vv-top');
+    }
+
     var field = document.activeElement;
     // Do not treat user zoom as a keyboard, or move non-editor quiz screens.
-    if (!activeField() || overlay.hidden || drawer.hidden ||
-        (viewport && Math.abs(viewport.scale - 1) > 0.02)) {
+    if (!activeField() || overlay.hidden || drawer.hidden || !normalZoom) {
       overlay.classList.remove('feedback-editing');
       overlay.style.removeProperty('--feedback-visible-height');
       overlay.style.removeProperty('--feedback-visible-top');
@@ -64,5 +84,6 @@
   new MutationObserver(function () {
     if (overlay.classList.contains('feedback-editing')) queue();
   }).observe(drawer, { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden'] });
+  new MutationObserver(queue).observe(overlay, { attributes: true, attributeFilter: ['hidden'] });
 })();
 
