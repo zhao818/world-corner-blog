@@ -3156,6 +3156,20 @@ a {
 .outfit-hero[data-skin="nova"]::before { border-color:#f6d77e; box-shadow:0 0 0 3px #5946a8; }
 .outfit-badge:not([hidden]) { display:grid; place-items:center; position:absolute; bottom:1px; right:-5px; min-width:24px; min-height:24px; padding:2px; border:2px solid #fff; border-radius:50%; background:#fff1bb; font-size:14px; }
 .outfit-title { color:inherit; font-size:13px; font-weight:800; margin:2px 0; }
+#math-outfit-card { padding:0; }
+.outfit-summary, .outfit-locked > summary { cursor:pointer; touch-action:manipulation; }
+.outfit-summary { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:3px 12px; min-height:58px; padding:10px 14px; list-style:none; border-radius:inherit; }
+.outfit-summary::-webkit-details-marker { display:none; }
+.outfit-summary::after { content:''; grid-column:2; grid-row:1 / 3; width:8px; height:8px; margin-right:3px; border:solid var(--text-sub); border-width:0 2px 2px 0; transform:rotate(45deg); }
+.outfit-card[open] > .outfit-summary::after { transform:rotate(225deg); }
+.outfit-summary-title { grid-column:1; font-weight:800; }
+.outfit-summary-current { grid-column:1; color:var(--text-sub); font-size:.82em; overflow-wrap:anywhere; }
+.outfit-summary:focus-visible, .outfit-locked > summary:focus-visible { outline:2px solid #227957; outline-offset:-2px; }
+#math-outfit-card .outfit-help { margin:0; padding:7px 14px 0; color:var(--text-sub); font-size:.85em; }
+#outfit-options { padding:4px 14px 12px; }
+#outfit-options h4 { margin:12px 0 0; }
+.outfit-locked > summary { min-height:44px; align-content:center; padding:4px 8px; border:1px solid var(--border); border-radius:8px; font-size:.9em; }
+.outfit-locked > summary span { color:var(--text-sub); }
 .outfit-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,130px),1fr)); gap:8px; margin:8px 0 14px; }
 .outfit-option { padding:8px; min-height:52px; border:2px solid #c3d9e6; border-radius:12px; background:#f7fbff; color:#1a3248; font:inherit; }
 .outfit-option small { display:block; margin-top:3px; font-size:12px; }
