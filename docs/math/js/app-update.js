@@ -15,6 +15,102 @@
 
   var state = { checked: false, current: null, latest: FALLBACK_LATEST, hasUpdate: false };
 
+
+  var nativeStage = 'idle';
+  var pendingRequest = null;
+  var requestId = 0;
+  var pollTimer = 0;
+  var autoInstall = false;
+
+  function nativeUpdater() {
+    var bridge = window.WorldCornerMathUpdater;
+    return bridge && typeof bridge.postMessage === 'function' ? bridge : null;
+  }
+
+  function safeToApply() {
+    if (document.hidden) return false;
+    var play = document.getElementById('play-overlay');
+    var complete = document.getElementById('stage-complete');
+    var party = document.getElementById('party-overlay');
+    var room = new URLSearchParams(location.search).has('ghost');
+    return (!play || play.hidden || (complete && !complete.hidden)) && (!party || party.hidden) && !room;
+  }
+
+  function showStatus(message, color) {
+    var status = document.getElementById('math-app-update-status');
+    if (status) { status.style.color = color || '#475569'; status.textContent = message; }
+  }
+
+  function command(name, code) {
+    var bridge = nativeUpdater();
+    if (!bridge || pendingRequest) return;
+    var id = String(++requestId);
+    pendingRequest = setTimeout(function () {
+      pendingRequest = null;
+      autoInstall = false;
+      nativeStage = 'error';
+      renderUI(false);
+      showStatus('未能连接应用更新，请重试。', '#b45309');
+    }, 5000);
+    bridge.onmessage = function (event) {
+      var reply;
+      try { reply = JSON.parse(event.data); } catch (_) { return; }
+      if (!pendingRequest || reply.id !== id) return;
+      clearTimeout(pendingRequest);
+      pendingRequest = null;
+      nativeStage = reply.stage;
+      renderUI(false);
+      var messages = {
+        downloading: '正在应用内下载并校验安装包…',
+        ready: '新版已准备好，可以覆盖安装。',
+        installing: '安装请求已提交。更新完成后请重新打开应用。',
+        permission: '系统需要授权。授权后回到这里点「继续安装」。',
+        confirm: '这台设备需要系统确认，请点「确认安装」。',
+        cancelled: '安装已取消，你可以继续使用或重试。',
+        error: '这次没有装上新版，可以重试。原有数据不受影响。',
+        success: '更新完成，请重新打开应用。'
+      };
+      if (messages[nativeStage]) showStatus(messages[nativeStage]);
+      clearTimeout(pollTimer);
+      var modal = document.getElementById('math-app-update-modal-bg');
+      var open = modal && modal.classList.contains('open');
+      if (nativeStage === 'ready' && autoInstall && open && safeToApply()) {
+        autoInstall = false;
+        command('install');
+      } else if (open && (nativeStage === 'downloading' || nativeStage === 'installing')) {
+        pollTimer = setTimeout(function () { command('status'); }, 850);
+      }
+    };
+    try { bridge.postMessage(JSON.stringify({ id: id, command: name, versionCode: code })); }
+    catch (_) { clearTimeout(pendingRequest); pendingRequest = null; autoInstall = false; showStatus('无法打开应用内更新，请重试。', '#b45309'); }
+  }
+
+  async function checkWebUpdate(button) {
+    if (!safeToApply()) { showStatus('本局结束后再更新，不会打断答题。'); return; }
+    button.disabled = true;
+    showStatus('正在检查网页内容版本…');
+    try {
+      var url = new URL('/math/', location.origin);
+      url.searchParams.set('web-check', Date.now());
+      var response = await fetch(url.href, { cache: 'no-store' });
+      if (!response.ok) throw new Error('web check failed');
+      var fresh = new DOMParser().parseFromString(await response.text(), 'text/html');
+      var selector = 'script[src*="js/app.js?v="]';
+      var current = document.querySelector(selector);
+      var latest = fresh.querySelector(selector);
+      if (!current || !latest) throw new Error('missing release script');
+      // Compare ordered script URLs so a party-only or curriculum-only hotfix is visible too.
+      var fingerprint = function (doc) { return Array.from(doc.querySelectorAll('script[src]'))
+        .map(function (s) { return s.getAttribute('src'); }).join('|'); };
+      if (fingerprint(document) === fingerprint(fresh)) { showStatus('网页内容已是最新版。', '#15803d'); return; }
+      if (!safeToApply()) { showStatus('有新版网页内容，答题结束后再更新。'); return; }
+      var next = new URL(location.href);
+      next.searchParams.set('web-update', Date.now());
+      location.replace(next.href);
+    } catch (_) {
+      showStatus('暂时无法检查网页内容，请稍后重试。', '#b45309');
+    } finally { button.disabled = false; }
+  }
   function isNativeShell() {
     var capacitor = window.Capacitor;
     return Boolean(window.WorldCornerNativeSso || (capacitor && capacitor.isNativePlatform && capacitor.isNativePlatform()));
@@ -119,7 +215,7 @@
       var checkBtn = document.createElement('button');
       checkBtn.type = 'button';
       checkBtn.className = 'btn-outline';
-      checkBtn.textContent = '🔄 检查更新 / 下载 APK';
+      checkBtn.textContent = '🔄 检查更新';
       checkBtn.addEventListener('click', function () { openModal(true); });
       btns.appendChild(checkBtn);
 
@@ -133,7 +229,7 @@
       var bg = document.createElement('div');
       bg.id = 'math-app-update-modal-bg';
       bg.addEventListener('click', function (e) {
-        if (e.target === bg) bg.classList.remove('open');
+        if (e.target === bg) { autoInstall = false; bg.classList.remove('open'); }
       });
 
       var modal = document.createElement('div');
@@ -151,7 +247,7 @@
 
       var hint = document.createElement('p');
       hint.style.cssText = 'margin:0 0 8px;font-size:12.5px;color:#64748b;line-height:1.55;';
-      hint.textContent = '提示：下载最新安装包后直接覆盖安装即可，无需卸载，本地与云端学习进度均会保留。';
+      hint.textContent = '更新不会强制弹出。无需卸载，答题结束后再更新。';
 
       var status = document.createElement('p');
       status.id = 'math-app-update-status';
@@ -174,6 +270,24 @@
       dl.target = inNativeShell ? '_self' : '_blank';
       dl.rel = 'noopener noreferrer';
       dl.textContent = '⬇️ 下载安装包';
+      dl.addEventListener('click', function (event) {
+        if (!safeToApply()) { event.preventDefault(); showStatus('本局结束后再更新，不会打断答题。'); return; }
+        if (!nativeUpdater() || !state.checked || !state.hasUpdate) return;
+        event.preventDefault();
+        if (!safeToApply()) { showStatus('本局结束后再更新，不会打断答题。'); return; }
+        if (nativeStage === 'permission') command('permission');
+        else if (nativeStage === 'confirm' || nativeStage === 'ready') command('install');
+        else if (nativeStage !== 'downloading' && nativeStage !== 'installing') {
+          autoInstall = true;
+          command('download', Number(state.latest.versionCode));
+        }
+      });
+      var webUpdate = document.createElement('button');
+      webUpdate.type = 'button';
+      webUpdate.id = 'math-app-update-web';
+      webUpdate.className = 'math-upd-btn math-upd-btn-full';
+      webUpdate.textContent = '检查网页内容';
+      webUpdate.addEventListener('click', function () { void checkWebUpdate(webUpdate); });
 
       grid.appendChild(recheck);
       grid.appendChild(dl);
@@ -182,7 +296,7 @@
       closeBtn.type = 'button';
       closeBtn.className = 'math-upd-btn math-upd-btn-full';
       closeBtn.textContent = '关闭';
-      closeBtn.addEventListener('click', function () { bg.classList.remove('open'); });
+      closeBtn.addEventListener('click', function () { autoInstall = false; bg.classList.remove('open'); });
 
       var links = document.createElement('div');
       links.className = 'math-upd-links';
@@ -198,6 +312,7 @@
       modal.appendChild(hint);
       modal.appendChild(status);
       modal.appendChild(grid);
+      modal.appendChild(webUpdate);
       modal.appendChild(closeBtn);
       modal.appendChild(links);
       bg.appendChild(modal);
@@ -257,6 +372,19 @@
     if (dl) {
       dl.href = apkUrl;
       dl.textContent = '⬇️ 下载 ' + verLabel;
+      var useNative = nativeUpdater() && state.checked && state.hasUpdate;
+      dl.removeAttribute('aria-disabled');
+      dl.style.pointerEvents = '';
+      if (useNative) {
+        dl.href = '#math-app-update';
+        var titles = { downloading: '下载中…', ready: '立即安装', permission: '继续安装',
+          confirm: '确认安装', installing: '正在安装…', error: '重试更新', cancelled: '重试更新' };
+        dl.textContent = titles[nativeStage] || ('更新到 ' + verLabel);
+        if (nativeStage === 'downloading' || nativeStage === 'installing') {
+          dl.setAttribute('aria-disabled', 'true');
+          dl.style.pointerEvents = 'none';
+        }
+      }
     }
 
     var statusEl = document.getElementById('math-app-update-status');
@@ -266,7 +394,7 @@
         statusEl.textContent = '暂未确认最新版本。';
       } else if (state.hasUpdate) {
         statusEl.style.color = '#b45309';
-        statusEl.textContent = '发现新版本 ' + verLabel + '，建议立即下载覆盖安装。';
+        statusEl.textContent = nativeUpdater() ? ('发现新版 ' + verLabel + '，可在应用内覆盖安装。') : ('发现新版 ' + verLabel + '，可下载安装包覆盖更新。');
       } else if (state.current) {
         statusEl.style.color = '#15803d';
         statusEl.textContent = '当前已是最新版本 ' + verLabel + '，如需重装也可点击下方下载。';
@@ -327,6 +455,7 @@
     var bg = document.getElementById('math-app-update-modal-bg');
     if (bg) bg.classList.add('open');
     renderUI(true);
+    if (nativeUpdater() && nativeStage !== 'idle') command('status');
     if (recheck || !state.checked) {
       void checkUpdate({ force: Boolean(recheck), showModalStatus: true });
     }
