@@ -132,7 +132,7 @@
       if (!r.ok || !r.data || !r.data.ok) { box.hidden = true; list.replaceChildren(); return; }
       box.hidden = false;
       list.replaceChildren();
-      var status = node('p', message || (r.data.notes.length ? '此处可撤回待审核或已展示的思路。' : '你还没有提交思路。'));
+      var status = node('p', message || (r.data.notes.length ? '此处可撤回待审核或已展示的思路。' : '你还没有在同题型互助里提交提示。'));
       status.setAttribute('role','status');
       list.append(status);
       r.data.notes.forEach(function (note) {

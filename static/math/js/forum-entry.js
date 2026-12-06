@@ -12,8 +12,48 @@
     }).then(r=>r.ok).catch(()=>false);
     return check;
   }
+  var mineBox=document.getElementById('math-forum-mine');
+  var mineList=document.getElementById('math-forum-mine-list');
+  var mineRequest;
+  function add(tag,text,root){
+    var el=document.createElement(tag); el.textContent=text; root.append(el); return el;
+  }
+  async function loadMine(){
+    var auth=win.WorldCornerAuth;
+    if(!mineBox||!mineList||!auth||!auth.mathForum)return;
+    if(mineRequest)mineRequest.abort();
+    var current=new AbortController();
+    mineRequest=current;
+    var timeout=setTimeout(()=>current.abort(),6500);
+    var developer=auth.isDeveloper && auth.isDeveloper();
+    mineList.replaceChildren();
+    if(developer){mineBox.hidden=false;add('p','正在读取你的投稿…',mineList);}
+    else mineBox.hidden=true;
+    try {
+      var r=await auth.mathForum('mine',{},current.signal);
+      if(mineRequest!==current)return;
+      mineList.replaceChildren();
+      if(!r.ok||!Array.isArray(r.data?.items)){
+        if(developer)add('p',r.status===401?'请用投稿时的账号登录后查看。':'暂时无法读取投稿，请稍后再试。',mineList);
+        return;
+      }
+      mineBox.hidden=false;
+      var rows=r.data.items.filter(x=>x&&(x.status==='pending'||x.status==='approved'));
+      if(!rows.length){add('p','你还没有在数学互助区投稿。',mineList);return;}
+      rows.forEach(function(item){
+        var article=add('article','',mineList);
+        add('strong',item.parent_id?'我的回复':(item.title||'我的思路'),article);
+        add('p',item.status==='pending'?'待审核 · 仅你和审核人员可见':'审核通过 · 已公开',article);
+      });
+    } catch (_) {
+      if(mineRequest===current && developer){
+        mineList.replaceChildren();
+        add('p','暂时无法读取投稿，请稍后再试。',mineList);
+      }
+    } finally {clearTimeout(timeout);}
+  }
   win.MathForumEntry={
-    check: function(){ready().then(ok=>{if(general)general.hidden=!ok;});},
+    check: function(){loadMine();ready().then(ok=>{if(general)general.hidden=!ok;});},
     reset: function(){if(row)row.hidden=true;if(link)link.onclick=null;},
     question:function(course,prompt,valid){
       ready().then(ok=>{

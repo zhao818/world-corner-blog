@@ -102,6 +102,8 @@
             if(revision!==rev)return;
             if(!res.ok){status.textContent=res.data?.error||'暂时无法提交，思路仍在编辑框内。';return;}
             root.replaceChildren(node('p','思路已提交，审核通过后才会公开。'));
+            var submitted=node('a','查看我的投稿',root);
+            submitted.href='/math/forum/?mode=editor#mine';
           }catch(_){if(revision===rev)status.textContent='暂时无法确认是否提交成功，请查看我的帖子。';}
           finally{if(revision===rev)save.disabled=false;}
         }else{
