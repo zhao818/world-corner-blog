@@ -9,32 +9,32 @@
       desc: '小狐数进入数学派对的默认果冻形态，弹力十足！'
     },
     {
-      id: 'S1', name: '苦海扁舟蛋', minXp: 75, rankName: '白银 · 75 XP',
+      id: 'S1', name: '苦海扁舟蛋', minXp: 75, rankName: '白银 · 75 点经验',
       body: '#1976A5', bodyDark: '#0F4C81', earInner: '#BAE6FD', dot: '#FDE68A', badgeColor: '#0F4C81',
       desc: '系着海蓝水手领巾，背着小木桨乘风破浪。'
     },
     {
-      id: 'S2', name: '寒渊冰晶蛋', minXp: 175, rankName: '黄金 · 175 XP',
+      id: 'S2', name: '寒渊冰晶蛋', minXp: 175, rankName: '黄金 · 175 点经验',
       body: '#38BDF8', bodyDark: '#0284C7', earInner: '#E0F2FE', dot: '#E0F2FE', badgeColor: '#0369A1',
       desc: '半透明极光冰晶壳，头顶三枚冰晶，冷静算得准！'
     },
     {
-      id: 'S3', name: '泰山日出蛋', minXp: 300, rankName: '铂金 · 300 XP',
+      id: 'S3', name: '泰山日出蛋', minXp: 300, rankName: '铂金 · 300 点经验',
       body: '#F59E0B', bodyDark: '#B45309', earInner: '#FEF3C7', dot: '#FDE68A', badgeColor: '#92400E',
       desc: '头顶日出光环，腰系云梯纹腰带，一步登顶！'
     },
     {
-      id: 'S4', name: '凌霄云阶蛋', minXp: 460, rankName: '钻石 · 460 XP',
+      id: 'S4', name: '凌霄云阶蛋', minXp: 460, rankName: '钻石 · 460 点经验',
       body: '#3B82F6', bodyDark: '#1D4ED8', earInner: '#EFF6FF', dot: '#FDE047', badgeColor: '#1E40AF',
       desc: '脚踏轻盈小云朵，冲刺时拖出云雾尾迹。'
     },
     {
-      id: 'S5', name: '银河枢机蛋', minXp: 680, rankName: '星耀 · 680 XP',
+      id: 'S5', name: '银河枢机蛋', minXp: 680, rankName: '星耀 · 680 点经验',
       body: '#A855F7', bodyDark: '#7E22CE', earInner: '#F3E8FF', dot: '#E9D5FF', badgeColor: '#6B21A8',
       desc: '肚皮 π 徽化作发光星核，周身环绕细腻星环。'
     },
     {
-      id: 'S6', name: '王者神界蛋', minXp: 950, rankName: '王者神界 · 950 XP',
+      id: 'S6', name: '王者神界蛋', minXp: 950, rankName: '王者神界 · 950 点经验',
       body: '#F59E0B', bodyDark: '#B45309', earInner: '#FFF7ED', dot: '#FEF08A', badgeColor: '#92400E',
       desc: '鎏金蛋壳佩戴小王冠，背后闪耀 π 形神界光轮。'
     },

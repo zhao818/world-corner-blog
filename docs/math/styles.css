@@ -127,6 +127,16 @@ a {
 .stat-pill.streak { color: #ea580c; border-color: #fed7aa; background: #fff7ed; }
 .stat-pill.xp { color: #b45309; border-color: #fde68a; background: #fffbeb; }
 .stat-pill.hearts { color: #dc2626; border-color: #fecaca; background: #fef2f2; }
+.stat-pill.xp { white-space:nowrap; }
+.xp-label { font-size:.76em; }
+@media (max-width:390px) {
+  .topbar-inner { padding-inline:8px; gap:5px; }
+  .topbar .stat-pills { gap:4px; }
+  .topbar .stat-pill { padding-inline:7px; gap:3px; }
+}
+@media (max-width:350px) {
+  .topbar .back-label { display:none; }
+}
 
 /* ====== 主内容区 ====== */
 .main-view {

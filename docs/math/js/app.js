@@ -280,7 +280,7 @@
     $('btn-hero-league').textContent = '🏆 第 ' + league.myRank + ' 名';
     $('hero-rank-fill').style.width = rankInfo.progressPct + '%';
     $('hero-rank-next').textContent = rankInfo.next
-      ? ('距' + rankInfo.next.name + '还差 ' + rankInfo.xpToNext + ' XP')
+      ? ('距' + rankInfo.next.name + '还差 ' + rankInfo.xpToNext + ' 点经验')
       : '已达最高段位 👑';
 
     document.querySelectorAll('.skin-btn').forEach(function (b) {
@@ -318,9 +318,9 @@
     $('daily-strip').innerHTML =
       '<div class="daily-strip-left">' +
         '<span>' + (doneDaily ? '✅' : '🎯') + '</span>' +
-        '<span>' + (doneDaily ? '今日经验目标已达成！' : '今日目标：拿到 25 XP（过 1 关新课即可）') + '</span>' +
+        '<span>' + (doneDaily ? '今日经验目标已达成！' : '今日目标：获得 25 点经验（过 1 关新课即可）') + '</span>' +
       '</div>' +
-      '<span class="daily-strip-prog">' + xpToday + ' / ' + dailyTarget + ' XP</span>';
+      '<span class="daily-strip-prog">' + xpToday + ' / ' + dailyTarget + ' 点经验</span>';
 
     // 更新 3D 境域快捷飞跃按钮文案（5 境全覆盖，随皮肤切换）
     var hudZones = $('map3d-zones-hud');
@@ -580,10 +580,10 @@
       tipBar.textContent = '👑 你正领跑本组第 1 名！继续保持即可强势晋级下一段位！';
     } else if (league.inPromotionZone) {
       tipBar.className = 'league-tip-bar promo';
-      tipBar.textContent = '🟢 你已进入前 3 晋级区！再拿 ' + league.xpToOvertake + ' XP 即可超越「' + league.abovePlayer.name + '」';
+      tipBar.textContent = '🟢 你已进入前 3 晋级区！再拿 ' + league.xpToOvertake + ' 点经验即可超越「' + league.abovePlayer.name + '」';
     } else {
       tipBar.className = 'league-tip-bar';
-      tipBar.textContent = '⚡ 再拿 ' + league.xpToOvertake + ' XP 即可超越第 ' + (league.myRank - 1) + ' 名「' + league.abovePlayer.name + '」';
+      tipBar.textContent = '⚡ 再拿 ' + league.xpToOvertake + ' 点经验即可超越第 ' + (league.myRank - 1) + ' 名「' + league.abovePlayer.name + '」';
     }
 
     // 七阶飞升段位阶梯
@@ -591,7 +591,7 @@
       var reached = st.xp >= r.minXp;
       var isCur = r.id === rankInfo.current.id;
       return (
-        '<div class="ladder-step ' + (isCur ? 'current' : (reached ? 'reached' : '')) + '" title="' + escapeHtml(r.name + ' · ' + r.realm + '（' + r.minXp + ' XP）') + '">' +
+        '<div class="ladder-step ' + (isCur ? 'current' : (reached ? 'reached' : '')) + '" title="' + escapeHtml(r.name + ' · ' + r.realm + '（' + r.minXp + ' 点经验）') + '">' +
           '<div class="ladder-ico">' + r.icon + '</div>' +
           '<div class="ladder-name">' + escapeHtml(r.name.replace('神界', '')) + '</div>' +
           '<div class="ladder-xp">' + r.minXp + '</div>' +
@@ -614,7 +614,7 @@
             '<div class="league-name">' + escapeHtml(entry.name) + '</div>' +
             '<div class="league-sub">' + escapeHtml(entry.tag) + ' · 🔥 ' + entry.streak + ' 天</div>' +
           '</div>' +
-          '<div class="league-xp">⚡ ' + entry.xp + ' XP</div>' +
+          '<div class="league-xp">⚡ ' + entry.xp + ' 点经验</div>' +
         '</div>';
       if (pos === 3) {
         listHtml += '<div class="league-divider">▲ 以上前 3 名进入段位晋级区 ▲</div>';
@@ -2153,7 +2153,7 @@
     }
 
     $('complete-mascot').innerHTML = mascotSvg('celebrate');
-    $('comp-xp').textContent = session.mode === 'personal' ? '专属学习' : '+' + result.xpEarned + ' XP';
+    $('comp-xp').textContent = session.mode === 'personal' ? '专属学习' : '+' + result.xpEarned + ' 点经验';
     var points = $('complete-study-points');
     points.hidden = !session.studyPoints && !session.studyUnlocked;
     points.textContent = (session.studyPoints ? '+' + session.studyPoints + ' 学习积分' : '') +
@@ -2317,7 +2317,7 @@
       showToast('已连续学习 ' + st.streak + ' 天，每天过 1 关就能续上火苗！');
     });
     $('btn-xp').addEventListener('click', function () {
-      showToast('新关首通与错题复习给高额 XP，鼓励扎实推进');
+      showToast('闯关经验用来升段位、上榜；学习积分另算，用来开通学习会员。');
     });
     $('btn-hearts').addEventListener('click', function () {
       var st = Storage.get();
@@ -2556,7 +2556,7 @@
     $('btn-reset-save').addEventListener('click', function () {
       openModal(
         '⚠️ 确认重置进度？',
-        '<p style="margin-top:0;">这会清空所有通关记录、XP 和连续天数，且无法撤销。</p>' +
+        '<p style="margin-top:0;">这会清空通关记录、闯关经验、学习积分等本机进度，且无法撤销。</p>' +
         '<button type="button" class="btn-3d btn-red full-btn" id="btn-confirm-reset">确认清空全部进度</button>'
       );
       $('btn-confirm-reset').addEventListener('click', function () {

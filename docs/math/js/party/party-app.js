@@ -195,7 +195,7 @@
           '<div class="party-hero-avatar">' + Costumes.renderEggSvg(curCostume.id, 'happy') + '</div>' +
           '<div class="party-hero-meta">' +
             '<h3>' + esc(curCostume.name) + ' · ' + esc(root.MathWorld.getRankInfo(st.xp).current.name) + '</h3>' +
-            '<p>今日派对 XP：<strong>' + party.xpToday + ' / 30</strong> · 今日盲盒胜场：<strong>' + party.candyWinsToday + ' / 3</strong></p>' +
+            '<p>今日派对经验：<strong>' + party.xpToday + ' / 30</strong> · 今日盲盒胜场：<strong>' + party.candyWinsToday + ' / 3</strong></p>' +
           '</div>' +
         '</div>';
     }
@@ -381,7 +381,7 @@
       var unlocked = Costumes.isUnlocked(c, st.xp, party);
       var perm = Costumes.isPermanent(c, st.xp, party);
       var equipped = party.costumeId === c.id;
-      var tag = equipped ? '✅ 已穿戴' : (perm ? '点击穿戴' : (unlocked ? '⏳ 24h 试用中' : (c.hidden ? '🔒 隐藏成就' : ('🔒 ' + c.minXp + ' XP 解锁'))));
+      var tag = equipped ? '✅ 已穿戴' : (perm ? '点击穿戴' : (unlocked ? '⏳ 24h 试用中' : (c.hidden ? '🔒 隐藏成就' : ('🔒 ' + c.minXp + ' 点经验解锁'))));
       return (
         '<button type="button" class="party-costume-card ' + (equipped ? 'equipped' : '') + ' ' + (!unlocked ? 'locked' : '') + '" data-costume="' + c.id + '">' +
           '<div style="width:64px;height:64px;margin:0 auto;">' + Costumes.renderEggSvg(c.id, equipped ? 'happy' : 'idle') + '</div>' +
@@ -545,7 +545,7 @@
           renderLobby();
         } else {
           root.MathSound.tap();
-          toast(c.hidden ? '🔒 隐藏成就款：单局8题全对并获胜解锁！' : ('🔒 还差 ' + Math.max(0, c.minXp - st.xp) + ' XP 解锁，也可以拆糖果盲盒抽 24h 试用券！'));
+          toast(c.hidden ? '🔒 隐藏成就款：单局8题全对并获胜解锁！' : ('🔒 还差 ' + Math.max(0, c.minXp - st.xp) + ' 点经验解锁，也可以拆糖果盲盒抽 24h 试用券！'));
         }
       });
     });
@@ -1643,7 +1643,7 @@
         '<h3 style="margin:0 0 6px;">' + titleTxt + '</h3>' +
         '<p style="margin:0 0 10px;font-size:13px;color:#475569;">答对 <strong>' + correctCount + '/8</strong> 题 · 最高连击 <strong>' + (me ? me.maxCombo : 0) + '</strong> · 用时 <strong>' + durationSec + 's</strong></p>' +
         '<div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap;font-size:13px;font-weight:800;">' +
-          '<span style="background:#dcfce7;color:#166534;padding:4px 10px;border-radius:999px;">⚡ +' + reward.xpEarned + ' XP</span>' +
+          '<span style="background:#dcfce7;color:#166534;padding:4px 10px;border-radius:999px;">⚡ +' + reward.xpEarned + ' 点经验</span>' +
           (reward.candyEarned > 0 ? '<span style="background:#fef3c7;color:#92400e;padding:4px 10px;border-radius:999px;">🍬 获得 1 颗糖果盲盒！</span>' : '') +
           (reward.unlockedHidden ? '<span style="background:#14532d;color:#f8fafc;padding:4px 10px;border-radius:999px;">🏅 解锁隐藏款「满分金榜蛋」！</span>' : '') +
         '</div>' +

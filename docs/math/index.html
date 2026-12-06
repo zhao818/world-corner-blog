@@ -13,7 +13,7 @@
   <link rel="manifest" href="manifest.json?v=wc-brand1">
   <link rel="icon" href="/math/icon-192.png?v=wc-brand1" type="image/png" sizes="192x192">
   <link rel="apple-touch-icon" sizes="180x180" href="/math/apple-touch-icon.png?v=wc-brand1">
-  <link rel="stylesheet" href="styles.css?v=math-20261206-study2">
+  <link rel="stylesheet" href="styles.css?v=math-20261206-experience1">
   <link rel="stylesheet" href="party.css?v=20261204qa2">
 </head>
 <body>
@@ -21,7 +21,7 @@
     <!-- 顶部状态栏 -->
     <header class="topbar" id="topbar">
       <div class="topbar-inner">
-        <a href="/" class="back-home" title="返回世界一隅主站">
+        <a href="/" class="back-home" title="返回世界一隅主站" aria-label="返回世界一隅主站">
           <span class="back-arrow">←</span>
           <span class="back-label">世界一隅</span>
         </a>
@@ -30,9 +30,9 @@
             <span class="stat-ico">🔥</span>
             <span id="stat-streak">0</span>
           </button>
-          <button type="button" class="stat-pill xp" id="btn-xp" aria-label="累计经验值">
+          <button type="button" class="stat-pill xp" id="btn-xp" aria-label="闯关经验：用于升段位，与学习积分分开">
             <span class="stat-ico">⚡</span>
-            <span id="stat-xp">0</span>
+            <span id="stat-xp">0</span><span class="xp-label">经验</span>
           </button>
           <button type="button" class="stat-pill hearts" id="btn-hearts" aria-label="当前生命值">
             <span class="stat-ico">❤️</span>
@@ -70,7 +70,7 @@
                 <div class="hero-progress-track rank-track">
                   <div class="hero-progress-fill rank-fill" id="hero-rank-fill" style="width: 0%"></div>
                 </div>
-                <span class="hero-progress-text" id="hero-rank-next">距白银还差 75 XP</span>
+                <span class="hero-progress-text" id="hero-rank-next">距白银还差 75 点经验</span>
               </div>
             </div>
           </div>
@@ -172,7 +172,7 @@
       <section class="tab-panel" id="tab-league" data-tab="league">
         <div class="section-head">
           <h2>段位飞升与联赛榜单</h2>
-          <p>融合竞技排位与境界晋升：通关拿 XP 实时超车，前 3 名进入晋级区！</p>
+          <p>通关积累经验，榜单前 3 名进入晋级区！</p>
         </div>
 
         <!-- 当前段位飞升阶梯 -->
@@ -196,7 +196,7 @@
               <div class="league-my-rank-lbl">我的排名</div>
             </div>
           </div>
-          <div class="league-tip-bar" id="league-tip-bar">再拿 15 XP 即可超越上一名！</div>
+          <div class="league-tip-bar" id="league-tip-bar">再拿 15 点经验即可超越上一名！</div>
           <div id="league-list" class="league-list"></div>
         </div>
       </section>
@@ -205,7 +205,7 @@
       <section class="tab-panel" id="tab-review" data-tab="review">
         <div class="section-head">
           <h2>错题回炉与每日任务</h2>
-          <p>攻克错题与新关首通一样拿高额 XP，不靠重复刷简单题凑数</p>
+          <p>攻克错题和首次通关都能获得闯关经验</p>
         </div>
 
         <div class="card review-hero-card" id="review-hero-card">
@@ -220,7 +220,7 @@
             </div>
           </div>
           <button type="button" class="btn-3d btn-blue" id="btn-start-review" disabled>
-            开始错题特训 (+15 XP)
+            开始错题特训 (+15 点经验)
           </button>
         </div>
 
@@ -271,7 +271,7 @@
           <div class="pstat-card">
             <div class="pstat-ico">⚡</div>
             <div class="pstat-val" id="prof-xp">0</div>
-            <div class="pstat-lbl">总经验 XP</div>
+            <div class="pstat-lbl">闯关经验</div>
           </div>
           <div class="pstat-card">
             <div class="pstat-ico">⭐</div>
@@ -298,7 +298,7 @@
               <ul>
                 <li>同一知识点独立做对两道不同的题，首次掌握 +10 分。</li>
                 <li>曾做错的知识点，隔天首次独立做对 +5 分，每个知识点只奖一次。</li>
-                <li>看提示后答对、同题重复刷、派对 XP 都不计学习积分。</li>
+                <li>看提示后答对、同题重复刷、派对获得的经验都不计入学习积分。</li>
                 <li>称号凭练习成果解锁，可在「我的装扮」佩戴。</li>
               </ul>
             </details>
@@ -589,8 +589,8 @@
         <p class="complete-sub" id="complete-sub">知识已装进大脑，下一关已解锁</p>
         <div class="complete-stats">
           <div class="cstat cstat-xp">
-            <div class="cstat-lbl">本次经验</div>
-            <div class="cstat-val" id="comp-xp">+25 XP</div>
+            <div class="cstat-lbl">本次闯关经验</div>
+            <div class="cstat-val" id="comp-xp">+25 点经验</div>
           </div>
           <div class="cstat cstat-acc">
             <div class="cstat-lbl">正确率</div>
@@ -684,9 +684,9 @@
   <script src="js/app-update.js?v=math-20261206-in-app-update1" defer></script>
   <script src="js/sound.js?v=math-20261205-release1"></script>
   <script src="js/study-membership.js?v=math-20261206-study1"></script>
-  <script src="js/storage.js?v=math-20261206-study1"></script>
+  <script src="js/storage.js?v=math-20261206-experience1"></script>
   <script src="js/content-index.js?v=mxakh823"></script>
-  <script src="js/curriculum.js?v=math-20261205-release1"></script>
+  <script src="js/curriculum.js?v=math-20261206-experience1"></script>
   <script src="js/rewards.js?v=math-20261206-study1"></script>
   <script src="js/world.js?v=math-20261205-release1"></script>
   <script src="js/map3d.js?v=math-20261205-release1"></script>
@@ -695,12 +695,12 @@
   <script src="js/content-core.js?v=mxakh823"></script>
   <script src="js/tutor.js?v=math-20261205-release1"></script>
   <script src="js/party/scoring.js?v=20261202p2"></script>
-  <script src="js/party/costumes.js?v=20261202p2"></script>
+  <script src="js/party/costumes.js?v=math-20261206-experience1"></script>
   <script src="js/party/vo.js?v=20261202p2"></script>
   <script src="js/party/ai-eggs.js?v=20261202p2"></script>
   <script src="js/party/api.js?v=20261202p2"></script>
-  <script src="js/party/party-app.js?v=math-20261205-ghost1"></script>
+  <script src="js/party/party-app.js?v=math-20261206-experience1"></script>
   <script src="/js/engagement.v1.js"></script>
-  <script src="js/app.js?v=math-20261206-study2"></script>
+  <script src="js/app.js?v=math-20261206-experience1"></script>
 </body>
 </html>

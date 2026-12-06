@@ -157,7 +157,7 @@
 
   var quests = [
     { id: 'quest_levels', title: '完成 2 关新课', target: 2, metric: 'levelsToday' },
-    { id: 'quest_xp', title: '获得 40 XP', target: 40, metric: 'xpToday' },
+    { id: 'quest_xp', title: '获得 40 点经验', target: 40, metric: 'xpToday' },
     { id: 'quest_review', title: '完成 1 次错题复习', target: 1, metric: 'reviewsToday' }
   ];
 
