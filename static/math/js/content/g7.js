@@ -14,20 +14,32 @@
   function sum(a,b) { return signed(a) + (b < 0 ? ' − ' : ' + ') + Math.abs(b); }
   function term(n, v) { return n === 1 ? v : n === -1 ? '−' + v : signed(n) + v; }
   function math(s) { return String(s).replace(/-/g, '−'); }
+  // Only typeset display fields; keep keypad answers and numeric grading unchanged.
+  function displayMath(s) {
+    var helpers = global.MathQuestHelpers;
+    var value = math(s);
+    if (!helpers) return value;
+    return value.replace(/(^|[^\d./])(−?)(\d+)[ \t]*\/[ \t]*(\d+)(?![\d./])/g,
+      function (_, prefix, sign, top, bottom) {
+        return prefix + '<span class="lesson-fraction" role="math" aria-label="' +
+          (sign ? '负' : '') + bottom + '分之' + top + '">' +
+          sign + helpers.fmt(top + '/' + bottom) + '</span>';
+      });
+  }
   function task(title, rule, hint, make) { return { title:title, rule:rule, hint:hint, make:make }; }
   function q(prompt, answer, explain, kind, extra) { return { prompt:prompt, answer:answer, explain:explain, kind:kind, extra:extra }; }
   function lesson(t) {
     var v = t.make(7, 5, 3, 2);
-    var sample = math(v.prompt);
+    var sample = displayMath(v.prompt);
     if ((v.kind === 'svg' || v.kind === 'chart') && global.MathQuestHelpers) {
       sample += global.MathQuestHelpers.svg(v.extra, '根据题目已知条件绘制的例题示意图。');
     }
     return { intro:t.hint + ' ' + t.rule, formulaHtml:t.rule, exampleTitle:t.title + '例题',
-      exampleSteps:[sample, '判断方法：' + t.hint, math(v.explain)], tip:t.hint };
+      exampleSteps:[sample, '判断方法：' + t.hint, displayMath(v.explain)], tip:t.hint };
   }
   function question(h, id, t) {
     var v = t.make(h.int(id + '_a', 2, 16), h.int(id + '_b', 2, 13), h.int(id + '_c', 2, 11), h.int(id + '_d', 1, 12));
-    var o = { hint:t.hint, explanationHtml:math(v.explain) }, p = math(v.prompt), ans = v.answer, e = v.extra;
+    var o = { hint:t.hint, explanationHtml:displayMath(v.explain) }, p = displayMath(v.prompt), ans = v.answer, e = v.extra;
     if (v.kind === 'choice') return h.choice(id, p, math(ans), e.map(math), o);
     if (v.kind === 'multi') return h.multi(id, p, ans.map(math), e.map(math), o);
     if (v.kind === 'sort') return h.sort(id, p, ans.map(math), o);
@@ -115,7 +127,12 @@
       task('减去负数','a − (−b) = a + b。','先把减法改成加相反数。',function(a,b){return q('选出与 '+a+' − (−'+b+') 相等的式子。',a+' + '+b,'被减数不变，减去 −'+b+' 就等于加 '+b+'。','choice',[a+' − '+b,'−'+a+' + '+b,'−'+a+' − '+b]);})
     ]),
     level('分数加减与应用','adding_and_subtracting_fractions negative-number-addition-and-subtraction--interpretation-problems adding-negative-numbers-word-problems',[
-      task('负分数加减','同分母分数相加减，只加减分子。','把减去负分数换成加正分数。',function(a,b,c){var d=c+3;return q('求 '+frac(-a,d)+' − ('+frac(-b,d)+') 的值。',frac(b-a,d),'通分到 '+d+'，分子为 −'+a+' + '+b+'，化成 '+frac(b-a,d)+'。');}),
+      task('负分数加减','同分母分数相加减，分母不变，只加减分子。','把减去负分数换成加对应的正分数。',function(a,b,c){
+        var d=c+3, first='−'+a+'/'+d, second=b+'/'+d, merged=signed(b-a)+'/'+d, answer=frac(b-a,d);
+        return q('求 '+first+' − (−'+second+') 的值。', answer,
+          '先改写：'+first+' + '+second+'。分母都是 '+d+'，不用通分；分子是 −'+a+' + '+b+
+          '，得到 '+merged+(merged === answer ? '。' : '，化简得 '+answer+'。'));
+      }),
       task('实际读数的变化','变化量等于终值减初值。','下降是负的变化；变化的绝对值才是下降量。',function(a,b){return q('清晨 −'+a+' ℃，午间 '+b+' ℃。下列说法哪项正确？','升温 '+(a+b)+' ℃','终值减初值：'+b+' − (−'+a+') = '+(a+b)+'。','choice',['降温 '+(a+b)+' ℃','升温 '+b+' ℃','降温 '+a+' ℃']);})
     ]),
     level('有理数乘除','signs-of-expressions multiplying_and_dividing_negative_numbers dividing-negative-numbers one-step-equations-with-negatives--multiply---divide- negative-number-word-problems-1',[

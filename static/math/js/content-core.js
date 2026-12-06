@@ -5,7 +5,7 @@
   'use strict';
   var E = global.MathEngine;
   var U = E.util;
-  var VERSION = 'mxakh823'; // bump to force clients to refetch changed course files
+  var VERSION = '20261207-frac1'; // bump to force clients to refetch changed course files
   var defs = Object.create(null);
   var pending = Object.create(null);
   var listeners = [];
