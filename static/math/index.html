@@ -237,6 +237,7 @@
             <h3>📌 错题记录本</h3>
             <button type="button" class="text-btn" id="btn-clear-mistakes">清空已掌握</button>
           </div>
+          <p><a id="math-forum-link" href="/math/forum/" hidden>打开数学互助区：搜题、找思路 →</a></p>
           <div id="mistake-list" class="mistake-list"></div>
           <details class="peer-hints" id="math-peer-mine" hidden>
             <summary>我分享的思路</summary>
@@ -581,6 +582,7 @@
           <summary>💡 同题型互助 · 看看别人怎么想通</summary>
           <div id="math-peer-hints-content"></div>
         </details>
+        <p id="math-forum-question-row" hidden><a id="math-forum-question" href="/math/forum/">去互助区找这类题 →</a></p>
         <div class="feedback-actions">
           <button type="button" class="btn-3d btn-outline feedback-tutor-btn" id="btn-feedback-tutor" hidden>🦊 助教讲讲</button>
           <button type="button" class="btn-3d full-btn" id="btn-next-question">继续</button>
@@ -688,7 +690,7 @@
   <!-- Toast 轻提示 -->
   <div id="toast" class="toast" hidden></div>
 
-  <script src="/js/wc-auth.js?v=20261206-peer1"></script>
+  <script src="/js/wc-auth.js?v=20261206-forum1"></script>
   <script src="js/app-update.js?v=math-20261206-in-app-update1" defer></script>
   <script src="js/sound.js?v=math-20261205-release1"></script>
   <script src="js/study-membership.js?v=math-20261206-study1"></script>
@@ -710,7 +712,8 @@
   <script src="js/party/party-app.js?v=math-20261206-experience1"></script>
   <script src="/js/engagement.v1.js"></script>
   <script src="js/peer-hints.js?v=20261206-peer1"></script>
-  <script src="js/app.js?v=math-20261206-peer1"></script>
+  <script src="js/forum-entry.js?v=20261206-forum1"></script>
+  <script src="js/app.js?v=math-20261206-forum1"></script>
 <script defer src="/js/android-device.v1.js"></script>
 </body>
 </html>
