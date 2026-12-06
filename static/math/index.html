@@ -13,7 +13,7 @@
   <link rel="manifest" href="manifest.json?v=wc-brand1">
   <link rel="icon" href="/math/icon-192.png?v=wc-brand1" type="image/png" sizes="192x192">
   <link rel="apple-touch-icon" sizes="180x180" href="/math/apple-touch-icon.png?v=wc-brand1">
-  <link rel="stylesheet" href="styles.css?v=math-20261206-profile1">
+  <link rel="stylesheet" href="styles.css?v=math-20261206-study1">
   <link rel="stylesheet" href="party.css?v=20261204qa2">
 </head>
 <body>
@@ -284,6 +284,46 @@
             <div class="pstat-lbl">满分皇冠</div>
           </div>
         </div>
+
+        <details class="card outfit-card" id="study-member-card">
+          <summary class="outfit-summary">
+            <span class="outfit-summary-title">⭐ 学习会员</span>
+            <span class="outfit-summary-current" id="study-member-status">0 / 100 分</span>
+          </summary>
+          <div class="study-member-body">
+            <progress id="study-member-progress" max="100" value="0" aria-label="学习会员解锁进度"></progress>
+            <p id="study-member-note" class="backup-tip"></p>
+            <details class="study-rules">
+              <summary>积分规则与称号</summary>
+              <ul>
+                <li>同一知识点独立做对两道不同的题，首次掌握 +10 分。</li>
+                <li>曾做错的知识点，隔天首次独立做对 +5 分，每个知识点只奖一次。</li>
+                <li>看提示后答对、同题重复刷、派对 XP 都不计学习积分。</li>
+                <li>称号凭练习成果解锁，可在「我的装扮」佩戴。</li>
+              </ul>
+            </details>
+            <section id="study-plan-settings" hidden>
+              <h3>我的专属学习路线</h3>
+              <div class="study-plan-fields">
+                <label>课程<select id="study-course"></select></label>
+                <label>章节<select id="study-unit"></select></label>
+                <label>学习重点<select id="study-level"></select></label>
+                <label>每日用时目标<select id="study-minutes"><option value="5">约 5 分钟</option><option value="10" selected>约 10 分钟</option><option value="15">约 15 分钟</option></select></label>
+                <label>学习界面<select id="study-view"><option value="quest">闯关版</option><option value="focus">专注版</option></select></label>
+              </div>
+              <div class="backup-btns">
+                <button type="button" class="btn-outline" id="study-build">生成 / 调整路线</button>
+                <button type="button" class="btn-outline" id="study-assess" hidden>先测一测</button>
+              </div>
+              <div id="study-plan-preview" aria-live="polite"></div>
+              <div class="backup-btns">
+                <button type="button" class="btn-3d btn-green" id="study-begin" hidden>开始今日练习</button>
+                <button type="button" class="btn-outline" id="study-challenge" hidden>跨章节挑战</button>
+              </div>
+              <p id="study-challenge-tip" class="backup-tip"></p>
+            </section>
+          </div>
+        </details>
 
         <div class="card" id="math-cloud-card"></div>
         <details class="card outfit-card" id="math-outfit-card">
@@ -561,6 +601,8 @@
         <div class="complete-badge-unlock" id="complete-badge-unlock" hidden></div>
         <div id="complete-outfit" class="complete-badge-unlock" hidden></div>
         <p class="complete-xp-note" id="complete-xp-note" hidden></p>
+        <p id="complete-study-points" class="complete-xp-note" role="status" hidden></p>
+        <button type="button" id="complete-open-study" class="btn-outline" hidden>查看学习会员</button>
       </div>
       <div class="play-footer">
         <button type="button" class="btn-3d btn-green full-btn" id="btn-complete-done">
@@ -637,10 +679,11 @@
   <script src="/js/wc-auth.js?v=20261202f"></script>
   <script src="js/app-update.js?v=math-20261206-in-app-update1" defer></script>
   <script src="js/sound.js?v=math-20261205-release1"></script>
-  <script src="js/storage.js?v=math-20261205-release1"></script>
+  <script src="js/study-membership.js?v=math-20261206-study1"></script>
+  <script src="js/storage.js?v=math-20261206-study1"></script>
   <script src="js/content-index.js?v=mxakh823"></script>
   <script src="js/curriculum.js?v=math-20261205-release1"></script>
-  <script src="js/rewards.js?v=math-20261205-release1"></script>
+  <script src="js/rewards.js?v=math-20261206-study1"></script>
   <script src="js/world.js?v=math-20261205-release1"></script>
   <script src="js/map3d.js?v=math-20261205-release1"></script>
   <script src="js/map2d.js?v=math-20261205-release1"></script>
@@ -654,6 +697,6 @@
   <script src="js/party/api.js?v=20261202p2"></script>
   <script src="js/party/party-app.js?v=math-20261205-ghost1"></script>
   <script src="/js/engagement.v1.js"></script>
-  <script src="js/app.js?v=math-20261206-profile1"></script>
+  <script src="js/app.js?v=math-20261206-study1"></script>
 </body>
 </html>

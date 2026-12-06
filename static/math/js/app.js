@@ -904,6 +904,140 @@
     renderCourses();
   }
 
+
+  /* ===== 学习会员：独立于 XP，按学习证据免费解锁 ===== */
+  var study = global.MathStudyMembership;
+  function updateStudyChoices(source) {
+    var C = global.MathCurriculum, p = Storage.get().studyMembership.plan;
+    var course = $('study-course'), unit = $('study-unit'), level = $('study-level');
+    function fill(el, values, selected) {
+      el.replaceChildren();
+      values.forEach(function (v) { el.add(new Option(v[1],v[0])); });
+      if (values.some(function (v) { return v[0] === selected; })) el.value = selected;
+    }
+    var chosen = p && C.getUnitById(p.unit);
+    if (!source) {
+      fill(course, C.COURSES.map(function (c) { return [c.id,c.title]; }), chosen && chosen.courseId);
+      $('study-minutes').value = String(p ? p.minutes : 10);
+      $('study-view').value = p ? p.view : 'quest';
+    }
+    if (source !== 'unit') {
+      fill(unit,C.UNITS.filter(function (u) { return u.courseId === course.value && u.levels.length; })
+        .map(function (u) { return [u.id,u.title]; }), !source && chosen && chosen.id);
+    }
+    var actual = C.getUnitById(unit.value);
+    fill(level,[['','整章 · 优先练薄弱处']].concat(actual ? actual.levels.filter(function (l) { return !l.isBoss; })
+      .map(function (l) { return [l.id,l.title]; }) : []), !source && p && p.level);
+  }
+  function challengeStudyTopics(st) {
+    var list = [], used = new Set();
+    global.MathCurriculum.UNITS.forEach(function (u) {
+      if (list.length >= 4) return;
+      for (var i = 0; i < u.levels.length; i++) {
+        var l = u.levels[i];
+        var skill = l.skills.find(function (s) {
+          var v = st.studyMembership.skills[s];
+          return !used.has(s) && v && v.answers.length >= 2;
+        });
+        if (skill) { list.push({unit:u, skill:skill, level:l}); used.add(skill); break; }
+      }
+    });
+    return list;
+  }
+  function getStudyRoute(st) {
+    var p = st.studyMembership.plan, C = global.MathCurriculum;
+    var u = p && C.getUnitById(p.unit);
+    if (!u) return null;
+    var l = p.level && u.levels.find(function (v) { return v.id === p.level && !v.isBoss; });
+    var today = Storage.todayStr(), dayNumber = study.routeDay(p.since || today,today);
+    return {p:p, unit:u, key:l ? 'l_'+l.id : 'u_'+u.id, dayNumber:dayNumber,
+      items:study.practiceSteps(st.studyMembership,u,l,today,dayNumber)};
+  }
+  function renderStudyMembership(st) {
+    var s = study.summary(st.studyMembership), p = st.studyMembership.plan;
+    $('study-member-status').textContent = s.unlocked ? '已开通 · ' + s.points + ' 分' : s.points + ' / ' + study.target + ' 分';
+    $('study-member-progress').value = Math.min(s.points,study.target);
+    $('study-member-note').textContent = s.unlocked ? '已免费开通，不扣积分，也不设到期。' :
+      '再得 ' + (study.target - s.points) + ' 分自动开通。免费，不用领取。';
+    $('study-plan-settings').hidden = !s.unlocked;
+    if (!s.unlocked) return;
+    var config = p ? JSON.stringify(p) : '';
+    if ($('study-course').options.length === 0 || renderStudyMembership.config !== config) {
+      renderStudyMembership.config = config;
+      updateStudyChoices();
+    }
+    var route = getStudyRoute(st), topics = challengeStudyTopics(st);
+    $('study-assess').hidden = $('study-begin').hidden = !route || !route.items.length;
+    $('study-challenge').hidden = topics.length < 3;
+    $('study-challenge-tip').textContent = topics.length < 3 ? '掌握来自 3 个不同章节的知识点，就能开始跨章节挑战。' :
+      (topics.length + ' 个章节可挑战 · 不计排名，独立全对可获称号。');
+    var panel = $('study-plan-preview');
+    panel.replaceChildren();
+    if (!route || !route.items.length) return;
+    var today = st.studyMembership.done[route.key] === Storage.todayStr();
+    var heading = document.createElement('p');
+    var lead = route.items[0];
+    heading.className = 'study-route-heading';
+    heading.textContent = '第 ' + route.dayNumber + ' / 7 天 · ' + (today ? '今日已完成 · 可继续巩固' : '今日优先 · ') +
+      (today ? '「' + lead.level.title + '」' : '「' + lead.level.title + '」' +
+        (lead.priority === 0 ? '（先补错题）' : lead.priority === 3 || lead.priority === 4 ? '（巩固复习）' : ''));
+    panel.append(heading);
+    var list = document.createElement('ol');
+    ['第 1 天：先测一测，或直接看讲解并开始练习。',
+      '第 2–3 天：优先复练卡住的知识点。',
+      '第 4–6 天：按答题结果补新内容，已掌握的先略过。',
+      '第 7 天：回练薄弱点，核对是否能独立做对。'].forEach(function (line) {
+      var li = document.createElement('li'); li.textContent = line; list.append(li);
+    });
+    panel.append(list);
+  }
+  var studyStarting = false;
+  async function startPersonalStudy(mode) {
+    if (studyStarting) return;
+    var st = Storage.get();
+    if (!study.summary(st.studyMembership).unlocked) return;
+    var C = global.MathCurriculum, E = global.MathEngine, route = getStudyRoute(st);
+    var challenge = mode === 'challenge', diagnostic = mode === 'diagnostic';
+    if (!challenge && (!route || !route.items.length)) return;
+    var topics = challenge ? challengeStudyTopics(st) : route.items;
+    if (challenge && topics.length < 3) return;
+    var count = challenge ? topics.length : diagnostic ? 3 : ({5:3,10:5,15:8})[route.p.minutes];
+    var planView = st.studyMembership.plan && st.studyMembership.plan.view;
+    if (!challenge) {
+      // Repeat the weakest point before introducing more topics; for short sessions keep it narrow.
+      var active = topics.slice(0, diagnostic ? 3 : Math.max(1,Math.floor(count/2)));
+      topics = Array.from({length:count},function (_,i) { return active[i % active.length]; });
+    }
+    studyStarting = true;
+    var button = $(challenge ? 'study-challenge' : diagnostic ? 'study-assess' : 'study-begin');
+    button.disabled = true;
+    try {
+      var courses = Array.from(new Set(topics.map(function (t) { return C.getCourseIdOfSkill(t.skill); })));
+      for (var cid of courses) {
+        if (cid && !C.isCourseReady(cid)) {
+          await new Promise(function (resolve) { C.ensureCourse(cid,resolve); });
+          if (!C.isCourseReady(cid)) throw new Error('课程未加载');
+        }
+      }
+      if (activeTab !== 'profile' || !$('play-overlay').hidden) return;
+      var title = challenge ? '跨章节挑战' : diagnostic ? '学习诊断' : '专属学习 · ' + topics[0].level.title;
+      var questions = topics.map(function (t) { return E.generateSkillQuestion(t.skill); });
+      session = {mode:'personal', personalKind:mode, personalKey:!challenge && !diagnostic ? route.key : '',
+        focus:planView === 'focus', level:{title:title}, unit:null, queue:questions,
+        totalGoal:questions.length, answeredFirstPass:0, firstPassErrors:0, independentCount:0, correctCount:0,
+        combo:0, startedAt:Date.now(), retrySkillsQueued:Object.create(null), beforeStudyOutfit:unlockedOutfit()};
+      $('play-overlay').classList.toggle('study-focus',session.focus);
+      $('play-overlay').hidden = false;
+      updatePlayHeader();
+      var lead = topics[0].level;
+      if (!challenge && !diagnostic && lead.lesson && topics[0].priority < 3) {
+        renderLessonCard(lead,route.unit);
+        showPlayStage('stage-lesson');
+      } else beginQuizPhase();
+    } catch (_) { showToast('这组课程暂时未加载，请再试一次。'); }
+    finally { studyStarting = false; button.disabled = false; }
+  }
+
   function renderProfileProgress(st) {
     var cleared = Object.keys(st.completed).length;
     var perfect = Object.keys(st.completed).filter(function (k) { return st.completed[k].perfect; }).length;
@@ -913,6 +1047,7 @@
     $('prof-cleared').textContent = cleared;
     $('prof-perfect').textContent = perfect;
     renderChapterBadges(global.MathCurriculum, st);
+    renderStudyMembership(st);
   }
 
   function renderProfileTab() {
@@ -1367,6 +1502,7 @@
 
   function renderLessonCard(level, unit) {
     var les = level.lesson;
+    $('btn-start-quiz').textContent = session && session.mode === 'personal' ? '明白了，开始练习' : '明白了，开始闯关！';
     $('lesson-kicker').textContent = (unit ? unit.title + ' · ' : '') + '第 ' + level.index + ' 关' + (level.isBoss ? ' · 🏆 BOSS 试炼' : '');
     $('lesson-title').textContent = level.icon + ' ' + level.title;
     $('lesson-mascot').innerHTML = mascotSvg('happy');
@@ -1400,6 +1536,7 @@
     session.userAnswer = null;
     session.checked = false;
     session.lastWasWrong = false;
+    session.questionAssisted = false;
 
     updatePlayHeader();
 
@@ -1864,6 +2001,15 @@
     var res = global.MathEngine.checkAnswer(q, session.userAnswer);
     session.checked = true;
 
+    var independent = !q._isRetry && !session.questionAssisted;
+    if (!session.beforeStudyOutfit && !session.answeredFirstPass) session.beforeStudyOutfit = unlockedOutfit();
+    var award = Storage.recordStudyAnswer(q,res.correct,independent);
+    if (award) {
+      session.studyPoints = (session.studyPoints || 0) + award.earned;
+      session.studyUnlocked = session.studyUnlocked || award.unlocked;
+    }
+    if (res.correct && independent && session.mode === 'personal') session.independentCount++;
+
     if (!q._isRetry) {
       session.answeredFirstPass += 1;
     }
@@ -1878,7 +2024,8 @@
       session.combo += 1;
       Sound.correct(session.combo);
 
-      if (session.mode === 'review' && q._reviewSkill) {
+      if (session.mode === 'review' && q._reviewSkill && independent &&
+          Storage.get().studyMembership.skills[q._reviewSkill]?.reviewed) {
         session.resolvedSkills.push(q._reviewSkill);
       }
 
@@ -1899,7 +2046,7 @@
       }
       session.lastWasWrong = true;
       Sound.wrong();
-      Storage.loseHeart();
+      if (session.mode !== 'personal') Storage.loseHeart();
 
       // 记入错题本
       Storage.recordMistake(
@@ -1910,7 +2057,7 @@
       );
 
       // 像多邻国一样：本关末尾自动追加一道“同知识点换新数”的重练题！
-      if (!session.retrySkillsQueued[q.skillId]) {
+      if (session.personalKind !== 'challenge' && session.personalKind !== 'diagnostic' && !session.retrySkillsQueued[q.skillId]) {
         session.retrySkillsQueued[q.skillId] = true;
         var retryQ = global.MathEngine.generateSkillQuestion(q.skillId);
         retryQ._isRetry = true;
@@ -1934,7 +2081,7 @@
 
   function proceedAfterFeedback() {
     var st = Storage.get();
-    if (!st.settings.unlimitedHearts && st.hearts <= 0) {
+    if (session.mode !== 'personal' && !st.settings.unlimitedHearts && st.hearts <= 0) {
       $('feedback-drawer').hidden = true;
       $('hearts-mascot').innerHTML = mascotSvg('encourage');
       showPlayStage('stage-out-of-hearts');
@@ -1945,6 +2092,8 @@
 
   /* ====== 通关结算与撒花（含段位晋升检测） ====== */
   function finishSession() {
+    if (!session || session.finished) return;
+    session.finished = true;
     var W = global.MathWorld;
     var beforeXp = Storage.get().xp;
     var beforeRank = W ? W.getRankInfo(beforeXp).current : null;
@@ -1957,8 +2106,18 @@
     acc = Math.max(0, Math.min(100, acc));
 
     var result;
-    var priorOutfit = unlockedOutfit();
-    if (session.mode === 'review') {
+    var priorOutfit = session.beforeStudyOutfit || unlockedOutfit();
+    if (session.mode === 'personal') {
+      var isChallenge = session.personalKind === 'challenge';
+      var diagnostic = session.personalKind === 'diagnostic';
+      var passed = isChallenge && session.answeredFirstPass === session.totalGoal && session.independentCount === session.totalGoal;
+      Storage.completePersonalStudy(session.personalKey, passed ? session.totalGoal : 0);
+      result = { xpEarned:0, xpNote:'', unlockedBadges:[] };
+      $('complete-title').textContent = isChallenge ? (passed ? '🏆 跨章节挑战完成！' : '跨章节挑战结束') :
+        diagnostic ? '学习诊断完成' : '今日专属练习完成！';
+      $('complete-sub').textContent = isChallenge ? (passed ? '本次全对且未使用提示，可到我的装扮查看新称号。' : '独立全对才会获得称号，准备好再来。') :
+        diagnostic ? '路线已根据答题结果调整，下次先练容易卡住的地方。' : '回到专属路线查看下一步，或调整学习重点。';
+    } else if (session.mode === 'review') {
       result = Storage.completeReviewSession(acc, session.resolvedSkills);
       $('complete-title').textContent = '错题特训完成！';
       $('complete-sub').textContent = '攻克了 ' + session.resolvedSkills.length + ' 个薄弱点，记忆更牢了！';
@@ -1989,7 +2148,12 @@
     }
 
     $('complete-mascot').innerHTML = mascotSvg('celebrate');
-    $('comp-xp').textContent = '+' + result.xpEarned + ' XP';
+    $('comp-xp').textContent = session.mode === 'personal' ? '专属学习' : '+' + result.xpEarned + ' XP';
+    var points = $('complete-study-points');
+    points.hidden = !session.studyPoints && !session.studyUnlocked;
+    points.textContent = (session.studyPoints ? '+' + session.studyPoints + ' 学习积分' : '') +
+      (session.studyUnlocked ? ' · 学习会员已自动开通！' : '');
+    $('complete-open-study').hidden = !session.studyUnlocked && session.mode !== 'personal';
     $('comp-acc').textContent = acc + '%';
     $('comp-time').textContent = formatDuration(elapsed);
 
@@ -2045,6 +2209,7 @@
 
   function closePlayOverlay() {
     $('play-overlay').hidden = true;
+    $('play-overlay').classList.remove('study-focus');
     session = null;
     syncTopbar();
     switchTab(activeTab);
@@ -2175,6 +2340,7 @@
     $('btn-quiz-hint').addEventListener('click', function () {
       if (!session || !session.currentQ || !session.currentQ.hint) return;
       Sound.tap();
+      session.questionAssisted = true;
       var box = $('quiz-hint-box');
       box.innerHTML = '💡 提示：' + session.currentQ.hint;
       box.hidden = false;
@@ -2182,6 +2348,7 @@
 
     if ($('btn-quiz-tutor')) {
       $('btn-quiz-tutor').addEventListener('click', function () {
+        if (session) session.questionAssisted = true;
         Sound.tap();
         if (global.MathTutor) global.MathTutor.open();
       });
@@ -2253,6 +2420,23 @@
       if (session && session.queue.length) Sound.tap();
       proceedAfterFeedback();
     });
+    $('complete-open-study').addEventListener('click', function () {
+      closePlayOverlay();
+      switchTab('profile');
+      $('study-member-card').open = true;
+      $('study-member-card').scrollIntoView({block:'start'});
+    });
+    $('study-course').addEventListener('change',function () { updateStudyChoices('course'); });
+    $('study-unit').addEventListener('change',function () { updateStudyChoices('unit'); });
+    $('study-build').addEventListener('click',function () {
+      if (!Storage.setStudyPlan({unit:$('study-unit').value, level:$('study-level').value,
+        minutes:Number($('study-minutes').value), view:$('study-view').value})) return;
+      renderStudyMembership(Storage.get());
+      pushMathToCloud(true);
+    });
+    $('study-begin').addEventListener('click',function () { startPersonalStudy('practice'); });
+    $('study-assess').addEventListener('click',function () { startPersonalStudy('diagnostic'); });
+    $('study-challenge').addEventListener('click',function () { startPersonalStudy('challenge'); });
     $('btn-complete-done').addEventListener('click', function () {
       Sound.tap();
       closePlayOverlay();

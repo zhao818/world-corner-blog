@@ -67,7 +67,7 @@
     var units = liveUnits();
     if (slot === 'badge') {
       var ids = new Set();
-      return units.reduce(function (out, u) {
+      var chapterRewards = units.reduce(function (out, u) {
         var badge = u.badgeId && C.getBadgeById(u.badgeId);
         if (!badge) {
           var id = typeof u.badgeId === 'string' && validId.test(u.badgeId) ? u.badgeId : 'course_' + u.id;
@@ -80,6 +80,7 @@
         }
         return out;
       }, []);
+      return (w.MathStudyMembership ? w.MathStudyMembership.catalog(st) : []).concat(chapterRewards);
     }
     if (slot !== 'skin') return [];
     var byUnit = new Map(units.map(function (u) { return [u.id,u]; }));
