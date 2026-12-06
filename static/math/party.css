@@ -415,12 +415,12 @@
 }
 
 .party-team-badge.red {
-  background: #ef4444;
+  background: #dc2626;
   color: #fff;
 }
 
 .party-team-badge.blue {
-  background: #3b82f6;
+  background: #1d4ed8;
   color: #fff;
 }
 
@@ -687,40 +687,46 @@
   padding-top: 0;
 }
 
-.block-chip {
+.party-quiz-area .step-chip {
   border: 2px solid var(--border-strong, #cbd5e1);
   background: #ffffff;
   border-radius: 12px;
   padding: 9px 12px;
+  min-height: 44px;
+  max-width: 100%;
   font-size: 13.5px;
   font-weight: 800;
   line-height: 1.35;
   text-align: left;
   color: #1e293b;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  word-break: break-word;
   box-shadow: 0 3px 0 #cbd5e1;
   cursor: pointer;
   transition: transform 0.1s ease;
 }
 
-.block-chip:active:not(:disabled) {
+.party-quiz-area .step-chip:active:not(:disabled) {
   transform: translateY(2px);
 }
 
-.block-chip.in-answer {
+.party-quiz-area .step-chip.in-answer {
   width: 100%;
-  border-color: #1cb0f6;
+  border-color: #085f99;
   background: #e6f7ff;
-  color: #0369a1;
+  color: #054673;
   box-shadow: 0 3px 0 #7dd3fc;
 }
 
-.block-chip:disabled {
+.party-quiz-area .step-chip.used,
+.party-quiz-area .step-chip:disabled {
   opacity: 0.3;
   cursor: default;
 }
 
-.block-chip .step-idx {
-  color: #0284c7;
+.party-quiz-area .step-chip .step-idx {
+  color: #054673;
   font-weight: 900;
 }
 
@@ -763,7 +769,9 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  width: 44%;
+  flex: 1 1 0;
+  min-width: 0;
+  max-width: 48%;
 }
 
 .party-podium-egg {
@@ -778,21 +786,100 @@
 
 .party-podium-step {
   width: 100%;
+  box-sizing: border-box;
   border-radius: 14px 14px 0 0;
   color: #fff;
   font-weight: 900;
   text-align: center;
-  padding: 8px 6px;
+  padding: 10px 8px;
   display: flex;
   flex-direction: column;
   justify-content: center;
   gap: 2px;
   line-height: 1.25;
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 
-.party-podium-step.first { min-height: 78px; height: auto; background: linear-gradient(180deg, #f59e0b, #d97706); }
-.party-podium-step.second { min-height: 58px; height: auto; background: linear-gradient(180deg, #64748b, #475569); }
-.party-podium-step.tied { min-height: 64px; height: auto; background: linear-gradient(180deg, #64748b, #475569); }
+.party-podium-name {
+  font-size: 13px;
+  line-height: 1.3;
+}
+
+.party-podium-score {
+  font-size: 18px;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+}
+
+.party-podium-step.first {
+  min-height: 94px;
+  height: auto;
+  background: linear-gradient(180deg, #fcd34d 0%, #f59e0b 100%);
+  color: #451a03;
+}
+.party-podium-step.second {
+  min-height: 64px;
+  height: auto;
+  background: linear-gradient(180deg, #475569 0%, #334155 100%);
+  color: #ffffff;
+}
+.party-podium-step.tied {
+  min-height: 70px;
+  height: auto;
+  background: linear-gradient(180deg, #475569 0%, #334155 100%);
+  color: #ffffff;
+}
+
+.party-podium-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.party-podium-actions .btn-3d {
+  flex: 1 1 130px;
+  min-width: 0;
+  padding: 12px 10px;
+  font-size: 14px;
+  line-height: 1.25;
+}
+
+.party-share-panel {
+  margin: 0 0 12px;
+  padding: 12px;
+  background: #ffffff;
+  border: 2px solid #cbd5e1;
+  border-radius: 14px;
+  overflow-wrap: anywhere;
+}
+
+.party-share-url {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  font-size: 15px;
+  margin: 6px 0 8px;
+  padding: 8px 10px;
+  border: 1.5px solid #94a3b8;
+  border-radius: 10px;
+  color: #0f172a;
+  background: #f8fafc;
+}
+
+.party-share-btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.party-share-btns .btn-3d {
+  flex: 1 1 110px;
+  padding: 10px 12px;
+  font-size: 14px;
+}
 
 @keyframes partyIdleBounce {
   0%, 100% { transform: translateY(0) scale(1.12, 0.88); }
@@ -863,10 +950,98 @@
   .party-hero-avatar,
   .party-runner-inner.state-idle,
   .party-runner-inner.state-reading,
+  .party-runner-inner.state-dash,
   .party-runner-inner.state-roll,
+  .party-runner-inner.state-stun,
+  .party-runner-inner.state-overtake,
   .party-runner-inner.state-podium,
   .party-race-wrap.shake {
     animation: none !important;
+  }
+  .party-subtab,
+  .party-persona-card,
+  .party-costume-card,
+  .party-quiz-area .step-chip,
+  .party-runner,
+  .party-diff-fill,
+  .party-ladder-dot,
+  .party-finish-flag {
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media (max-width: 360px) {
+  .party-map-banner {
+    padding: 10px 11px;
+    gap: 8px;
+  }
+  .party-map-egg-ico {
+    width: 40px;
+    height: 40px;
+  }
+  .party-map-title {
+    font-size: 15px;
+  }
+  .party-map-sub {
+    font-size: 11.5px;
+    line-height: 1.35;
+  }
+}
+
+@media (max-height: 680px) {
+  .party-race-wrap:has(#pq-keypad:not([hidden])) .party-arena-row {
+    padding: 4px 6px;
+  }
+  .party-race-wrap:has(#pq-keypad:not([hidden])) .party-track {
+    height: 8vh;
+    min-height: 50px;
+    max-height: 68px;
+    padding: 4px 8px;
+  }
+  .party-race-wrap:has(#pq-keypad:not([hidden])) .party-runner {
+    width: 38px;
+    height: 38px;
+  }
+  .party-race-wrap:has(#pq-keypad:not([hidden])) .party-quiz-area {
+    min-height: 112px;
+    padding: 6px 12px;
+  }
+  .party-race-wrap:has(#pq-keypad:not([hidden])) .party-quiz-area .quiz-meta-row {
+    margin-bottom: 4px;
+  }
+  .party-race-wrap:has(#pq-keypad:not([hidden])) .party-quiz-area .quiz-prompt {
+    margin: 2px 0 6px;
+    font-size: 15px;
+  }
+  .party-race-wrap:has(#pq-keypad:not([hidden])) .party-quiz-area .keypad-display {
+    min-height: 44px;
+    font-size: 22px;
+    padding: 5px 12px;
+  }
+  .party-race-wrap:has(#pq-keypad:not([hidden])) .party-race-footer {
+    padding: 4px 10px 8px;
+  }
+  .party-race-wrap:has(#pq-keypad:not([hidden])) .party-race-footer .math-keypad {
+    padding: 5px 6px 4px;
+    gap: 4px;
+    margin-bottom: 4px;
+  }
+  .party-race-wrap:has(#pq-keypad:not([hidden])) .party-race-footer .keypad-row {
+    gap: 4px;
+  }
+  .party-race-wrap:has(#pq-keypad:not([hidden])) .party-race-footer .k-btn {
+    height: 36px;
+    font-size: 16px;
+  }
+  .party-race-wrap:has(#pq-keypad:not([hidden])) .party-race-footer .btn-3d {
+    padding: 10px 14px;
+    font-size: 15px;
+  }
+}
+
+@media (max-height: 500px) {
+  .party-race-wrap {
+    overflow-y: auto;
   }
 }
 

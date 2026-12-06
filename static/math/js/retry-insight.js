@@ -29,10 +29,21 @@
     if(root){root.hidden=true;root.replaceChildren();}
   }
   function notes(){
-    var box=byId('math-retry-notes'), body=byId('math-retry-notes-list');
+    var box=byId('math-retry-notes'), body=byId('math-retry-notes-list'), jump=byId('btn-jump-retry-notes');
     if(!box||!body)return;
     var rows=read();
     box.hidden=!rows.length;body.replaceChildren();
+    if(jump){
+      jump.hidden=box.hidden;
+      if(!jump.dataset.bound){
+        jump.dataset.bound='1';
+        jump.addEventListener('click',function(){
+          box.open=true;
+          var reduce=global.matchMedia&&global.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          box.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});
+        });
+      }
+    }
     rows.forEach(function(r){
       if(!r||typeof r.id!=='string'||typeof r.note!=='string')return;
       var item=node('article',undefined,body);
