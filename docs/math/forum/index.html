@@ -3,26 +3,25 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#f1f6ff"><title>数学互助区 · 数学冒险</title>
-<link rel="icon" href="/math/icon-192.png"><link rel="stylesheet" href="forum.css?v=1">
+<link rel="icon" href="/math/icon-192.png"><link rel="stylesheet" href="forum.css?v=20261206-ui1">
 </head><body><main>
-<a href="/math/">← 返回数学冒险</a>
+<a class="back-link" href="/math/">← 返回数学冒险</a>
 <header>
 <p class="tag">数学冒险 · 同学互助</p>
 <h1>卡在哪一步？</h1>
 <p>先搜相同的题或知识点，找不到再发帖。年级按题目选，不跟账号绑定。</p>
 </header>
 <p class="bulletin" role="note">试运行：不登录也能搜题、看思路。发帖和回复暂由开发者整理发布。</p>
-<div class="toolbar"><button type="button" id="home">搜题与浏览</button><button type="button" id="compose" hidden>我想发帖</button><button type="button" id="my" hidden>我的帖子和回复</button></div>
+<nav class="toolbar" aria-label="互助区导航"><button type="button" id="home">搜题与浏览</button><button type="button" id="compose" hidden>我想发帖</button><button type="button" id="my" hidden>我的帖子和回复</button></nav>
 <section id="browse" class="card">
 <form id="search-form">
-<label class="full">搜题目、卡点或知识点
-<input id="search" type="search" maxlength="100" placeholder="例如：七年级 去分母"></label>
+<label class="full" for="search">搜题目或知识点</label>
+<div class="search-query"><input id="search" type="search" maxlength="100" placeholder="例如：七年级 去分母"><button class="primary" type="submit">搜索</button></div>
 <div class="filters">
 <label>年级<select id="grade"></select></label>
 <label>板块<select id="board"></select></label>
 <label>知识点<select id="topic"></select></label>
 </div>
-<button class="primary" type="submit">查找</button>
 </form>
 <div id="results"></div>
 </section>
@@ -43,5 +42,5 @@
 <section id="mine" class="card" hidden><h2>我的帖子和回复</h2><div id="mine-list"></div></section>
 <p class="status" id="status" role="status"></p>
 </main>
-<script src="/js/wc-auth.js?v=20261206-forum1"></script><script src="forum.js?v=20261206-mine1"></script>
+<script src="/js/wc-auth.js?v=20261206-forum1"></script><script src="forum.js?v=20261206-ui1"></script>
 </body></html>

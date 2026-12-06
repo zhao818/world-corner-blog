@@ -25,6 +25,10 @@ options('grade',grades,'全部年级');options('board',boards,'全部板块');op
 options('post-grade',grades,'请选择');options('post-board',boards,'请选择');options('post-topic',topics,'请选择');
 function switchTo(to){
  view=to;
+ [['home','browse'],['compose','writing'],['my','mine']].forEach(([id,tab])=>{
+  if(to===tab || (id==='home' && to==='details'))$(id).setAttribute('aria-current','page');
+  else $(id).removeAttribute('aria-current');
+ });
  ['browse','details','writing','mine'].forEach(v=>$(v).hidden=v!==to);
 }
 async function request(action,payload,signal) {
@@ -69,6 +73,7 @@ async function search(reset=true){
  function card(item){
   var art=make('article','',rs);
   button(make('h3','',art),item.title,()=>thread(item.id));
+  art.className='topic-card';
   meta(art,item);
  }
  if(!r.topics.length && reset){
@@ -109,7 +114,8 @@ function suggest(explicit){
 }
 function output(parent,label,text){
  if(!text)return;
- make('strong',label,parent);make('p',text,parent);
+ var section=make('div','',parent);section.className='forum-copy';
+ make('strong',label,section);make('p',text,section);
 }
 function report(container,id){
  var wrap=make('div','',container);
