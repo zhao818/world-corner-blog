@@ -3254,3 +3254,18 @@ a {
 .retry-insight label{display:block;margin:.4rem 0;font-weight:600}
 .retry-insight textarea{display:block;width:100%;min-height:4rem;padding:.4rem;margin-top:.3rem;font:inherit;color:#26364c;background:white;border:1px solid #8096ac;border-radius:.4rem}
 .retry-insight button{min-height:2.75rem;margin:.2rem .45rem .1rem 0}
+
+/* Keep the active feedback editor inside the area left above the soft keyboard. */
+.play-overlay.feedback-editing {
+  top: var(--feedback-visible-top, 0px);
+  bottom: auto;
+  height: var(--feedback-visible-height, 100dvh);
+}
+.feedback-editing .play-header { flex-shrink: 0; padding-block: 6px; }
+.feedback-editing #feedback-drawer:not([hidden]) {
+  top: 0;
+  max-height: none;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  animation: none;
+}
