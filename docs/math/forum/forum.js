@@ -176,6 +176,7 @@ async function mine(success){
   meta(article,item);
   make('p',item.status==='pending'?'待审核':'已匿名公开',article).className='muted';
   make('p',item.body,article);
+  if(!item.parent_id&&item.stuck)make('p','我的卡点或思路：'+item.stuck,article);
   if(item.status==='approved')button(article,'打开帖子',()=>thread(item.parent_id||item.id));
   var btn=button(article,'撤回',async()=>{
    if(!window.confirm(item.parent_id?'撤回这条回复？':'撤回帖子也会移除该帖下的回复，确定吗？'))return;
@@ -213,5 +214,5 @@ if(source&&Date.now()-source.time<600000&&typeof source.body==='string'){
  $('search').value=source.body.replace(/\s+/g,' ').trim().slice(0,100);
  suggest(false);
 }
-search();
+if(location.hash==='#mine')mine();else search();
 })();
