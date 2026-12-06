@@ -20,6 +20,8 @@
         if(!ok||!valid()||!row||!link)return;
         row.hidden=false;
         link.onclick=function(){
+          var a=win.WorldCornerAuth;
+          link.href=a&&typeof a.isDeveloper==='function'&&a.isDeveloper()?'/math/forum/?mode=editor':'/math/forum/';
           var match=/^g([1-9]|1[0-2])$/.exec(course||'');
           try{
             sessionStorage.setItem('wc-math-forum-intent',JSON.stringify({
