@@ -13,7 +13,7 @@
   <link rel="manifest" href="manifest.json?v=wc-brand1">
   <link rel="icon" href="/math/icon-192.png?v=wc-brand1" type="image/png" sizes="192x192">
   <link rel="apple-touch-icon" sizes="180x180" href="/math/apple-touch-icon.png?v=wc-brand1">
-  <link rel="stylesheet" href="styles.css?v=math-20261206-outfit1">
+  <link rel="stylesheet" href="styles.css?v=math-20261206-profile1">
   <link rel="stylesheet" href="party.css?v=20261204qa2">
 </head>
 <body>
@@ -257,11 +257,32 @@
 
       <!-- Tab 4: 成就与设置 -->
       <section class="tab-panel" id="tab-profile" data-tab="profile">
-<div class="card"><label><input id="wc-engagement-choice" type="checkbox" data-app="math"> 家长选择：允许匿名统计界面停留时间</label><p>仅用于改进闯关流程，不发送答题内容或账号。默认关闭，可随时关闭。</p></div>
 
         <div class="section-head">
-          <h2>学习档案与徽章</h2>
-          <p>支持邮箱登录云同步，也可导出存档码离线备份</p>
+          <h2>学习档案</h2>
+        </div>
+
+        <div class="profile-stats-grid">
+          <div class="pstat-card">
+            <div class="pstat-ico">🔥</div>
+            <div class="pstat-val" id="prof-streak">0</div>
+            <div class="pstat-lbl">连续学习(天)</div>
+          </div>
+          <div class="pstat-card">
+            <div class="pstat-ico">⚡</div>
+            <div class="pstat-val" id="prof-xp">0</div>
+            <div class="pstat-lbl">总经验 XP</div>
+          </div>
+          <div class="pstat-card">
+            <div class="pstat-ico">⭐</div>
+            <div class="pstat-val" id="prof-cleared">0</div>
+            <div class="pstat-lbl">已通关数</div>
+          </div>
+          <div class="pstat-card">
+            <div class="pstat-ico">👑</div>
+            <div class="pstat-val" id="prof-perfect">0</div>
+            <div class="pstat-lbl">满分皇冠</div>
+          </div>
         </div>
 
         <div class="card" id="math-cloud-card"></div>
@@ -287,98 +308,107 @@
           </div>
         </details>
 
-        <div class="profile-stats-grid">
-          <div class="pstat-card">
-            <div class="pstat-ico">🔥</div>
-            <div class="pstat-val" id="prof-streak">0</div>
-            <div class="pstat-lbl">连续学习(天)</div>
+        <details class="card outfit-card" id="chapter-badges-card">
+          <summary class="outfit-summary">
+            <span class="outfit-summary-title">🏅 章节徽章</span>
+            <span class="outfit-summary-current" id="chapter-badge-count"></span>
+          </summary>
+          <div class="profile-fold-content">
+            <h4>已获得</h4>
+            <p id="chapter-badge-empty">还没获得徽章，完成第一关就能解锁第一个。</p>
+            <div id="badges-grid" class="badges-grid"></div>
+            <details class="outfit-locked profile-fold-group" id="chapter-badge-more" hidden>
+              <summary id="chapter-badge-more-label">更多已获得</summary>
+              <div class="badges-grid" id="chapter-badge-more-grid"></div>
+            </details>
+            <details class="outfit-locked profile-fold-group" id="chapter-badge-locked">
+              <summary id="chapter-badge-locked-label">未获得 · 按课程查看</summary>
+              <div id="chapter-badge-courses"></div>
+            </details>
           </div>
-          <div class="pstat-card">
-            <div class="pstat-ico">⚡</div>
-            <div class="pstat-val" id="prof-xp">0</div>
-            <div class="pstat-lbl">总经验 XP</div>
-          </div>
-          <div class="pstat-card">
-            <div class="pstat-ico">⭐</div>
-            <div class="pstat-val" id="prof-cleared">0</div>
-            <div class="pstat-lbl">已通关数</div>
-          </div>
-          <div class="pstat-card">
-            <div class="pstat-ico">👑</div>
-            <div class="pstat-val" id="prof-perfect">0</div>
-            <div class="pstat-lbl">满分皇冠</div>
-          </div>
-        </div>
+        </details>
 
-        <div class="card">
-          <h3>🏅 章节徽章</h3>
-          <div id="badges-grid" class="badges-grid"></div>
-        </div>
-
-        <div class="card">
-          <h3>⚙️ 学习偏好</h3>
-          <div class="setting-row">
-            <div>
-              <div class="setting-name">闯关音效</div>
-              <div class="setting-desc">答对叮咚、连击升调与通关提示音</div>
+        <details class="card outfit-card" id="profile-preferences">
+          <summary class="outfit-summary">
+            <span class="outfit-summary-title">⚙️ 学习偏好与隐私</span>
+            <span class="outfit-summary-current">音效、配音、自习模式与匿名统计</span>
+          </summary>
+          <div class="profile-fold-content">
+            <div class="setting-row">
+              <div>
+                <div class="setting-name">闯关音效</div>
+                <div class="setting-desc">答对叮咚、连击升调与通关提示音</div>
+              </div>
+              <label class="switch">
+                <input type="checkbox" id="toggle-sound" checked>
+                <span class="slider"></span>
+              </label>
             </div>
-            <label class="switch">
-              <input type="checkbox" id="toggle-sound" checked>
-              <span class="slider"></span>
-            </label>
-          </div>
-          <div class="setting-row">
-            <div>
-              <div class="setting-name">派对元气配音</div>
-              <div class="setting-desc">数学派对开局、连击、反超与领奖台中文配音</div>
+            <div class="setting-row">
+              <div>
+                <div class="setting-name">派对元气配音</div>
+                <div class="setting-desc">数学派对开局、连击、反超与领奖台中文配音</div>
+              </div>
+              <label class="switch">
+                <input type="checkbox" id="toggle-voiceover" checked>
+                <span class="slider"></span>
+              </label>
             </div>
-            <label class="switch">
-              <input type="checkbox" id="toggle-voiceover" checked>
-              <span class="slider"></span>
-            </label>
-          </div>
-          <div class="setting-row">
-            <div>
-              <div class="setting-name">无限生命（自习模式）</div>
-              <div class="setting-desc">开启后答错不扣红心，更适合放松自学</div>
+            <div class="setting-row">
+              <div>
+                <div class="setting-name">无限生命（自习模式）</div>
+                <div class="setting-desc">开启后答错不扣红心，更适合放松自学</div>
+              </div>
+              <label class="switch">
+                <input type="checkbox" id="toggle-unlimited-hearts">
+                <span class="slider"></span>
+              </label>
             </div>
-            <label class="switch">
-              <input type="checkbox" id="toggle-unlimited-hearts">
-              <span class="slider"></span>
-            </label>
-          </div>
-          <div class="setting-row">
-            <div>
-              <div class="setting-name">自动跳过已读微课卡</div>
-              <div class="setting-desc">重玩已通关关卡时直接进入答题</div>
+            <div class="setting-row">
+              <div>
+                <div class="setting-name">自动跳过已读微课卡</div>
+                <div class="setting-desc">重玩已通关关卡时直接进入答题</div>
+              </div>
+              <label class="switch">
+                <input type="checkbox" id="toggle-skip-lesson">
+                <span class="slider"></span>
+              </label>
             </div>
-            <label class="switch">
-              <input type="checkbox" id="toggle-skip-lesson">
-              <span class="slider"></span>
-            </label>
+            <div class="profile-privacy">
+              <label><input id="wc-engagement-choice" type="checkbox" data-app="math"> 家长选择：允许匿名统计界面停留时间</label>
+              <p>仅用于改进闯关流程，不发送答题内容或账号。默认关闭，可随时关闭。</p>
+            </div>
           </div>
-        </div>
+        </details>
 
         <div class="card">
           <h3>📮 用户反馈与题目纠错</h3>
-          <p class="backup-tip">遇到题干笔误、地图手感问题，或想优先加哪些高中章节，随时点下面提交（自动附带当前进度与设备信息）。</p>
+          <p class="backup-tip">反馈会附带当前进度与设备信息。</p>
           <button type="button" class="btn-3d btn-blue full-btn" id="btn-open-feedback">
             📮 提交建议 / 反馈问题
           </button>
-          <div id="feedback-history-list" class="feedback-history-list"></div>
+          <details class="outfit-locked profile-fold-group" id="profile-feedback-history" hidden>
+            <summary>反馈记录</summary>
+            <div id="feedback-history-list" class="feedback-history-list"></div>
+          </details>
         </div>
 
-        <div class="card">
-          <h3>💾 进度备份与迁移</h3>
-          <p class="backup-tip">免登录零服务器，复制下面这段存档码发给自己，在另一台手机或电脑粘贴导入即可同步进度。</p>
-          <div class="backup-actions">
-            <button type="button" class="btn-3d btn-outline" id="btn-export-save">复制存档码</button>
-            <button type="button" class="btn-3d btn-outline" id="btn-import-save">导入存档码</button>
+        <details class="card outfit-card" id="profile-backup">
+          <summary class="outfit-summary">
+            <span class="outfit-summary-title">💾 进度备份与迁移</span>
+            <span class="outfit-summary-current">复制或导入存档码</span>
+          </summary>
+          <div class="profile-fold-content">
+            <p class="backup-tip">免登录零服务器，复制下面这段存档码发给自己，在另一台手机或电脑粘贴导入即可同步进度。</p>
+            <div class="backup-actions">
+              <button type="button" class="btn-3d btn-outline" id="btn-export-save">复制存档码</button>
+              <button type="button" class="btn-3d btn-outline" id="btn-import-save">导入存档码</button>
+            </div>
+            <div class="backup-danger">
+              <button type="button" class="text-btn danger" id="btn-reset-save">重置全部进度</button>
+            </div>
           </div>
-          <div class="backup-danger">
-            <button type="button" class="text-btn danger" id="btn-reset-save">重置全部进度</button>
-          </div>
-        </div>
+        </details>
       </section>
     </main>
 
@@ -624,6 +654,6 @@
   <script src="js/party/api.js?v=20261202p2"></script>
   <script src="js/party/party-app.js?v=math-20261205-ghost1"></script>
   <script src="/js/engagement.v1.js"></script>
-  <script src="js/app.js?v=math-20261206-outfit1"></script>
+  <script src="js/app.js?v=math-20261206-profile1"></script>
 </body>
 </html>

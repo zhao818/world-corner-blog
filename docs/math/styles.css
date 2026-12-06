@@ -3156,7 +3156,7 @@ a {
 .outfit-hero[data-skin="nova"]::before { border-color:#f6d77e; box-shadow:0 0 0 3px #5946a8; }
 .outfit-badge:not([hidden]) { display:grid; place-items:center; position:absolute; bottom:1px; right:-5px; min-width:24px; min-height:24px; padding:2px; border:2px solid #fff; border-radius:50%; background:#fff1bb; font-size:14px; }
 .outfit-title { color:inherit; font-size:13px; font-weight:800; margin:2px 0; }
-#math-outfit-card { padding:0; }
+#tab-profile .outfit-card { padding:0; }
 .outfit-summary, .outfit-locked > summary { cursor:pointer; touch-action:manipulation; }
 .outfit-summary { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:3px 12px; min-height:58px; padding:10px 14px; list-style:none; border-radius:inherit; }
 .outfit-summary::-webkit-details-marker { display:none; }
@@ -3188,3 +3188,14 @@ a {
 .outfit-option[data-skin="ember"]:not(:disabled) { background:#ffefd9; }
 .outfit-option[data-skin="tide"]:not(:disabled) { background:#dff7ff; }
 .outfit-option[data-skin="aurora"]:not(:disabled) { background:#eee9ff; }
+
+/* Keep only progress and frequent actions exposed in the profile. */
+.profile-fold-content { padding:4px 14px 12px; }
+.profile-fold-content h4 { margin:7px 0; }
+.profile-fold-content .badges-grid { grid-template-columns:repeat(auto-fit,minmax(min(100%,105px),1fr)); }
+.profile-fold-content .badges-grid:not(:empty) { margin:8px 0; }
+.profile-fold-content .badge-item { overflow-wrap:anywhere; }
+.profile-fold-content .badge-item:not(.earned) { opacity:1; color:var(--text-sub); }
+.profile-fold-group { margin-top:8px; }
+.profile-privacy { margin-top:12px; padding-top:10px; border-top:1px solid var(--border); }
+.profile-privacy p { margin:4px 0 0; font-size:.85em; color:var(--text-sub); }
