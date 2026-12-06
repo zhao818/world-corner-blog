@@ -845,9 +845,66 @@
     });
   }
 
-  function renderProfileTab() {
-    var C = global.MathCurriculum;
-    var st = Storage.get();
+  function renderChapterBadges(C, st) {
+    var card = $('chapter-badges-card'), locked = $('chapter-badge-locked');
+    var ids = new Set(st.badges);
+    var earned = C.BADGES.filter(function (b) { return ids.has(b.id); });
+    var pending = C.BADGES.filter(function (b) { return !ids.has(b.id); });
+    var signature = C.BADGES.length + ':' + earned.map(function (b) { return b.id; }).join(',');
+    if (card.dataset.badgeSignature === signature) return;
+    card.dataset.badgeSignature = signature;
+    $('chapter-badge-count').textContent = '已获得 ' + earned.length + ' / ' + C.BADGES.length;
+    $('chapter-badge-empty').hidden = earned.length > 0;
+    $('chapter-badge-more').hidden = earned.length <= 6;
+    $('chapter-badge-more-label').textContent = '更多已获得（' + Math.max(0, earned.length - 6) + '）';
+    $('chapter-badge-locked-label').textContent = '未获得（' + pending.length + '） · 按课程查看';
+    locked.hidden = !pending.length;
+
+    function badgeItem(b, isEarned) {
+      return '<div class="badge-item' + (isEarned ? ' earned' : '') + '">' +
+        '<div class="badge-ico">' + escapeHtml(b.icon) + '</div>' +
+        '<div class="badge-name">' + escapeHtml(b.name) + '</div>' +
+        '<div class="badge-desc">' + escapeHtml(b.desc) + '</div></div>';
+    }
+    $('badges-grid').innerHTML = earned.slice(0, 6).map(function (b) { return badgeItem(b, true); }).join('');
+    $('chapter-badge-more-grid').innerHTML = earned.slice(6).map(function (b) { return badgeItem(b, true); }).join('');
+
+    var wrap = $('chapter-badge-courses');
+    var opened = new Set(Array.from(wrap.querySelectorAll('details[open]')).map(function (d) { return d.dataset.course; }));
+    wrap.textContent = '';
+    function renderCourses() {
+      if (!locked.open || !pending.length || wrap.childElementCount) return;
+      var courseByBadge = new Map(C.UNITS.map(function (u) { return [u.badgeId, u.courseId]; }));
+      var groups = [{ id: '', title: '通用成就' }].concat(C.COURSES);
+      var grouped = new Map(groups.map(function (g) { return [g.id, []]; }));
+      pending.forEach(function (b) { (grouped.get(courseByBadge.get(b.id)) || grouped.get('')).push(b); });
+      groups.forEach(function (g) {
+        var items = grouped.get(g.id);
+        if (!items.length) return;
+        var details = document.createElement('details');
+        details.className = 'outfit-locked profile-fold-group';
+        details.dataset.course = g.id;
+        details.open = opened.has(g.id);
+        var summary = document.createElement('summary');
+        summary.textContent = g.title + '（' + items.length + '）';
+        var grid = document.createElement('div');
+        grid.className = 'badges-grid';
+        function renderGroup() {
+          if (details.open && !grid.childElementCount) {
+            grid.innerHTML = items.map(function (b) { return badgeItem(b, false); }).join('');
+          }
+        }
+        details.append(summary, grid);
+        details.addEventListener('toggle', renderGroup);
+        renderGroup();
+        wrap.append(details);
+      });
+    }
+    locked.ontoggle = renderCourses;
+    renderCourses();
+  }
+
+  function renderProfileProgress(st) {
     var cleared = Object.keys(st.completed).length;
     var perfect = Object.keys(st.completed).filter(function (k) { return st.completed[k].perfect; }).length;
 
@@ -855,23 +912,17 @@
     $('prof-xp').textContent = st.xp;
     $('prof-cleared').textContent = cleared;
     $('prof-perfect').textContent = perfect;
+    renderChapterBadges(global.MathCurriculum, st);
+  }
 
+  function renderProfileTab() {
+    var st = Storage.get();
+    renderProfileProgress(st);
     $('toggle-sound').checked = !!st.settings.sound;
     if ($('toggle-voiceover')) $('toggle-voiceover').checked = st.settings.voiceOver !== false;
     $('toggle-unlimited-hearts').checked = !!st.settings.unlimitedHearts;
     $('toggle-skip-lesson').checked = !!st.settings.skipLessonOnReplay;
 
-    var bHtml = '';
-    C.BADGES.forEach(function (b) {
-      var earned = st.badges.indexOf(b.id) !== -1;
-      bHtml +=
-        '<div class="badge-item ' + (earned ? 'earned' : '') + '">' +
-          '<div class="badge-ico">' + b.icon + '</div>' +
-          '<div class="badge-name">' + escapeHtml(b.name) + '</div>' +
-          '<div class="badge-desc">' + escapeHtml(b.desc) + '</div>' +
-        '</div>';
-    });
-    $('badges-grid').innerHTML = bHtml;
     renderOutfitOptions();
     renderCloudCard();
     renderFeedbackHistory();
@@ -966,7 +1017,10 @@
           cloudSyncState.lastSyncText = '刚刚已合并同步';
           syncTopbar();
           renderMapTab();
-          if ($('tab-profile').classList.contains('active')) renderOutfitOptions();
+          if ($('tab-profile').classList.contains('active')) {
+            renderProfileProgress(Storage.get());
+            renderOutfitOptions();
+          }
           renderCloudCard();
           if (!silent) showToast('☁️ 已合并云端与本地进度！');
         } catch (_) {}
@@ -987,7 +1041,10 @@
         Storage.mergeFromCloud(pulled.state);
         syncTopbar();
         renderMapTab();
-        if ($('tab-profile').classList.contains('active')) renderOutfitOptions();
+        if ($('tab-profile').classList.contains('active')) {
+          renderProfileProgress(Storage.get());
+          renderOutfitOptions();
+        }
       }
       cloudSyncState.version = pulled && typeof pulled.version === 'number' ? pulled.version : 0;
       await pushMathToCloud(!showFeedback);
@@ -1071,6 +1128,7 @@
     var wrap = $('feedback-history-list');
     if (!wrap) return;
     var list = loadFeedbackList();
+    $('profile-feedback-history').hidden = !list.length;
     if (list.length === 0) {
       wrap.innerHTML = '';
       return;

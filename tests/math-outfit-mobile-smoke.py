@@ -75,6 +75,9 @@ with sync_playwright() as pw:
     expect(page.get_by_role('button',name='勾股建筑师',exact=False)).to_be_disabled()
     expect(page.get_by_role('button',name='书山青玉',exact=False)).to_be_disabled()
     expect(page.get_by_role('button',name='比例开拓者',exact=False)).to_be_enabled()
+    preferences = page.locator('#profile-preferences')
+    if not preferences.get_attribute('open') == '':
+        preferences.locator(':scope > summary').tap()
     page.locator('label:has(#toggle-sound)').tap()
     page.locator('[data-target=map]').tap()
     battle(page)
@@ -101,6 +104,9 @@ with sync_playwright() as pw:
     summary.tap()
     page.locator('#outfit-skin-locked > summary').tap()
     expect(page.get_by_role('button',name='代数星辉',exact=False)).to_be_disabled()
+    preferences = page.locator('#profile-preferences')
+    if not preferences.get_attribute('open') == '':
+        preferences.locator(':scope > summary').tap()
     page.locator('label:has(#toggle-sound)').tap()
     no_badge = page.get_by_role('button',name='不佩戴',exact=False)
     no_badge.tap()
