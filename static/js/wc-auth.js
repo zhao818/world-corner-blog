@@ -695,7 +695,16 @@
     }
   }, 0);
 
+  function mathPeerHints(action, payload, signal) {
+    var base = '/api/math-peer-hints/v1/';
+    if (action === 'mine') return apiFetch(base + 'mine', { cache: 'no-store', signal: signal });
+    if (action === 'list') return apiFetch(base + 'hints?skill=' + encodeURIComponent(payload.skill), { cache: 'no-store', signal: signal });
+    if (action !== 'submit' && action !== 'withdraw') return Promise.reject(new Error('Unknown peer hints action'));
+    return apiFetch(base + action, { method: 'POST', body: payload, signal: signal });
+  }
+
   global.WorldCornerAuth = {
+    mathPeerHints: mathPeerHints,
     getCurrentUser: function () { return cachedUser; },
     isDeveloper: function () { return Boolean(cachedUser && cachedIsDeveloper); },
     getSession: getSession,

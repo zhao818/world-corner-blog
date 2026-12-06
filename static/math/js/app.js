@@ -673,6 +673,7 @@
 
   /* ====== Tab 2: 错题复盘与每日任务 ====== */
   function renderReviewTab() {
+    if (global.MathPeerHints) global.MathPeerHints.mine();
     var C = global.MathCurriculum;
     var st = Storage.get();
     var mistakes = st.mistakes || [];
@@ -1527,6 +1528,7 @@
   }
 
   function nextQuestion() {
+    if (global.MathPeerHints) global.MathPeerHints.reset();
     $('feedback-drawer').hidden = true;
     $('quiz-hint-box').hidden = true;
     $('quiz-footer').hidden = false;
@@ -2082,6 +2084,12 @@
     updatePlayHeader();
     syncTopbar();
     drawer.hidden = false;
+    if (global.MathPeerHints && session.mode === 'review') {
+      var activeSession = session;
+      global.MathPeerHints.show(q._reviewSkill || q.skillId, res.correct, function () {
+        return session === activeSession && session.currentQ === q && !$('play-overlay').hidden;
+      });
+    }
   }
 
   function proceedAfterFeedback() {
@@ -2399,7 +2407,7 @@
           (target.closest && target.closest('input, textarea, select, [role="textbox"]')))) return;
       if (e.key === 'Enter') {
         // Other focused controls keep native activation (hint, tutor, exit, check, continue).
-        if (target && target.closest && target.closest('button, a[href]') &&
+        if (target && target.closest && target.closest('button, a[href], summary') &&
             !target.closest('.choice-btn, .k-btn')) return;
         if (!$('feedback-drawer').hidden || !$('btn-check-answer').disabled) {
           e.preventDefault();

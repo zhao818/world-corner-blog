@@ -13,7 +13,7 @@
   <link rel="manifest" href="manifest.json?v=wc-brand1">
   <link rel="icon" href="/math/icon-192.png?v=wc-brand1" type="image/png" sizes="192x192">
   <link rel="apple-touch-icon" sizes="180x180" href="/math/apple-touch-icon.png?v=wc-brand1">
-  <link rel="stylesheet" href="styles.css?v=math-20261206-experience1">
+  <link rel="stylesheet" href="styles.css?v=math-20261206-peer1">
   <link rel="stylesheet" href="party.css?v=20261204qa2">
 </head>
 <body>
@@ -238,6 +238,10 @@
             <button type="button" class="text-btn" id="btn-clear-mistakes">清空已掌握</button>
           </div>
           <div id="mistake-list" class="mistake-list"></div>
+          <details class="peer-hints" id="math-peer-mine" hidden>
+            <summary>我分享的思路</summary>
+            <div id="math-peer-mine-list"></div>
+          </details>
         </div>
       </section>
 
@@ -573,6 +577,10 @@
           <span class="feedback-title" id="feedback-title">太棒了！</span>
         </div>
         <div class="feedback-detail" id="feedback-detail"></div>
+        <details class="peer-hints" id="math-peer-hints" hidden>
+          <summary>💡 同题型互助 · 看看别人怎么想通</summary>
+          <div id="math-peer-hints-content"></div>
+        </details>
         <div class="feedback-actions">
           <button type="button" class="btn-3d btn-outline feedback-tutor-btn" id="btn-feedback-tutor" hidden>🦊 助教讲讲</button>
           <button type="button" class="btn-3d full-btn" id="btn-next-question">继续</button>
@@ -680,7 +688,7 @@
   <!-- Toast 轻提示 -->
   <div id="toast" class="toast" hidden></div>
 
-  <script src="/js/wc-auth.js?v=20261202f"></script>
+  <script src="/js/wc-auth.js?v=20261206-peer1"></script>
   <script src="js/app-update.js?v=math-20261206-in-app-update1" defer></script>
   <script src="js/sound.js?v=math-20261205-release1"></script>
   <script src="js/study-membership.js?v=math-20261206-study1"></script>
@@ -701,7 +709,8 @@
   <script src="js/party/api.js?v=20261202p2"></script>
   <script src="js/party/party-app.js?v=math-20261206-experience1"></script>
   <script src="/js/engagement.v1.js"></script>
-  <script src="js/app.js?v=math-20261206-experience1"></script>
+  <script src="js/peer-hints.js?v=20261206-peer1"></script>
+  <script src="js/app.js?v=math-20261206-peer1"></script>
 <script defer src="/js/android-device.v1.js"></script>
 </body>
 </html>
