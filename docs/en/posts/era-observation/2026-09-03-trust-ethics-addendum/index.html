@@ -9,7 +9,7 @@
 <meta name="description" content="Trust series · upstream addendum (the system&#39;s final chapter): the main essay finished laying out the machine that &#39;manufactures keeping one&#39;s word&#39;; this piece takes apart the question marks left after the lamp turns — when does ethics count as having grown? What separates &#39;profitable&#39; from &#39;ought&#39;? Why do humans quarrel over good? Why does every era rebuild it? And how does an ordinary person mount small resistances and act. Ethics is always late, and society keeps rebuilding it.">
 <meta name="author" content="Tianbing Zhao">
 <link rel="canonical" href="https://worldcorner.xyz/en/posts/era-observation/2026-09-03-trust-ethics-addendum/">
-<link crossorigin="anonymous" href="/assets/css/stylesheet.1a70bd3811b37e9a97cb0816bac3f993611cd9e629da25b201c3ea7368789b04.css" integrity="sha256-GnC9OBGzfpqXywgWusP5k2Ec2eYp2iWyAcPqc2h4mwQ=" rel="preload stylesheet" as="style">
+<link crossorigin="anonymous" href="/assets/css/stylesheet.5debff214a120a7fe0dd2a8633d63c16b102075d55821aaba8ce422dda9605f1.css" integrity="sha256-Xev/IUoSCn/g3SqGM9Y8FrECB11VghqrqM5CLdqWBfE=" rel="preload stylesheet" as="style">
 <script defer crossorigin="anonymous" src="/assets/js/highlight.f413e19d0714851f6474e7ee9632408e58ac146fbdbe62747134bea2fa3415e0.js" integrity="sha256-9BPhnQcUhR9kdOfuljJAjlisFG&#43;9vmJ0cTS&#43;ovo0FeA="
     onload="hljs.initHighlightingOnLoad();"></script>
 <link rel="icon" href="https://worldcorner.xyz/favicon.ico">
@@ -1136,7 +1136,8 @@ body.dark .zen-rel-tag {
   try {
     var title = "Ethics Is Always Late, and Society Keeps Rebuilding It: Trust · On Ethics, Addendum";
     var url = "/en/posts/era-observation/2026-09-03-trust-ethics-addendum/";
-    if (title && url) {
+    var skip = /^\/(?:en\/)?(?:downloads|search|offline|email-updates|about|archives|tags|categories)(?:\/|$)/i;
+    if (title && url && !skip.test(url)) {
       localStorage.setItem('zen_last_read', JSON.stringify({
         title: title,
         url: url,

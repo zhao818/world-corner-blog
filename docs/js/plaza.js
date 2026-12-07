@@ -912,7 +912,8 @@
         var pr = JSON.parse(rawR);
         var u = String(pr.url || '').replace(/^["'\s]+|["'\s]+$/g, '');
         var t = String(pr.title || '').replace(/^["'\s]+|["'\s]+$/g, '');
-        if (t && u && u.charAt(0) === '/') rData = { title: t, url: u };
+        var skip = /^\/(?:en\/)?(?:downloads|search|offline|email-updates|about|archives|tags|categories)(?:\/|$)/i;
+        if (t && u && u.charAt(0) === '/' && !skip.test(u)) rData = { title: t, url: u };
       }
     } catch (e) {}
     try {

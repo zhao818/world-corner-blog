@@ -91,9 +91,30 @@
     mergeExtras: mergeExtras
   };
 
+  function ensureOfflinePageCached() {
+    if (!/^https?:$/.test(location.protocol)) return;
+    if (!/^\/(?:read|posts|inner|audiobook|collections|pitfalls|en\/posts)\//i.test(location.pathname)) return;
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('/sw.js', { scope: '/' }).catch(function () {});
+      navigator.serviceWorker.ready.then(function (reg) {
+        if (reg && reg.active) {
+          reg.active.postMessage({ type: 'CACHE_PAGE', url: location.href });
+        }
+      }).catch(function () {});
+    }
+    if ('caches' in global) {
+      caches.open('wc-site-offline-v20261207').then(function (cache) {
+        return cache.match(location.pathname).then(function (hit) {
+          return hit || cache.add(location.pathname);
+        });
+      }).catch(function () {});
+    }
+  }
+
   function boot() {
     injectReaderAudioLink();
     checkAutoplayOnAudiobook();
+    ensureOfflinePageCached();
   }
 
   if (document.readyState === 'loading') {

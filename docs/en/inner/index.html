@@ -9,7 +9,7 @@
 <meta name="description" content="Nine Audiobooks, Soul 36 Questions, Cognitive Guides, AI Companion, and Full Site Atlas">
 <meta name="author" content="Tianbing Zhao">
 <link rel="canonical" href="https://worldcorner.xyz/en/inner/">
-<link crossorigin="anonymous" href="/assets/css/stylesheet.1a70bd3811b37e9a97cb0816bac3f993611cd9e629da25b201c3ea7368789b04.css" integrity="sha256-GnC9OBGzfpqXywgWusP5k2Ec2eYp2iWyAcPqc2h4mwQ=" rel="preload stylesheet" as="style">
+<link crossorigin="anonymous" href="/assets/css/stylesheet.5debff214a120a7fe0dd2a8633d63c16b102075d55821aaba8ce422dda9605f1.css" integrity="sha256-Xev/IUoSCn/g3SqGM9Y8FrECB11VghqrqM5CLdqWBfE=" rel="preload stylesheet" as="style">
 <link rel="icon" href="https://worldcorner.xyz/favicon.ico">
 <link rel="icon" type="image/png" sizes="16x16" href="https://worldcorner.xyz/favicon-16x16.png">
 <link rel="icon" type="image/png" sizes="32x32" href="https://worldcorner.xyz/favicon-32x32.png">
@@ -197,8 +197,8 @@ document.addEventListener('click', function (e) {
   <a href="/en/pitfalls/" class="zen-verb-card">
     <div class="zen-verb-icon">⚠️</div>
     <div class="zen-verb-body">
-      <div class="zen-verb-title">Solve a Pitfall</div>
-      <div class="zen-verb-desc">Pitfall Treasury · Real engineering & cognitive lessons</div>
+      <div class="zen-verb-title">Dev &amp; Tooling Notes</div>
+      <div class="zen-verb-desc">Engineering &amp; tooling pitfalls · Separate from sanctuary essays</div>
     </div>
   </a>
 </div><div class="zen-instant-listen-card" id="zen-instant-listen">
@@ -207,6 +207,7 @@ document.addEventListener('click', function (e) {
       <span>🎧</span>
       <span>Instant Listen · Guide summary</span>
     </div>
+    <span class="zen-player-dur" id="zen-player-dur" style="font-size:12px;color:var(--zen-ink-muted);font-weight:600;">Prologue 03:19</span>
     
     <button type="button" id="zen-resume-pill" class="zen-resume-pill" style="display:none" onclick="resumeZenAudio()">
       ▶ Resume last listen
@@ -405,9 +406,10 @@ document.addEventListener('click', function (e) {
 
   <div class="zen-light-col">
     <div class="zen-light-head">
-      <h3><span>⚠️</span> Latest Pitfalls & Debriefs</h3>
-      <a href="/en/pitfalls/" class="zen-light-more">All pitfalls →</a>
+      <h3><span>🔧</span> Dev &amp; Troubleshooting Notes</h3>
+      <a href="/en/pitfalls/" class="zen-light-more">All dev notes →</a>
     </div>
+    <p style="margin:0 0 10px;font-size:12px;color:var(--zen-ink-muted);">Engineering &amp; automation logs, separate from inner-life reading.</p>
     <div class="zen-light-list">
     </div>
   </div>
@@ -495,9 +497,11 @@ document.addEventListener('click', function (e) {
     var titleEl = document.getElementById('zen-player-title');
     var quoteEl = document.getElementById('zen-player-quote');
     var sourceEl = document.getElementById('zen-player-source');
+    var durEl = document.getElementById('zen-player-dur');
     if (titleEl) titleEl.textContent = title;
     if (quoteEl && quote) quoteEl.textContent = quote;
     if (sourceEl && source) sourceEl.innerHTML = source;
+    if (durEl && duration) durEl.textContent = duration;
 
     var audio = document.getElementById('zen-mini-audio');
     if (audio) {

@@ -9,7 +9,7 @@
 <meta name="description" content="文学经典不是用来分析的理论，而是我们已经历过却尚未理解的人生。">
 <meta name="author" content="美好需要创造">
 <link rel="canonical" href="https://worldcorner.xyz/posts/systems-thinking/2026-06-13-intro-literary-happiness/">
-<link crossorigin="anonymous" href="/assets/css/stylesheet.1a70bd3811b37e9a97cb0816bac3f993611cd9e629da25b201c3ea7368789b04.css" integrity="sha256-GnC9OBGzfpqXywgWusP5k2Ec2eYp2iWyAcPqc2h4mwQ=" rel="preload stylesheet" as="style">
+<link crossorigin="anonymous" href="/assets/css/stylesheet.5debff214a120a7fe0dd2a8633d63c16b102075d55821aaba8ce422dda9605f1.css" integrity="sha256-Xev/IUoSCn/g3SqGM9Y8FrECB11VghqrqM5CLdqWBfE=" rel="preload stylesheet" as="style">
 <script defer crossorigin="anonymous" src="/assets/js/highlight.f413e19d0714851f6474e7ee9632408e58ac146fbdbe62747134bea2fa3415e0.js" integrity="sha256-9BPhnQcUhR9kdOfuljJAjlisFG&#43;9vmJ0cTS&#43;ovo0FeA="
     onload="hljs.initHighlightingOnLoad();"></script>
 <link rel="icon" href="https://worldcorner.xyz/favicon.ico">
@@ -1147,7 +1147,8 @@ body.dark .zen-rel-tag {
   try {
     var title = "阅读指南：为什么文学比心理学更懂人心";
     var url = "/posts/systems-thinking/2026-06-13-intro-literary-happiness/";
-    if (title && url) {
+    var skip = /^\/(?:en\/)?(?:downloads|search|offline|email-updates|about|archives|tags|categories)(?:\/|$)/i;
+    if (title && url && !skip.test(url)) {
       localStorage.setItem('zen_last_read', JSON.stringify({
         title: title,
         url: url,

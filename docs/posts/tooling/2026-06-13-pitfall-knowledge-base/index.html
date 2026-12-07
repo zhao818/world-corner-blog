@@ -9,7 +9,7 @@
 <meta name="description" content="踩过坑、修好坑、记住坑——同一个坑不踩第二次：症状、根因、修复、避免四步拆解 16 条真实踩坑。">
 <meta name="author" content="Tianbing Zhao">
 <link rel="canonical" href="https://worldcorner.xyz/posts/tooling/2026-06-13-pitfall-knowledge-base/">
-<link crossorigin="anonymous" href="/assets/css/stylesheet.1a70bd3811b37e9a97cb0816bac3f993611cd9e629da25b201c3ea7368789b04.css" integrity="sha256-GnC9OBGzfpqXywgWusP5k2Ec2eYp2iWyAcPqc2h4mwQ=" rel="preload stylesheet" as="style">
+<link crossorigin="anonymous" href="/assets/css/stylesheet.5debff214a120a7fe0dd2a8633d63c16b102075d55821aaba8ce422dda9605f1.css" integrity="sha256-Xev/IUoSCn/g3SqGM9Y8FrECB11VghqrqM5CLdqWBfE=" rel="preload stylesheet" as="style">
 <script defer crossorigin="anonymous" src="/assets/js/highlight.f413e19d0714851f6474e7ee9632408e58ac146fbdbe62747134bea2fa3415e0.js" integrity="sha256-9BPhnQcUhR9kdOfuljJAjlisFG&#43;9vmJ0cTS&#43;ovo0FeA="
     onload="hljs.initHighlightingOnLoad();"></script>
 <link rel="icon" href="https://worldcorner.xyz/favicon.ico">
@@ -1029,7 +1029,8 @@ body.dark .zen-rel-tag {
   try {
     var title = "我整理了 16 条程序员真实踩坑，每条四步拆解：症状→根因→修复→避免";
     var url = "/posts/tooling/2026-06-13-pitfall-knowledge-base/";
-    if (title && url) {
+    var skip = /^\/(?:en\/)?(?:downloads|search|offline|email-updates|about|archives|tags|categories)(?:\/|$)/i;
+    if (title && url && !skip.test(url)) {
       localStorage.setItem('zen_last_read', JSON.stringify({
         title: title,
         url: url,
