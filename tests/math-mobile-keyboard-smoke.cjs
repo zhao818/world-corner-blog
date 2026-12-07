@@ -116,17 +116,25 @@ async function testFeedbackSubmission(browser) {
   const messages = [];
   let reply;
   let mode = 'offline';
-  await page.route('https://site.worldcorner.xyz/api/analytics/collect', async route => {
+  const cors = { 'access-control-allow-origin': origin, 'access-control-allow-credentials':'true' };
+  const preflight = route => route.fulfill({status:204,headers:{...cors,'access-control-allow-methods':'POST','access-control-allow-headers':'content-type, authorization'}});
+  await page.route('https://site.worldcorner.xyz/api/user-auth/verify', route => {
+    if (route.request().method() === 'OPTIONS') return preflight(route);
+    assert.equal(route.request().postDataJSON().email, 'verified@example.com');
+    return route.fulfill({status:200,headers:cors,json:{ok:true,token:'synthetic',user:{email:'verified@example.com'}}});
+  });
+  await page.route('https://site.worldcorner.xyz/api/user-auth/math-feedback', async route => {
     const body = route.request().postDataJSON();
-    if (body.event !== 'feedback_submit') return route.abort();
+    if (route.request().method() === 'OPTIONS') return route.fulfill({status:204,headers:{'access-control-allow-origin':origin,'access-control-allow-credentials':'true','access-control-allow-methods':'POST','access-control-allow-headers':'content-type, authorization'}});
     messages.push(body);
     if (mode === 'offline') return route.abort('internetdisconnected');
+    if (mode === 'signed-out') return route.fulfill({status:401,headers:cors,json:{ok:false}});
     const approved = mode === 'confirmed';
     if (approved) await new Promise(resolve => { reply = resolve; });
     return route.fulfill({
       status: 200,
       json: { ok: approved },
-      headers: { 'access-control-allow-origin': origin },
+      headers: { 'access-control-allow-origin': origin, 'access-control-allow-credentials':'true' },
     });
   });
   await page.goto(origin + '/math/');
@@ -151,7 +159,7 @@ async function testFeedbackSubmission(browser) {
   await waitText('#fb-status', '未能确认收到');
   assert.equal(await field.inputValue(), report);
   assert.equal(await page.evaluate(k => localStorage.getItem(k), historyKey), null);
-  const originalContext = messages[0].meta.context;
+  const originalContext = messages[0].context;
   assert.match(originalContext, /题干/);
   await page.locator('#btn-modal-close').tap();
   await open();
@@ -160,6 +168,16 @@ async function testFeedbackSubmission(browser) {
   await submit.tap();
   await waitText('#fb-status', '未能确认收到');
   assert.equal(await page.evaluate(k => JSON.parse(localStorage.getItem(k)).text, draftKey), report);
+  mode = 'signed-out';
+  await submit.tap();
+  const email = page.locator('#wc-sso-email');
+  await email.waitFor();
+  await email.fill('verified@example.com');
+  await page.locator('#wc-sso-code').fill('123456');
+  await page.locator('#wc-sso-submit').tap();
+  await field.waitFor();
+  assert.equal(await field.inputValue(), report);
+  assert.equal(messages.length, 3, 'login must not auto-submit');
   mode = 'confirmed';
   await submit.tap();
   await waitText('#btn-fb-submit', '提交中');
@@ -170,9 +188,10 @@ async function testFeedbackSubmission(browser) {
   assert.equal(typeof reply, "function");
   reply();
   await submit.waitFor({ state: 'hidden' });
-  assert.equal(messages.length, 3);
-  assert.deepEqual(messages.map(m => m.meta.text), [report, report, report]);
-  assert.deepEqual(messages.map(m => m.meta.context), [originalContext, originalContext, originalContext]);
+  assert.equal(messages.length, 4);
+  assert.equal(new Set(messages.map(m=>m.requestId)).size,1);
+  assert.deepEqual(messages.map(m => m.text), [report, report, report, report]);
+  assert.deepEqual(messages.map(m => m.context), [originalContext, originalContext, originalContext, originalContext]);
   assert.equal(await page.evaluate(k => localStorage.getItem(k), draftKey), null);
   assert.equal(await page.evaluate(k => JSON.parse(localStorage.getItem(k))[0].text, historyKey), report);
   await page.close();

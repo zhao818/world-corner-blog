@@ -1358,6 +1358,7 @@
         }).join('') +
       '</div>' +
       '<div class="fb-ctx-preview">📌 自动附带上下文：' + escapeHtml(ctxLine) + '</div>' +
+      '<p class="backup-tip">提交需登录。已验证邮箱仅供开发者跟进，不会公开。</p>' +
       '<textarea id="fb-text" class="fb-textarea" maxlength="300" aria-label="反馈内容" placeholder="写下你遇到的问题或建议（最多 300 字）"></textarea>' +
       '<button type="button" class="btn-3d btn-green full-btn" id="btn-fb-submit">提交反馈</button>' +
       '<p id="fb-status" role="status" aria-live="polite" hidden></p>';
@@ -1394,11 +1395,16 @@
         field.focus();
         return;
       }
+      var previous = feedbackDraft;
       var data = {
         category: activeCat, text: content.slice(0, 300),
         context: ctxLine.slice(0, 200),
         time: new Date().toLocaleString('zh-CN', { hour12: false })
       };
+      var same = previous && previous.category === data.category && previous.text === data.text && previous.context === data.context;
+      data.requestId = same && previous.requestId || '10000000-1000-4000-8000-100000000000'.replace(/[018]/g, function (n) {
+        return (Number(n) ^ crypto.getRandomValues(new Uint8Array(1))[0] & 15 >> Number(n) / 4).toString(16);
+      });
       feedbackDraft = data;
       var savedOnDevice = false;
       try {
@@ -1416,17 +1422,28 @@
       var controller = new AbortController();
       var timer = setTimeout(function () { controller.abort(); }, 12000);
       try {
-        var response = await fetch(MATH_TELEMETRY_EP, {
-          method: 'POST',
-          credentials: 'omit',
-          headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
-          signal: controller.signal,
-          body: JSON.stringify({
-            app: 'math', event: 'feedback_submit', path: location.pathname || '/math/',
-            meta: { category: data.category, text: data.text, context: data.context }
-          })
-        });
-        if (!response.ok || (await response.json())?.ok !== true) throw new Error('feedback not confirmed');
+        var Auth = global.WorldCornerAuth;
+        if (!Auth || !Auth.submitMathFeedback) throw new Error('feedback transport unavailable');
+        var response = await Auth.submitMathFeedback({
+          requestId: data.requestId, category: data.category, text: data.text, context: data.context
+        }, controller.signal);
+        if (response.status === 401 && $('btn-fb-submit') === submit) {
+          closeModal();
+          Auth.openModal({
+            app: 'math', title: '登录后提交反馈', submitLabel: '登录并返回反馈',
+            subtitle: '登录后会回到反馈草稿，开发者可通过验证过的邮箱联系你。',
+            onSuccess: function () {
+              if (feedbackDraft) openFeedbackModal(feedbackDraft.category);
+            }
+          });
+          return;
+        }
+        if (response.status === 429) {
+          setStatus('近 24 小时提交已满 10 条，草稿仍在，可稍后再试。');
+          submit.textContent = '重试提交';
+          return;
+        }
+        if (!response.ok || response.data?.ok !== true) throw new Error('feedback not confirmed');
         feedbackDraft = null;
         try { global.localStorage.removeItem(FB_DRAFT_KEY); } catch (_) {}
         saveFeedbackItem({ category: data.category, text: data.text, time: data.time });
