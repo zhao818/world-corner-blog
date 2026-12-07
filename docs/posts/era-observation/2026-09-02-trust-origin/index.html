@@ -9,7 +9,7 @@
 <meta name="description" content="信任系列 · 本源篇(底层总纲):信任不是道德品性,是群居生物对他人行为可预测性的依赖——一个生存装置。装置崩坏,人先慌;慌到极致,人往两头跑;跑出去的样子,被安全感模型焊死一辈子。个体侧讲『怎么走』,群体侧讲『往哪走』,这篇讲的是它们共同的地基:信任是什么、为什么必须信任、为什么裂痕缝不上。">
 <meta name="author" content="Tianbing Zhao">
 <link rel="canonical" href="https://worldcorner.xyz/posts/era-observation/2026-09-02-trust-origin/">
-<link crossorigin="anonymous" href="/assets/css/stylesheet.6c33bed1548e75b6b0ec674a01031e13a8cfa1b64768ebd29dd6f0a24ea70ac8.css" integrity="sha256-bDO&#43;0VSOdbaw7GdKAQMeE6jPobZHaOvSndbwok6nCsg=" rel="preload stylesheet" as="style">
+<link crossorigin="anonymous" href="/assets/css/stylesheet.499fa77a05e7c464bfea6e1275605c31bcaf59590b91dc9d6ac2aafdec64ca14.css" integrity="sha256-SZ&#43;negXnxGS/6m4SdWBcMbyvWVkLkdydasKq/exkyhQ=" rel="preload stylesheet" as="style">
 <script defer crossorigin="anonymous" src="/assets/js/highlight.f413e19d0714851f6474e7ee9632408e58ac146fbdbe62747134bea2fa3415e0.js" integrity="sha256-9BPhnQcUhR9kdOfuljJAjlisFG&#43;9vmJ0cTS&#43;ovo0FeA="
     onload="hljs.initHighlightingOnLoad();"></script>
 <link rel="icon" href="https://worldcorner.xyz/favicon.ico">
@@ -73,7 +73,10 @@
     btn.className = 'ai-tr-btn';
     btn.type = 'button';
     btn.textContent = S.btn;
-    document.body.appendChild(btn);
+    var tools = document.createElement('div');
+    tools.className = 'ai-tr-tools';
+    tools.appendChild(btn);
+    content.before(tools);
 
     var panel = document.createElement('div');
     panel.className = 'ai-tr-panel';
@@ -212,6 +215,7 @@
       'border:1px solid var(--secondary,#999);background:var(--theme,#fafafa);color:var(--primary,#111);',
       'font-size:14px;cursor:pointer;opacity:.92;box-shadow:0 2px 10px rgba(0,0,0,.15);}',
       '.ai-tr-btn:hover{opacity:1}',
+      '@media(max-width:767px){.ai-tr-tools{display:flex;justify-content:flex-end;margin:0 0 12px}.ai-tr-btn{position:static;min-height:44px}}',
       '.ai-tr-btn:disabled{cursor:wait;opacity:.7}',
       '.ai-tr-panel{border:1px dashed var(--secondary,#bbb);border-radius:8px;padding:18px 22px;margin:24px 0;line-height:1.8}',
       '.ai-tr-panel[hidden]{display:none}',
@@ -478,20 +482,32 @@ document.addEventListener('click', function (e) {
 四条写作规矩:①本文是模型,不是历史规律,是理解工具,不是信仰对象;②凡全称判断,先自我限定——用「我反复见到这个形状」替代「自古以来都是如此」;③本文不站队——恰恰相反,它要说明的是:撕裂的两端共享同一个病灶;④本文不用任何私人工程案例,只用全人类共有的日常经验当锚点。</p></blockquote>
 <hr>
 <h2 id="开卷先接住一个不假思索的动作">〇、开卷:先接住一个不假思索的动作<a hidden class="anchor" aria-hidden="true" href="#开卷先接住一个不假思索的动作">#</a></h2>
+
+<div id="reading-note-origin-1" class="wc-note-return"></div>
+
 <p>电梯里,一个陌生人刷完卡,顺手把手里的东西递给你,让你帮忙拿一下。你接了。</p>
-<aside id="reading-note-origin-1" class="wc-note-anchor" style="scroll-margin-top:6rem;font-size:.94em;margin:0 0 1.35rem">
+
+<aside class="wc-note-anchor">
   <a href="/reading-guide/#write/origin-1">记在这一段</a>
   <span aria-hidden="true"> · </span><a href="/reading-guide/#notes/origin-1">看读者札记</a>
 </aside>
 
+
+<div id="reading-note-origin-2" class="wc-note-return"></div>
+
 <p>你站在队伍里,身后排着一个完全陌生的人。你并没有时刻提防他——你默认他站在你身后,只是排队,不会突然做什么。你安稳地排着。</p>
-<aside id="reading-note-origin-2" class="wc-note-anchor" style="scroll-margin-top:6rem;font-size:.94em;margin:0 0 1.35rem">
+
+<aside class="wc-note-anchor">
   <a href="/reading-guide/#write/origin-2">记在这一段</a>
   <span aria-hidden="true"> · </span><a href="/reading-guide/#notes/origin-2">看读者札记</a>
 </aside>
 
+
+<div id="reading-note-origin-3" class="wc-note-return"></div>
+
 <p>这是两件你每天都在做、却从没想过为什么的事。它们有一个共同点:不假思索。你没有经过&quot;这个人可不可信&quot;的分析,手已经伸出去了。</p>
-<aside id="reading-note-origin-3" class="wc-note-anchor" style="scroll-margin-top:6rem;font-size:.94em;margin:0 0 1.35rem">
+
+<aside class="wc-note-anchor">
   <a href="/reading-guide/#write/origin-3">记在这一段</a>
   <span aria-hidden="true"> · </span><a href="/reading-guide/#notes/origin-3">看读者札记</a>
 </aside>
@@ -622,7 +638,8 @@ document.addEventListener('click', function (e) {
 </ul>
 <p>本文也有有声书版(7 篇连播 26 分),与另外七本一起在<a href="/audiobook/">听书页</a>连续播放。</p>
 <p><em>成稿于 2026 年 9 月。本文是模型,不是历史规律——文中机制均为理解工具;与《信任危机·前置条件论》《信任危机·群体侧观察》同源同尺:凡论断,先设前置条件。</em></p>
-<aside id="reading-note-origin-0" class="wc-note-anchor" style="scroll-margin-top:6rem;font-size:.94em;margin:0 0 1.35rem"><strong>读到这里，你怎么想？</strong><br>
+
+<aside id="reading-note-origin-0" class="wc-note-anchor"><strong>读到这里，你怎么想？</strong><br>
   <a href="/reading-guide/#write/origin-0">写一则读者札记</a>
   <span aria-hidden="true"> · </span><a href="/reading-guide/#notes/origin-0">看读者札记</a><span aria-hidden="true"> · </span><a href="/reading-guide/#mine">我的札记</a>
 </aside>
