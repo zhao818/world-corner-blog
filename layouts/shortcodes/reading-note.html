@@ -1,8 +1,12 @@
 {{- $article := .Get 0 -}}
 {{- $n := .Get 1 -}}
-<aside id="reading-note-{{ $article }}-{{ $n }}" class="wc-note-anchor" style="scroll-margin-top:6rem;font-size:.94em;margin:0 0 1.35rem">
+{{- if and (ge (len .Params) 3) (eq (.Get 2) "before") }}
+<div id="reading-note-{{ $article }}-{{ $n }}" class="wc-note-return"></div>
+{{- else }}
+<aside{{ if eq $n 0 }} id="reading-note-{{ $article }}-{{ $n }}"{{ end }} class="wc-note-anchor">
   {{- if eq $n 0 }}<strong>读到这里，你怎么想？</strong><br>{{ end }}
   <a href="/reading-guide/#write/{{ $article }}-{{ $n }}">{{ if eq $n 0 }}写一则读者札记{{ else }}记在这一段{{ end }}</a>
   <span aria-hidden="true"> · </span><a href="/reading-guide/#notes/{{ $article }}-{{ $n }}">看读者札记</a>
   {{- if eq $n 0 }}<span aria-hidden="true"> · </span><a href="/reading-guide/#mine">我的札记</a>{{ end }}
 </aside>
+{{- end }}

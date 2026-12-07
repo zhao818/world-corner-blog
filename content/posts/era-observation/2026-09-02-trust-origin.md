@@ -18,13 +18,19 @@ aliases:
 
 ## 〇、开卷:先接住一个不假思索的动作
 
+{{< reading-note origin 1 before >}}
+
 电梯里,一个陌生人刷完卡,顺手把手里的东西递给你,让你帮忙拿一下。你接了。
 
 {{< reading-note origin 1 >}}
 
+{{< reading-note origin 2 before >}}
+
 你站在队伍里,身后排着一个完全陌生的人。你并没有时刻提防他——你默认他站在你身后,只是排队,不会突然做什么。你安稳地排着。
 
 {{< reading-note origin 2 >}}
+
+{{< reading-note origin 3 before >}}
 
 这是两件你每天都在做、却从没想过为什么的事。它们有一个共同点:不假思索。你没有经过"这个人可不可信"的分析,手已经伸出去了。
 

@@ -1,0 +1,9 @@
+.wc-note-return, .wc-note-anchor[id] { scroll-margin-block-start: 6rem; }
+.wc-note-return:target + p { outline: 2px solid var(--border); outline-offset: 5px; border-radius: 4px; }
+.wc-note-anchor { font-size: .94em; margin: 0 0 1.35rem; }
+@media (max-width: 767px) {
+    .wc-note-anchor a { display: inline-flex; align-items: center; min-height: 44px; }
+    html:has(.section-nav-row) { scroll-padding-block-end: calc(88px + env(safe-area-inset-bottom, 0px)); }
+    body:has(.section-nav-row) { padding-bottom: calc(88px + env(safe-area-inset-bottom, 0px)); }
+    .section-nav-row { padding-bottom: calc(10px + env(safe-area-inset-bottom, 0px)); }
+}

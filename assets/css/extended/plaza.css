@@ -63,6 +63,23 @@
   flex-wrap: wrap;
 }
 
+/* One obvious starting point; sharing and account controls remain secondary. */
+.wc-plaza-hero .wc-reading-primary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 7px 17px;
+  border-radius: 999px;
+  background: #255744;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 700;
+  white-space: nowrap;
+  text-decoration: none;
+}
+.wc-plaza-hero .wc-reading-primary:hover { background: #193f30; color: #fff; }
+.wc-plaza-hero .wc-reading-primary:focus-visible { outline: 2px solid var(--zen-pine); outline-offset: 3px; }
+.wc-hero-right:has(.wc-reading-primary) > .wc-share-app-button { border-color: var(--zen-border); }
 .wc-user-pill {
   display: inline-flex;
   align-items: center;
