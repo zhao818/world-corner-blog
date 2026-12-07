@@ -109,6 +109,8 @@
   }
 
 
+  var REVIEW_INTERVAL_DAYS = [0, 1, 3, 7, 15];
+
   function reviewTime(value) {
     return Number.isSafeInteger(value) && value > 0 ? value : 0;
   }
@@ -117,6 +119,14 @@
     a = a || {}; b = b || {};
     var missAt = Math.max(reviewTime(a.missAt), reviewTime(b.missAt), reviewTime(rowMissAt));
     var clearedAt = Math.max(reviewTime(a.clearedAt), reviewTime(b.clearedAt));
+    var stage = Math.max(
+      Number.isInteger(a.stage) ? Math.max(0, Math.min(4, a.stage)) : 0,
+      Number.isInteger(b.stage) ? Math.max(0, Math.min(4, b.stage)) : 0
+    );
+    if (missAt > Math.max(reviewTime(a.missAt), reviewTime(b.missAt)) && missAt > clearedAt) {
+      stage = 0;
+    }
+    var dueAt = Math.max(reviewTime(a.dueAt), reviewTime(b.dueAt), missAt);
     var answers = Object.create(null);
     [a, b].forEach(function(entry) {
       if (!Array.isArray(entry.answers)) return;
@@ -126,8 +136,16 @@
         if (at > Math.max(missAt, clearedAt)) answers[x.id] = Math.max(answers[x.id] || 0, at);
       });
     });
-    return {missAt:missAt, clearedAt:clearedAt, answers:Object.keys(answers)
-      .map(id=>({id:id,at:answers[id]})).sort((x,y)=>y.at-x.at||x.id.localeCompare(y.id)).slice(0,2)};
+    return {
+      missAt: missAt,
+      clearedAt: clearedAt,
+      stage: stage,
+      dueAt: dueAt,
+      answers: Object.keys(answers)
+        .map(id => ({ id: id, at: answers[id] }))
+        .sort((x, y) => y.at - x.at || x.id.localeCompare(y.id))
+        .slice(0, 2)
+    };
   }
 
   function masteryCleared(entry) {
@@ -338,7 +356,7 @@
       var mark=state.reviewMastery[skillId];
       var previous=mergeReviewEntry(mark,null,existing && existing.updatedAt);
       var missAt=nextReviewTime(previous,existing && existing.updatedAt);
-      if(mark)state.reviewMastery[skillId]={missAt:missAt,clearedAt:previous.clearedAt,answers:[]};
+      state.reviewMastery[skillId]={missAt:missAt,clearedAt:previous.clearedAt,stage:0,dueAt:missAt,answers:[]};
       if (existing) {
         existing.count = (existing.count || 1) + 1;
         existing.promptText = cleanPrompt;
@@ -365,6 +383,18 @@
     reviewProgress: function (skillId) {
       return mergeReviewEntry(state.reviewMastery[skillId],null).answers.length;
     },
+    reviewSchedule: function (skillId) {
+      var entry = mergeReviewEntry(state.reviewMastery[skillId], null);
+      var now = Date.now();
+      var dueAt = entry.dueAt || entry.missAt || 0;
+      var stage = entry.stage || 0;
+      return {
+        stage: stage,
+        dueAt: dueAt,
+        isDue: dueAt <= now,
+        daysLeft: Math.max(0, Math.ceil((dueAt - now) / 86400000))
+      };
+    },
     reviewFingerprints: function(skillId) {
       return mergeReviewEntry(state.reviewMastery[skillId],null).answers.map(x=>x.id);
     },
@@ -373,13 +403,16 @@
       var row=state.mistakes.find(m=>m.skillId===skillId);
       if(!row)return null;
       var entry=mergeReviewEntry(state.reviewMastery[skillId],null,row.updatedAt);
-      if(entry.answers.some(e=>e.id===id))return {count:entry.answers.length,cleared:false,fresh:false};
-      entry.answers.unshift({id:id, at:nextReviewTime(entry,row.updatedAt)});
+      if(entry.answers.some(e=>e.id===id))return {count:entry.answers.length,cleared:false,fresh:false,stage:entry.stage,dueAt:entry.dueAt};
+      var nowAt = nextReviewTime(entry,row.updatedAt);
+      entry.answers.unshift({id:id, at:nowAt});
+      entry.stage = Math.min(4, (entry.stage || 0) + 1);
+      entry.dueAt = nowAt + REVIEW_INTERVAL_DAYS[entry.stage] * 86400000;
       state.reviewMastery[skillId]=entry;
       var cleared=masteryCleared(entry);
       if(cleared)state.mistakes=state.mistakes.filter(m=>m.skillId!==skillId);
       save();
-      return {count:entry.answers.length,cleared:cleared,fresh:true};
+      return {count:entry.answers.length,cleared:cleared,fresh:true,stage:entry.stage,dueAt:entry.dueAt};
     },
     resolveMistakeSkill: function (skillId) {
       dismissMistake(skillId);

@@ -1040,8 +1040,9 @@
         distance: mix(from.distance, to.distance, t), cx: mix(from.cx, to.cx, t), cy: mix(from.cy, to.cy, t) };
     }
 
+    var paused = typeof document !== 'undefined' && document.hidden === true;
     function invalidate() {
-      if (!destroyed && !rafId) rafId = requestFrame(tick);
+      if (!destroyed && !paused && !rafId) rafId = requestFrame(tick);
     }
 
     function tick(timestamp) {
@@ -1177,6 +1178,17 @@
     function wheel(e) { if (e.preventDefault) e.preventDefault(); if (e.deltaY) zoomBy((e.deltaY > 0 ? -1 : 1) * 0.13); }
     function onResize() { resize(); }
     function onBlur() { drag = null; pointerMap = Object.create(null); pinch = null; }
+    function onVisibilityChange() {
+      if (typeof document === 'undefined') return;
+      paused = document.hidden === true;
+      if (paused) {
+        if (rafId) { cancelFrame(rafId); rafId = 0; }
+        lastFrame = 0;
+        drag = null; pointerMap = Object.create(null); pinch = null;
+      } else if (!destroyed && (flight || movement.yaw || movement.rise)) {
+        invalidate();
+      }
+    }
 
     function addListener(target, name, fn, opts) { if (target && target.addEventListener) target.addEventListener(name, fn, opts); }
     function removeListener(target, name, fn, opts) { if (target && target.removeEventListener) target.removeEventListener(name, fn, opts); }
@@ -1188,6 +1200,7 @@
     addListener(canvas, 'contextmenu', preventContext);
     addListener(global, 'resize', onResize);
     addListener(global, 'blur', onBlur);
+    if (typeof document !== 'undefined') addListener(document, 'visibilitychange', onVisibilityChange);
     function preventContext(e) { if (e.preventDefault) e.preventDefault(); }
 
     function focalLength() { return Math.min(width, height) * 0.91; }
@@ -1386,6 +1399,7 @@
       removeListener(canvas, 'contextmenu', preventContext);
       removeListener(global, 'resize', onResize);
       removeListener(global, 'blur', onBlur);
+      if (typeof document !== 'undefined') removeListener(document, 'visibilitychange', onVisibilityChange);
       if (canvas.style) { canvas.style.touchAction = originalTouchAction; canvas.style.cursor = ''; }
       pointerMap = Object.create(null); drag = null; pinch = null; flight = null;
     }
