@@ -2979,6 +2979,8 @@ a {
 }
 
 .tutor-head-btn {
+  white-space: nowrap;
+  flex-shrink: 0;
   border: 1.5px solid var(--border-strong);
   background: #ffffff;
   color: var(--text-sub);
@@ -3037,6 +3039,21 @@ a {
   font-size: 13.5px;
   line-height: 1.58;
   word-break: break-word;
+}
+
+/* MathML is shipped locally so the Android WebView needn't reach a CDN. */
+.tutor-math {
+  display: inline-block;
+  max-width: 100%;
+  vertical-align: middle;
+  white-space: nowrap;
+  overflow-x: auto;
+  word-break: normal;
+}
+
+.tutor-math-block {
+  display: block;
+  padding: 3px 0;
 }
 
 .tutor-msg.assistant .tutor-msg-bubble {

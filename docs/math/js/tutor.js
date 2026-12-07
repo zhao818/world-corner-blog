@@ -5,19 +5,17 @@
   var AI_API = 'https://api.worldcorner.xyz/community/api/ai';
   var history = [];
   var isBusy = false;
+  var activeQuestion = null;
+  var cancelRequest = null;
   var contextProvider = null;
 
   function $(id) { return document.getElementById(id); }
 
   function stripHtml(html) {
-    return String(html || '')
-      .replace(/<svg[\s\S]*?<\/svg>/gi, '[图解]')
-      .replace(/<[^>]+>/g, ' ')
-      .replace(/&lt;/g, '<')
-      .replace(/&gt;/g, '>')
-      .replace(/&amp;/g, '&')
-      .replace(/\s+/g, ' ')
-      .trim();
+    var source = String(html || '').replace(/<svg[\s\S]*?<\/svg>/gi, ' [图解] ')
+      .replace(/<br\s*\/?>|<\/(?:p|div|li)>/gi, ' ');
+    var plain = global.MathEngine ? global.MathEngine.mathPlainText(source) : source.replace(/<[^>]+>/g, ' ');
+    return plain.replace(/\s+/g, ' ').trim();
   }
 
   function escapeHtml(str) {
@@ -28,13 +26,69 @@
       .replace(/"/g, '&quot;');
   }
 
-  function formatReply(text) {
-    var safe = escapeHtml(text);
+  // Parse delimited formulas before Markdown, so line breaks and bold cannot break TeX.
+  // Also accept common bare commands in model replies that forgot to add delimiters.
+  var texTokens = /\\\(([\s\S]*?)\\\)|\\\[([\s\S]*?)\\\]|\$\$([\s\S]*?)\$\$|(^|[^\\$])\$([^$\r\n]+)\$(?!\$)|(\\(?:d?frac|tfrac)\s*\{(?:[^{}]|\{[^{}]*\})*\}\s*\{(?:[^{}]|\{[^{}]*\})*\}|\\sqrt(?:\[[^\]]*\])?\s*\{(?:[^{}]|\{[^{}]*\})*\})/g;
+
+  var unfinishedTex = /\\[([]|\$\$|(?<![\\$])\$(?=[a-z\\0-9]|$)|\\(?:[a-z]+)?(?=\{|$)/i;
+
+  function renderReply(node, text, partial) {
+    var formulas = [];
+    var source = String(text || '');
+    var marker = '\ue000';
+    while (source.indexOf(marker) !== -1) marker += '\ue000';
+    var end = 0;
+    var tokens = source.replace(texTokens, function (all, inline, block, dollars, prefix, money, bare, index) {
+      if (bare && partial && /\\[([]|\$\$/.test(source.slice(end, index))) return all;
+      if (money && !/[\\_^=+\-*/<>]|^\s*[a-zA-Z0-9.]+\s*$/.test(money)) return all;
+      var expression = inline || block || dollars || money || bare;
+      if (!expression || expression.length > 1600) return all;
+      end = index + all.length;
+      var n = formulas.push({ expression: expression, display: block != null || dollars != null }) - 1;
+      return (prefix || '') + marker + n + '\ue001';
+    });
+    if (partial) {
+      // The server may split "\(" or "\frac{…}{…}" across chunks.
+      // Keep the unfinished formula out of the bubble until the next chunk.
+      var tail = source.slice(end);
+      var open = unfinishedTex.exec(tail);
+      if (open) tokens = tokens.slice(0, tokens.length - tail.length + open.index);
+    }
+    // Reuse the native fraction renderer for plain replies and math inside prose.
+    var safe = escapeHtml(tokens.replace(/(^|[^\d.])([−-]?\d+)[ \t]+(\d+)[ \t]*\/[ \t]*(\d+)(?![\d./])/g,
+      function (all, prefix, whole, n, d) { return +n > 0 && +n < +d ? prefix + whole + '又' + n + '/' + d : all; }));
     safe = safe.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
-    safe = safe.replace(/`([^`]+)`/g, '<code class="tutor-code">$1</code>');
-    safe = safe.replace(/\n/g, '<br>');
-    return safe;
+    safe = safe.replace(/\x60([^\x60]+)\x60/g, function (all, code) {
+      if (code.indexOf(marker) !== -1 || /^[\dxyz() .+−\-*/^=]+$/.test(code) && /[\/^=]/.test(code)) return code;
+      return '<code class="tutor-code">' + code + '</code>';
+    });
+    safe = safe.replace(/\r?\n/g, '<br>');
+    safe = safe.replace(new RegExp(marker + '(\\d+)\\ue001', 'g'), '<span class="tutor-math" data-tutor-math="$1"></span>');
+    node.innerHTML = safe;
+    node.querySelectorAll('[data-tutor-math]').forEach(function (slot) {
+      var formula = formulas[Number(slot.getAttribute('data-tutor-math'))];
+      slot.removeAttribute('data-tutor-math');
+      if (!formula) return;
+      slot.classList.toggle('tutor-math-block', formula.display);
+      try {
+        global.katex.render(formula.expression, slot, {
+          output: 'mathml', displayMode: formula.display, trust: false, throwOnError: true, maxExpand: 300, maxSize: 12
+        });
+      } catch (e) {
+        // Keep a readable text fallback instead of exposing TeX delimiters or error markup.
+        slot.textContent = formula.expression
+          .replace(/\\(?:d?frac|tfrac)\s*\{([^{}]*)\}\s*\{([^{}]*)\}/g, function (all, n, d) {
+            return (/^[−-]?\w+$/.test(n) ? n : '(' + n + ')') + '/' + (/^[−-]?\w+$/.test(d) ? d : '(' + d + ')');
+          })
+          .replace(/\\(times|div|cdot|leq?|geq?|neq|pm|pi|theta|rightarrow)\b/g, function (all, cmd) {
+            return {times:'×',div:'÷',cdot:'·',le:'≤',leq:'≤',ge:'≥',geq:'≥',neq:'≠',pm:'±',pi:'π',theta:'θ',rightarrow:'→'}[cmd];
+          })
+          .replace(/\\(?:left|right)\b|\\[,;!]/g, '');
+      }
+    });
+    if (global.MathEngine) global.MathEngine.typesetFractions(node);
   }
+
 
   function getCtx() {
     if (typeof contextProvider === 'function') {
@@ -43,10 +97,29 @@
     return {};
   }
 
-  function renderQuickChips() {
+  function resetConversation() {
+    if (cancelRequest) cancelRequest();
+    history = [];
+    var log = $('tutor-messages');
+    if (log) log.textContent = '';
+  }
+
+  function syncConversation(ctx) {
+    var question = ctx.question || null;
+    if (activeQuestion !== question) {
+      activeQuestion = question;
+      resetConversation();
+    }
+  }
+
+  function labelOf(list, id, key) {
+    var hit = (list || []).find(function (x) { return x[key || 'id'] === id; });
+    return hit ? stripHtml(hit.labelHtml) : String(id);
+  }
+
+  function renderQuickChips(ctx) {
     var wrap = $('tutor-quick-chips');
     if (!wrap) return;
-    var ctx = getCtx();
     var chips = ctx.question
       ? [
         '这道题第一步该怎么想？',
@@ -64,8 +137,8 @@
     var ctxBar = $('tutor-context-bar');
     if (ctxBar) {
       if (ctx.question) {
-        var qText = stripHtml(ctx.question.promptHtml).slice(0, 56);
-        ctxBar.innerHTML = '📌 <strong>已关联当前题</strong>（' + escapeHtml(ctx.levelTitle || '闯关中') + '）：' + escapeHtml(qText) + (qText.length >= 56 ? '…' : '');
+        ctxBar.innerHTML = '📌 <strong>已关联当前题</strong>（' + escapeHtml(ctx.levelTitle || '闯关中') + '）：<span class="tutor-question-math"></span>';
+        renderReply(ctxBar.querySelector('.tutor-question-math'), stripHtml(ctx.question.promptHtml), false);
         ctxBar.hidden = false;
       } else if (ctx.nextLevelTitle) {
         ctxBar.innerHTML = '🧭 <strong>当前进度</strong>：' + escapeHtml(ctx.nextLevelTitle) + '（随时问我任何初高中数学问题）';
@@ -103,10 +176,6 @@
   function describeQuestion(q) {
     var extra = [];
     var letters = ['A', 'B', 'C', 'D', 'E', 'F'];
-    var labelOf = function (list, id, key) {
-      var hit = (list || []).filter(function (x) { return x[key || 'id'] === id; })[0];
-      return hit ? stripHtml(hit.labelHtml) : String(id);
-    };
     if ((q.type === 'choice' || q.type === 'multi_select') && q.options) {
       extra.push('【选项】' + q.options.map(function (o, i) { return letters[i] + '. ' + stripHtml(o.labelHtml); }).join('　'));
     } else if (q.type === 'match' && q.left) {
@@ -142,13 +211,14 @@
     return String(raw);
   }
 
-  function buildPromptPayload(userText) {
-    var ctx = getCtx();
+  function buildPromptPayload(userText, ctx) {
     var lines = [
       '【角色与教学原则】你是「数学冒险」里的 AI 数学助教（小狐数老师）。请称呼我“同学”，严格做到：',
       '1. 循循善诱、答有所问：先直接回应我问的疑惑，再用生活化的直观比喻讲透底层原理。',
       '2. 启发式引导：如果我在做题，先带我迈出第一步，并抛出一个简单的小问题让我自己思考，除非我明确要求“直接给答案和完整步骤”，否则先不直接泄底最终答案。',
-      '3. 表达简练清晰，适合手机竖屏阅读（分段短、重点加粗、每次控制在 180 字以内）。'
+      '3. 表达简练清晰，适合手机竖屏阅读（分段短、重点加粗、每次控制在 180 字以内）。',
+      '4. 答当前题时，必须使用以下【当前题目】给出的数字、符号和选项，不得把前一题或举例里的数字当成本题。举例时明确说“举个例子”。',
+      '5. 行内公式用 \\(…\\)，独立公式用 \\[…\\]；分数用 \\frac{分子}{分母}，不要把公式放在代码块里。'
     ];
     if (ctx.levelTitle) lines.push('【当前关卡】' + ctx.levelTitle + (ctx.unitTitle ? ('（' + ctx.unitTitle + '）') : ''));
     if (ctx.lessonFormula) lines.push('【本关核心公式】' + stripHtml(ctx.lessonFormula));
@@ -162,8 +232,7 @@
     return lines.join('\n');
   }
 
-  function buildOfflineFallback(userText) {
-    var ctx = getCtx();
+  function buildOfflineFallback(userText, ctx) {
     var parts = ['（当前云端助教暂忙，切换为本地离线苏格拉底引导）\n'];
     if (ctx.question) {
       parts.push('同学，我们先盯住这道题的**已知条件**：' + stripHtml(ctx.question.promptHtml));
@@ -183,21 +252,27 @@
 
   function sendQuestion(rawText) {
     var text = String(rawText || '').trim();
-    if (!text || isBusy) return;
+    if (!text) return;
+    var ctx = getCtx();
+    var question = ctx.question || null;
+    syncConversation(ctx);
+    if (isBusy) return;
+    renderQuickChips(ctx);
 
     var input = $('tutor-input');
     if (input) input.value = '';
     var sendBtn = $('btn-tutor-send');
 
     if (typeof global.wcMathTrack === 'function') {
-      var trackCtx = getCtx();
+      var trackCtx = ctx;
       global.wcMathTrack('ai_tutor_ask', {
         levelTitle: trackCtx.levelTitle || trackCtx.nextLevelTitle || '',
         qLen: text.length
       });
     }
 
-    appendMessage('user', escapeHtml(text));
+    var userRow = appendMessage('user', '');
+    renderReply(userRow.querySelector('.tutor-msg-bubble'), text, false);
     isBusy = true;
     if (sendBtn) sendBtn.disabled = true;
 
@@ -211,7 +286,7 @@
     var log = $('tutor-messages');
 
     var messagesToSend = history.slice(-6);
-    messagesToSend.push({ role: 'user', content: buildPromptPayload(text) });
+    messagesToSend.push({ role: 'user', content: buildPromptPayload(text, ctx) });
 
     var fullReply = '';
     var fullThought = '';
@@ -219,24 +294,48 @@
     var thoughtBody = null;
     var finished = false;
 
-    function finalize(replyText) {
+    var controller = typeof AbortController === 'function' ? new AbortController() : null;
+    var timer;
+
+    function endRequest(abort) {
       if (finished) return;
       finished = true;
+      clearTimeout(timer);
+      cancelRequest = null;
       isBusy = false;
       if (sendBtn) sendBtn.disabled = false;
-      if (thoughtBox) thoughtBox.removeAttribute('open');
-      var finalOut = replyText && replyText.trim() ? replyText : buildOfflineFallback(text);
-      bodyEl.innerHTML = formatReply(finalOut);
+      if (abort && controller) controller.abort();
+    }
+
+    cancelRequest = function () { endRequest(true); };
+
+    function currentRequest() {
+      if (finished) return false;
+      var latest = getCtx();
+      if ((latest.question || null) === question) return true;
+      syncConversation(latest);
+      renderQuickChips(latest);
+      return false;
+    }
+
+    function finalize(replyText) {
+      if (!currentRequest()) return;
+      endRequest(false);
+      if (thoughtBox) {
+        thoughtBox.removeAttribute('open');
+        if (thoughtBody) renderReply(thoughtBody, fullThought, false);
+      }
+      var finalOut = replyText && replyText.trim() ? replyText : buildOfflineFallback(text, ctx);
+      renderReply(bodyEl, finalOut, false);
       history.push({ role: 'user', content: text });
       history.push({ role: 'assistant', content: finalOut });
       if (history.length > 10) history = history.slice(-10);
       if (log) log.scrollTop = log.scrollHeight;
     }
 
-    var controller = typeof AbortController === 'function' ? new AbortController() : null;
-    var timer = setTimeout(function () {
-      if (controller) controller.abort();
+    timer = setTimeout(function () {
       finalize(fullReply);
+      if (controller) controller.abort();
     }, 28000);
 
     fetch(AI_API, {
@@ -250,6 +349,7 @@
         lang: 'zh'
       })
     }).then(function (res) {
+      if (!currentRequest()) return;
       if (!res.ok || !res.body) throw new Error('HTTP ' + res.status);
       var reader = res.body.getReader();
       var decoder = new TextDecoder('utf-8');
@@ -257,12 +357,9 @@
 
       function pump() {
         return reader.read().then(function (chunk) {
-          if (chunk.done) {
-            clearTimeout(timer);
-            finalize(fullReply);
-            return;
-          }
-          buf += decoder.decode(chunk.value, { stream: true });
+          if (!currentRequest()) return;
+          buf += chunk.done ? decoder.decode() : decoder.decode(chunk.value, { stream: true });
+          if (chunk.done && buf) buf += '\n';
           var lines = buf.split('\n');
           buf = lines.pop();
           for (var i = 0; i < lines.length; i++) {
@@ -281,11 +378,11 @@
                   thoughtBody = thoughtBox.querySelector('.tutor-thought-body');
                 }
                 fullThought += obj.t;
-                if (thoughtBody) thoughtBody.innerHTML = formatReply(fullThought);
+                if (thoughtBody) renderReply(thoughtBody, fullThought, true);
               }
               if (obj.d) {
                 fullReply += obj.d;
-                bodyEl.innerHTML = formatReply(fullReply);
+                renderReply(bodyEl, fullReply, true);
                 if (log) log.scrollTop = log.scrollHeight;
               }
               if (obj.done) {
@@ -295,6 +392,7 @@
               }
             } catch (e) {}
           }
+          if (chunk.done) { finalize(fullReply); return; }
           return pump();
         });
       }
@@ -308,8 +406,10 @@
   function open(autoPrompt) {
     var drawer = $('tutor-backdrop');
     if (!drawer) return;
+    var ctx = getCtx();
+    syncConversation(ctx);
     drawer.hidden = false;
-    renderQuickChips();
+    renderQuickChips(ctx);
     var log = $('tutor-messages');
     if (log && log.children.length === 0) {
       appendMessage(
@@ -331,9 +431,7 @@
   }
 
   function clearHistory() {
-    history = [];
-    var log = $('tutor-messages');
-    if (log) log.innerHTML = '';
+    resetConversation();
     appendMessage('assistant', '对话已清空，随时可以把当前题目或不懂的概念发给我 🦊');
   }
 
