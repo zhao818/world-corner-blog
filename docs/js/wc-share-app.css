@@ -8,3 +8,5 @@
 .wc-app-share-dialog::backdrop{background:rgba(0,0,0,.42)}
 .wc-app-share-dialog input{display:block;width:100%;margin:.6rem 0;padding:.45rem;box-sizing:border-box;border:1px solid #8795a3;border-radius:.3rem}
 .wc-app-share-dialog button{min-height:36px;padding:0 .7rem;border:1px solid currentColor;border-radius:.4rem;color:#163f56;background:white;cursor:pointer}
+
+.wc-share-app-button[data-wc-web-download][hidden]{display:none!important}
