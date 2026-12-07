@@ -40,14 +40,14 @@
     "math": {
       "appId": "xyz.worldcorner.math",
       "appName": "数学冒险",
-      "versionCode": 8,
-      "versionName": "1.0.7",
-      "fileName": "math-v1.0.7.apk",
-      "sizeBytes": 3233945,
+      "versionCode": 9,
+      "versionName": "1.0.8",
+      "fileName": "math-v1.0.8.apk",
+      "sizeBytes": 3234581,
       "sizeMB": 3.08,
-      "sha256": "3137f7d219371ebaf8f6dd750807777afca82c8957b6bf0d8d0117d876db227e",
+      "sha256": "4bf09f9352050b7060c3b665b295c4b52a3f1276226a19e77cf174c25183124d",
       "forceUpdate": false,
-      "changelog": "新增可选的手机品牌统计（默认关闭）；具体机型仅在主动确认发送设备诊断时提交。"
+      "changelog": "点击「返回世界一隅」支持优先直接唤起已安装的世界一隅客户端，未安装时自动打开官网。"
     },
     "litecadPreview": {
       "appId": "xyz.worldcorner.litecad.preview",
