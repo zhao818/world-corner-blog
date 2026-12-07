@@ -704,15 +704,28 @@
     if (global.MathForumEntry) global.MathForumEntry.check();
     var C = global.MathCurriculum;
     var st = Storage.get();
-    var mistakes = st.mistakes || [];
+    var mistakes = (st.mistakes || []).slice();
+    var hasSched = typeof Storage.reviewSchedule === 'function';
+    var dueCount = 0;
+    if (hasSched) {
+      mistakes.sort(function (a, b) {
+        var sa = Storage.reviewSchedule(a.skillId);
+        var sb = Storage.reviewSchedule(b.skillId);
+        if (sa.isDue !== sb.isDue) return sa.isDue ? -1 : 1;
+        return (sa.dueAt || 0) - (sb.dueAt || 0);
+      });
+      mistakes.forEach(function (m) { if (Storage.reviewSchedule(m.skillId).isDue) dueCount++; });
+    } else {
+      dueCount = mistakes.length;
+    }
 
     $('review-count-num').textContent = mistakes.length;
     var dailyTasks=C.DAILY_QUESTS;
     $('daily-date-label').textContent = dailyTasks.filter(function(task){ return (st.daily[task.metric] || 0) >= task.target; }).length + '/' + dailyTasks.length + ' 完成';
     var startBtn = $('btn-start-review');
     if (mistakes.length > 0) {
-      $('review-hero-title').textContent = '发现 ' + mistakes.length + ' 个薄弱知识点';
-      $('review-hero-sub').textContent = '同一知识点连续独立答对两道不同的题，就会自动移出错题本。';
+      $('review-hero-title').textContent = '发现 ' + mistakes.length + ' 个薄弱知识点' + (dueCount > 0 ? '（' + dueCount + ' 项今日应巩固）' : '');
+      $('review-hero-sub').textContent = '按艾宾浩斯间隔优先安排到期错题，连续独立答对两道不同的题会自动移出。';
       startBtn.disabled = false;
     } else {
       $('review-hero-title').textContent = '太棒了，目前没有积压错题！';
@@ -743,11 +756,16 @@
     } else {
       var mHtml = '';
       mistakes.forEach(function (m, index) {
+        var sched = hasSched ? Storage.reviewSchedule(m.skillId) : { isDue: true, daysLeft: 0 };
+        var dueTag = sched.isDue
+          ? '<span class="mistake-due-badge">今天应复习</span>'
+          : '<span class="mistake-due-badge later">' + sched.daysLeft + '天后复查</span>';
         mHtml +=
           '<div class="mistake-item">' +
             '<div class="mistake-head">' +
               '<span class="mistake-skill">' + escapeHtml(m.levelTitle || m.skillId) + '</span>' +
               '<span class="pill-tag">已巩固 ' + Storage.reviewProgress(m.skillId) + '/2</span>' +
+              dueTag +
               '<button type="button" class="text-btn" data-remove-mistake="' + index + '" aria-label="移出错题：' +
                 escapeHtml(m.levelTitle || m.skillId) + '">移出</button>' +
             '</div>' +
@@ -1179,9 +1197,15 @@
   async function pushMathToCloud(silent) {
     var Auth = global.WorldCornerAuth;
     if (!Auth || !Auth.getCurrentUser()) return false;
+    if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+      try { localStorage.setItem('wc_math_pending_sync', '1'); } catch (_) {}
+      if (!silent) showToast('离线模式：进度已存本机，联网后自动同步');
+      return false;
+    }
     try {
       var res = await Auth.pushSync('math', Storage.get(), cloudSyncState.version);
       if (res && typeof res.version === 'number') cloudSyncState.version = res.version;
+      try { localStorage.removeItem('wc_math_pending_sync'); } catch (_) {}
       cloudSyncState.lastSyncText = '刚刚已同步';
       renderCloudCard();
       if (!silent) showToast('☁️ 进度已同步到云端！');
@@ -1205,8 +1229,9 @@
           if (!silent) showToast('☁️ 已合并云端与本地进度！');
           return true;
         } catch (_) {}
-      } else if (!silent) {
-        showToast('云同步暂未完成：' + ((err && err.message) || '网络异常'));
+      } else {
+        try { localStorage.setItem('wc_math_pending_sync', '1'); } catch (_) {}
+        if (!silent) showToast('云同步暂未完成：' + ((err && err.message) || '网络异常'));
       }
     }
     return false;
@@ -1548,8 +1573,16 @@
   function startReviewSession() {
     var E = global.MathEngine;
     var st = Storage.get();
-    var mistakes = st.mistakes || [];
+    var mistakes = (st.mistakes || []).slice();
     if (mistakes.length === 0) return;
+    if (typeof Storage.reviewSchedule === 'function') {
+      mistakes.sort(function (a, b) {
+        var sa = Storage.reviewSchedule(a.skillId);
+        var sb = Storage.reviewSchedule(b.skillId);
+        if (sa.isDue !== sb.isDue) return sa.isDue ? -1 : 1;
+        return (sa.dueAt || 0) - (sb.dueAt || 0);
+      });
+    }
 
     // 错题可能来自尚未加载的课程，先把它加载好再出题（失败时最多重试几次）
     var pendingCourse = null;
@@ -1623,6 +1656,7 @@
   }
 
   function nextQuestion() {
+    if (global.MathScratchpad) global.MathScratchpad.reset();
     if (global.MathForumEntry) global.MathForumEntry.reset();
     if (global.MathRetryInsight) global.MathRetryInsight.reset();
     if (global.MathPeerHints) global.MathPeerHints.reset();
@@ -2366,6 +2400,7 @@
   }
 
   function closePlayOverlay() {
+    if (global.MathScratchpad) global.MathScratchpad.reset();
     if (session && !session.finished && session.reviewMasteryChanged) pushMathToCloud(true);
     $('play-overlay').hidden = true;
     $('play-overlay').classList.remove('study-focus');
@@ -2374,8 +2409,54 @@
     switchTab(activeTab);
   }
 
+  var partyLoaderPromise = null;
+  function ensurePartyLoaded() {
+    if (global.MathPartyApp) return Promise.resolve(global.MathPartyApp);
+    if (partyLoaderPromise) return partyLoaderPromise;
+    var files = [
+      'js/party/vo.js?v=20261202p2',
+      'js/party/ai-eggs.js?v=20261202p2',
+      'js/party/api.js?v=20261202p2',
+      'js/party/party-app.js?v=math-20261207-keypad2'
+    ];
+    partyLoaderPromise = files.reduce(function (chain, src) {
+      return chain.then(function () {
+        return new Promise(function (resolve, reject) {
+          var s = document.createElement('script');
+          s.src = src;
+          s.onload = resolve;
+          s.onerror = function () { reject(new Error('load failed: ' + src)); };
+          document.body.appendChild(s);
+        });
+      });
+    }, Promise.resolve()).then(function () {
+      if (global.MathPartyApp && typeof global.MathPartyApp.init === 'function') {
+        global.MathPartyApp.init();
+      }
+      return global.MathPartyApp;
+    }).catch(function (err) {
+      partyLoaderPromise = null;
+      throw err;
+    });
+    return partyLoaderPromise;
+  }
+
   /* ====== 事件绑定与启动 ====== */
   function bindEvents() {
+    if (global.MathScratchpad) global.MathScratchpad.bind($('btn-quiz-scratch'));
+    var placementBtn = $('btn-placement-test');
+    if (placementBtn && global.MathPlacement) {
+      placementBtn.addEventListener('click', function () {
+        Sound.tap();
+        global.MathPlacement.open({
+          onJumpCourse: function (courseId) {
+            Storage.setSetting('mapCourse', courseId);
+            renderMapTab();
+            showToast('🎯 已为你切换至推荐起步课程');
+          }
+        });
+      });
+    }
     var reviewAI = $('btn-review-ai');
     if (reviewAI) reviewAI.addEventListener('click', function () {
       if (global.MathTutor) global.MathTutor.open();
@@ -2661,7 +2742,16 @@
     if (openPartyBtn) {
       openPartyBtn.addEventListener('click', function () {
         Sound.tap();
-        if (global.MathPartyApp) global.MathPartyApp.open({});
+        if (global.MathPartyApp) {
+          global.MathPartyApp.open({});
+          return;
+        }
+        showToast('正在开启数学派对…');
+        ensurePartyLoaded().then(function (app) {
+          if (app) app.open({});
+        }).catch(function () {
+          showToast('派对组件加载失败，请检查网络');
+        });
       });
     }
 
@@ -2770,6 +2860,16 @@
     if (global.MathPartyApp && typeof global.MathPartyApp.init === 'function') {
       global.MathPartyApp.init();
     }
+    if (typeof navigator !== 'undefined' && 'serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
+      navigator.serviceWorker.register('/math/sw.js', { scope: '/math/' }).catch(function () {});
+    }
+    global.addEventListener('online', function () {
+      try {
+        if (localStorage.getItem('wc_math_pending_sync') === '1') {
+          pushMathToCloud(true);
+        }
+      } catch (_) {}
+    });
     if (global.WorldCornerAuth) {
       global.addEventListener('wc-auth-change', function () {
         renderCloudCard();
