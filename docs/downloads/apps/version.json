@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-06T14:12:14+08:00",
+  "updatedAt": "2026-12-07T12:07:58+08:00",
   "apps": {
     "welder": {
       "appId": "xyz.worldcorner.welder",
@@ -52,14 +52,14 @@
     "litecadPreview": {
       "appId": "xyz.worldcorner.litecad.preview",
       "appName": "轻图 CAD 安卓试用",
-      "versionCode": 16,
-      "versionName": "0.1.16",
-      "fileName": "litecad-preview-v0.1.16.apk",
-      "sizeBytes": 2344918,
+      "versionCode": 17,
+      "versionName": "0.1.17",
+      "fileName": "litecad-preview-v0.1.17.apk",
+      "sizeBytes": 2346918,
       "sizeMB": 2.24,
-      "sha256": "6083fbb5070bd3c1aee3ea36a01e73bfef9622b7eba723c3d2820658dbc8ccd3",
+      "sha256": "e793c813f007cc531a11829fe763a2bed394a7ca247c8a4d10ceb5ba3e2b8530",
       "forceUpdate": false,
-      "changelog": "支持应用内下载和校验后续安装包，覆盖安装仍由 Android 确认。请先保存图纸。"
+      "changelog": "顶部新增返回世界一隅和分享应用；分享仅含公开链接。请先保存图纸，再覆盖安装。"
     }
   }
 }
