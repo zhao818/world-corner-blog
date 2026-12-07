@@ -9,6 +9,8 @@
   </div>
   <div class="app-download-actions">
     <a class="wc-download-primary" href="/downloads/apps/{{ $app.fileName }}" download aria-label="下载{{ $app.appName }}安卓版">下载安卓版</a>
-    <a class="wc-download-web" href="{{ .Get 4 }}">打开网页版</a>
+    {{- with .Get 4 }}
+    <a class="wc-download-web" href="{{ . }}">打开网页版</a>
+    {{- end }}
   </div>
 </article>
