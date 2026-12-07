@@ -575,6 +575,8 @@
     var codeInput = box.querySelector('#wc-sso-code');
     var sendBtn = box.querySelector('#wc-sso-send');
     var submitBtn = box.querySelector('#wc-sso-submit');
+    var submitLabel = opts.submitLabel || '登录并同步进度';
+    submitBtn.textContent = submitLabel;
     var statusEl = box.querySelector('#wc-sso-status');
     var timer = null;
 
@@ -660,7 +662,7 @@
         if (typeof opts.onSuccess === 'function') opts.onSuccess(result.user);
       } catch (err) {
         submitBtn.disabled = false;
-        submitBtn.textContent = '登录并同步进度';
+        submitBtn.textContent = submitLabel;
         setStatus((err && err.message) || '验证码错误或已失效', 'err');
       }
     });
@@ -704,6 +706,9 @@
   }
 
   global.WorldCornerAuth = {
+    submitMathFeedback: function (payload, signal) {
+      return apiFetch('/api/user-auth/math-feedback', { method: 'POST', body: payload, signal: signal });
+    },
     mathPeerHints: mathPeerHints,
     mathForum: function(action, payload, signal) {
       var base='/api/math-forum/v1/';
