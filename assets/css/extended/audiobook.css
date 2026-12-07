@@ -29,12 +29,27 @@
 /* --- 双书导读(总纲) --- */
 .guide {
   max-width: 940px;
-  margin: 0 0 30px;
-  padding: clamp(20px, 4vw, 32px);
+  margin: 0 0 22px;
+  padding: 16px 20px;
   background: linear-gradient(160deg, var(--entry), color-mix(in srgb, var(--entry) 88%, var(--brand-gold) 12%));
   border: 1px solid rgba(200, 160, 60, 0.35);
   border-radius: 14px;
 }
+.guide-collapsible > summary {
+  list-style: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.guide-collapsible > summary::-webkit-details-marker { display: none; }
+.guide-collapsible .guide-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.guide-collapsible .guide-tag { margin-bottom: 0; }
+.guide-collapsible .guide-head h2 { margin: 0; font-size: clamp(1.05rem, 2.2vw, 1.25rem); }
+.guide-toggle-hint { font-size: 0.85rem; color: var(--brand-gold); font-weight: 600; }
+.guide-collapsible[open] .guide-intro { margin-top: 14px; }
 .guide-tag {
   display: inline-block;
   font-family: var(--mono-stack);
@@ -431,8 +446,8 @@
   position: fixed;
   inset: 0;
   z-index: 9999;
-  background: rgba(5, 8, 12, 0.85);
-  backdrop-filter: blur(8px);
+  background: rgba(5, 8, 12, 0.92);
+  backdrop-filter: blur(10px);
   display: none;
   align-items: center;
   justify-content: center;
@@ -447,12 +462,15 @@
   to { opacity: 1; }
 }
 .promo-modal-dialog {
+  position: relative;
+  z-index: 1;
   width: 100%;
   max-width: 720px;
-  background: #0b1017;
+  background: #101620;
+  opacity: 1;
   border: 1px solid rgba(200, 160, 60, 0.4);
   border-radius: 16px;
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.78);
   overflow: hidden;
 }
 .promo-modal-header {

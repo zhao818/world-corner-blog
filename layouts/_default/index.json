@@ -18,4 +18,14 @@
     {{- $index = $index | append (dict "title" .Title "content" ($content | strings.TrimSpace) "permalink" .Permalink "summary" $snippet) -}}
   {{- end -}}
 {{- end -}}
+{{- $readBooks := slice
+  (dict "title" "《内心的修炼》整本精排阅读" "permalink" ("/read/neixin/" | absURL) "summary" "九关体系：断舍离、立根本、炼心术、破执念、养身体、结善缘、明规则、明经济、立财基。" "content" "内心的修炼 整本 修行 断舍离 炼心术 有声书")
+  (dict "title" "《幸福的内在》整本精排阅读" "permalink" ("/read/happiness/" | absURL) "summary" "从物质已富为何更空切入，重建内心基建：微小创造、深度关系与投入当下。" "content" "幸福的内在 整本 幸福 思想之光 内心基建 有声书")
+  (dict "title" "《走向田间》整本精排阅读" "permalink" ("/read/xiangjian/" | absURL) "summary" "从虚耗争夺转向真实喂养，以哲学与土地健康链重审技术时代的方向。" "content" "走向田间 整本 喂养 土地 文明 有声书")
+  (dict "title" "《心前练习》整本精排阅读" "permalink" ("/read/xinqian/" | absURL) "summary" "日常心智觉察与安顿练习手册。" "content" "心前练习 整本 觉察 练习 安顿 有声书")
+  (dict "title" "《文明的阶梯》整本精排阅读" "permalink" ("/read/civilization/" | absURL) "summary" "从喂饱身体到喂饱思想，探讨个体与群体幸福升级的文明阶梯。" "content" "文明的阶梯 整本 文明 精神喂养 灯塔 传灯")
+-}}
+{{- range $readBooks -}}
+  {{- $index = $index | append . -}}
+{{- end -}}
 {{- $index | jsonify -}}

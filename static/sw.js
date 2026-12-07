@@ -74,3 +74,18 @@ self.addEventListener('fetch', (event) => {
     );
   }
 });
+
+self.addEventListener('message', (event) => {
+  const data = event.data;
+  if (!data || data.type !== 'CACHE_PAGE' || !data.url) return;
+  try {
+    const url = new URL(data.url, self.location.origin);
+    if (url.origin !== self.location.origin) return;
+    if (url.pathname.startsWith('/math/') || url.pathname.includes('/api/')) return;
+    event.waitUntil(
+      caches.open(CACHE_NAME).then((cache) =>
+        cache.match(url.pathname).then((hit) => hit || cache.add(url.pathname))
+      ).catch(() => {})
+    );
+  } catch (_) {}
+});

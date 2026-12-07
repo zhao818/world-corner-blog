@@ -5,7 +5,7 @@
   <span class="hero-vein" aria-hidden="true"></span>
   <p class="audio-kicker">AUDIO · 完整连播</p>
   <h1>听书</h1>
-  <p class="audio-sub">整本连播,打开就是完整的一本——不用逐集点,睡一觉它也替你播着。</p>
+  <p class="audio-sub">整本连播，打开就是完整的一本——不用逐集点，睡一觉它也替你播着。</p>
   <div class="hero-actions">
     <a class="hero-map" href="/theory-map/" aria-label="查看三书总理论地图">三书 · 总理论地图 →</a>
     <button class="hero-mp-btn" type="button" id="btn-open-mp-modal" aria-label="微信小程序锁屏听书">
@@ -20,31 +20,34 @@
 </section>
 
 {{- with $d.guide }}
-<section class="guide">
-  <div class="guide-head">
-    <span class="guide-tag">四书导读</span>
-    <h2>{{ .lead }}</h2>
-    <p class="guide-intro">{{ .intro | markdownify }}</p>
-  </div>
+<details class="guide guide-collapsible">
+  <summary class="guide-summary-bar">
+    <div class="guide-head">
+      <span class="guide-tag">四书导读</span>
+      <h2>{{ .lead }}</h2>
+    </div>
+    <span class="guide-toggle-hint">展开导读（为什么是这四本书 / 先听哪本） ▾</span>
+  </summary>
+  <p class="guide-intro">{{ .intro | markdownify }}</p>
   <div class="guide-grid">
     <div class="guide-cell">
-      <h3>一 · 为什么是这四本书?</h3>
+      <h3>一 · 为什么是这四本书？</h3>
       <div class="guide-body">{{ .why | markdownify }}</div>
     </div>
     <div class="guide-cell">
-      <h3>二 · 各讲的是什么?</h3>
+      <h3>二 · 各讲的是什么？</h3>
       <div class="guide-body">{{ .what | markdownify }}</div>
     </div>
     <div class="guide-cell">
-      <h3>三 · 适合什么样的人?</h3>
+      <h3>三 · 适合什么样的人？</h3>
       <div class="guide-body">{{ .who | markdownify }}</div>
     </div>
     <div class="guide-cell">
-      <h3>四 · 先看哪本?</h3>
+      <h3>四 · 先看哪本？</h3>
       <div class="guide-body">{{ .order | markdownify }}</div>
     </div>
   </div>
-</section>
+</details>
 {{- end }}
 
 <div class="audio-room">
@@ -78,7 +81,7 @@
 
       {{- $id := .id -}}
       <div class="bp-shell" data-src="{{ .src }}" data-book="{{ .id }}" data-title="{{ .title }}" data-cover="{{ .cover }}">
-        <audio class="bp-audio" preload="metadata" src="{{ .src }}"></audio>
+        <audio class="bp-audio" preload="none" src="{{ .src }}"></audio>
 
         <div class="bp-panel">
           <div class="bp-main">
@@ -222,7 +225,7 @@
 {{- /* 听书赞赏:借 tip-box 组件,code 沿用全局,lead/note 换成更贴合「听书」的口吻 */ -}}
 {{ partial "tip-box.html" (dict
   "lead" "喜欢听这几本书?"
-  "note" "如果这些声音陪你走过一段路,欢迎请作者喝杯茶。一两块也是心意,够这盏灯多亮一会儿。"
+  "note" "如果这些声音陪你走过一段路，欢迎请作者喝杯茶。一两块也是心意，够这盏灯多亮一会儿。"
 ) }}
 
 {{- /* 推广与小程序承接弹窗组件 */ -}}

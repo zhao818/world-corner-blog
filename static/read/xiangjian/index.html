@@ -169,7 +169,7 @@ body[data-font="xl"] { font-size: 21px; }
   <span class="tb-font">
     <button class="tb-btn" data-fs="s" type="button">A−</button>
     <button class="tb-btn" data-fs="m" type="button"><span>A</span></button>
-    <button class="tb-btn" data-fs="l" type="button"><span>a</span></button>
+    <button class="tb-btn" data-fs="l" type="button"><span>A+</span></button>
   </span>
   <button class="tb-btn" id="th-toggle" type="button">白昼</button>
   <button class="tb-btn active" id="dw-toggle" type="button">目录</button>
@@ -730,7 +730,7 @@ body[data-font="xl"] { font-size: 21px; }
       var h = document.documentElement;
       var max = h.scrollHeight - h.clientHeight;
       var pct = max > 0 ? (h.scrollTop / max * 100) : 0;
-      progress.firstChild.style.width = pct + '%';
+      if (progress && progress.firstChild) progress.firstChild.style.width = pct + '%';
       // 高亮当前章
       var cur = null;
       for (var i = 0; i < chapters.length; i++) {

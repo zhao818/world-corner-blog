@@ -50,8 +50,8 @@
   <a href="{{ if $isEn }}/en/pitfalls/{{ else }}/pitfalls/{{ end }}" class="zen-verb-card">
     <div class="zen-verb-icon">⚠️</div>
     <div class="zen-verb-body">
-      <div class="zen-verb-title">{{ if $isEn }}Solve a Pitfall{{ else }}解决一个难题{{ end }}</div>
-      <div class="zen-verb-desc">{{ if $isEn }}Pitfall Treasury · Real engineering & cognitive lessons{{ else }}踩坑宝典 · 实战复盘，避开技术与认知弯路{{ end }}</div>
+      <div class="zen-verb-title">{{ if $isEn }}Dev &amp; Tooling Notes{{ else }}开发者排障笔记{{ end }}</div>
+      <div class="zen-verb-desc">{{ if $isEn }}Engineering &amp; tooling pitfalls · Separate from sanctuary essays{{ else }}踩坑宝典 · 工程与工具实战排障，独立于静室阅读主线{{ end }}</div>
     </div>
   </a>
 </div>
@@ -63,6 +63,7 @@
       <span>🎧</span>
       <span>{{ if $isEn }}Instant Listen · Guide summary{{ else }}今日短试听 · 导读概括{{ end }}</span>
     </div>
+    <span class="zen-player-dur" id="zen-player-dur" style="font-size:12px;color:var(--zen-ink-muted);font-weight:600;">{{ if $isEn }}Prologue 03:19{{ else }}序言 03:19{{ end }}</span>
     <!-- 断点续播按钮 (localStorage检测到上次进度时由JS展示) -->
     <button type="button" id="zen-resume-pill" class="zen-resume-pill" style="display:none" onclick="resumeZenAudio()">
       ▶ {{ if $isEn }}Resume last listen{{ else }}继续上次收听{{ end }}
@@ -285,9 +286,10 @@
 
   <div class="zen-light-col">
     <div class="zen-light-head">
-      <h3><span>⚠️</span> {{ if $isEn }}Latest Pitfalls & Debriefs{{ else }}实战踩坑与经验速报{{ end }}</h3>
-      <a href="{{ if $isEn }}/en/pitfalls/{{ else }}/pitfalls/{{ end }}" class="zen-light-more">{{ if $isEn }}All pitfalls →{{ else }}全部避坑 →{{ end }}</a>
+      <h3><span>🔧</span> {{ if $isEn }}Dev &amp; Troubleshooting Notes{{ else }}开发者笔记 · 实战排障{{ end }}</h3>
+      <a href="{{ if $isEn }}/en/pitfalls/{{ else }}/pitfalls/{{ end }}" class="zen-light-more">{{ if $isEn }}All dev notes →{{ else }}全部排障 →{{ end }}</a>
     </div>
+    <p style="margin:0 0 10px;font-size:12px;color:var(--zen-ink-muted);">{{ if $isEn }}Engineering &amp; automation logs, separate from inner-life reading.{{ else }}技术与自动化排障记录，独立于静室阅读主线。{{ end }}</p>
     <div class="zen-light-list">
       {{- if $pitfallSec }}
         {{- range first 3 $pitfallSec.RegularPages }}
@@ -392,9 +394,11 @@
     var titleEl = document.getElementById('zen-player-title');
     var quoteEl = document.getElementById('zen-player-quote');
     var sourceEl = document.getElementById('zen-player-source');
+    var durEl = document.getElementById('zen-player-dur');
     if (titleEl) titleEl.textContent = title;
     if (quoteEl && quote) quoteEl.textContent = quote;
     if (sourceEl && source) sourceEl.innerHTML = source;
+    if (durEl && duration) durEl.textContent = duration;
 
     var audio = document.getElementById('zen-mini-audio');
     if (audio) {

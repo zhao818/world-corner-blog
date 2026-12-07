@@ -34,6 +34,7 @@ build:
 {{< wc-app-download "welder" "welder" "/downloads/apps/icons/welder-brand.png" "通过蓝牙读取电熔焊机、查看设备状态。" "https://site.worldcorner.xyz/welder/" >}}
 {{< wc-app-download "math" "math-app" "/downloads/apps/icons/math-brand.png" "闯关学数学，支持错题训练和 AI 助教。" "/math/" >}}
 {{< wc-app-download "remoteCompanion" "remote-companion-app" "/downloads/apps/icons/remote-companion-brand.png" "在手机上远程控制电脑端 Antigravity 与 ZCODE，大字易操作，双平台随时切换。" "" >}}
+{{< wc-app-download "litecadPreview" "litecad-preview" "/icon-512.png" "手机端随身查看 CAD / DXF 图纸，与电脑版无缝衔接。" "/downloads/litecad/" >}}
 </div>
 <p class="app-download-all"><a href="/downloads/apps/">查看全部应用</a></p>
 

@@ -80,7 +80,8 @@
   try {
     var title = {{ .Title }};
     var url = {{ .RelPermalink }};
-    if (title && url) {
+    var skip = /^\/(?:en\/)?(?:downloads|search|offline|email-updates|about|archives|tags|categories)(?:\/|$)/i;
+    if (title && url && !skip.test(url)) {
       localStorage.setItem('zen_last_read', JSON.stringify({
         title: title,
         url: url,

@@ -72,7 +72,11 @@
   padding: 16px 20px;
 }
 .nav-menu-search {
-  padding: 6px 14px;
+  display: inline-flex;
+  align-items: center;
+  line-height: 1.4;
+  height: auto;
+  padding: 5px 14px;
   border-radius: var(--zen-radius-pill);
   border: 1px solid var(--zen-border);
   background: var(--zen-bg-card);
@@ -201,7 +205,7 @@
   font-family: var(--serif-stack);
   font-size: 2.25rem;
   font-weight: 800;
-  color: var(--zen-ink-deep);
+  color: var(--zen-ink-deep) !important;
   line-height: 1.35;
   margin: 0 0 10px;
   letter-spacing: -0.01em;

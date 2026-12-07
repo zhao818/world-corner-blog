@@ -258,20 +258,7 @@
       });
     });
 
-    // 进听书页自动弹出一次宣传卡(可正常关闭);每个浏览器只弹一次
-    autoShowPromoOnce();
-
-    function autoShowPromoOnce() {
-      var KEY = 'wc_promo_seen_v1';
-      var seen = false;
-      try { seen = !!window.localStorage.getItem(KEY); } catch (err) { /* 隐私模式忽略 */ }
-      if (seen) return;
-      setTimeout(function () {
-        // 延迟期间用户若已自行打开/关闭,则不再自动弹,避免状态打架
-        if (modal.getAttribute('hidden') === null) return;
-        openModal('mp');
-      }, 800);
-    }
+    // 仅在用户主动点击按钮时打开弹窗，避免首屏直接弹出遮挡听书内容
   }
 
   if (document.readyState === 'loading') {
