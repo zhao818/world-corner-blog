@@ -713,6 +713,15 @@
     submitMathFeedback: function (payload, signal) {
       return apiFetch('/api/user-auth/math-feedback', { method: 'POST', body: payload, signal: signal });
     },
+    readingNotes: function (action, payload) {
+      var base = '/api/reading-notes/v1/';
+      if (action === 'public' || action === 'mine') {
+        var query = new URLSearchParams(payload || {}).toString();
+        return apiFetch(base + action + (query ? '?' + query : ''), { cache: 'no-store' });
+      }
+      if (['create', 'edit', 'withdraw'].indexOf(action) === -1) return Promise.reject(new Error('Unknown reading notes action'));
+      return apiFetch(base + action, { method: 'POST', body: payload });
+    },
     mathPeerHints: mathPeerHints,
     mathForum: function(action, payload, signal) {
       var base='/api/math-forum/v1/';
