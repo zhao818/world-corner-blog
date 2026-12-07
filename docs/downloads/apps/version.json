@@ -16,14 +16,14 @@
     "worldcorner": {
       "appId": "xyz.worldcorner.audio",
       "appName": "世界一隅",
-      "versionCode": 9,
-      "versionName": "1.0.8",
-      "fileName": "worldcorner-v1.0.8.apk",
-      "sizeBytes": 6508016,
+      "versionCode": 10,
+      "versionName": "1.0.9",
+      "fileName": "worldcorner-v1.0.9.apk",
+      "sizeBytes": 6508312,
       "sizeMB": 6.21,
-      "sha256": "0847b06e6a2ae1c8407568360d8005822de44623eb2c48bdbdcfb2d2bf1c0d99",
+      "sha256": "e04e0e7466e225d7cf4b5c62e1dfd38ff0bb6df5ef9389e61d150f092f50bb6a",
       "forceUpdate": false,
-      "changelog": "恢复应用内更新能力；有声书接入本地边下边播磁盘缓存与锁屏 ±15 秒控制。"
+      "changelog": "优化应用内更新按钮排版（平时收进菜单，有新版再提示），同步修复听读体验细节。"
     },
     "collect": {
       "appId": "xyz.worldcorner.collect",
