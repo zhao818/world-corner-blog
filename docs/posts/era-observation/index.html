@@ -9,7 +9,7 @@
 <meta name="description" content="不追热点情绪,只给分析框架——用一套可复用的社会学索引,拆解群体信任事件;也回头拆这套框架的地基:信任从哪来、为什么崩、为什么把人推向两端。告诉你社会在经历什么、你在哪里、能做什么">
 <meta name="author" content="Tianbing Zhao">
 <link rel="canonical" href="https://worldcorner.xyz/posts/era-observation/">
-<link crossorigin="anonymous" href="/assets/css/stylesheet.499fa77a05e7c464bfea6e1275605c31bcaf59590b91dc9d6ac2aafdec64ca14.css" integrity="sha256-SZ&#43;negXnxGS/6m4SdWBcMbyvWVkLkdydasKq/exkyhQ=" rel="preload stylesheet" as="style">
+<link crossorigin="anonymous" href="/assets/css/stylesheet.1a70bd3811b37e9a97cb0816bac3f993611cd9e629da25b201c3ea7368789b04.css" integrity="sha256-GnC9OBGzfpqXywgWusP5k2Ec2eYp2iWyAcPqc2h4mwQ=" rel="preload stylesheet" as="style">
 <link rel="icon" href="https://worldcorner.xyz/favicon.ico">
 <link rel="icon" type="image/png" sizes="16x16" href="https://worldcorner.xyz/favicon-16x16.png">
 <link rel="icon" type="image/png" sizes="32x32" href="https://worldcorner.xyz/favicon-32x32.png">
@@ -926,8 +926,18 @@ document.addEventListener('click', function (e) {
     var read = null;
     try { audio = JSON.parse(localStorage.getItem('zen_last_audio') || 'null'); } catch (_) {}
     try { read = JSON.parse(localStorage.getItem('zen_last_read') || 'null'); } catch (_) {}
-    if (!audio && !read) return null;
-    return { zen_last_audio: audio, zen_last_read: read, updatedAt: Date.now() };
+    var extras = (window.WorldCornerReaderSync && typeof window.WorldCornerReaderSync.collectExtras === 'function')
+      ? window.WorldCornerReaderSync.collectExtras() : { audio_progress: {}, read_positions: {} };
+    var hasAudioProg = extras.audio_progress && Object.keys(extras.audio_progress).length > 0;
+    var hasReadPos = extras.read_positions && Object.keys(extras.read_positions).length > 0;
+    if (!audio && !read && !hasAudioProg && !hasReadPos) return null;
+    return {
+      zen_last_audio: audio,
+      zen_last_read: read,
+      audio_progress: extras.audio_progress,
+      read_positions: extras.read_positions,
+      updatedAt: Date.now()
+    };
   }
 
   function applyRemoteSnapshot(remote) {
@@ -938,6 +948,9 @@ document.addEventListener('click', function (e) {
       }
       if (remote.zen_last_read && !localStorage.getItem('zen_last_read')) {
         localStorage.setItem('zen_last_read', JSON.stringify(remote.zen_last_read));
+      }
+      if (window.WorldCornerReaderSync && typeof window.WorldCornerReaderSync.mergeExtras === 'function') {
+        window.WorldCornerReaderSync.mergeExtras(remote);
       }
     } catch (_) {}
   }
@@ -1006,13 +1019,20 @@ document.addEventListener('click', function (e) {
       refreshAccountPill();
       if (u) pullAndPushWorldCorner();
     });
-    window.addEventListener('pagehide', function () {
+    function flushLocalSync() {
       if (!Auth.getCurrentUser()) return;
       var local = readLocalSnapshot();
       if (!local) return;
       var serialized = JSON.stringify(local);
       if (serialized === lastSnap) return;
-      Auth.pushSync('worldcorner', local, syncVer).catch(function () {});
+      lastSnap = serialized;
+      Auth.pushSync('worldcorner', local, syncVer).then(function (r) {
+        if (r && r.version) syncVer = r.version;
+      }).catch(function () {});
+    }
+    window.addEventListener('pagehide', flushLocalSync);
+    document.addEventListener('visibilitychange', function () {
+      if (document.hidden) flushLocalSync();
     });
   }
 
@@ -1025,6 +1045,11 @@ document.addEventListener('click', function (e) {
 </script>
 
 <script defer src="/js/android-device.v1.js"></script>
+<script>
+if (typeof navigator !== 'undefined' && 'serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
+  navigator.serviceWorker.register('/sw.js', { scope: '/' }).catch(function () {});
+}
+</script>
 
 
 <script>

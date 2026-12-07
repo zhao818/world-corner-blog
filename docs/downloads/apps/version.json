@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-07T18:56:30+08:00",
+  "updatedAt": "2026-12-07",
   "apps": {
     "welder": {
       "appId": "xyz.worldcorner.welder",
@@ -16,14 +16,14 @@
     "worldcorner": {
       "appId": "xyz.worldcorner.audio",
       "appName": "世界一隅",
-      "versionCode": 8,
-      "versionName": "1.0.7",
-      "fileName": "worldcorner-v1.0.7.apk",
-      "sizeBytes": 6496581,
-      "sizeMB": 6.2,
-      "sha256": "64657d732804f0ced5b053a599d128980816f16c1d7ae5ed1b313a531cbcc46b",
+      "versionCode": 9,
+      "versionName": "1.0.8",
+      "fileName": "worldcorner-v1.0.8.apk",
+      "sizeBytes": 6508016,
+      "sizeMB": 6.21,
+      "sha256": "0847b06e6a2ae1c8407568360d8005822de44623eb2c48bdbdcfb2d2bf1c0d99",
       "forceUpdate": false,
-      "changelog": "新增可选的手机品牌统计（默认关闭）；具体机型仅在主动确认发送设备诊断时提交。"
+      "changelog": "恢复应用内更新能力；有声书接入本地边下边播磁盘缓存与锁屏 ±15 秒控制。"
     },
     "collect": {
       "appId": "xyz.worldcorner.collect",

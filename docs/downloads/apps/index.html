@@ -9,7 +9,7 @@
 <meta name="description" content="安卓应用 APK 软件下载，包括世界一隅、工程填报、电熔焊机、数学冒险和远控随行。">
 <meta name="author" content="Tianbing Zhao">
 <link rel="canonical" href="https://worldcorner.xyz/downloads/apps/">
-<link crossorigin="anonymous" href="/assets/css/stylesheet.499fa77a05e7c464bfea6e1275605c31bcaf59590b91dc9d6ac2aafdec64ca14.css" integrity="sha256-SZ&#43;negXnxGS/6m4SdWBcMbyvWVkLkdydasKq/exkyhQ=" rel="preload stylesheet" as="style">
+<link crossorigin="anonymous" href="/assets/css/stylesheet.1a70bd3811b37e9a97cb0816bac3f993611cd9e629da25b201c3ea7368789b04.css" integrity="sha256-GnC9OBGzfpqXywgWusP5k2Ec2eYp2iWyAcPqc2h4mwQ=" rel="preload stylesheet" as="style">
 <script defer crossorigin="anonymous" src="/assets/js/highlight.f413e19d0714851f6474e7ee9632408e58ac146fbdbe62747134bea2fa3415e0.js" integrity="sha256-9BPhnQcUhR9kdOfuljJAjlisFG&#43;9vmJ0cTS&#43;ovo0FeA="
     onload="hljs.initHighlightingOnLoad();"></script>
 <link rel="icon" href="https://worldcorner.xyz/favicon.ico">
@@ -272,7 +272,7 @@
   "keywords": [
     
   ],
-  "articleBody": " 世界一隅阅读文章，收听音频书。\n安卓 1.0.7 · 6.2 MiB 下载安卓版 打开网页版 工程填报在工地用手机填写、提交工程记录。\n安卓 1.0.4 · 3.39 MiB 下载安卓版 打开网页版 电熔焊机通过蓝牙读取电熔焊机、查看设备状态。\n安卓 1.0.7 · 3.2 MiB 下载安卓版 打开网页版 数学冒险闯关学数学，支持错题训练和 AI 助教。\n安卓 1.0.7 · 3.08 MiB 下载安卓版 打开网页版 远控随行在手机上远程控制电脑端 Antigravity 与 ZCODE，大字易操作，双平台随时切换。\n安卓 1.1.2 · 3.54 MiB 下载安卓版 查看全部应用\n如果微信里点下载没有反应，点右上角「…」，选择「在浏览器打开」。\n苹果手机（iPhone \/ iPad） iOS 不支持直接安装 APK。用 Safari 打开 世界一隅 或 数学冒险，点底部分享按钮 → 「添加到主屏幕」，即可获得全屏独立图标体验。\n扫码下载 用安卓手机扫描下方二维码，或把二维码转发给需要的人。\n",
+  "articleBody": " 世界一隅阅读文章，收听音频书。\n安卓 1.0.8 · 6.21 MiB 下载安卓版 打开网页版 工程填报在工地用手机填写、提交工程记录。\n安卓 1.0.4 · 3.39 MiB 下载安卓版 打开网页版 电熔焊机通过蓝牙读取电熔焊机、查看设备状态。\n安卓 1.0.7 · 3.2 MiB 下载安卓版 打开网页版 数学冒险闯关学数学，支持错题训练和 AI 助教。\n安卓 1.0.7 · 3.08 MiB 下载安卓版 打开网页版 远控随行在手机上远程控制电脑端 Antigravity 与 ZCODE，大字易操作，双平台随时切换。\n安卓 1.1.2 · 3.54 MiB 下载安卓版 查看全部应用\n如果微信里点下载没有反应，点右上角「…」，选择「在浏览器打开」。\n苹果手机（iPhone \/ iPad） iOS 不支持直接安装 APK。用 Safari 打开 世界一隅 或 数学冒险，点底部分享按钮 → 「添加到主屏幕」，即可获得全屏独立图标体验。\n扫码下载 用安卓手机扫描下方二维码，或把二维码转发给需要的人。\n",
   "wordCount" : "61",
   "inLanguage": "zh",
   "datePublished": "0001-01-01 00:00:00 \u002b0000 UTC",
@@ -406,10 +406,10 @@ document.addEventListener('click', function (e) {
 <article id="worldcorner-app">
   <div class="app-download-info">
     <img class="app-icon" width="42" height="42" alt="" src="/icon-512.png">
-    <div><strong>世界一隅</strong><p>阅读文章，收听音频书。</p><small>安卓 1.0.7 · 6.2 MiB</small></div>
+    <div><strong>世界一隅</strong><p>阅读文章，收听音频书。</p><small>安卓 1.0.8 · 6.21 MiB</small></div>
   </div>
   <div class="app-download-actions">
-    <a class="wc-download-primary" href="/downloads/apps/worldcorner-v1.0.7.apk" download aria-label="下载世界一隅安卓版">下载安卓版</a>
+    <a class="wc-download-primary" href="/downloads/apps/worldcorner-v1.0.8.apk" download aria-label="下载世界一隅安卓版">下载安卓版</a>
     <a class="wc-download-web" href="/">打开网页版</a>
   </div>
 </article>
@@ -1385,8 +1385,18 @@ body.dark .zen-rel-tag {
     var read = null;
     try { audio = JSON.parse(localStorage.getItem('zen_last_audio') || 'null'); } catch (_) {}
     try { read = JSON.parse(localStorage.getItem('zen_last_read') || 'null'); } catch (_) {}
-    if (!audio && !read) return null;
-    return { zen_last_audio: audio, zen_last_read: read, updatedAt: Date.now() };
+    var extras = (window.WorldCornerReaderSync && typeof window.WorldCornerReaderSync.collectExtras === 'function')
+      ? window.WorldCornerReaderSync.collectExtras() : { audio_progress: {}, read_positions: {} };
+    var hasAudioProg = extras.audio_progress && Object.keys(extras.audio_progress).length > 0;
+    var hasReadPos = extras.read_positions && Object.keys(extras.read_positions).length > 0;
+    if (!audio && !read && !hasAudioProg && !hasReadPos) return null;
+    return {
+      zen_last_audio: audio,
+      zen_last_read: read,
+      audio_progress: extras.audio_progress,
+      read_positions: extras.read_positions,
+      updatedAt: Date.now()
+    };
   }
 
   function applyRemoteSnapshot(remote) {
@@ -1397,6 +1407,9 @@ body.dark .zen-rel-tag {
       }
       if (remote.zen_last_read && !localStorage.getItem('zen_last_read')) {
         localStorage.setItem('zen_last_read', JSON.stringify(remote.zen_last_read));
+      }
+      if (window.WorldCornerReaderSync && typeof window.WorldCornerReaderSync.mergeExtras === 'function') {
+        window.WorldCornerReaderSync.mergeExtras(remote);
       }
     } catch (_) {}
   }
@@ -1465,13 +1478,20 @@ body.dark .zen-rel-tag {
       refreshAccountPill();
       if (u) pullAndPushWorldCorner();
     });
-    window.addEventListener('pagehide', function () {
+    function flushLocalSync() {
       if (!Auth.getCurrentUser()) return;
       var local = readLocalSnapshot();
       if (!local) return;
       var serialized = JSON.stringify(local);
       if (serialized === lastSnap) return;
-      Auth.pushSync('worldcorner', local, syncVer).catch(function () {});
+      lastSnap = serialized;
+      Auth.pushSync('worldcorner', local, syncVer).then(function (r) {
+        if (r && r.version) syncVer = r.version;
+      }).catch(function () {});
+    }
+    window.addEventListener('pagehide', flushLocalSync);
+    document.addEventListener('visibilitychange', function () {
+      if (document.hidden) flushLocalSync();
     });
   }
 
@@ -1484,6 +1504,11 @@ body.dark .zen-rel-tag {
 </script>
 
 <script defer src="/js/android-device.v1.js"></script>
+<script>
+if (typeof navigator !== 'undefined' && 'serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
+  navigator.serviceWorker.register('/sw.js', { scope: '/' }).catch(function () {});
+}
+</script>
 
 
 <script>

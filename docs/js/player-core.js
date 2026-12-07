@@ -425,7 +425,7 @@
     function saveNow() {
       var i = currentIdx();
       if (!a.duration) { write(KEY_PROGRESS, store); return; }
-      var rec = { t: a.currentTime, d: a.duration };
+      var rec = { t: a.currentTime, d: a.duration, updatedAt: Date.now() };
       if (!singleSrc) rec.idx = i;
       store[bookId] = rec;
       write(KEY_PROGRESS, store);
