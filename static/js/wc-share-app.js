@@ -11,6 +11,25 @@
     en: {copy:'App link copied.', fallback:'Select and copy the link.', close:'Close', title:'Share app', url:'Public app link'}
   };
 
+  // Use the first-party APK bridge, not Android browser/WebView user-agent markers.
+  const officialAndroidApps = new Set([
+    'xyz.worldcorner.audio', 'xyz.worldcorner.math', 'xyz.worldcorner.collect',
+    'xyz.worldcorner.welder', 'xyz.worldcorner.litecad.preview'
+  ]);
+  function hideNativeDownloadPrompts() {
+    try {
+      const bridge = window.WorldCornerNativeSso;
+      if (typeof bridge?.getAppInfo !== 'function') return;
+      const info = JSON.parse(bridge.getAppInfo());
+      if (!officialAndroidApps.has(info?.appId)) return;
+      for (const link of document.querySelectorAll('[data-wc-web-download]')) link.hidden = true;
+    } catch {
+      // If app identity is not available, keep the web download available.
+    }
+  }
+  hideNativeDownloadPrompts();
+  window.addEventListener('pageshow', hideNativeDownloadPrompts);
+
   function notice(text) {
     let el = document.getElementById('wc-app-share-notice');
     if (!el) {
