@@ -473,8 +473,18 @@
     var read = null;
     try { audio = JSON.parse(localStorage.getItem('zen_last_audio') || 'null'); } catch (_) {}
     try { read = JSON.parse(localStorage.getItem('zen_last_read') || 'null'); } catch (_) {}
-    if (!audio && !read) return null;
-    return { zen_last_audio: audio, zen_last_read: read, updatedAt: Date.now() };
+    var extras = (window.WorldCornerReaderSync && typeof window.WorldCornerReaderSync.collectExtras === 'function')
+      ? window.WorldCornerReaderSync.collectExtras() : { audio_progress: {}, read_positions: {} };
+    var hasAudioProg = extras.audio_progress && Object.keys(extras.audio_progress).length > 0;
+    var hasReadPos = extras.read_positions && Object.keys(extras.read_positions).length > 0;
+    if (!audio && !read && !hasAudioProg && !hasReadPos) return null;
+    return {
+      zen_last_audio: audio,
+      zen_last_read: read,
+      audio_progress: extras.audio_progress,
+      read_positions: extras.read_positions,
+      updatedAt: Date.now()
+    };
   }
 
   function applyRemoteSnapshot(remote) {
@@ -485,6 +495,9 @@
       }
       if (remote.zen_last_read && !localStorage.getItem('zen_last_read')) {
         localStorage.setItem('zen_last_read', JSON.stringify(remote.zen_last_read));
+      }
+      if (window.WorldCornerReaderSync && typeof window.WorldCornerReaderSync.mergeExtras === 'function') {
+        window.WorldCornerReaderSync.mergeExtras(remote);
       }
     } catch (_) {}
   }
@@ -553,13 +566,20 @@
       refreshAccountPill();
       if (u) pullAndPushWorldCorner();
     });
-    window.addEventListener('pagehide', function () {
+    function flushLocalSync() {
       if (!Auth.getCurrentUser()) return;
       var local = readLocalSnapshot();
       if (!local) return;
       var serialized = JSON.stringify(local);
       if (serialized === lastSnap) return;
-      Auth.pushSync('worldcorner', local, syncVer).catch(function () {});
+      lastSnap = serialized;
+      Auth.pushSync('worldcorner', local, syncVer).then(function (r) {
+        if (r && r.version) syncVer = r.version;
+      }).catch(function () {});
+    }
+    window.addEventListener('pagehide', flushLocalSync);
+    document.addEventListener('visibilitychange', function () {
+      if (document.hidden) flushLocalSync();
     });
   }
 
@@ -572,3 +592,8 @@
 </script>
 
 <script defer src="/js/android-device.v1.js"></script>
+<script>
+if (typeof navigator !== 'undefined' && 'serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
+  navigator.serviceWorker.register('/sw.js', { scope: '/' }).catch(function () {});
+}
+</script>

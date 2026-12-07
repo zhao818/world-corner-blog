@@ -1414,3 +1414,49 @@
     min-height: 140px;
   }
 }
+
+/* ---- 3.5 世界一隅 · 工具家族轻量横向入口 ---- */
+.wc-tools-bar {
+  margin-top: 26px;
+  padding: 16px 20px;
+  border-radius: 16px;
+  background: var(--zen-bg-card);
+  border: 1px solid var(--zen-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.wc-tools-label {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--zen-ink-deep);
+  white-space: nowrap;
+}
+
+.wc-tools-links {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.wc-tools-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  color: var(--zen-ink-deep);
+  border: 1px solid var(--zen-border);
+  text-decoration: none;
+  transition: transform 0.15s ease, border-color 0.15s ease;
+}
+
+.wc-tools-chip:hover {
+  transform: translateY(-1px);
+  border-color: var(--zen-ink-deep);
+}

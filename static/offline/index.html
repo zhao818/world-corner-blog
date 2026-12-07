@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>离线书架 · 世界一隅</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Serif CJK SC", sans-serif;
+      background: #faf9f4; color: #1f2937; padding: 24px 16px 48px; line-height: 1.65;
+    }
+    main { max-width: 560px; margin: 0 auto; }
+    .card {
+      background: #fff; border: 1px solid #e5e0d0; border-radius: 16px; padding: 20px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, .05); margin-bottom: 18px;
+    }
+    h1 { font-size: 20px; color: #163026; margin-bottom: 8px; }
+    p { font-size: 14px; color: #64748b; }
+    .actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: 10px 16px; border-radius: 10px; text-decoration: none;
+      background: #225b47; color: #fff; font-weight: 600; font-size: 14px; border: 0; cursor: pointer;
+    }
+    .btn.alt { background: #eef3f0; color: #1f3b2f; }
+    h2 { font-size: 16px; color: #163026; margin-bottom: 10px; }
+    ul { list-style: none; display: grid; gap: 8px; }
+    li a {
+      display: block; padding: 10px 12px; border-radius: 10px;
+      border: 1px solid #e5e7eb; background: #fcfcf9; color: #1f2937; text-decoration: none;
+      font-size: 14px; font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="card">
+      <h1>当前处于离线状态</h1>
+      <p>暂未连接到 worldcorner.xyz。你在本机打开过的文章与书籍已保存在离线书架中，可直接点击继续阅读。</p>
+      <div class="actions">
+        <a class="btn" href="/">重试连接首页</a>
+        <a class="btn alt" href="/math/">前往数学冒险</a>
+      </div>
+    </div>
+    <div class="card">
+      <h2>📚 本机已缓存的页面</h2>
+      <ul id="cached-list"><li><p>正在检查本机缓存…</p></li></ul>
+    </div>
+  </main>
+  <script>
+  (function () {
+    var list = document.getElementById('cached-list');
+    if (!('caches' in window)) {
+      list.innerHTML = '<li><p>当前浏览器不支持离线书架。</p></li>';
+      return;
+    }
+    caches.open('wc-site-offline-v20261207').then(function (cache) {
+      return cache.keys();
+    }).then(function (reqs) {
+      var pages = [];
+      var seen = Object.create(null);
+      reqs.forEach(function (req) {
+        try {
+          var p = new URL(req.url).pathname;
+          if (/^\/(?:read|posts|inner|audiobook|collections|pitfalls|en\/posts)\//.test(p) && !seen[p]) {
+            seen[p] = 1;
+            pages.push(p);
+          }
+        } catch (_) {}
+      });
+      if (!pages.length) {
+        list.innerHTML = '<li><p>暂无已缓存的阅读页。联网打开文章或书籍后，这里会自动收录。</p></li>';
+        return;
+      }
+      list.innerHTML = pages.map(function (p) {
+        var label = decodeURIComponent(p.replace(/^\/|\/$/g, ''));
+        return '<li><a href="' + p + '">' + label + '</a></li>';
+      }).join('');
+    }).catch(function () {
+      list.innerHTML = '<li><p>读取缓存列表失败。</p></li>';
+    });
+  })();
+  </script>
+</body>
+</html>
