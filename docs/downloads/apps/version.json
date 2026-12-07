@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-07T18:43:00+08:00",
+  "updatedAt": "2026-12-07T18:56:30+08:00",
   "apps": {
     "welder": {
       "appId": "xyz.worldcorner.welder",
@@ -64,14 +64,14 @@
     "remoteCompanion": {
       "appId": "xyz.worldcorner.remotecompanion",
       "appName": "远控随行",
-      "versionCode": 3,
-      "versionName": "1.1.1",
-      "fileName": "remote-companion-v1.1.1.apk",
-      "sizeBytes": 3715280,
+      "versionCode": 4,
+      "versionName": "1.1.2",
+      "fileName": "remote-companion-v1.1.2.apk",
+      "sizeBytes": 3715112,
       "sizeMB": 3.54,
-      "sha256": "cbbcb76a3d3c2f0b8e7e254ac361b0cb528bfc2a9ff0c4bcfee3be9bf8c233bb",
+      "sha256": "81c3d9aa88c7275fc5cd1d91c79b94e2b946afc5b98a95c200709e17f829aada",
       "forceUpdate": false,
-      "changelog": "新增世界一隅金星品牌图标与启动页，完善官网应用内更新通道。"
+      "changelog": "底部「世界一隅 · 出品」支持点击直达世界一隅主站。"
     }
   }
 }
