@@ -706,6 +706,10 @@
   }
 
   global.WorldCornerAuth = {
+    emailUpdates: function (subscribed) {
+      return apiFetch('/api/user-auth/email-updates', typeof subscribed === 'boolean'
+        ? { method: 'PUT', body: { subscribed } } : { cache: 'no-store' });
+    },
     submitMathFeedback: function (payload, signal) {
       return apiFetch('/api/user-auth/math-feedback', { method: 'POST', body: payload, signal: signal });
     },
