@@ -74,11 +74,13 @@ comments: false
 
 0.1.15 手机端不再自动打开示例图，新增本机最近打开、空白图绘制、尺寸输入、云线调整、可拖夹点。选中普通图块才显示「分解」。改善安卓开图和大图另存 DXF。
 
-[下载轻图 CAD 安卓试用版（构建 15）](/downloads/apps/litecad-preview-v0.1.15.apk)
+0.1.17 顶部新增「← 世界一隅」和「分享应用」。打开主站后可以返回原图纸；分享只发送公开下载链接。
+
+[下载轻图 CAD 安卓试用版 0.1.17（构建 17）](/downloads/apps/litecad-preview-v0.1.17.apk)
 
 支持 DXF 开图、面积和连续测距、坐标标注。已安装「轻图 CAD 试用」的用户可点「更多 → 检查更新」，或直接下载后覆盖安装，不用卸载。安装前请保存需要保留的图纸。
 
-<details><summary>安卓安装包 SHA-256</summary><code>4b36e249097860d1ab6537bcc2df99da5f3687e48362fdf2f18d348befacff51</code></details>
+<details><summary>安卓安装包 SHA-256</summary><code>e793c813f007cc531a11829fe763a2bed394a7ca247c8a4d10ceb5ba3e2b8530</code></details>
 
 ### Windows 怎么更新？
 
