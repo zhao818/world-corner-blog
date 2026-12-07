@@ -342,6 +342,9 @@ a {
   white-space: nowrap;
 }
 
+.math-app-share-row {display:flex;justify-content:flex-end;margin-top:10px;}
+.math-app-share-row .wc-share-app-button {color:var(--text-sub);}
+
 .hero-cta {
   width: 100%;
 }
