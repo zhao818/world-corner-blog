@@ -9,7 +9,7 @@
       {{- $pagePath := $currentPage.RelPermalink | strings.TrimSuffix "/" }}
       {{- $isActive = strings.HasPrefix $pagePath $menuPrefix }}
     {{- end }}
-    <a href="{{ .URL | absLangURL }}" class="{{ $btnClass }}{{ if $isActive }} active{{ end }}">
+    <a href="{{ .URL | absLangURL }}" class="{{ $btnClass }}{{ if $isActive }} active{{ end }}"{{ if $isActive }} aria-current="true"{{ end }}>
       {{ .Name }}
     </a>
   {{- end }}
