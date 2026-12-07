@@ -368,14 +368,38 @@
       });
     }
 
+    var curCode = state.current ? Number(state.current.versionCode) : 0;
+    var latCode = latest && latest.versionCode ? Number(latest.versionCode) : 0;
+    var isAhead = Boolean(state.checked && state.current && latCode > 0 && curCode > latCode);
+    var isSame = Boolean(state.checked && state.current && !state.hasUpdate && !isAhead);
+
     var dl = document.getElementById('math-app-update-dl');
     if (dl) {
       dl.href = apkUrl;
       dl.textContent = '⬇️ 下载 ' + verLabel;
-      var useNative = nativeUpdater() && state.checked && state.hasUpdate;
       dl.removeAttribute('aria-disabled');
       dl.style.pointerEvents = '';
-      if (useNative) {
+      dl.style.opacity = '';
+      dl.style.background = '';
+      dl.style.borderColor = '';
+      dl.style.color = '';
+
+      var useNative = nativeUpdater() && state.checked && state.hasUpdate;
+      if (isAhead) {
+        dl.textContent = '已高于公开版';
+        dl.removeAttribute('href');
+        dl.setAttribute('aria-disabled', 'true');
+        dl.style.pointerEvents = 'none';
+        dl.style.opacity = '0.55';
+        dl.style.background = '#e2e8f0';
+        dl.style.borderColor = '#cbd5e1';
+        dl.style.color = '#475569';
+      } else if (isSame) {
+        dl.textContent = '重装 ' + verLabel;
+        dl.style.background = '#f1f5f9';
+        dl.style.borderColor = '#cbd5e1';
+        dl.style.color = '#334155';
+      } else if (useNative) {
         dl.href = '#math-app-update';
         var titles = { downloading: '下载中…', ready: '立即安装', permission: '继续安装',
           confirm: '确认安装', installing: '正在安装…', error: '重试更新', cancelled: '重试更新' };
@@ -395,9 +419,12 @@
       } else if (state.hasUpdate) {
         statusEl.style.color = '#b45309';
         statusEl.textContent = nativeUpdater() ? ('发现新版 ' + verLabel + '，可在应用内覆盖安装。') : ('发现新版 ' + verLabel + '，可下载安装包覆盖更新。');
-      } else if (state.current) {
+      } else if (isAhead) {
         statusEl.style.color = '#15803d';
-        statusEl.textContent = '当前已是最新版本 ' + verLabel + '，如需重装也可点击下方下载。';
+        statusEl.textContent = '当前版本 v' + state.current.versionName + ' 已高于公开版 ' + verLabel + '，无需更新（不会降级）。';
+      } else if (isSame) {
+        statusEl.style.color = '#15803d';
+        statusEl.textContent = '当前已是最新版本 v' + state.current.versionName + '。';
       } else {
         statusEl.style.color = '#64748b';
         statusEl.textContent = '可直接点击下方按钮下载最新版数学冒险安装包 ' + verLabel + '。';
