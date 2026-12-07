@@ -1,8 +1,8 @@
 (() => {
   'use strict';
   const apps = Object.freeze({
-    worldcorner: ['世界一隅', 'https://worldcorner.xyz/'],
-    math: ['数学冒险', 'https://worldcorner.xyz/math/'],
+    worldcorner: ['世界一隅', 'https://worldcorner.xyz/downloads/apps/#worldcorner-app'],
+    math: ['数学冒险', 'https://worldcorner.xyz/downloads/apps/#math-app'],
     collect: ['工程填报', 'https://worldcorner.xyz/downloads/apps/#collect-app'],
     litecad: ['轻图 CAD', 'https://worldcorner.xyz/downloads/litecad/']
   });

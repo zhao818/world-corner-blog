@@ -13,7 +13,7 @@ comments: false
 
 [打开轻图 CAD 网页版](/tools/litecad/)
 
-<p><strong><a href="/downloads/litecad/LiteCAD-DXF-Setup-0.1.10.exe" download>下载 Windows 安装版</a></strong></p>
+<p><strong><a href="/downloads/litecad/LiteCAD-DXF-Setup-0.1.10.exe" download>下载 Windows 安装版</a> · <a href="/downloads/apps/litecad-preview-v0.1.17.apk" download>下载安卓试用版</a></strong></p>
 
 版本 0.1.10 · 0.71 MiB · Windows 10/11，需已安装 Microsoft Edge。开图、量测和保存不需要联网。安装包未签名，Windows 可能显示「未知发布者」；请核对来源与校验值。
 
