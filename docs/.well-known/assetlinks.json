@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "xyz.worldcorner.audio",
+      "sha256_cert_fingerprints": [
+        "0C:6E:F1:35:E5:90:77:92:E3:49:2F:DF:FD:83:3A:2B:D4:E9:35:38:75:CB:DE:7E:64:D3:DF:FA:7C:0A:F6:11"
+      ]
+    }
+  }
+]
