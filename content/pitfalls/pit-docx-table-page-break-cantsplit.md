@@ -22,7 +22,7 @@ python-docx 创建的表格行，默认没有设置 `<w:cantSplit/>` 属性。Wo
 
 ```python
 from docx import Document
-from docx.oxml.ns import qn
+from docx.oxml import OxmlElement
 
 doc = Document()
 table = doc.add_table(rows=5, cols=3)
@@ -43,5 +43,4 @@ doc.save('output.docx')
 > 下次怎么不踩？
 
 - 生成 docx 表格时，所有行显式设 `cantSplit`
-- 目录（TOC）不要手动写，用 Word 域代码 `TOC \o "1-3"` 生成
-- 参考 `~/claude-memory/global/tools/docx-patterns.md` 的完整模式
+- 如需批量处理多张表，把循环抽成 `set_no_split(table)` 函数复用
