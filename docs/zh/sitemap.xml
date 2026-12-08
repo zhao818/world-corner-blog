@@ -475,4 +475,5 @@
     <xhtml:link rel="alternate" hreflang="en-us" href="https://worldcorner.xyz/en/graph/"/>
     <xhtml:link rel="alternate" hreflang="zh-cn" href="https://worldcorner.xyz/graph/"/>
   </url>
+  <url><loc>https://worldcorner.xyz/reading-guide/</loc></url>
 </urlset>
