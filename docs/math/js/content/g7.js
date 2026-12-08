@@ -15,19 +15,23 @@
   function term(n, v) { return n === 1 ? v : n === -1 ? '−' + v : signed(n) + v; }
   function math(s) { return String(s).replace(/-/g, '−'); }
   function task(title, rule, hint, make) { return { title:title, rule:rule, hint:hint, make:make }; }
-  function q(prompt, answer, explain, kind, extra) { return { prompt:prompt, answer:answer, explain:explain, kind:kind, extra:extra }; }
+  function q(prompt, answer, explain, kind, extra, visual) { return { prompt:prompt, answer:answer, explain:explain, kind:kind, extra:extra, visual:visual }; }
   function lesson(t) {
     var v = t.make(7, 5, 3, 2);
     var sample = math(v.prompt);
+    var visualHtml = '';
     if ((v.kind === 'svg' || v.kind === 'chart') && global.MathQuestHelpers) {
-      sample += global.MathQuestHelpers.svg(v.extra, '根据题目已知条件绘制的例题示意图。');
+      visualHtml = global.MathQuestHelpers.svg(v.extra, '根据题目已知条件绘制的例题示意图。');
+    } else if (v.visual && v.visual.svg && global.MathQuestHelpers) {
+      visualHtml = global.MathQuestHelpers.svg(v.visual.svg, v.visual.label || '例题示意图');
     }
-    return { intro:t.hint + ' ' + t.rule, formulaHtml:t.rule, exampleTitle:t.title + '例题',
+    return { intro:t.hint + ' ' + t.rule, formulaHtml:t.rule, visualHtml:visualHtml, exampleTitle:t.title + '例题',
       exampleSteps:[sample, '判断方法：' + t.hint, math(v.explain)], tip:t.hint };
   }
   function question(h, id, t) {
     var v = t.make(h.int(id + '_a', 2, 16), h.int(id + '_b', 2, 13), h.int(id + '_c', 2, 11), h.int(id + '_d', 1, 12));
     var o = { hint:t.hint, explanationHtml:math(v.explain) }, p = math(v.prompt), ans = v.answer, e = v.extra;
+    if (v.visual && v.visual.svg) o.visualHtml = h.svg(v.visual.svg, v.visual.label || '题目示意图');
     if (v.kind === 'choice') return h.choice(id, p, math(ans), e.map(math), o);
     if (v.kind === 'multi') return h.multi(id, p, ans.map(math), e.map(math), o);
     if (v.kind === 'sort') return h.sort(id, p, ans.map(math), o);
@@ -37,7 +41,7 @@
     if (v.kind === 'bar') { o.targetCells = ans; o.totalCells = e; o.unitLabel = '格'; return h.bar(id, p, o); }
     if (v.kind === 'steps') {
       var chips = ans.concat(e || []).map(function (s, i) { return { id:'c' + i, labelHtml:math(s) }; });
-      var res = h.steps(id, p, chips, ans.map(function (_,i) { return 'c' + i; }), o.explanationHtml, '');
+      var res = h.steps(id, p, chips, ans.map(function (_,i) { return 'c' + i; }), o.explanationHtml, o.visualHtml || '');
       res.hint = o.hint;
       return res;
     }
@@ -77,6 +81,56 @@
     return '<line x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '" stroke="#2563eb" stroke-width="2"/>';
   }
   var square = '<path d="M120 95v−13h13v13" fill="none" stroke="#f97316" stroke-width="2"/>'.replace('−','-');
+  function r1(v) { return Math.round(v * 10) / 10; }
+  function prismSketch(n) {
+    var sides = Math.max(3, Math.min(18, Math.round(n)));
+    var cx = 115, topY = 36, botY = 104, rx = 46, ry = 14;
+    var topPts = [], botPts = [];
+    for (var i = 0; i < sides; i++) {
+      var ang = -Math.PI / 2 + (i * 2 * Math.PI) / sides;
+      var px = r1(cx + Math.cos(ang) * rx);
+      var pyOff = Math.sin(ang) * ry;
+      topPts.push({ x: px, y: r1(topY + pyOff), back: Math.sin(ang) < 0 });
+      botPts.push({ x: px, y: r1(botY + pyOff), back: Math.sin(ang) < 0 });
+    }
+    var toStr = function (pts) { return pts.map(function (p) { return p.x + ',' + p.y; }).join(' '); };
+    var edges = '';
+    for (var k = 0; k < sides; k++) {
+      edges += '<line x1="' + topPts[k].x + '" y1="' + topPts[k].y + '" x2="' + botPts[k].x + '" y2="' + botPts[k].y + '" stroke="' + (topPts[k].back ? '#93c5fd' : '#1d4ed8') + '" stroke-width="' + (topPts[k].back ? '1.3" stroke-dasharray="3 3' : '1.8') + '"/>';
+    }
+    return '<g data-prism-sides="' + sides + '">' +
+      '<polygon points="' + toStr(botPts) + '" fill="#fef3c7" fill-opacity="0.72" stroke="#d97706" stroke-width="1.6"/>' +
+      edges +
+      '<polygon points="' + toStr(topPts) + '" fill="#fde047" fill-opacity="0.78" stroke="#b45309" stroke-width="1.8"/>' +
+      svgText(170, 40, '平行全等') + svgText(170, 56, sides + '边形底面') + svgText(170, 86, '侧面：矩形') +
+      '</g>';
+  }
+  function rayLineSegmentSketch(A, B) {
+    var row = function (y, tag, leftArr, rightArr) {
+      var lx = leftArr ? 42 : 84, rx = rightArr ? 214 : 168;
+      var out = '<text x="12" y="' + (y + 4) + '" fill="#334155" font-size="11" font-weight="700">' + tag + '</text>';
+      out += '<line x1="' + lx + '" y1="' + y + '" x2="' + rx + '" y2="' + y + '" stroke="#2563eb" stroke-width="2.4"/>';
+      if (leftArr) out += '<polygon points="' + lx + ',' + y + ' ' + (lx + 8) + ',' + (y - 4) + ' ' + (lx + 8) + ',' + (y + 4) + '" fill="#2563eb"/>';
+      if (rightArr) out += '<polygon points="' + rx + ',' + y + ' ' + (rx - 8) + ',' + (y - 4) + ' ' + (rx - 8) + ',' + (y + 4) + '" fill="#2563eb"/>';
+      out += '<circle cx="84" cy="' + y + '" r="3.8" fill="#ef4444"/><text x="84" y="' + (y - 8) + '" fill="#0f172a" font-size="11" font-weight="800" text-anchor="middle">' + A + '</text>';
+      out += '<circle cx="168" cy="' + y + '" r="3.8" fill="#ef4444"/><text x="168" y="' + (y - 8) + '" fill="#0f172a" font-size="11" font-weight="800" text-anchor="middle">' + B + '</text>';
+      return out;
+    };
+    return row(32, '图①', false, false) + row(74, '图②', false, true) + row(116, '图③', true, true);
+  }
+  function angleNamingSketch(A, O, B) {
+    return '<line x1="65" y1="108" x2="195" y2="108" stroke="#2563eb" stroke-width="2.2"/>' +
+      '<line x1="65" y1="108" x2="165" y2="34" stroke="#2563eb" stroke-width="2.2"/>' +
+      '<path d="M98 108 A33 33 0 0 0 91 88" fill="none" stroke="#f97316" stroke-width="2"/>' +
+      '<circle cx="65" cy="108" r="3.6" fill="#ef4444"/><circle cx="176" cy="108" r="3.6" fill="#ef4444"/><circle cx="152" cy="44" r="3.6" fill="#ef4444"/>' +
+      svgText(50, 122, O) + svgText(176, 125, B) + svgText(156, 36, A);
+  }
+  function sciNotationSketch(N, m, k) {
+    return '<rect x="16" y="16" width="208" height="108" rx="10" fill="#eff6ff" stroke="#93c5fd"/>' +
+      '<text x="120" y="48" fill="#0f172a" font-size="18" font-weight="800" text-anchor="middle">' + N + '</text>' +
+      '<text x="120" y="76" fill="#2563eb" font-size="12" font-weight="700" text-anchor="middle">小数点向左移 ' + k + ' 位</text>' +
+      '<text x="120" y="102" fill="#047857" font-size="15" font-weight="800" text-anchor="middle">→ ' + m + ' × 10^' + k + '</text>';
+  }
   function angleSketch(a, type) {
     if (type === 'right') return svgLine(120,95,210,95)+svgLine(120,95,120,25)+svgLine(120,95,177,38)+square+svgText(146,84,a+'°')+svgText(126,61,'?');
     if (type === 'vertical') return svgLine(35,110,210,30)+svgLine(35,30,210,110)+svgText(156,72,a+'°')+svgText(72,72,'?');
@@ -143,7 +197,7 @@
       task('多级运算','先括号和乘方，再乘除，最后加减。','别把前面的加号误当作乘方底数的一部分。',function(a,b,c){return q('按运算顺序排出 '+a+' − '+b+'×'+c+'² 的步骤。',['先算 '+c+'²','再算 '+b+'×'+c*c,'最后用 '+a+' 减 '+b*c*c],'平方为 '+c*c+'，乘法为 '+b*c*c+'，差为 '+signed(a-b*c*c)+'。','steps',['先算 '+a+' − '+b]);})
     ]),
     level('记数法与近似数','scientific_notation rounding_whole_numbers',[
-      task('科学记数法','a×10ⁿ 中，1≤|a|＜10。','移动小数点让整数部分只剩一位，移动次数确定指数。',function(a,b){var k=b%4+2,m=(a%8+11)/10,N=Math.round(m*Math.pow(10,k));return q(N+' 写成哪一个科学记数法形式？',m+'×10^'+k,'小数点左移 '+k+' 位得 '+m+'，因此乘 10 的 '+k+' 次幂。','choice',[m+'×10^'+(k-1),m+'×10^'+(k+1),(m*10).toFixed(0)+'×10^'+k]);}),
+      task('科学记数法','a×10ⁿ 中，1≤|a|＜10。','移动小数点让整数部分只剩一位，移动次数确定指数。',function(a,b){var k=b%4+2,m=(a%8+11)/10,N=Math.round(m*Math.pow(10,k));return q(N+' 写成哪一个科学记数法形式？',m+'×10^'+k,'小数点左移 '+k+' 位得 '+m+'，因此乘 10 的 '+k+' 次幂。','choice',[m+'×10^'+(k-1),m+'×10^'+(k+1),(m*10).toFixed(0)+'×10^'+k],{svg:sciNotationSketch(N,'?',k),label:'科学记数法小数点移动示意图'});}),
       task('四舍五入','保留到某位时，只看它右侧相邻的一位。','四舍五入到百位，只看十位。',function(a,b,c){var n=a*100+b%10*10+c%10,r=Math.round(n/100)*100;return q('把 '+n+' 四舍五入到百位。',r,'十位是 '+b%10+'，'+(b%10>=5?'向百位进 1。':'百位不进位。')+' 后两位归零得 '+r+'。');})
     ])
   ]);
@@ -205,12 +259,12 @@
     ['余角与补角','两角和为 90° 互余，和为 180° 互补。不能因为它们画在一起就认定余补，要找直角或平角的条件。']
   ]],[
     level('认识图形元素','identify-geometric-solids--3d-figures- points_lines_and_planes recognizing_rays_lines_and_line_segments',[
-      task('由特征辨认立体','棱柱有两个全等且平行的多边形底面，棱锥只有一个底面。','先数底面，再看它们是不是同样的多边形。',function(a,b,c){var n=3+a;return q('模型的两个平行底面都是全等的 '+n+' 边形，其余面是矩形。这是什么立体？',n+' 棱柱','两底面全等且平行，所以是 '+n+' 棱柱，而不是棱锥。','choice',[n+' 棱锥','圆柱','球']);}),
-      task('端点辨识','线段有两个端点，射线有一个，直线没有。','看能否无止境延伸，以及从哪一个端点出发。',function(a,b){var A=String.fromCharCode(65+a),B=String.fromCharCode(65+b+13);return q('请给用 '+A+'、'+B+' 标记的图形特征配对。',[['从 '+A+' 经过 '+B+' 后一直延伸','射线 '+A+B],['只取 '+A+' 与 '+B+' 及其之间','线段 '+A+B],['从 '+A+'、'+B+' 所在方向向两端延伸','直线 '+A+B]],'端点一个是射线，两个是线段，没有端点是直线。','match');})
+      task('由特征辨认立体','棱柱有两个全等且平行的多边形底面，棱锥只有一个底面。','先数底面，再看它们是不是同样的多边形。',function(a,b,c){var n=3+a;return q('模型的两个平行底面都是全等的 '+n+' 边形，其余面是矩形。这是什么立体？',n+' 棱柱','两底面全等且平行，所以是 '+n+' 棱柱，而不是棱锥。','choice',[n+' 棱锥','圆柱','球'],{svg:prismSketch(n),label:'两个全等平行'+n+'边形底面的立体示意图'});}),
+      task('端点辨识','线段有两个端点，射线有一个，直线没有。','看能否无止境延伸，以及从哪一个端点出发。',function(a,b){var A=String.fromCharCode(65+a),B=String.fromCharCode(65+b+13);return q('请给图中用 '+A+'、'+B+' 标记的图形特征配对。',[['从 '+A+' 经过 '+B+' 后一直延伸','射线 '+A+B],['只取 '+A+' 与 '+B+' 及其之间','线段 '+A+B],['从 '+A+'、'+B+' 所在方向向两端延伸','直线 '+A+B]],'端点一个是射线，两个是线段，没有端点是直线。','match',null,{svg:rayLineSegmentSketch(A,B),label:'用'+A+'、'+B+'标记的线段、射线、直线示意图'});})
     ]),
     level('角的命名与拆分','angle-basics naming-angles angle_addition_postulate',[
-      task('规范命名角','命名 ∠ABC 时，B 是顶点。','先抄好顶点，再把两个边上的点写在两侧。',function(a,b,c){var A=String.fromCharCode(65+a%8),B=String.fromCharCode(74+b%8),O=String.fromCharCode(83+c%7);return q('两条射线 '+O+A+'、'+O+B+' 组成的角，哪种写法正确？','∠'+A+O+B,O+' 是两条射线共享的端点，必须在角名的中间。','choice',['∠'+O+A+B,'∠'+A+B+O,'∠'+B+A+O]);}),
-      task('从和求小角','总角度 = 一边到内部射线的角度 + 内部射线到另一边的角度。','从总角度扣去已知的部分。',function(a,b){var angle=15+2*a,all=angle+18+b;return q('∠AOC 是 '+all+'°，射线 OB 在它内部，∠AOB = '+angle+'°。求 ∠BOC 的度数。',all-angle,'内部射线把全角分成两部分，相减：'+all+' − '+angle+' = '+(all-angle)+'°。');})
+      task('规范命名角','命名 ∠ABC 时，B 是顶点。','先抄好顶点，再把两个边上的点写在两侧。',function(a,b,c){var A=String.fromCharCode(65+a%8),B=String.fromCharCode(74+b%8),O=String.fromCharCode(83+c%7);return q('如图所示，两条射线 '+O+A+'、'+O+B+' 组成的角，哪种写法正确？','∠'+A+O+B,O+' 是两条射线共享的端点，必须在角名的中间。','choice',['∠'+O+A+B,'∠'+A+B+O,'∠'+B+A+O],{svg:angleNamingSketch(A,O,B),label:'以'+O+'为顶点的角示意图'});}),
+      task('从和求小角','总角度 = 一边到内部射线的角度 + 内部射线到另一边的角度。','从总角度扣去已知的部分。',function(a,b){var angle=15+2*a,all=angle+18+b;return q('∠AOC 是 '+all+'°，射线 OB 在它内部，∠AOB = '+angle+'°。求 ∠BOC 的度数。',all-angle,'内部射线把全角分成两部分，相减：'+all+' − '+angle+' = '+(all-angle)+'°。','keypad',null,{svg:angleSketch(angle,'flat'),label:'射线OB在∠AOC内部的角拆分示意图'});})
     ]),
     level('余角与补角','complementary_and_supplementary_angles complementary-and-supplementary-angles--no-visual- identifying-supplementary-complementary-vertical',[
       task('拆分直角','互余的两角度数和是 90°。','看到小方角先识别直角，再减去给出的锐角。',function(a,b){var x=12+3*a+b;return q('直角被射线分成两个部分，补齐图中 ? 的度数。（示意图，不一定按比例）',90-x,'整个角是 90°，未知部分为 90 − '+x+' = '+(90-x)+'°。','svg',angleSketch(x,'right'));}),

@@ -435,10 +435,139 @@
     appendMessage('assistant', '对话已清空，随时可以把当前题目或不懂的概念发给我 🦊');
   }
 
+  var FAB_STORAGE_KEY = 'wc_math_tutor_fab_v1';
+
+  function loadFabPrefs() {
+    try {
+      var raw = global.localStorage && global.localStorage.getItem(FAB_STORAGE_KEY);
+      if (raw) {
+        var parsed = JSON.parse(raw);
+        if (parsed && typeof parsed === 'object') return parsed;
+      }
+    } catch (_) {}
+    return { collapsed: false, side: 'right', yPct: 0.78 };
+  }
+
+  function saveFabPrefs(prefs) {
+    try {
+      if (global.localStorage) global.localStorage.setItem(FAB_STORAGE_KEY, JSON.stringify(prefs));
+    } catch (_) {}
+  }
+
+  function initFabBehavior() {
+    var wrap = $('tutor-fab-wrap');
+    var fab = $('btn-tutor-fab');
+    var toggle = $('btn-tutor-fab-toggle');
+    if (!fab) return;
+    if (!wrap) {
+      fab.addEventListener('click', function () { open(); });
+      return;
+    }
+
+    var prefs = loadFabPrefs();
+    var justDragged = false;
+
+    function applyPrefs() {
+      var collapsed = !!prefs.collapsed;
+      wrap.classList.toggle('is-collapsed', collapsed);
+      wrap.classList.toggle('is-left', prefs.side === 'left');
+      if (toggle) {
+        toggle.textContent = collapsed ? '＋' : '−';
+        toggle.setAttribute('aria-label', collapsed ? '展开 AI 助教按钮' : '收起 AI 助教按钮');
+        toggle.setAttribute('title', collapsed ? '展开 AI 助教' : '收起按钮');
+      }
+      var vh = (typeof window !== 'undefined' && window.innerHeight) ? window.innerHeight : 800;
+      var yPct = typeof prefs.yPct === 'number' && isFinite(prefs.yPct) ? Math.max(0.14, Math.min(0.84, prefs.yPct)) : 0.78;
+      var topPx = Math.round(Math.max(66, Math.min(vh - 130, yPct * vh)));
+      wrap.style.top = topPx + 'px';
+      wrap.style.bottom = 'auto';
+      if (prefs.side === 'left') {
+        wrap.style.left = 'max(10px, calc(50% - var(--max-w) / 2 + 10px))';
+        wrap.style.right = 'auto';
+      } else {
+        wrap.style.right = 'max(10px, calc(50% - var(--max-w) / 2 + 10px))';
+        wrap.style.left = 'auto';
+      }
+    }
+
+    applyPrefs();
+
+    var drag = null;
+    wrap.addEventListener('pointerdown', function (e) {
+      if (e.button && e.button !== 0) return;
+      drag = {
+        id: e.pointerId,
+        sx: e.clientX,
+        sy: e.clientY,
+        rect: wrap.getBoundingClientRect(),
+        moved: false
+      };
+    });
+    window.addEventListener('pointermove', function (e) {
+      if (!drag || e.pointerId !== drag.id) return;
+      var dx = e.clientX - drag.sx, dy = e.clientY - drag.sy;
+      if (!drag.moved && Math.hypot(dx, dy) >= 8) {
+        drag.moved = true;
+        wrap.classList.add('is-dragging');
+      }
+      if (!drag.moved) return;
+      var vw = window.innerWidth || 400;
+      var vh = window.innerHeight || 800;
+      var nx = Math.max(6, Math.min(vw - drag.rect.width - 6, drag.rect.left + dx));
+      var ny = Math.max(60, Math.min(vh - 120, drag.rect.top + dy));
+      wrap.style.left = nx + 'px';
+      wrap.style.right = 'auto';
+      wrap.style.top = ny + 'px';
+      wrap.style.bottom = 'auto';
+    });
+    window.addEventListener('pointerup', function (e) {
+      if (!drag || e.pointerId !== drag.id) return;
+      var wasMoved = drag.moved;
+      wrap.classList.remove('is-dragging');
+      if (wasMoved) {
+        justDragged = true;
+        setTimeout(function () { justDragged = false; }, 0);
+        var r = wrap.getBoundingClientRect();
+        var vw = window.innerWidth || 400;
+        var vh = window.innerHeight || 800;
+        prefs.side = (r.left + r.width / 2 < vw / 2) ? 'left' : 'right';
+        prefs.yPct = Math.max(0.14, Math.min(0.84, r.top / Math.max(1, vh)));
+        saveFabPrefs(prefs);
+        applyPrefs();
+      }
+      drag = null;
+    });
+    window.addEventListener('pointercancel', function () {
+      drag = null;
+      wrap.classList.remove('is-dragging');
+    });
+    window.addEventListener('resize', applyPrefs);
+
+    fab.addEventListener('click', function () {
+      if (justDragged) return;
+      if (prefs.collapsed) {
+        prefs.collapsed = false;
+        saveFabPrefs(prefs);
+        applyPrefs();
+        return;
+      }
+      open();
+    });
+
+    if (toggle) {
+      toggle.addEventListener('click', function (e) {
+        e.stopPropagation();
+        if (justDragged) return;
+        prefs.collapsed = !prefs.collapsed;
+        saveFabPrefs(prefs);
+        applyPrefs();
+      });
+    }
+  }
+
   function init(opts) {
     contextProvider = opts && opts.getContext ? opts.getContext : null;
-    var fab = $('btn-tutor-fab');
-    if (fab) fab.addEventListener('click', function () { open(); });
+    initFabBehavior();
 
     var closeBtn = $('btn-tutor-close');
     if (closeBtn) closeBtn.addEventListener('click', close);
