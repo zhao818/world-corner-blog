@@ -9,7 +9,7 @@
 <meta name="description" content="在算法洪流中，守护清醒的微光。">
 <meta name="author" content="Tianbing Zhao">
 <link rel="canonical" href="https://worldcorner.xyz/tags/%E9%81%93%E5%BE%B7%E6%81%90%E6%85%8C/">
-<link crossorigin="anonymous" href="/assets/css/stylesheet.ec0319f4165bf6af95f7278ad6d2d56bf84511ebcfc1e9ec4d6a5e8e29034914.css" integrity="sha256-7AMZ9BZb9q&#43;V9yeK1tLVa/hFEevPwensTWpejikDSRQ=" rel="preload stylesheet" as="style">
+<link crossorigin="anonymous" href="/assets/css/stylesheet.e707ed783c4b1f0dfcff7a90a47a0eaca7b92b0d4898db117df22ba5c6179df7.css" integrity="sha256-5wfteDxLHw38/3qQpHoOrKe5Kw1ImNsRffIrpcYXnfc=" rel="preload stylesheet" as="style">
 <link rel="icon" href="https://worldcorner.xyz/favicon.ico">
 <link rel="icon" type="image/png" sizes="16x16" href="https://worldcorner.xyz/favicon-16x16.png">
 <link rel="icon" type="image/png" sizes="32x32" href="https://worldcorner.xyz/favicon-32x32.png">
@@ -24,34 +24,6 @@
         #theme-toggle,
         .top-link {
             display: none;
-        }
-
-    </style>
-    <style>
-        @media (prefers-color-scheme: dark) {
-            :root {
-                --theme: rgb(29, 30, 32);
-                --entry: rgb(46, 46, 51);
-                --primary: rgb(218, 218, 219);
-                --secondary: rgb(155, 156, 157);
-                --tertiary: rgb(65, 66, 68);
-                --content: rgb(196, 196, 197);
-                --hljs-bg: rgb(46, 46, 51);
-                --code-bg: rgb(55, 56, 62);
-                --border: rgb(51, 51, 51);
-            }
-
-            .list {
-                background: var(--theme);
-            }
-
-            .list:not(.dark)::-webkit-scrollbar-track {
-                background: 0 0;
-            }
-
-            .list:not(.dark)::-webkit-scrollbar-thumb {
-                border-color: var(--theme);
-            }
         }
 
     </style>
@@ -94,19 +66,9 @@
 </head>
 <body class="list" id="top">
 <script>
-    (() => {
-        const media = window.matchMedia('(prefers-color-scheme: dark)');
-        const syncTheme = () => {
-            let choice;
-            try { choice = localStorage.getItem('pref-theme'); } catch {}
-            document.body.classList.toggle('dark', choice === 'dark' || (choice !== 'light' && media.matches));
-        };
-        syncTheme();
-        if (media.addEventListener) media.addEventListener('change', syncTheme);
-        else if (media.addListener) media.addListener(syncTheme);
-        window.addEventListener('storage', e => { if (e.key === 'pref-theme' || e.key === null) syncTheme(); });
-        window.addEventListener('pageshow', syncTheme);
-    })();
+    if (localStorage.getItem("pref-theme") === "dark") {
+        document.body.classList.add('dark');
+    }
 
 </script>
 
@@ -152,9 +114,21 @@
                 </a>
             </li>
             <li>
+                <a href="https://worldcorner.xyz/posts/" title="文章"
+                class="nav-btn nav-menu-posts">
+                    <span>文章</span>
+                </a>
+            </li>
+            <li>
                 <a href="https://worldcorner.xyz/graph/" title="星图"
                 class="nav-btn nav-menu-graph">
                     <span>星图</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://worldcorner.xyz/archives/" title="归档"
+                class="nav-btn nav-menu-archives">
+                    <span>归档</span>
                 </a>
             </li>
             <li>
@@ -183,27 +157,15 @@ document.addEventListener('click', function (e) {
     道德恐慌
   </h1>
 </header>
-
-<article class="post-entry tag-entry"> 
-  <header class="entry-header">
-    <h2>真的是手机造成的吗？——读 Boston Review《Is It the Phones?》
-    </h2>
-  </header>
-  <div class="entry-content">
-    <p> 深读笔记 · 归纳总结，不是逐字翻译。 核心观点：手机有害的证据被夸大了，像一场道德恐慌。 原文：Boston Review《Is It the Phones?》，作者 Lorna Finlayson，2026 年 11 月 12 日，全文免费。
-核心观点 作者认为，手机有害的证据被夸大了，像一场道德恐慌（dào dé kǒng huāng）。手机可能确实有伤害，但证据比大家想的弱很多。
-证据比想的弱 2019 年，Przybylski 和 Orben 分析大数据，发现数字技术最多只解释青少年幸福感 0.4% 的差异，跟常吃土豆的影响差不多。 2022 年一项荟萃分析说，社交媒体和幸福感的关系&#34;非常接近零&#34;。 相关（xiāng guān）不等于因果（yīn guǒ）：手机和睡不好有关，也可能是睡不着才玩手机。 青少年自杀在美英 2007 年后上升了，但各年龄段都上升了；欧洲青少年自杀率 2012 到 2019 年反而下降了 26%，手机的解释不太合得上。 禁手机和戒断也没什么用 英国《柳叶刀》2025 年 4 月的研究发现，禁手机和学生行为、成绩、心理健康几乎没有关系。 2025 年一项荟萃分析说，戒断社交媒体对情绪和生活满意度都没有明显作用。 拿手机跟吸烟比也不成立：吸烟到 1960 年已经有研究说吸烟者得肺癌的概率是 45 倍，手机没有类似的证据。Haugen 的 Instagram 内部研究，NPR 评价为&#34;最终没有定论&#34;。 作者真正担心的是监控和控制 作者自己也讨厌手机，自己不用手机。她真正担心的是另一件事：
-年龄验证要交身份证或人脸信息； 禁令可能让最需要帮助的孩子失去网上的信息和支持； 禁手机也让政客看起来&#34;在做事&#34;，却转移了大家对贫困、经济不稳定、气候这些更大问题的注意。 禁令的代价 英国学校执行新规定，平均花了教师和管理人员 102 小时。 纽约 2006 年的禁令让家庭每年花 180 美元在校外存手机，2015 年取消了，而且主要影响穷孩子。 可复用的框架：道德恐慌三件套 下次再看到&#34;XX 正在毁掉下一代&#34;的说法，可以拿这三件套对一对：
-...</p>
-  </div>
-  <footer class="entry-footer"><span title='2026-12-08 00:00:00 +0800 +0800'>2026年12月8日</span>&nbsp;·&nbsp;Tianbing Zhao</footer>
-  <a class="entry-link" aria-label="post link to 真的是手机造成的吗？——读 Boston Review《Is It the Phones?》" href="https://worldcorner.xyz/posts/era-observation/2026-12-08-is-it-the-phones/"></a>
-</article>
     </main>
     
 <footer class="footer">
     <span>&copy; 2026 <a href="https://worldcorner.xyz/">世界一隅</a></span>
     <span>
+        <a href="https://worldcorner.xyz/index.xml" title="RSS">RSS</a>
+        &middot;
+        <a href="/archives/">归档</a>
+        &middot;
         由
         <a href="https://gohugo.io/" rel="noopener noreferrer" target="_blank">Hugo</a> &
         <a href="https://github.com/adityatelange/hugo-PaperMod/" rel="noopener" target="_blank">PaperMod</a>
@@ -847,7 +809,7 @@ if (typeof navigator !== 'undefined' && 'serviceWorker' in navigator && /^https?
     var mybutton = document.getElementById("top-link");
     if (mybutton) {
         window.addEventListener('scroll', function () {
-            if (document.body.scrollTop > 800 || document.documentElement.scrollTop > 800) {
+            if (document.body.scrollTop > 1200 || document.documentElement.scrollTop > 1200) {
                 mybutton.style.visibility = "visible";
                 mybutton.style.opacity = "1";
             } else {

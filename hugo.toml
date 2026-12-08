@@ -13,18 +13,30 @@ defaultContentLanguage = 'zh'
 [markup.goldmark.renderer]
   unsafe = true
 
-# ---- 沉浸式顶部导航（静室 + 星图 + 搜索）----
+# ---- 沉浸式顶部导航（静室 + 文章 + 星图 + 归档 + 搜索）----
 [[menu.main]]
   name = "静室"
   url = "/inner/"
-  weight = 85
+  weight = 80
   identifier = "menu-inner"
+
+[[menu.main]]
+  name = "文章"
+  url = "/posts/"
+  weight = 84
+  identifier = "menu-posts"
 
 [[menu.main]]
   name = "星图"
   url = "/graph/"
-  weight = 90
+  weight = 88
   identifier = "menu-graph"
+
+[[menu.main]]
+  name = "归档"
+  url = "/archives/"
+  weight = 92
+  identifier = "menu-archives"
 
 [[menu.main]]
   name = "搜索"
@@ -58,14 +70,26 @@ defaultContentLanguage = 'zh'
   [[languages.en.menu.main]]
     name = "Sanctuary"
     url = "/en/inner/"
-    weight = 85
+    weight = 80
     identifier = "menu-inner"
+
+  [[languages.en.menu.main]]
+    name = "Essays"
+    url = "/en/posts/"
+    weight = 84
+    identifier = "menu-posts"
 
   [[languages.en.menu.main]]
     name = "Graph"
     url = "/en/graph/"
-    weight = 90
+    weight = 88
     identifier = "menu-graph"
+
+  [[languages.en.menu.main]]
+    name = "Archives"
+    url = "/en/archives/"
+    weight = 92
+    identifier = "menu-archives"
 
   [[languages.en.menu.main]]
     name = "Search"
@@ -76,11 +100,14 @@ defaultContentLanguage = 'zh'
 [params]
   env = 'production'
   ShowToc = true
+  ShowCodeCopyButtons = true
+  ShowPostNavLinks = true
+  comments = true
   title = '世界一隅'
   description = '在算法洪流中，守护清醒的微光。'
   DateFormat = '2006年1月2日'
   author = 'Tianbing Zhao'
-  defaultTheme = 'auto'
+  defaultTheme = 'light'
   [params.label]
     text = '世界一隅'
     icon = '/images/mark.svg'

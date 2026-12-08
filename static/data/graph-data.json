@@ -1,13 +1,88 @@
 {
   "generatedAt": "2026-11-08",
   "stats": {
-    "articlesCount": 76,
-    "tagsCount": 163,
-    "nodesCount": 239,
-    "linksCount": 281,
-    "backlinksArticlesCount": 4
+    "articlesCount": 91,
+    "tagsCount": 182,
+    "nodesCount": 273,
+    "linksCount": 337,
+    "backlinksArticlesCount": 19
   },
   "nodes": [
+    {
+      "id": "/email-updates/",
+      "title": "邮件订阅",
+      "url": "/email-updates/",
+      "type": "article",
+      "lang": "zh",
+      "section": "root",
+      "sectionKey": "root",
+      "tags": [],
+      "date": "",
+      "description": "管理世界一隅的文章、新应用和重要更新邮件。",
+      "val": 9,
+      "incomingCount": 1,
+      "outgoingCount": 0
+    },
+    {
+      "id": "/downloads/android-drop/",
+      "title": "安卓拖拽传文件",
+      "url": "/downloads/android-drop/",
+      "type": "article",
+      "lang": "zh",
+      "section": "软件下载",
+      "sectionKey": "downloads",
+      "tags": [],
+      "date": "",
+      "description": "下载 Windows 软件安装包，把电脑里的文件拖到纸飞机图标，就能发送到自己绑定的安卓手机。",
+      "val": 9,
+      "incomingCount": 1,
+      "outgoingCount": 0
+    },
+    {
+      "id": "/downloads/apps/",
+      "title": "安卓应用下载",
+      "url": "/downloads/apps/",
+      "type": "article",
+      "lang": "zh",
+      "section": "软件下载",
+      "sectionKey": "downloads",
+      "tags": [],
+      "date": "",
+      "description": "安卓应用 APK 软件下载，包括世界一隅、工程填报、电熔焊机、数学冒险和远控随行。",
+      "val": 10,
+      "incomingCount": 1,
+      "outgoingCount": 1
+    },
+    {
+      "id": "/downloads/litecad/",
+      "title": "轻图 CAD",
+      "url": "/downloads/litecad/",
+      "type": "article",
+      "lang": "zh",
+      "section": "软件下载",
+      "sectionKey": "downloads",
+      "tags": [],
+      "date": "",
+      "description": "在浏览器本地查看、测量和编辑二维 CAD 图纸。",
+      "val": 9,
+      "incomingCount": 1,
+      "outgoingCount": 0
+    },
+    {
+      "id": "/downloads/",
+      "title": "软件下载",
+      "url": "/downloads/",
+      "type": "article",
+      "lang": "zh",
+      "section": "软件下载",
+      "sectionKey": "downloads",
+      "tags": [],
+      "date": "",
+      "description": "下载安卓应用 APK 和 Windows 软件安装包。",
+      "val": 9,
+      "incomingCount": 0,
+      "outgoingCount": 3
+    },
     {
       "id": "/pitfalls/pit-astrbot-xml-double-wrap/",
       "title": "AstrBot 公众号被动回复 XML 二次包装导致微信无法解析",
@@ -94,8 +169,8 @@
       "tags": [],
       "date": "2026-06-13",
       "description": "",
-      "val": 6,
-      "incomingCount": 0,
+      "val": 9,
+      "incomingCount": 1,
       "outgoingCount": 0
     },
     {
@@ -109,9 +184,9 @@
       "tags": [],
       "date": "2026-06-13",
       "description": "",
-      "val": 6,
+      "val": 7,
       "incomingCount": 0,
-      "outgoingCount": 0
+      "outgoingCount": 1
     },
     {
       "id": "/pitfalls/pit-hugo-skip-full-build/",
@@ -249,13 +324,143 @@
       "outgoingCount": 0
     },
     {
+      "id": "/posts/civilization-ladder/00-intro/",
+      "title": "我们为什么要爬一座看不见的阶梯",
+      "url": "/posts/civilization-ladder/00-intro/",
+      "type": "article",
+      "lang": "zh",
+      "section": "文明阶梯",
+      "sectionKey": "civilization-ladder",
+      "tags": [
+        "文明阶梯",
+        "序言"
+      ],
+      "date": "2026-08-27",
+      "description": "从'安静坐五分钟'的难受说起:一个时代的人同时感到空、同时停不下来,这不是个人的病,是文明走到某级台阶的必然。外部已被喂饱,下一个没被喂饱的是内心——这就是我们点亮灯塔的原因。",
+      "val": 6,
+      "incomingCount": 0,
+      "outgoingCount": 0
+    },
+    {
+      "id": "/posts/civilization-ladder/01-feed-the-first-step/",
+      "title": "喂饱:文明的第一级阶梯",
+      "url": "/posts/civilization-ladder/01-feed-the-first-step/",
+      "type": "article",
+      "lang": "zh",
+      "section": "文明阶梯",
+      "sectionKey": "civilization-ladder",
+      "tags": [
+        "文明阶梯",
+        "喂养"
+      ],
+      "date": "2026-08-27",
+      "description": "从狩猎采集到农业到工业食品,人一次次从'找吃的'里被解放;解放出的时间和精力,才是思想、科学、艺术的前提。工具是延伸,喂养是发动机。",
+      "val": 6,
+      "incomingCount": 0,
+      "outgoingCount": 0
+    },
+    {
+      "id": "/posts/civilization-ladder/02-hungry-beyond-the-body/",
+      "title": "人不止一层饿",
+      "url": "/posts/civilization-ladder/02-hungry-beyond-the-body/",
+      "type": "article",
+      "lang": "zh",
+      "section": "文明阶梯",
+      "sectionKey": "civilization-ladder",
+      "tags": [
+        "文明阶梯",
+        "饥饿",
+        "精神喂养"
+      ],
+      "date": "2026-08-27",
+      "description": "饿是有共同症状的:空虚、渴求、烦躁、停不下来。刷视频的当代人,是饿疯了乱吃的人——算法喂的是没有营养的'假食物'。下一场真正的文明升级,是把思想变成人人可得的'口粮'。",
+      "val": 6,
+      "incomingCount": 0,
+      "outgoingCount": 0
+    },
+    {
+      "id": "/posts/civilization-ladder/03-happiness-is-upgrade/",
+      "title": "幸福就是升级",
+      "url": "/posts/civilization-ladder/03-happiness-is-upgrade/",
+      "type": "article",
+      "lang": "zh",
+      "section": "文明阶梯",
+      "sectionKey": "civilization-ladder",
+      "tags": [
+        "文明阶梯",
+        "幸福",
+        "升级"
+      ],
+      "date": "2026-08-27",
+      "description": "修炼=追求幸福,文明升级=让更多人更层的需求被满足。两个看似无关的目标,其实是同一件事:把'需求被满足的水平'再推高一级。看清自己饿在哪一层,就是幸福的起点。",
+      "val": 6,
+      "incomingCount": 0,
+      "outgoingCount": 0
+    },
+    {
+      "id": "/posts/civilization-ladder/04-lighthouse/",
+      "title": "灯塔:我们唯一能做的事",
+      "url": "/posts/civilization-ladder/04-lighthouse/",
+      "type": "article",
+      "lang": "zh",
+      "section": "文明阶梯",
+      "sectionKey": "civilization-ladder",
+      "tags": [
+        "文明阶梯",
+        "灯塔",
+        "传灯"
+      ],
+      "date": "2026-08-27",
+      "description": "幸福函数里装着别人的痛苦:你心修得再好,身处一个被消耗的世界,你无法独善其身。但这不是要你去'利他',而是要让身边足够多的人注意到同一个焦点。灯塔只负责亮,不负责导航。",
+      "val": 6,
+      "incomingCount": 0,
+      "outgoingCount": 0
+    },
+    {
+      "id": "/posts/civilization-ladder/05-daily-practice/",
+      "title": "文明的阶梯:每日必修与总纲",
+      "url": "/posts/civilization-ladder/05-daily-practice/",
+      "type": "article",
+      "lang": "zh",
+      "section": "文明阶梯",
+      "sectionKey": "civilization-ladder",
+      "tags": [
+        "文明阶梯",
+        "每日必修",
+        "知行合一"
+      ],
+      "date": "2026-08-27",
+      "description": "知行合一:四篇论证延伸出四样每日必修。早晨喂身体,定刻喂思想,日中觉察需求,夜晚传灯。把'文明在内心升级'这个大命题,落成一天里看得见、做得到的四件事。",
+      "val": 6,
+      "incomingCount": 0,
+      "outgoingCount": 0
+    },
+    {
+      "id": "/posts/civilization-ladder/06-epilogue/",
+      "title": "一群人亮起来",
+      "url": "/posts/civilization-ladder/06-epilogue/",
+      "type": "article",
+      "lang": "zh",
+      "section": "文明阶梯",
+      "sectionKey": "civilization-ladder",
+      "tags": [
+        "文明阶梯",
+        "跋"
+      ],
+      "date": "2026-08-27",
+      "description": "跋。回望全书:喂饱→内心之饿→幸福即升级→传灯。文明的每一级台阶,都是一群人一起站上去的。你不需要成为灯塔,你只需要先亮起来。",
+      "val": 6,
+      "incomingCount": 0,
+      "outgoingCount": 0
+    },
+    {
       "id": "/en/posts/era-observation/2026-08-31-trust-crisis-group-side/",
       "title": "Individuals Are Changing Currency; the Group Awaits Recasting: Trust Crisis · Group-Side Observation",
       "url": "/en/posts/era-observation/2026-08-31-trust-crisis-group-side/",
       "type": "article",
       "lang": "en",
-      "section": "posts",
-      "sectionKey": "posts",
+      "section": "时代观察",
+      "sectionKey": "era-observation",
       "tags": [
         "trust crisis",
         "social observation",
@@ -274,8 +479,8 @@
       "url": "/posts/era-observation/2026-08-31-trust-crisis-group-side/",
       "type": "article",
       "lang": "zh",
-      "section": "posts",
-      "sectionKey": "posts",
+      "section": "时代观察",
+      "sectionKey": "era-observation",
       "tags": [
         "信任危机",
         "社会观察",
@@ -284,9 +489,9 @@
       ],
       "date": "2026-08-31",
       "description": "个体侧讲完『你怎么走』,还剩一个问题:整个时代处在什么状况?七个症状、一套索引、五条边界——旧信任体系整体失灵,社会进入信用重铸期。",
-      "val": 18,
-      "incomingCount": 4,
-      "outgoingCount": 0
+      "val": 22,
+      "incomingCount": 5,
+      "outgoingCount": 1
     },
     {
       "id": "/en/posts/era-observation/2026-09-02-trust-ethics/",
@@ -294,8 +499,8 @@
       "url": "/en/posts/era-observation/2026-09-02-trust-ethics/",
       "type": "article",
       "lang": "en",
-      "section": "posts",
-      "sectionKey": "posts",
+      "section": "时代观察",
+      "sectionKey": "era-observation",
       "tags": [
         "trust crisis",
         "ethics",
@@ -315,8 +520,8 @@
       "url": "/posts/era-observation/2026-09-02-trust-ethics/",
       "type": "article",
       "lang": "zh",
-      "section": "posts",
-      "sectionKey": "posts",
+      "section": "时代观察",
+      "sectionKey": "era-observation",
       "tags": [
         "信任危机",
         "伦理",
@@ -326,8 +531,8 @@
       ],
       "date": "2026-09-02",
       "description": "信任系列 · 上游篇(供给篇):本源论讲需求侧——个体这台机器靠可预测性活命;这篇讲供给侧——那份「说话算话」,社会是怎么一年年生产出来的。伦理不是道德说教,是那台给行为可预测性供货的供水机。边界是磨出来的、法律是伦理的欠条;伦理有工厂,工厂有厂主,厂主抢的是对错的出厂设置。",
-      "val": 15,
-      "incomingCount": 2,
+      "val": 18,
+      "incomingCount": 3,
       "outgoingCount": 3
     },
     {
@@ -336,8 +541,8 @@
       "url": "/en/posts/era-observation/2026-09-02-trust-origin/",
       "type": "article",
       "lang": "en",
-      "section": "posts",
-      "sectionKey": "posts",
+      "section": "时代观察",
+      "sectionKey": "era-observation",
       "tags": [
         "trust crisis",
         "social observation",
@@ -356,8 +561,8 @@
       "url": "/posts/era-observation/2026-09-02-trust-origin/",
       "type": "article",
       "lang": "zh",
-      "section": "posts",
-      "sectionKey": "posts",
+      "section": "时代观察",
+      "sectionKey": "era-observation",
       "tags": [
         "信任危机",
         "社会观察",
@@ -367,8 +572,8 @@
       "date": "2026-09-02",
       "description": "信任系列 · 本源篇(底层总纲):信任不是道德品性,是群居生物对他人行为可预测性的依赖——一个生存装置。装置崩坏,人先慌;慌到极致,人往两头跑;跑出去的样子,被安全感模型焊死一辈子。个体侧讲『怎么走』,群体侧讲『往哪走』,这篇讲的是它们共同的地基:信任是什么、为什么必须信任、为什么裂痕缝不上。",
       "val": 24,
-      "incomingCount": 6,
-      "outgoingCount": 0
+      "incomingCount": 7,
+      "outgoingCount": 3
     },
     {
       "id": "/en/posts/era-observation/2026-09-03-trust-ethics-addendum/",
@@ -376,8 +581,8 @@
       "url": "/en/posts/era-observation/2026-09-03-trust-ethics-addendum/",
       "type": "article",
       "lang": "en",
-      "section": "posts",
-      "sectionKey": "posts",
+      "section": "时代观察",
+      "sectionKey": "era-observation",
       "tags": [
         "trust crisis",
         "ethics",
@@ -397,8 +602,8 @@
       "url": "/posts/era-observation/2026-09-03-trust-ethics-addendum/",
       "type": "article",
       "lang": "zh",
-      "section": "posts",
-      "sectionKey": "posts",
+      "section": "时代观察",
+      "sectionKey": "era-observation",
       "tags": [
         "信任危机",
         "伦理",
@@ -418,8 +623,8 @@
       "url": "/en/posts/era-observation/2026-09-07-pseudo-demand/",
       "type": "article",
       "lang": "en",
-      "section": "posts",
-      "sectionKey": "posts",
+      "section": "时代观察",
+      "sectionKey": "era-observation",
       "tags": [
         "pseudo-demand",
         "consumerism",
@@ -440,8 +645,8 @@
       "url": "/posts/era-observation/2026-09-07-pseudo-demand/",
       "type": "article",
       "lang": "zh",
-      "section": "posts",
-      "sectionKey": "posts",
+      "section": "时代观察",
+      "sectionKey": "era-observation",
       "tags": [
         "伪需求",
         "消费主义",
@@ -462,8 +667,8 @@
       "url": "/posts/era-observation/2026-09-08-hidden-poverty/",
       "type": "article",
       "lang": "zh",
-      "section": "posts",
-      "sectionKey": "posts",
+      "section": "时代观察",
+      "sectionKey": "era-observation",
       "tags": [
         "隐性贫困",
         "脱贫攻坚",
@@ -479,13 +684,76 @@
       "outgoingCount": 0
     },
     {
+      "id": "/posts/era-observation/2026-12-08-how-to-save-science/",
+      "title": "科学不只是赚钱的工具，更是民主的前提——读 Boston Review《How to Save Science》",
+      "url": "/posts/era-observation/2026-12-08-how-to-save-science/",
+      "type": "article",
+      "lang": "zh",
+      "section": "时代观察",
+      "sectionKey": "era-observation",
+      "tags": [
+        "科学",
+        "公共品",
+        "民主",
+        "时代观察",
+        "认知成长"
+      ],
+      "date": "2026-12-08",
+      "description": "深读笔记 · Boston Review《How to Save Science》（Zeynep Pamuk，2026-08-25）：特朗普政府的打击只是导火索，战后科学资助模式本身就缺少民主正当性；作者主张把科学真正变成公共品，让公众参与决定研究方向。",
+      "val": 15,
+      "incomingCount": 2,
+      "outgoingCount": 3
+    },
+    {
+      "id": "/posts/era-observation/2026-12-08-is-it-the-phones/",
+      "title": "真的是手机造成的吗？——读 Boston Review《Is It the Phones?》",
+      "url": "/posts/era-observation/2026-12-08-is-it-the-phones/",
+      "type": "article",
+      "lang": "zh",
+      "section": "时代观察",
+      "sectionKey": "era-observation",
+      "tags": [
+        "手机",
+        "社交媒体",
+        "道德恐慌",
+        "时代观察",
+        "认知成长"
+      ],
+      "date": "2026-12-08",
+      "description": "深读笔记 · Boston Review《Is It the Phones?》（Lorna Finlayson，2026-11-12）：手机有害的证据被夸大了，像一场道德恐慌；禁手机和戒断也没什么用；作者真正担心的是监控和控制。",
+      "val": 15,
+      "incomingCount": 2,
+      "outgoingCount": 3
+    },
+    {
+      "id": "/posts/era-observation/2026-12-08-singapore-strategies/",
+      "title": "新加坡的两种安全战略：水成功了，食物没成——读 Aeon《The Singapore strategies》",
+      "url": "/posts/era-observation/2026-12-08-singapore-strategies/",
+      "type": "article",
+      "lang": "zh",
+      "section": "时代观察",
+      "sectionKey": "era-observation",
+      "tags": [
+        "新加坡",
+        "粮食安全",
+        "水安全",
+        "时代观察",
+        "认知成长"
+      ],
+      "date": "2026-12-08",
+      "description": "深读笔记 · Aeon《The Singapore strategies》（Peter A. Coclanis，2026-08-31）：新加坡的水做成了，食物没成；核心问题是技术能实现的目标，是否值得社会为之付出代价。",
+      "val": 14,
+      "incomingCount": 2,
+      "outgoingCount": 2
+    },
+    {
       "id": "/en/posts/learning/2026-05-01-learning-as-kernel-reconstruction/",
       "title": "The Essence of Learning Is Re-Indexing the Mind — When Learning Disposition Becomes the Kernel of the AI Age",
       "url": "/en/posts/learning/2026-05-01-learning-as-kernel-reconstruction/",
       "type": "article",
       "lang": "en",
-      "section": "posts",
-      "sectionKey": "posts",
+      "section": "认知成长",
+      "sectionKey": "learning",
       "tags": [
         "learning",
         "AI era",
@@ -506,8 +774,8 @@
       "url": "/posts/learning/2026-05-01-learning-as-kernel-reconstruction/",
       "type": "article",
       "lang": "zh",
-      "section": "posts",
-      "sectionKey": "posts",
+      "section": "认知成长",
+      "sectionKey": "learning",
       "tags": [
         "学习",
         "AI时代",
@@ -518,8 +786,8 @@
       ],
       "date": "2026-05-01",
       "description": "在AI算力爆炸时代，学习不再是知识获取，而是内心的重新索引。",
-      "val": 6,
-      "incomingCount": 0,
+      "val": 12,
+      "incomingCount": 2,
       "outgoingCount": 0
     },
     {
@@ -528,8 +796,8 @@
       "url": "/posts/learning/economic-thinking/",
       "type": "article",
       "lang": "zh",
-      "section": "posts",
-      "sectionKey": "posts",
+      "section": "认知成长",
+      "sectionKey": "learning",
       "tags": [
         "经济学",
         "思维",
@@ -537,8 +805,8 @@
       ],
       "date": "2026-06-12",
       "description": "为什么钻石比水贵，水却比钻石重要？经济学的答案让你重新认识世界。",
-      "val": 6,
-      "incomingCount": 0,
+      "val": 9,
+      "incomingCount": 1,
       "outgoingCount": 0
     },
     {
@@ -547,17 +815,17 @@
       "url": "/posts/learning/trigonometry-learning-guide/",
       "type": "article",
       "lang": "zh",
-      "section": "posts",
-      "sectionKey": "posts",
+      "section": "认知成长",
+      "sectionKey": "learning",
       "tags": [
         "数学教育",
-        "系统思维geek"
+        "系统思维"
       ],
       "date": "2026-05-03",
       "description": "把角度当作时间，把圆当作状态空间，把 sin 和 cos 当作投影函数——三角函数不是需要背诵的公式库，而是一个几何直觉的 API。",
-      "val": 6,
+      "val": 9,
       "incomingCount": 0,
-      "outgoingCount": 0
+      "outgoingCount": 3
     },
     {
       "id": "/en/posts/systems-thinking/2026-03-28-the-crisis-before-the-monsoon/",
@@ -565,8 +833,8 @@
       "url": "/en/posts/systems-thinking/2026-03-28-the-crisis-before-the-monsoon/",
       "type": "article",
       "lang": "en",
-      "section": "posts",
-      "sectionKey": "posts",
+      "section": "系统思维",
+      "sectionKey": "systems-thinking",
       "tags": [
         "systems engineering",
         "project management",
@@ -585,8 +853,8 @@
       "url": "/posts/systems-thinking/2026-03-28-the-crisis-before-the-monsoon/",
       "type": "article",
       "lang": "zh",
-      "section": "posts",
-      "sectionKey": "posts",
+      "section": "系统思维",
+      "sectionKey": "systems-thinking",
       "tags": [
         "系统工程",
         "项目管理",
@@ -605,8 +873,8 @@
       "url": "/posts/systems-thinking/2026-05-01-modern-compensation-self-rescue/",
       "type": "article",
       "lang": "zh",
-      "section": "posts",
-      "sectionKey": "posts",
+      "section": "系统思维",
+      "sectionKey": "systems-thinking",
       "tags": [
         "AI",
         "心理健康",
@@ -626,8 +894,8 @@
       "url": "/posts/systems-thinking/2026-05-01-the-api-of-relationships/",
       "type": "article",
       "lang": "zh",
-      "section": "posts",
-      "sectionKey": "posts",
+      "section": "系统思维",
+      "sectionKey": "systems-thinking",
       "tags": [
         "关系系统论",
         "社交哲学",
@@ -647,8 +915,8 @@
       "url": "/posts/systems-thinking/2026-06-08-signal-loss-in-yongde/",
       "type": "article",
       "lang": "zh",
-      "section": "posts",
-      "sectionKey": "posts",
+      "section": "系统思维",
+      "sectionKey": "systems-thinking",
       "tags": [
         "系统工程",
         "项目管理",
@@ -666,8 +934,8 @@
       "url": "/posts/systems-thinking/2026-06-13-intro-literary-happiness/",
       "type": "article",
       "lang": "zh",
-      "section": "posts",
-      "sectionKey": "posts",
+      "section": "系统思维",
+      "sectionKey": "systems-thinking",
       "tags": [
         "文学",
         "心灵圆满",
@@ -686,8 +954,8 @@
       "url": "/posts/systems-thinking/2026-06-14-ch1-children-know-answer/",
       "type": "article",
       "lang": "zh",
-      "section": "posts",
-      "sectionKey": "posts",
+      "section": "系统思维",
+      "sectionKey": "systems-thinking",
       "tags": [
         "小王子",
         "夏洛的网",
@@ -707,8 +975,8 @@
       "url": "/posts/systems-thinking/2026-06-15-ch2-farewell-lesson/",
       "type": "article",
       "lang": "zh",
-      "section": "posts",
-      "sectionKey": "posts",
+      "section": "系统思维",
+      "sectionKey": "systems-thinking",
       "tags": [
         "告别",
         "和解",
@@ -728,8 +996,8 @@
       "url": "/posts/systems-thinking/2026-06-16-ch3-four-faces-of-love/",
       "type": "article",
       "lang": "zh",
-      "section": "posts",
-      "sectionKey": "posts",
+      "section": "系统思维",
+      "sectionKey": "systems-thinking",
       "tags": [
         "爱",
         "成长",
@@ -749,8 +1017,8 @@
       "url": "/posts/systems-thinking/2026-06-17-ch4-qiongyao-part1/",
       "type": "article",
       "lang": "zh",
-      "section": "posts",
-      "sectionKey": "posts",
+      "section": "系统思维",
+      "sectionKey": "systems-thinking",
       "tags": [
         "琼瑶",
         "爱情",
@@ -770,8 +1038,8 @@
       "url": "/posts/systems-thinking/2026-06-18-ch5-qiongyao-part2/",
       "type": "article",
       "lang": "zh",
-      "section": "posts",
-      "sectionKey": "posts",
+      "section": "系统思维",
+      "sectionKey": "systems-thinking",
       "tags": [
         "琼瑶",
         "觉悟",
@@ -791,8 +1059,8 @@
       "url": "/posts/systems-thinking/2026-06-19-ch6-dimension-upgrade/",
       "type": "article",
       "lang": "zh",
-      "section": "posts",
-      "sectionKey": "posts",
+      "section": "系统思维",
+      "sectionKey": "systems-thinking",
       "tags": [
         "升维",
         "练习",
@@ -812,8 +1080,8 @@
       "url": "/posts/systems-thinking/2026-06-20-intro-thought-expression/",
       "type": "article",
       "lang": "zh",
-      "section": "posts",
-      "sectionKey": "posts",
+      "section": "系统思维",
+      "sectionKey": "systems-thinking",
       "tags": [
         "幸福",
         "思想",
@@ -822,8 +1090,8 @@
       ],
       "date": "2026-06-20",
       "description": "思想不是天生的火把，而是碰撞后擦出的火星——它必须先被说出来，才能找到属于它的真理之路。",
-      "val": 6,
-      "incomingCount": 0,
+      "val": 9,
+      "incomingCount": 1,
       "outgoingCount": 0
     },
     {
@@ -832,8 +1100,8 @@
       "url": "/posts/systems-thinking/2026-06-21-ch1-transcending-instinct/",
       "type": "article",
       "lang": "zh",
-      "section": "posts",
-      "sectionKey": "posts",
+      "section": "系统思维",
+      "sectionKey": "systems-thinking",
       "tags": [
         "幸福",
         "本能",
@@ -855,8 +1123,8 @@
       "url": "/posts/systems-thinking/2026-06-22-ch2-instinct-vs-technology/",
       "type": "article",
       "lang": "zh",
-      "section": "posts",
-      "sectionKey": "posts",
+      "section": "系统思维",
+      "sectionKey": "systems-thinking",
       "tags": [
         "本能",
         "科技",
@@ -878,8 +1146,8 @@
       "url": "/posts/systems-thinking/2026-06-23-ch3-stuck-in-history/",
       "type": "article",
       "lang": "zh",
-      "section": "posts",
-      "sectionKey": "posts",
+      "section": "系统思维",
+      "sectionKey": "systems-thinking",
       "tags": [
         "意义危机",
         "现代性",
@@ -899,8 +1167,8 @@
       "url": "/posts/systems-thinking/2026-06-24-ch4-collective-escape/",
       "type": "article",
       "lang": "zh",
-      "section": "posts",
-      "sectionKey": "posts",
+      "section": "系统思维",
+      "sectionKey": "systems-thinking",
       "tags": [
         "逃离",
         "工作异化",
@@ -921,8 +1189,8 @@
       "url": "/posts/systems-thinking/2026-06-25-ch5-from-should-to-want/",
       "type": "article",
       "lang": "zh",
-      "section": "posts",
-      "sectionKey": "posts",
+      "section": "系统思维",
+      "sectionKey": "systems-thinking",
       "tags": [
         "个体觉醒",
         "自我认同",
@@ -942,8 +1210,8 @@
       "url": "/posts/systems-thinking/2026-06-26-ch6-fourth-dimension/",
       "type": "article",
       "lang": "zh",
-      "section": "posts",
-      "sectionKey": "posts",
+      "section": "系统思维",
+      "sectionKey": "systems-thinking",
       "tags": [
         "虚拟世界",
         "动漫",
@@ -964,8 +1232,8 @@
       "url": "/posts/systems-thinking/2026-06-27-finale-inner-ruler/",
       "type": "article",
       "lang": "zh",
-      "section": "posts",
-      "sectionKey": "posts",
+      "section": "系统思维",
+      "sectionKey": "systems-thinking",
       "tags": [
         "内在尺度",
         "维特根斯坦",
@@ -986,8 +1254,8 @@
       "url": "/posts/systems-thinking/2026-07-23-deepseek-watershed/",
       "type": "article",
       "lang": "zh",
-      "section": "posts",
-      "sectionKey": "posts",
+      "section": "系统思维",
+      "sectionKey": "systems-thinking",
       "tags": [
         "DeepSeek",
         "AI",
@@ -1006,8 +1274,8 @@
       "url": "/posts/systems-thinking/ai-no-means-yes/",
       "type": "article",
       "lang": "zh",
-      "section": "posts",
-      "sectionKey": "posts",
+      "section": "系统思维",
+      "sectionKey": "systems-thinking",
       "tags": [
         "AI",
         "方法论",
@@ -1016,8 +1284,8 @@
       ],
       "date": "2026-06-11",
       "description": "AI的'不'不是拒绝，是缺了一块拼图。你补上，它就通了。",
-      "val": 6,
-      "incomingCount": 0,
+      "val": 9,
+      "incomingCount": 1,
       "outgoingCount": 0
     },
     {
@@ -1026,8 +1294,8 @@
       "url": "/posts/systems-thinking/civilization-key-factor/",
       "type": "article",
       "lang": "zh",
-      "section": "posts",
-      "sectionKey": "posts",
+      "section": "系统思维",
+      "sectionKey": "systems-thinking",
       "tags": [
         "文明",
         "进化",
@@ -1046,8 +1314,8 @@
       "url": "/posts/systems-thinking/cognitive-arbitrage-loneliness/",
       "type": "article",
       "lang": "zh",
-      "section": "posts",
-      "sectionKey": "posts",
+      "section": "系统思维",
+      "sectionKey": "systems-thinking",
       "tags": [
         "社交",
         "孤独",
@@ -1066,8 +1334,8 @@
       "url": "/posts/systems-thinking/eternal-combat-as-system-architecture/",
       "type": "article",
       "lang": "zh",
-      "section": "posts",
-      "sectionKey": "posts",
+      "section": "系统思维",
+      "sectionKey": "systems-thinking",
       "tags": [
         "系统隐喻",
         "哲学",
@@ -1086,8 +1354,8 @@
       "url": "/posts/systems-thinking/fertility-anxiety/",
       "type": "article",
       "lang": "zh",
-      "section": "posts",
-      "sectionKey": "posts",
+      "section": "系统思维",
+      "sectionKey": "systems-thinking",
       "tags": [
         "生育",
         "哲学",
@@ -1106,8 +1374,8 @@
       "url": "/posts/systems-thinking/inner-civilization-cognition/",
       "type": "article",
       "lang": "zh",
-      "section": "posts",
-      "sectionKey": "posts",
+      "section": "系统思维",
+      "sectionKey": "systems-thinking",
       "tags": [
         "内在文明",
         "认知工程",
@@ -1116,8 +1384,8 @@
       ],
       "date": "2026-06-12",
       "description": "真正的进步，始于我们如何优化自己的认知操作系统。",
-      "val": 6,
-      "incomingCount": 0,
+      "val": 9,
+      "incomingCount": 1,
       "outgoingCount": 0
     },
     {
@@ -1126,8 +1394,8 @@
       "url": "/posts/systems-thinking/inner-civilization-cognitive-energy/",
       "type": "article",
       "lang": "zh",
-      "section": "posts",
-      "sectionKey": "posts",
+      "section": "系统思维",
+      "sectionKey": "systems-thinking",
       "tags": [
         "社会观察",
         "系统思维geek"
@@ -1144,8 +1412,8 @@
       "url": "/posts/systems-thinking/insect-food-processing-civilization/",
       "type": "article",
       "lang": "zh",
-      "section": "posts",
-      "sectionKey": "posts",
+      "section": "系统思维",
+      "sectionKey": "systems-thinking",
       "tags": [
         "社会观察",
         "系统思维geek"
@@ -1162,8 +1430,8 @@
       "url": "/posts/systems-thinking/loneliness-and-soul/",
       "type": "article",
       "lang": "zh",
-      "section": "posts",
-      "sectionKey": "posts",
+      "section": "系统思维",
+      "sectionKey": "systems-thinking",
       "tags": [
         "孤独",
         "灵魂",
@@ -1182,8 +1450,8 @@
       "url": "/posts/systems-thinking/outward-and-inward/",
       "type": "article",
       "lang": "zh",
-      "section": "posts",
-      "sectionKey": "posts",
+      "section": "系统思维",
+      "sectionKey": "systems-thinking",
       "tags": [
         "人生方向",
         "社交",
@@ -1192,8 +1460,8 @@
       ],
       "date": "2026-06-12",
       "description": "帝王将相追逐的是向外，思想家探索的是向内。你选哪条路？",
-      "val": 6,
-      "incomingCount": 0,
+      "val": 12,
+      "incomingCount": 2,
       "outgoingCount": 0
     },
     {
@@ -1202,8 +1470,8 @@
       "url": "/posts/systems-thinking/pain-and-awakening/",
       "type": "article",
       "lang": "zh",
-      "section": "posts",
-      "sectionKey": "posts",
+      "section": "系统思维",
+      "sectionKey": "systems-thinking",
       "tags": [
         "痛苦",
         "证悟",
@@ -1222,8 +1490,8 @@
       "url": "/posts/systems-thinking/past-wounds-future-search/",
       "type": "article",
       "lang": "zh",
-      "section": "posts",
-      "sectionKey": "posts",
+      "section": "系统思维",
+      "sectionKey": "systems-thinking",
       "tags": [
         "情感",
         "成长",
@@ -1242,8 +1510,8 @@
       "url": "/en/posts/systems-thinking/pseudo-rest-cognitive-drain/",
       "type": "article",
       "lang": "en",
-      "section": "posts",
-      "sectionKey": "posts",
+      "section": "系统思维",
+      "sectionKey": "systems-thinking",
       "tags": [
         "social observation",
         "inner civilization",
@@ -1264,8 +1532,8 @@
       "url": "/posts/systems-thinking/pseudo-rest-cognitive-drain/",
       "type": "article",
       "lang": "zh",
-      "section": "posts",
-      "sectionKey": "posts",
+      "section": "系统思维",
+      "sectionKey": "systems-thinking",
       "tags": [
         "社会观察",
         "内在文明",
@@ -1286,8 +1554,8 @@
       "url": "/posts/systems-thinking/social-memory-leak-gc/",
       "type": "article",
       "lang": "zh",
-      "section": "posts",
-      "sectionKey": "posts",
+      "section": "系统思维",
+      "sectionKey": "systems-thinking",
       "tags": [
         "社会观察",
         "系统思维playful"
@@ -1304,8 +1572,8 @@
       "url": "/posts/systems-thinking/soul-index-reconstruction-in-system-noise/",
       "type": "article",
       "lang": "zh",
-      "section": "posts",
-      "sectionKey": "posts",
+      "section": "系统思维",
+      "sectionKey": "systems-thinking",
       "tags": [
         "叔本华",
         "学习",
@@ -1326,8 +1594,8 @@
       "url": "/posts/tooling/2026-06-13-pitfall-knowledge-base/",
       "type": "article",
       "lang": "zh",
-      "section": "posts",
-      "sectionKey": "posts",
+      "section": "效率工具",
+      "sectionKey": "tooling",
       "tags": [],
       "date": "2026-06-13",
       "description": "踩过坑、修好坑、记住坑——同一个坑不踩第二次：症状、根因、修复、避免四步拆解 16 条真实踩坑。",
@@ -1341,8 +1609,8 @@
       "url": "/posts/tooling/ai-audit-ai/",
       "type": "article",
       "lang": "zh",
-      "section": "posts",
-      "sectionKey": "posts",
+      "section": "效率工具",
+      "sectionKey": "tooling",
       "tags": [
         "AI",
         "审计",
@@ -1351,9 +1619,9 @@
       ],
       "date": "2026-06-10",
       "description": "上一个AI做的数据，让下一个AI来审，结果抓出一堆毛病。",
-      "val": 6,
+      "val": 8,
       "incomingCount": 0,
-      "outgoingCount": 0
+      "outgoingCount": 2
     },
     {
       "id": "/posts/tooling/construction-documents-rebirth/",
@@ -1361,8 +1629,8 @@
       "url": "/posts/tooling/construction-documents-rebirth/",
       "type": "article",
       "lang": "zh",
-      "section": "posts",
-      "sectionKey": "posts",
+      "section": "效率工具",
+      "sectionKey": "tooling",
       "tags": [
         "工程管理",
         "信息论",
@@ -1370,8 +1638,8 @@
       ],
       "date": "2026-06-09",
       "description": "一次完整的工程资料审计与重建过程。不只是修了哪些bug的工作日志，更是对几个底层问题的追问：合同数据和设计数据谁说了算？为什么隐藏行是最危险的陷阱？为什么生成器模式比手动改文档靠谱一千倍？",
-      "val": 6,
-      "incomingCount": 0,
+      "val": 9,
+      "incomingCount": 1,
       "outgoingCount": 0
     },
     {
@@ -1380,8 +1648,8 @@
       "url": "/posts/tooling/content-buffer-pool-design/",
       "type": "article",
       "lang": "zh",
-      "section": "posts",
-      "sectionKey": "posts",
+      "section": "效率工具",
+      "sectionKey": "tooling",
       "tags": [
         "Python",
         "Workflow"
@@ -1398,8 +1666,8 @@
       "url": "/en/posts/tooling/farewell-efficiency-refugees/",
       "type": "article",
       "lang": "en",
-      "section": "posts",
-      "sectionKey": "posts",
+      "section": "效率工具",
+      "sectionKey": "tooling",
       "tags": [
         "efficiency",
         "automation",
@@ -1417,8 +1685,8 @@
       "url": "/posts/tooling/farewell-efficiency-refugees/",
       "type": "article",
       "lang": "zh",
-      "section": "posts",
-      "sectionKey": "posts",
+      "section": "效率工具",
+      "sectionKey": "tooling",
       "tags": [
         "效率",
         "自动化",
@@ -1436,8 +1704,8 @@
       "url": "/posts/tooling/tool-sovereignty-occams-razor/",
       "type": "article",
       "lang": "zh",
-      "section": "posts",
-      "sectionKey": "posts",
+      "section": "效率工具",
+      "sectionKey": "tooling",
       "tags": [
         "效率",
         "自动化",
@@ -1448,9 +1716,9 @@
       ],
       "date": "2026-05-18",
       "description": "他用两天时间在 API 文档的迷宫中碰壁，又用 2 分钟完成了整条内容管线的贯通。这不是技术的胜利，而是一个个体对自己工具主权的夺回——在 API 的高墙下，真正的自由从不来自遵循规范，而来自对“轻量化”近乎偏执的坚持。",
-      "val": 6,
+      "val": 7,
       "incomingCount": 0,
-      "outgoingCount": 0
+      "outgoingCount": 1
     },
     {
       "id": "/posts/tooling/wxpusher-polling-to-event-driven/",
@@ -1458,8 +1726,8 @@
       "url": "/posts/tooling/wxpusher-polling-to-event-driven/",
       "type": "article",
       "lang": "zh",
-      "section": "posts",
-      "sectionKey": "posts",
+      "section": "效率工具",
+      "sectionKey": "tooling",
       "tags": [
         "WxPusher",
         "效率工具",
@@ -1471,6 +1739,102 @@
       "val": 6,
       "incomingCount": 0,
       "outgoingCount": 0
+    },
+    {
+      "id": "tag:文明阶梯",
+      "title": "#文明阶梯",
+      "type": "tag",
+      "name": "文明阶梯",
+      "val": 14.5,
+      "count": 7
+    },
+    {
+      "id": "tag:序言",
+      "title": "#序言",
+      "type": "tag",
+      "name": "序言",
+      "val": 5.5,
+      "count": 1
+    },
+    {
+      "id": "tag:喂养",
+      "title": "#喂养",
+      "type": "tag",
+      "name": "喂养",
+      "val": 5.5,
+      "count": 1
+    },
+    {
+      "id": "tag:饥饿",
+      "title": "#饥饿",
+      "type": "tag",
+      "name": "饥饿",
+      "val": 5.5,
+      "count": 1
+    },
+    {
+      "id": "tag:精神喂养",
+      "title": "#精神喂养",
+      "type": "tag",
+      "name": "精神喂养",
+      "val": 5.5,
+      "count": 1
+    },
+    {
+      "id": "tag:幸福",
+      "title": "#幸福",
+      "type": "tag",
+      "name": "幸福",
+      "val": 13.0,
+      "count": 6
+    },
+    {
+      "id": "tag:升级",
+      "title": "#升级",
+      "type": "tag",
+      "name": "升级",
+      "val": 5.5,
+      "count": 1
+    },
+    {
+      "id": "tag:灯塔",
+      "title": "#灯塔",
+      "type": "tag",
+      "name": "灯塔",
+      "val": 5.5,
+      "count": 1
+    },
+    {
+      "id": "tag:传灯",
+      "title": "#传灯",
+      "type": "tag",
+      "name": "传灯",
+      "val": 5.5,
+      "count": 1
+    },
+    {
+      "id": "tag:每日必修",
+      "title": "#每日必修",
+      "type": "tag",
+      "name": "每日必修",
+      "val": 5.5,
+      "count": 1
+    },
+    {
+      "id": "tag:知行合一",
+      "title": "#知行合一",
+      "type": "tag",
+      "name": "知行合一",
+      "val": 5.5,
+      "count": 1
+    },
+    {
+      "id": "tag:跋",
+      "title": "#跋",
+      "type": "tag",
+      "name": "跋",
+      "val": 5.5,
+      "count": 1
     },
     {
       "id": "tag:trust crisis",
@@ -1525,16 +1889,16 @@
       "title": "#时代观察",
       "type": "tag",
       "name": "时代观察",
-      "val": 13.0,
-      "count": 6
+      "val": 17.5,
+      "count": 9
     },
     {
       "id": "tag:认知成长",
       "title": "#认知成长",
       "type": "tag",
       "name": "认知成长",
-      "val": 13.0,
-      "count": 6
+      "val": 17.5,
+      "count": 9
     },
     {
       "id": "tag:ethics",
@@ -1613,6 +1977,78 @@
       "title": "#脱贫攻坚",
       "type": "tag",
       "name": "脱贫攻坚",
+      "val": 5.5,
+      "count": 1
+    },
+    {
+      "id": "tag:科学",
+      "title": "#科学",
+      "type": "tag",
+      "name": "科学",
+      "val": 5.5,
+      "count": 1
+    },
+    {
+      "id": "tag:公共品",
+      "title": "#公共品",
+      "type": "tag",
+      "name": "公共品",
+      "val": 5.5,
+      "count": 1
+    },
+    {
+      "id": "tag:民主",
+      "title": "#民主",
+      "type": "tag",
+      "name": "民主",
+      "val": 5.5,
+      "count": 1
+    },
+    {
+      "id": "tag:手机",
+      "title": "#手机",
+      "type": "tag",
+      "name": "手机",
+      "val": 5.5,
+      "count": 1
+    },
+    {
+      "id": "tag:社交媒体",
+      "title": "#社交媒体",
+      "type": "tag",
+      "name": "社交媒体",
+      "val": 7.0,
+      "count": 2
+    },
+    {
+      "id": "tag:道德恐慌",
+      "title": "#道德恐慌",
+      "type": "tag",
+      "name": "道德恐慌",
+      "val": 5.5,
+      "count": 1
+    },
+    {
+      "id": "tag:新加坡",
+      "title": "#新加坡",
+      "type": "tag",
+      "name": "新加坡",
+      "val": 5.5,
+      "count": 1
+    },
+    {
+      "id": "tag:粮食安全",
+      "title": "#粮食安全",
+      "type": "tag",
+      "name": "粮食安全",
+      "val": 5.5,
+      "count": 1
+    },
+    {
+      "id": "tag:水安全",
+      "title": "#水安全",
+      "type": "tag",
+      "name": "水安全",
       "val": 5.5,
       "count": 1
     },
@@ -1745,10 +2181,10 @@
       "count": 1
     },
     {
-      "id": "tag:系统思维geek",
-      "title": "#系统思维geek",
+      "id": "tag:系统思维",
+      "title": "#系统思维",
       "type": "tag",
-      "name": "系统思维geek",
+      "name": "系统思维",
       "val": 8.5,
       "count": 3
     },
@@ -1895,14 +2331,6 @@
       "name": "心灵圆满",
       "val": 7.0,
       "count": 2
-    },
-    {
-      "id": "tag:幸福",
-      "title": "#幸福",
-      "type": "tag",
-      "name": "幸福",
-      "val": 11.5,
-      "count": 5
     },
     {
       "id": "tag:阅读",
@@ -2181,14 +2609,6 @@
       "title": "#科技",
       "type": "tag",
       "name": "科技",
-      "val": 5.5,
-      "count": 1
-    },
-    {
-      "id": "tag:社交媒体",
-      "title": "#社交媒体",
-      "type": "tag",
-      "name": "社交媒体",
       "val": 5.5,
       "count": 1
     },
@@ -2537,10 +2957,10 @@
       "count": 1
     },
     {
-      "id": "tag:系统思维",
-      "title": "#系统思维",
+      "id": "tag:系统思维geek",
+      "title": "#系统思维geek",
       "type": "tag",
-      "name": "系统思维",
+      "name": "系统思维geek",
       "val": 7.0,
       "count": 2
     },
@@ -2779,6 +3199,144 @@
   ],
   "links": [
     {
+      "source": "/downloads/apps/",
+      "target": "/email-updates/",
+      "type": "link",
+      "weight": 2.0
+    },
+    {
+      "source": "/downloads/",
+      "target": "/downloads/litecad/",
+      "type": "link",
+      "weight": 2.0
+    },
+    {
+      "source": "/downloads/",
+      "target": "/downloads/apps/",
+      "type": "link",
+      "weight": 2.0
+    },
+    {
+      "source": "/downloads/",
+      "target": "/downloads/android-drop/",
+      "type": "link",
+      "weight": 2.0
+    },
+    {
+      "source": "/pitfalls/pit-gitee-mirror-dual-push/",
+      "target": "/pitfalls/pit-gitee-duplicate-repo-check/",
+      "type": "link",
+      "weight": 2.0
+    },
+    {
+      "source": "/posts/civilization-ladder/00-intro/",
+      "target": "tag:文明阶梯",
+      "type": "tag-link",
+      "weight": 0.8
+    },
+    {
+      "source": "/posts/civilization-ladder/00-intro/",
+      "target": "tag:序言",
+      "type": "tag-link",
+      "weight": 0.8
+    },
+    {
+      "source": "/posts/civilization-ladder/01-feed-the-first-step/",
+      "target": "tag:文明阶梯",
+      "type": "tag-link",
+      "weight": 0.8
+    },
+    {
+      "source": "/posts/civilization-ladder/01-feed-the-first-step/",
+      "target": "tag:喂养",
+      "type": "tag-link",
+      "weight": 0.8
+    },
+    {
+      "source": "/posts/civilization-ladder/02-hungry-beyond-the-body/",
+      "target": "tag:文明阶梯",
+      "type": "tag-link",
+      "weight": 0.8
+    },
+    {
+      "source": "/posts/civilization-ladder/02-hungry-beyond-the-body/",
+      "target": "tag:饥饿",
+      "type": "tag-link",
+      "weight": 0.8
+    },
+    {
+      "source": "/posts/civilization-ladder/02-hungry-beyond-the-body/",
+      "target": "tag:精神喂养",
+      "type": "tag-link",
+      "weight": 0.8
+    },
+    {
+      "source": "/posts/civilization-ladder/03-happiness-is-upgrade/",
+      "target": "tag:文明阶梯",
+      "type": "tag-link",
+      "weight": 0.8
+    },
+    {
+      "source": "/posts/civilization-ladder/03-happiness-is-upgrade/",
+      "target": "tag:幸福",
+      "type": "tag-link",
+      "weight": 0.8
+    },
+    {
+      "source": "/posts/civilization-ladder/03-happiness-is-upgrade/",
+      "target": "tag:升级",
+      "type": "tag-link",
+      "weight": 0.8
+    },
+    {
+      "source": "/posts/civilization-ladder/04-lighthouse/",
+      "target": "tag:文明阶梯",
+      "type": "tag-link",
+      "weight": 0.8
+    },
+    {
+      "source": "/posts/civilization-ladder/04-lighthouse/",
+      "target": "tag:灯塔",
+      "type": "tag-link",
+      "weight": 0.8
+    },
+    {
+      "source": "/posts/civilization-ladder/04-lighthouse/",
+      "target": "tag:传灯",
+      "type": "tag-link",
+      "weight": 0.8
+    },
+    {
+      "source": "/posts/civilization-ladder/05-daily-practice/",
+      "target": "tag:文明阶梯",
+      "type": "tag-link",
+      "weight": 0.8
+    },
+    {
+      "source": "/posts/civilization-ladder/05-daily-practice/",
+      "target": "tag:每日必修",
+      "type": "tag-link",
+      "weight": 0.8
+    },
+    {
+      "source": "/posts/civilization-ladder/05-daily-practice/",
+      "target": "tag:知行合一",
+      "type": "tag-link",
+      "weight": 0.8
+    },
+    {
+      "source": "/posts/civilization-ladder/06-epilogue/",
+      "target": "tag:文明阶梯",
+      "type": "tag-link",
+      "weight": 0.8
+    },
+    {
+      "source": "/posts/civilization-ladder/06-epilogue/",
+      "target": "tag:跋",
+      "type": "tag-link",
+      "weight": 0.8
+    },
+    {
       "source": "/en/posts/era-observation/2026-08-31-trust-crisis-group-side/",
       "target": "tag:trust crisis",
       "type": "tag-link",
@@ -2801,6 +3359,12 @@
       "target": "tag:cognitive growth",
       "type": "tag-link",
       "weight": 0.8
+    },
+    {
+      "source": "/posts/era-observation/2026-08-31-trust-crisis-group-side/",
+      "target": "/posts/era-observation/2026-09-02-trust-origin/",
+      "type": "link",
+      "weight": 2.0
     },
     {
       "source": "/posts/era-observation/2026-08-31-trust-crisis-group-side/",
@@ -2828,13 +3392,13 @@
     },
     {
       "source": "/en/posts/era-observation/2026-09-02-trust-ethics/",
-      "target": "/posts/era-observation/2026-09-02-trust-origin/",
+      "target": "/posts/era-observation/2026-09-03-trust-ethics-addendum/",
       "type": "link",
       "weight": 2.0
     },
     {
       "source": "/en/posts/era-observation/2026-09-02-trust-ethics/",
-      "target": "/posts/era-observation/2026-09-03-trust-ethics-addendum/",
+      "target": "/posts/era-observation/2026-09-02-trust-origin/",
       "type": "link",
       "weight": 2.0
     },
@@ -2948,6 +3512,24 @@
     },
     {
       "source": "/posts/era-observation/2026-09-02-trust-origin/",
+      "target": "/posts/era-observation/2026-09-02-trust-ethics/",
+      "type": "link",
+      "weight": 2.0
+    },
+    {
+      "source": "/posts/era-observation/2026-09-02-trust-origin/",
+      "target": "/posts/era-observation/2026-08-31-trust-crisis-group-side/",
+      "type": "link",
+      "weight": 2.0
+    },
+    {
+      "source": "/posts/era-observation/2026-09-02-trust-origin/",
+      "target": "/posts/systems-thinking/2026-06-20-intro-thought-expression/",
+      "type": "link",
+      "weight": 2.0
+    },
+    {
+      "source": "/posts/era-observation/2026-09-02-trust-origin/",
       "target": "tag:信任危机",
       "type": "tag-link",
       "weight": 0.8
@@ -2972,12 +3554,6 @@
     },
     {
       "source": "/en/posts/era-observation/2026-09-03-trust-ethics-addendum/",
-      "target": "/posts/era-observation/2026-09-02-trust-origin/",
-      "type": "link",
-      "weight": 2.0
-    },
-    {
-      "source": "/en/posts/era-observation/2026-09-03-trust-ethics-addendum/",
       "target": "/posts/era-observation/2026-08-31-trust-crisis-group-side/",
       "type": "link",
       "weight": 2.0
@@ -2985,6 +3561,12 @@
     {
       "source": "/en/posts/era-observation/2026-09-03-trust-ethics-addendum/",
       "target": "/posts/era-observation/2026-09-02-trust-ethics/",
+      "type": "link",
+      "weight": 2.0
+    },
+    {
+      "source": "/en/posts/era-observation/2026-09-03-trust-ethics-addendum/",
+      "target": "/posts/era-observation/2026-09-02-trust-origin/",
       "type": "link",
       "weight": 2.0
     },
@@ -3020,7 +3602,7 @@
     },
     {
       "source": "/posts/era-observation/2026-09-03-trust-ethics-addendum/",
-      "target": "/posts/era-observation/2026-08-31-trust-crisis-group-side/",
+      "target": "/posts/era-observation/2026-09-02-trust-origin/",
       "type": "link",
       "weight": 2.0
     },
@@ -3032,7 +3614,7 @@
     },
     {
       "source": "/posts/era-observation/2026-09-03-trust-ethics-addendum/",
-      "target": "/posts/era-observation/2026-09-02-trust-origin/",
+      "target": "/posts/era-observation/2026-08-31-trust-crisis-group-side/",
       "type": "link",
       "weight": 2.0
     },
@@ -3199,6 +3781,144 @@
       "weight": 0.8
     },
     {
+      "source": "/posts/era-observation/2026-12-08-how-to-save-science/",
+      "target": "/posts/era-observation/2026-12-08-singapore-strategies/",
+      "type": "link",
+      "weight": 2.0
+    },
+    {
+      "source": "/posts/era-observation/2026-12-08-how-to-save-science/",
+      "target": "/posts/era-observation/2026-12-08-is-it-the-phones/",
+      "type": "link",
+      "weight": 2.0
+    },
+    {
+      "source": "/posts/era-observation/2026-12-08-how-to-save-science/",
+      "target": "/posts/learning/2026-05-01-learning-as-kernel-reconstruction/",
+      "type": "link",
+      "weight": 2.0
+    },
+    {
+      "source": "/posts/era-observation/2026-12-08-how-to-save-science/",
+      "target": "tag:科学",
+      "type": "tag-link",
+      "weight": 0.8
+    },
+    {
+      "source": "/posts/era-observation/2026-12-08-how-to-save-science/",
+      "target": "tag:公共品",
+      "type": "tag-link",
+      "weight": 0.8
+    },
+    {
+      "source": "/posts/era-observation/2026-12-08-how-to-save-science/",
+      "target": "tag:民主",
+      "type": "tag-link",
+      "weight": 0.8
+    },
+    {
+      "source": "/posts/era-observation/2026-12-08-how-to-save-science/",
+      "target": "tag:时代观察",
+      "type": "tag-link",
+      "weight": 0.8
+    },
+    {
+      "source": "/posts/era-observation/2026-12-08-how-to-save-science/",
+      "target": "tag:认知成长",
+      "type": "tag-link",
+      "weight": 0.8
+    },
+    {
+      "source": "/posts/era-observation/2026-12-08-is-it-the-phones/",
+      "target": "/posts/era-observation/2026-12-08-singapore-strategies/",
+      "type": "link",
+      "weight": 2.0
+    },
+    {
+      "source": "/posts/era-observation/2026-12-08-is-it-the-phones/",
+      "target": "/posts/era-observation/2026-12-08-how-to-save-science/",
+      "type": "link",
+      "weight": 2.0
+    },
+    {
+      "source": "/posts/era-observation/2026-12-08-is-it-the-phones/",
+      "target": "/posts/systems-thinking/outward-and-inward/",
+      "type": "link",
+      "weight": 2.0
+    },
+    {
+      "source": "/posts/era-observation/2026-12-08-is-it-the-phones/",
+      "target": "tag:手机",
+      "type": "tag-link",
+      "weight": 0.8
+    },
+    {
+      "source": "/posts/era-observation/2026-12-08-is-it-the-phones/",
+      "target": "tag:社交媒体",
+      "type": "tag-link",
+      "weight": 0.8
+    },
+    {
+      "source": "/posts/era-observation/2026-12-08-is-it-the-phones/",
+      "target": "tag:道德恐慌",
+      "type": "tag-link",
+      "weight": 0.8
+    },
+    {
+      "source": "/posts/era-observation/2026-12-08-is-it-the-phones/",
+      "target": "tag:时代观察",
+      "type": "tag-link",
+      "weight": 0.8
+    },
+    {
+      "source": "/posts/era-observation/2026-12-08-is-it-the-phones/",
+      "target": "tag:认知成长",
+      "type": "tag-link",
+      "weight": 0.8
+    },
+    {
+      "source": "/posts/era-observation/2026-12-08-singapore-strategies/",
+      "target": "/posts/era-observation/2026-12-08-is-it-the-phones/",
+      "type": "link",
+      "weight": 2.0
+    },
+    {
+      "source": "/posts/era-observation/2026-12-08-singapore-strategies/",
+      "target": "/posts/era-observation/2026-12-08-how-to-save-science/",
+      "type": "link",
+      "weight": 2.0
+    },
+    {
+      "source": "/posts/era-observation/2026-12-08-singapore-strategies/",
+      "target": "tag:新加坡",
+      "type": "tag-link",
+      "weight": 0.8
+    },
+    {
+      "source": "/posts/era-observation/2026-12-08-singapore-strategies/",
+      "target": "tag:粮食安全",
+      "type": "tag-link",
+      "weight": 0.8
+    },
+    {
+      "source": "/posts/era-observation/2026-12-08-singapore-strategies/",
+      "target": "tag:水安全",
+      "type": "tag-link",
+      "weight": 0.8
+    },
+    {
+      "source": "/posts/era-observation/2026-12-08-singapore-strategies/",
+      "target": "tag:时代观察",
+      "type": "tag-link",
+      "weight": 0.8
+    },
+    {
+      "source": "/posts/era-observation/2026-12-08-singapore-strategies/",
+      "target": "tag:认知成长",
+      "type": "tag-link",
+      "weight": 0.8
+    },
+    {
       "source": "/en/posts/learning/2026-05-01-learning-as-kernel-reconstruction/",
       "target": "tag:learning",
       "type": "tag-link",
@@ -3290,13 +4010,31 @@
     },
     {
       "source": "/posts/learning/trigonometry-learning-guide/",
+      "target": "/posts/learning/2026-05-01-learning-as-kernel-reconstruction/",
+      "type": "link",
+      "weight": 2.0
+    },
+    {
+      "source": "/posts/learning/trigonometry-learning-guide/",
+      "target": "/posts/learning/economic-thinking/",
+      "type": "link",
+      "weight": 2.0
+    },
+    {
+      "source": "/posts/learning/trigonometry-learning-guide/",
+      "target": "/posts/systems-thinking/outward-and-inward/",
+      "type": "link",
+      "weight": 2.0
+    },
+    {
+      "source": "/posts/learning/trigonometry-learning-guide/",
       "target": "tag:数学教育",
       "type": "tag-link",
       "weight": 0.8
     },
     {
       "source": "/posts/learning/trigonometry-learning-guide/",
-      "target": "tag:系统思维geek",
+      "target": "tag:系统思维",
       "type": "tag-link",
       "weight": 0.8
     },
@@ -4316,6 +5054,18 @@
     },
     {
       "source": "/posts/tooling/ai-audit-ai/",
+      "target": "/posts/systems-thinking/ai-no-means-yes/",
+      "type": "link",
+      "weight": 2.0
+    },
+    {
+      "source": "/posts/tooling/ai-audit-ai/",
+      "target": "/posts/tooling/construction-documents-rebirth/",
+      "type": "link",
+      "weight": 2.0
+    },
+    {
+      "source": "/posts/tooling/ai-audit-ai/",
       "target": "tag:AI",
       "type": "tag-link",
       "weight": 0.8
@@ -4406,6 +5156,12 @@
     },
     {
       "source": "/posts/tooling/tool-sovereignty-occams-razor/",
+      "target": "/posts/systems-thinking/inner-civilization-cognition/",
+      "type": "link",
+      "weight": 2.0
+    },
+    {
+      "source": "/posts/tooling/tool-sovereignty-occams-razor/",
       "target": "tag:效率",
       "type": "tag-link",
       "weight": 0.8
@@ -4466,11 +5222,69 @@
     }
   ],
   "backlinks": {
+    "/email-updates/": [
+      {
+        "sourceUrl": "/downloads/apps/",
+        "sourceTitle": "安卓应用下载",
+        "sourceSection": "软件下载",
+        "sourceDate": "",
+        "excerpt": "…iPad）\n\niOS 不支持直接安装 APK。用 Safari 打开 世界一隅 或 数学冒险，点底部分享按钮 → 「添加到主屏幕」，即可获得全屏独立图标体验。…",
+        "type": "link"
+      }
+    ],
+    "/downloads/litecad/": [
+      {
+        "sourceUrl": "/downloads/",
+        "sourceTitle": "软件下载",
+        "sourceSection": "软件下载",
+        "sourceDate": "",
+        "excerpt": "…载](/downloads/apps/) · 世界一隅、工程填报、电熔焊机\n\n轻图 CAD（DXF 网页版与 Windows 安装版） · 本地看图、量测和编辑\n\n[安卓拖拽传文件（Windows 版）](/d…",
+        "type": "link"
+      }
+    ],
+    "/downloads/apps/": [
+      {
+        "sourceUrl": "/downloads/",
+        "sourceTitle": "软件下载",
+        "sourceSection": "软件下载",
+        "sourceDate": "",
+        "excerpt": "安卓应用下载 · 世界一隅、工程填报、电熔焊机\n\n[轻图 CAD（DXF 网页版与 Windo…",
+        "type": "link"
+      }
+    ],
+    "/downloads/android-drop/": [
+      {
+        "sourceUrl": "/downloads/",
+        "sourceTitle": "软件下载",
+        "sourceSection": "软件下载",
+        "sourceDate": "",
+        "excerpt": "…版）](/downloads/litecad/) · 本地看图、量测和编辑\n\n安卓拖拽传文件（Windows 版） · 从电脑发送文件到安卓手机\n\n[下载天正建筑 9.0（ZIP，…",
+        "type": "link"
+      }
+    ],
+    "/pitfalls/pit-gitee-duplicate-repo-check/": [
+      {
+        "sourceUrl": "/pitfalls/pit-gitee-mirror-dual-push/",
+        "sourceTitle": "Gitee 已配镜像还手动 push gitee，做了多余操作",
+        "sourceSection": "工程避坑",
+        "sourceDate": "2026-06-13",
+        "excerpt": "…只需要 push 源头，目标不用管\n\n相关阅读\n 相关的坑。\n\n- Gitee 建仓库前没查已有仓库，建了重复仓库",
+        "type": "link"
+      }
+    ],
     "/posts/era-observation/2026-09-02-trust-origin/": [
+      {
+        "sourceUrl": "/posts/era-observation/2026-08-31-trust-crisis-group-side/",
+        "sourceTitle": "个体在换货币,群体在等重铸:信任危机 · 群体侧观察",
+        "sourceSection": "时代观察",
+        "sourceDate": "2026-08-31",
+        "excerpt": "…ngjian/)——文明走向与\"科技服务农业\"的健康链\n- 往底层钻:《信任本源论》——信任为什么是生存…",
+        "type": "link"
+      },
       {
         "sourceUrl": "/en/posts/era-observation/2026-09-02-trust-ethics/",
         "sourceTitle": "Ethics Is Not Moral Preaching; It Is Trust's Water Supply: Trust · On Ethics",
-        "sourceSection": "posts",
+        "sourceSection": "时代观察",
         "sourceDate": "2026-09-02",
         "excerpt": "…r flowing\n- Next, the demand side: The Origin of Trust — what th…",
         "type": "link"
@@ -4478,7 +5292,7 @@
       {
         "sourceUrl": "/posts/era-observation/2026-09-02-trust-ethics/",
         "sourceTitle": "伦理不是道德说教,是信任的水源:信任·伦理篇",
-        "sourceSection": "posts",
+        "sourceSection": "时代观察",
         "sourceDate": "2026-09-02",
         "excerpt": "…当、人为何为善争吵、规范真空争夺与普通人的照旧出水\n- 下接需求侧: 《信任本源论》——信任这台机器靠什…",
         "type": "link"
@@ -4486,7 +5300,7 @@
       {
         "sourceUrl": "/en/posts/era-observation/2026-09-03-trust-ethics-addendum/",
         "sourceTitle": "Ethics Is Always Late, and Society Keeps Rebuilding It: Trust · On Ethics, Addendum",
-        "sourceSection": "posts",
+        "sourceSection": "时代观察",
         "sourceDate": "2026-09-03",
         "excerpt": "…he foundation (demand-side outline): The Origin of Trust — what th…",
         "type": "link"
@@ -4494,7 +5308,7 @@
       {
         "sourceUrl": "/posts/era-observation/2026-09-03-trust-ethics-addendum/",
         "sourceTitle": "伦理总在迟到，社会总在重造它：信任·伦理篇补遗",
-        "sourceSection": "posts",
+        "sourceSection": "时代观察",
         "sourceDate": "2026-09-03",
         "excerpt": "…——拆解给行为可预测性供货的主干生产线。\n- 底层地基（需求侧总纲）：《信任本源论》——信任这台机器靠什…",
         "type": "link"
@@ -4502,7 +5316,7 @@
       {
         "sourceUrl": "/en/posts/era-observation/2026-09-07-pseudo-demand/",
         "sourceTitle": "Pseudo-Demand: The “Want” That Was Mass-Produced for You",
-        "sourceSection": "posts",
+        "sourceSection": "时代观察",
         "sourceDate": "2026-09-07",
         "excerpt": "…and why belief collapses — start with \"Trust Is Not Morality; It Is the Chassis of Survival\" (in Chine…",
         "type": "link"
@@ -4510,7 +5324,7 @@
       {
         "sourceUrl": "/posts/era-observation/2026-09-07-pseudo-demand/",
         "sourceTitle": "伪需求：被替你量产好的“想要”",
-        "sourceSection": "posts",
+        "sourceSection": "时代观察",
         "sourceDate": "2026-09-07",
         "excerpt": "…想从需求侧看整台机器为什么存在——人为什么非信不可、信了又为什么会崩——可以从本源论《信任不是道德，是生存底盘》读起。\n\n临了，也给…",
         "type": "link"
@@ -4520,7 +5334,7 @@
       {
         "sourceUrl": "/en/posts/era-observation/2026-09-02-trust-ethics/",
         "sourceTitle": "Ethics Is Not Moral Preaching; It Is Trust's Water Supply: Trust · On Ethics",
-        "sourceSection": "posts",
+        "sourceSection": "时代观察",
         "sourceDate": "2026-09-02",
         "excerpt": "…le inside the vacuum period act?\n 👉 Read the system's final chapter: On Ethics · Addendum — Ethics Is Always Late, and Society Keeps Rebuilding It →…",
         "type": "link"
@@ -4528,15 +5342,15 @@
       {
         "sourceUrl": "/posts/era-observation/2026-09-02-trust-ethics/",
         "sourceTitle": "伦理不是道德说教,是信任的水源:信任·伦理篇",
-        "sourceSection": "posts",
+        "sourceSection": "时代观察",
         "sourceDate": "2026-09-02",
-        "excerpt": "…善”激烈争吵？处于真空期里的普通人该怎么行动？  \n 👉 阅读体系终章：《伦理篇·补遗——伦理总在迟到，社会总在重造它》→…",
+        "excerpt": "…人为什么会为“善”激烈争吵？处于真空期里的普通人该怎么行动？  \n 👉 阅读体系终章：《伦理篇·补遗——伦理总在迟到，社会总在重造它》→…",
         "type": "link"
       },
       {
         "sourceUrl": "/en/posts/era-observation/2026-09-07-pseudo-demand/",
         "sourceTitle": "Pseudo-Demand: The “Want” That Was Mass-Produced for You",
-        "sourceSection": "posts",
+        "sourceSection": "时代观察",
         "sourceDate": "2026-09-07",
         "excerpt": "…We dissected that layer separately in \"Ethics Always Arrives Late, and Society Keeps Rebuilding It\"…",
         "type": "link"
@@ -4544,7 +5358,7 @@
       {
         "sourceUrl": "/posts/era-observation/2026-09-07-pseudo-demand/",
         "sourceTitle": "伪需求：被替你量产好的“想要”",
-        "sourceSection": "posts",
+        "sourceSection": "时代观察",
         "sourceDate": "2026-09-07",
         "excerpt": "…”换成“你应该”，灌装工艺一模一样，判别器还是同一把。\n\n那一层我们专门拆过：伦理篇补遗《伦理总在迟到，社会总在重造它》。…",
         "type": "link"
@@ -4554,7 +5368,7 @@
       {
         "sourceUrl": "/en/posts/era-observation/2026-09-02-trust-ethics/",
         "sourceTitle": "Ethics Is Not Moral Preaching; It Is Trust's Water Supply: Trust · On Ethics",
-        "sourceSection": "posts",
+        "sourceSection": "时代观察",
         "sourceDate": "2026-09-02",
         "excerpt": "…oiding, riding\n- The group mirror: [Trust Crisis · Group-Side Observation](/posts/era-observation/2026-08-31-trust-crisis-group-side/…",
         "type": "link"
@@ -4562,15 +5376,23 @@
       {
         "sourceUrl": "/posts/era-observation/2026-09-02-trust-ethics/",
         "sourceTitle": "伦理不是道德说教,是信任的水源:信任·伦理篇",
-        "sourceSection": "posts",
+        "sourceSection": "时代观察",
         "sourceDate": "2026-09-02",
         "excerpt": "…——空窗期里人怎么走:六坑五势,辨利弊、避坑、借势\n- 群体侧镜像: [《信任危机·群体侧观察》](/posts/era-observation/2026-08-31-trust-crisis-group-side/…",
         "type": "link"
       },
       {
+        "sourceUrl": "/posts/era-observation/2026-09-02-trust-origin/",
+        "sourceTitle": "信任不是道德,是生存底盘:信任本源论",
+        "sourceSection": "时代观察",
+        "sourceDate": "2026-09-02",
+        "excerpt": "…—空窗期里人怎么走:六坑五势,辨利弊、避坑、借势\n- 再看群体那半边:[《信任危机·群体侧观察》](/posts/era-observation/2026-08-31-trust-crisis-group-side/…",
+        "type": "link"
+      },
+      {
         "sourceUrl": "/en/posts/era-observation/2026-09-03-trust-ethics-addendum/",
         "sourceTitle": "Ethics Is Always Late, and Society Keeps Rebuilding It: Trust · On Ethics, Addendum",
-        "sourceSection": "posts",
+        "sourceSection": "时代观察",
         "sourceDate": "2026-09-03",
         "excerpt": "…gh the vacuum.\n- The group mirror: [Trust Crisis · Group-Side Observation](/posts/era-observation/2026-08-31-trust-crisis-group-side/…",
         "type": "link"
@@ -4578,7 +5400,7 @@
       {
         "sourceUrl": "/posts/era-observation/2026-09-03-trust-ethics-addendum/",
         "sourceTitle": "伦理总在迟到，社会总在重造它：信任·伦理篇补遗",
-        "sourceSection": "posts",
+        "sourceSection": "时代观察",
         "sourceDate": "2026-09-03",
         "excerpt": "…xinqian/)——六坑五势，空窗期里个体怎么走。\n- 群体侧镜像：[《信任危机·群体侧观察》](/posts/era-observation/2026-08-31-trust-crisis-group-side/…",
         "type": "link"
@@ -4586,9 +5408,17 @@
     ],
     "/posts/era-observation/2026-09-02-trust-ethics/": [
       {
+        "sourceUrl": "/posts/era-observation/2026-09-02-trust-origin/",
+        "sourceTitle": "信任不是道德,是生存底盘:信任本源论",
+        "sourceSection": "时代观察",
+        "sourceDate": "2026-09-02",
+        "excerpt": "…往哪下脚。\n\n\n---\n\n进阶阅读\n\n- 接住那句没拆完的话:《信任·伦理篇》(上游篇·供给侧)—…",
+        "type": "link"
+      },
+      {
         "sourceUrl": "/en/posts/era-observation/2026-09-03-trust-ethics-addendum/",
         "sourceTitle": "Ethics Is Always Late, and Society Keeps Rebuilding It: Trust · On Ethics, Addendum",
-        "sourceSection": "posts",
+        "sourceSection": "时代观察",
         "sourceDate": "2026-09-03",
         "excerpt": "…itioning: independent of the published Ethics Is Not Moral Preaching; It Is Trust's Water Supply. The main…",
         "type": "link"
@@ -4596,14 +5426,246 @@
       {
         "sourceUrl": "/posts/era-observation/2026-09-03-trust-ethics-addendum/",
         "sourceTitle": "伦理总在迟到，社会总在重造它：信任·伦理篇补遗",
-        "sourceSection": "posts",
+        "sourceSection": "时代观察",
         "sourceDate": "2026-09-03",
         "excerpt": "信任系列 · 上游篇补遗（体系终章）。  \n 定位：独立于已上架的《伦理不是道德说教，是信任的水源：信任·伦理篇》。正稿把那台“生产说…",
+        "type": "link"
+      }
+    ],
+    "/posts/systems-thinking/2026-06-20-intro-thought-expression/": [
+      {
+        "sourceUrl": "/posts/era-observation/2026-09-02-trust-origin/",
+        "sourceTitle": "信任不是道德,是生存底盘:信任本源论",
+        "sourceSection": "时代观察",
+        "sourceDate": "2026-09-02",
+        "excerpt": "…在整整一代人的身体里,烙下同一道纹路。\n\n这套\"模型/灌入/刷漆\"的语言,和你[《幸福的内在》](/posts/systems-thinking/2026-06-20-intro-thought-expressio…",
+        "type": "link"
+      }
+    ],
+    "/posts/era-observation/2026-12-08-singapore-strategies/": [
+      {
+        "sourceUrl": "/posts/era-observation/2026-12-08-how-to-save-science/",
+        "sourceTitle": "科学不只是赚钱的工具，更是民主的前提——读 Boston Review《How to Save Science》",
+        "sourceSection": "时代观察",
+        "sourceDate": "2026-12-08",
+        "excerpt": "…谁受益——成果最后是谁的？专利归谁，钱归谁？\n\n相关阅读\n\n- 《新加坡的两种安全战略》——…",
+        "type": "link"
+      },
+      {
+        "sourceUrl": "/posts/era-observation/2026-12-08-is-it-the-phones/",
+        "sourceTitle": "真的是手机造成的吗？——读 Boston Review《Is It the Phones?》",
+        "sourceSection": "时代观察",
+        "sourceDate": "2026-12-08",
+        "excerpt": "…king/outward-and-inward/)——注意力向外还是向内\n- 《新加坡的两种安全战略》——…",
+        "type": "link"
+      }
+    ],
+    "/posts/era-observation/2026-12-08-is-it-the-phones/": [
+      {
+        "sourceUrl": "/posts/era-observation/2026-12-08-how-to-save-science/",
+        "sourceTitle": "科学不只是赚钱的工具，更是民主的前提——读 Boston Review《How to Save Science》",
+        "sourceSection": "时代观察",
+        "sourceDate": "2026-12-08",
+        "excerpt": "…re-strategies/)——技术能实现的目标，值不值得社会付出代价\n- 《真的是手机造成的吗？》——当\"保护…",
+        "type": "link"
+      },
+      {
+        "sourceUrl": "/posts/era-observation/2026-12-08-singapore-strategies/",
+        "sourceTitle": "新加坡的两种安全战略：水成功了，食物没成——读 Aeon《The Singapore strategies》",
+        "sourceSection": "时代观察",
+        "sourceDate": "2026-12-08",
+        "excerpt": "…身没有意义，先问\"为什么是这个数\"，再决定要不要追。\n\n相关阅读\n\n- 《真的是手机造成的吗？》——道德恐慌…",
+        "type": "link"
+      }
+    ],
+    "/posts/learning/2026-05-01-learning-as-kernel-reconstruction/": [
+      {
+        "sourceUrl": "/posts/era-observation/2026-12-08-how-to-save-science/",
+        "sourceTitle": "科学不只是赚钱的工具，更是民主的前提——读 Boston Review《How to Save Science》",
+        "sourceSection": "时代观察",
+        "sourceDate": "2026-12-08",
+        "excerpt": "…-is-it-the-phones/)——当\"保护\"变成监控，代价由谁付\n- [《学习的本质，是为内心「重新索引」》](/posts/learning/2026-05-01-learning-as-kernel-reconstructi…",
+        "type": "link"
+      },
+      {
+        "sourceUrl": "/posts/learning/trigonometry-learning-guide/",
+        "sourceTitle": "圆上的指针：为什么你不需要记住三角函数，却能用它解决一切",
+        "sourceSection": "认知成长",
+        "sourceDate": "2026-05-03",
+        "excerpt": "…公式只是这个模型的速记，模型本身才是随身带的工具。\n\n相关阅读\n\n- [《学习的本质，是为内心「重新索引」》](/posts/learning/2026-05-01-learning-as-kernel-reconstructi…",
+        "type": "link"
+      }
+    ],
+    "/posts/era-observation/2026-12-08-how-to-save-science/": [
+      {
+        "sourceUrl": "/posts/era-observation/2026-12-08-is-it-the-phones/",
+        "sourceTitle": "真的是手机造成的吗？——读 Boston Review《Is It the Phones?》",
+        "sourceSection": "时代观察",
+        "sourceDate": "2026-12-08",
+        "excerpt": "…apore-strategies/)——同样在问\"安全值得付出多大代价\"\n- 《科学不只是赚钱的工具》——当…",
+        "type": "link"
+      },
+      {
+        "sourceUrl": "/posts/era-observation/2026-12-08-singapore-strategies/",
+        "sourceTitle": "新加坡的两种安全战略：水成功了，食物没成——读 Aeon《The Singapore strategies》",
+        "sourceSection": "时代观察",
+        "sourceDate": "2026-12-08",
+        "excerpt": "…-it-the-phones/)——道德恐慌也是一笔\"花大钱买安心\"的账\n- 《科学不只是赚钱的工具》——公…",
+        "type": "link"
+      }
+    ],
+    "/posts/systems-thinking/outward-and-inward/": [
+      {
+        "sourceUrl": "/posts/era-observation/2026-12-08-is-it-the-phones/",
+        "sourceTitle": "真的是手机造成的吗？——读 Boston Review《Is It the Phones?》",
+        "sourceSection": "时代观察",
+        "sourceDate": "2026-12-08",
+        "excerpt": "…题。\n\n别忘了，禁令本身也有代价：算上代价，再决定。\n\n相关阅读\n\n- 《人生的向外与向内》——注意力向外还是向内\n-…",
+        "type": "link"
+      },
+      {
+        "sourceUrl": "/posts/learning/trigonometry-learning-guide/",
+        "sourceTitle": "圆上的指针：为什么你不需要记住三角函数，却能用它解决一切",
+        "sourceSection": "认知成长",
+        "sourceDate": "2026-05-03",
+        "excerpt": "…(/posts/learning/economic-thinking/)\n- 《人生的向外与向内》",
+        "type": "link"
+      }
+    ],
+    "/posts/learning/economic-thinking/": [
+      {
+        "sourceUrl": "/posts/learning/trigonometry-learning-guide/",
+        "sourceTitle": "圆上的指针：为什么你不需要记住三角函数，却能用它解决一切",
+        "sourceSection": "认知成长",
+        "sourceDate": "2026-05-03",
+        "excerpt": "…-learning-as-kernel-reconstruction/)\n- 《经济学思维》\n- [《人生的向外与向内》](/posts/…",
+        "type": "link"
+      }
+    ],
+    "/posts/systems-thinking/ai-no-means-yes/": [
+      {
+        "sourceUrl": "/posts/tooling/ai-audit-ai/",
+        "sourceTitle": "AI审AI",
+        "sourceSection": "效率工具",
+        "sourceDate": "2026-06-10",
+        "excerpt": "…道关，才是对数据负责。格式零错误，金额全对上，前三道关跑完，全绿入库。\n\n这跟《AI说不行的时候》讨论的是同一个底层逻辑——AI的能…",
+        "type": "link"
+      }
+    ],
+    "/posts/tooling/construction-documents-rebirth/": [
+      {
+        "sourceUrl": "/posts/tooling/ai-audit-ai/",
+        "sourceTitle": "AI审AI",
+        "sourceSection": "效率工具",
+        "sourceDate": "2026-06-10",
+        "excerpt": "…I：设计中的第四道关，多Agent协作做业务逻辑终审，当天未跑。同一套四件套在《施工组织设计的重生》里也用过，那次 Cre…",
+        "type": "link"
+      }
+    ],
+    "/posts/systems-thinking/inner-civilization-cognition/": [
+      {
+        "sourceUrl": "/posts/tooling/tool-sovereignty-occams-razor/",
+        "sourceTitle": "当一个工程师决定用 AI 打造「个人内容工厂」：关于效率、规则与技术降维的真实实验",
+        "sourceSection": "效率工具",
+        "sourceDate": "2026-05-18",
+        "excerpt": "…术问题。这是一个系统性问题。\n\n二、深潜：被“标准化”驯服的创作者\n\n从“内在文明”框架来看…",
         "type": "link"
       }
     ]
   },
   "related": {
+    "/downloads/android-drop/": [
+      {
+        "url": "/downloads/apps/",
+        "title": "安卓应用下载",
+        "section": "软件下载",
+        "date": "",
+        "tags": []
+      },
+      {
+        "url": "/downloads/litecad/",
+        "title": "轻图 CAD",
+        "section": "软件下载",
+        "date": "",
+        "tags": []
+      },
+      {
+        "url": "/downloads/",
+        "title": "软件下载",
+        "section": "软件下载",
+        "date": "",
+        "tags": []
+      }
+    ],
+    "/downloads/apps/": [
+      {
+        "url": "/downloads/android-drop/",
+        "title": "安卓拖拽传文件",
+        "section": "软件下载",
+        "date": "",
+        "tags": []
+      },
+      {
+        "url": "/downloads/litecad/",
+        "title": "轻图 CAD",
+        "section": "软件下载",
+        "date": "",
+        "tags": []
+      },
+      {
+        "url": "/downloads/",
+        "title": "软件下载",
+        "section": "软件下载",
+        "date": "",
+        "tags": []
+      }
+    ],
+    "/downloads/litecad/": [
+      {
+        "url": "/downloads/android-drop/",
+        "title": "安卓拖拽传文件",
+        "section": "软件下载",
+        "date": "",
+        "tags": []
+      },
+      {
+        "url": "/downloads/apps/",
+        "title": "安卓应用下载",
+        "section": "软件下载",
+        "date": "",
+        "tags": []
+      },
+      {
+        "url": "/downloads/",
+        "title": "软件下载",
+        "section": "软件下载",
+        "date": "",
+        "tags": []
+      }
+    ],
+    "/downloads/": [
+      {
+        "url": "/downloads/android-drop/",
+        "title": "安卓拖拽传文件",
+        "section": "软件下载",
+        "date": "",
+        "tags": []
+      },
+      {
+        "url": "/downloads/apps/",
+        "title": "安卓应用下载",
+        "section": "软件下载",
+        "date": "",
+        "tags": []
+      },
+      {
+        "url": "/downloads/litecad/",
+        "title": "轻图 CAD",
+        "section": "软件下载",
+        "date": "",
+        "tags": []
+      }
+    ],
     "/pitfalls/pit-astrbot-xml-double-wrap/": [
       {
         "url": "/pitfalls/pit-cloudreve-upload-timeout-cloudflare/",
@@ -5084,11 +6146,321 @@
         "tags": []
       }
     ],
+    "/posts/civilization-ladder/00-intro/": [
+      {
+        "url": "/posts/civilization-ladder/01-feed-the-first-step/",
+        "title": "喂饱:文明的第一级阶梯",
+        "section": "文明阶梯",
+        "date": "2026-08-27",
+        "tags": [
+          "文明阶梯",
+          "喂养"
+        ]
+      },
+      {
+        "url": "/posts/civilization-ladder/02-hungry-beyond-the-body/",
+        "title": "人不止一层饿",
+        "section": "文明阶梯",
+        "date": "2026-08-27",
+        "tags": [
+          "文明阶梯",
+          "饥饿",
+          "精神喂养"
+        ]
+      },
+      {
+        "url": "/posts/civilization-ladder/03-happiness-is-upgrade/",
+        "title": "幸福就是升级",
+        "section": "文明阶梯",
+        "date": "2026-08-27",
+        "tags": [
+          "文明阶梯",
+          "幸福",
+          "升级"
+        ]
+      },
+      {
+        "url": "/posts/civilization-ladder/04-lighthouse/",
+        "title": "灯塔:我们唯一能做的事",
+        "section": "文明阶梯",
+        "date": "2026-08-27",
+        "tags": [
+          "文明阶梯",
+          "灯塔",
+          "传灯"
+        ]
+      }
+    ],
+    "/posts/civilization-ladder/01-feed-the-first-step/": [
+      {
+        "url": "/posts/civilization-ladder/00-intro/",
+        "title": "我们为什么要爬一座看不见的阶梯",
+        "section": "文明阶梯",
+        "date": "2026-08-27",
+        "tags": [
+          "文明阶梯",
+          "序言"
+        ]
+      },
+      {
+        "url": "/posts/civilization-ladder/02-hungry-beyond-the-body/",
+        "title": "人不止一层饿",
+        "section": "文明阶梯",
+        "date": "2026-08-27",
+        "tags": [
+          "文明阶梯",
+          "饥饿",
+          "精神喂养"
+        ]
+      },
+      {
+        "url": "/posts/civilization-ladder/03-happiness-is-upgrade/",
+        "title": "幸福就是升级",
+        "section": "文明阶梯",
+        "date": "2026-08-27",
+        "tags": [
+          "文明阶梯",
+          "幸福",
+          "升级"
+        ]
+      },
+      {
+        "url": "/posts/civilization-ladder/04-lighthouse/",
+        "title": "灯塔:我们唯一能做的事",
+        "section": "文明阶梯",
+        "date": "2026-08-27",
+        "tags": [
+          "文明阶梯",
+          "灯塔",
+          "传灯"
+        ]
+      }
+    ],
+    "/posts/civilization-ladder/02-hungry-beyond-the-body/": [
+      {
+        "url": "/posts/civilization-ladder/00-intro/",
+        "title": "我们为什么要爬一座看不见的阶梯",
+        "section": "文明阶梯",
+        "date": "2026-08-27",
+        "tags": [
+          "文明阶梯",
+          "序言"
+        ]
+      },
+      {
+        "url": "/posts/civilization-ladder/01-feed-the-first-step/",
+        "title": "喂饱:文明的第一级阶梯",
+        "section": "文明阶梯",
+        "date": "2026-08-27",
+        "tags": [
+          "文明阶梯",
+          "喂养"
+        ]
+      },
+      {
+        "url": "/posts/civilization-ladder/03-happiness-is-upgrade/",
+        "title": "幸福就是升级",
+        "section": "文明阶梯",
+        "date": "2026-08-27",
+        "tags": [
+          "文明阶梯",
+          "幸福",
+          "升级"
+        ]
+      },
+      {
+        "url": "/posts/civilization-ladder/04-lighthouse/",
+        "title": "灯塔:我们唯一能做的事",
+        "section": "文明阶梯",
+        "date": "2026-08-27",
+        "tags": [
+          "文明阶梯",
+          "灯塔",
+          "传灯"
+        ]
+      }
+    ],
+    "/posts/civilization-ladder/03-happiness-is-upgrade/": [
+      {
+        "url": "/posts/civilization-ladder/00-intro/",
+        "title": "我们为什么要爬一座看不见的阶梯",
+        "section": "文明阶梯",
+        "date": "2026-08-27",
+        "tags": [
+          "文明阶梯",
+          "序言"
+        ]
+      },
+      {
+        "url": "/posts/civilization-ladder/01-feed-the-first-step/",
+        "title": "喂饱:文明的第一级阶梯",
+        "section": "文明阶梯",
+        "date": "2026-08-27",
+        "tags": [
+          "文明阶梯",
+          "喂养"
+        ]
+      },
+      {
+        "url": "/posts/civilization-ladder/02-hungry-beyond-the-body/",
+        "title": "人不止一层饿",
+        "section": "文明阶梯",
+        "date": "2026-08-27",
+        "tags": [
+          "文明阶梯",
+          "饥饿",
+          "精神喂养"
+        ]
+      },
+      {
+        "url": "/posts/civilization-ladder/04-lighthouse/",
+        "title": "灯塔:我们唯一能做的事",
+        "section": "文明阶梯",
+        "date": "2026-08-27",
+        "tags": [
+          "文明阶梯",
+          "灯塔",
+          "传灯"
+        ]
+      }
+    ],
+    "/posts/civilization-ladder/04-lighthouse/": [
+      {
+        "url": "/posts/civilization-ladder/00-intro/",
+        "title": "我们为什么要爬一座看不见的阶梯",
+        "section": "文明阶梯",
+        "date": "2026-08-27",
+        "tags": [
+          "文明阶梯",
+          "序言"
+        ]
+      },
+      {
+        "url": "/posts/civilization-ladder/01-feed-the-first-step/",
+        "title": "喂饱:文明的第一级阶梯",
+        "section": "文明阶梯",
+        "date": "2026-08-27",
+        "tags": [
+          "文明阶梯",
+          "喂养"
+        ]
+      },
+      {
+        "url": "/posts/civilization-ladder/02-hungry-beyond-the-body/",
+        "title": "人不止一层饿",
+        "section": "文明阶梯",
+        "date": "2026-08-27",
+        "tags": [
+          "文明阶梯",
+          "饥饿",
+          "精神喂养"
+        ]
+      },
+      {
+        "url": "/posts/civilization-ladder/03-happiness-is-upgrade/",
+        "title": "幸福就是升级",
+        "section": "文明阶梯",
+        "date": "2026-08-27",
+        "tags": [
+          "文明阶梯",
+          "幸福",
+          "升级"
+        ]
+      }
+    ],
+    "/posts/civilization-ladder/05-daily-practice/": [
+      {
+        "url": "/posts/civilization-ladder/00-intro/",
+        "title": "我们为什么要爬一座看不见的阶梯",
+        "section": "文明阶梯",
+        "date": "2026-08-27",
+        "tags": [
+          "文明阶梯",
+          "序言"
+        ]
+      },
+      {
+        "url": "/posts/civilization-ladder/01-feed-the-first-step/",
+        "title": "喂饱:文明的第一级阶梯",
+        "section": "文明阶梯",
+        "date": "2026-08-27",
+        "tags": [
+          "文明阶梯",
+          "喂养"
+        ]
+      },
+      {
+        "url": "/posts/civilization-ladder/02-hungry-beyond-the-body/",
+        "title": "人不止一层饿",
+        "section": "文明阶梯",
+        "date": "2026-08-27",
+        "tags": [
+          "文明阶梯",
+          "饥饿",
+          "精神喂养"
+        ]
+      },
+      {
+        "url": "/posts/civilization-ladder/03-happiness-is-upgrade/",
+        "title": "幸福就是升级",
+        "section": "文明阶梯",
+        "date": "2026-08-27",
+        "tags": [
+          "文明阶梯",
+          "幸福",
+          "升级"
+        ]
+      }
+    ],
+    "/posts/civilization-ladder/06-epilogue/": [
+      {
+        "url": "/posts/civilization-ladder/00-intro/",
+        "title": "我们为什么要爬一座看不见的阶梯",
+        "section": "文明阶梯",
+        "date": "2026-08-27",
+        "tags": [
+          "文明阶梯",
+          "序言"
+        ]
+      },
+      {
+        "url": "/posts/civilization-ladder/01-feed-the-first-step/",
+        "title": "喂饱:文明的第一级阶梯",
+        "section": "文明阶梯",
+        "date": "2026-08-27",
+        "tags": [
+          "文明阶梯",
+          "喂养"
+        ]
+      },
+      {
+        "url": "/posts/civilization-ladder/02-hungry-beyond-the-body/",
+        "title": "人不止一层饿",
+        "section": "文明阶梯",
+        "date": "2026-08-27",
+        "tags": [
+          "文明阶梯",
+          "饥饿",
+          "精神喂养"
+        ]
+      },
+      {
+        "url": "/posts/civilization-ladder/03-happiness-is-upgrade/",
+        "title": "幸福就是升级",
+        "section": "文明阶梯",
+        "date": "2026-08-27",
+        "tags": [
+          "文明阶梯",
+          "幸福",
+          "升级"
+        ]
+      }
+    ],
     "/en/posts/era-observation/2026-08-31-trust-crisis-group-side/": [
       {
         "url": "/en/posts/era-observation/2026-09-02-trust-ethics/",
         "title": "Ethics Is Not Moral Preaching; It Is Trust's Water Supply: Trust · On Ethics",
-        "section": "posts",
+        "section": "时代观察",
         "date": "2026-09-02",
         "tags": [
           "trust crisis",
@@ -5099,7 +6471,7 @@
       {
         "url": "/en/posts/era-observation/2026-09-02-trust-origin/",
         "title": "Trust Is Not Morality; It Is the Chassis of Survival: The Origin of Trust",
-        "section": "posts",
+        "section": "时代观察",
         "date": "2026-09-02",
         "tags": [
           "trust crisis",
@@ -5110,7 +6482,7 @@
       {
         "url": "/en/posts/era-observation/2026-09-03-trust-ethics-addendum/",
         "title": "Ethics Is Always Late, and Society Keeps Rebuilding It: Trust · On Ethics, Addendum",
-        "section": "posts",
+        "section": "时代观察",
         "date": "2026-09-03",
         "tags": [
           "trust crisis",
@@ -5121,7 +6493,7 @@
       {
         "url": "/en/posts/era-observation/2026-09-07-pseudo-demand/",
         "title": "Pseudo-Demand: The “Want” That Was Mass-Produced for You",
-        "section": "posts",
+        "section": "时代观察",
         "date": "2026-09-07",
         "tags": [
           "pseudo-demand",
@@ -5134,7 +6506,7 @@
       {
         "url": "/posts/era-observation/2026-09-02-trust-ethics/",
         "title": "伦理不是道德说教,是信任的水源:信任·伦理篇",
-        "section": "posts",
+        "section": "时代观察",
         "date": "2026-09-02",
         "tags": [
           "信任危机",
@@ -5145,7 +6517,7 @@
       {
         "url": "/posts/era-observation/2026-09-02-trust-origin/",
         "title": "信任不是道德,是生存底盘:信任本源论",
-        "section": "posts",
+        "section": "时代观察",
         "date": "2026-09-02",
         "tags": [
           "信任危机",
@@ -5156,7 +6528,7 @@
       {
         "url": "/posts/era-observation/2026-09-03-trust-ethics-addendum/",
         "title": "伦理总在迟到，社会总在重造它：信任·伦理篇补遗",
-        "section": "posts",
+        "section": "时代观察",
         "date": "2026-09-03",
         "tags": [
           "信任危机",
@@ -5167,7 +6539,7 @@
       {
         "url": "/posts/era-observation/2026-09-07-pseudo-demand/",
         "title": "伪需求：被替你量产好的“想要”",
-        "section": "posts",
+        "section": "时代观察",
         "date": "2026-09-07",
         "tags": [
           "伪需求",
@@ -5180,7 +6552,7 @@
       {
         "url": "/en/posts/era-observation/2026-09-03-trust-ethics-addendum/",
         "title": "Ethics Is Always Late, and Society Keeps Rebuilding It: Trust · On Ethics, Addendum",
-        "section": "posts",
+        "section": "时代观察",
         "date": "2026-09-03",
         "tags": [
           "trust crisis",
@@ -5191,7 +6563,7 @@
       {
         "url": "/en/posts/era-observation/2026-08-31-trust-crisis-group-side/",
         "title": "Individuals Are Changing Currency; the Group Awaits Recasting: Trust Crisis · Group-Side Observation",
-        "section": "posts",
+        "section": "时代观察",
         "date": "2026-08-31",
         "tags": [
           "trust crisis",
@@ -5202,7 +6574,7 @@
       {
         "url": "/en/posts/era-observation/2026-09-02-trust-origin/",
         "title": "Trust Is Not Morality; It Is the Chassis of Survival: The Origin of Trust",
-        "section": "posts",
+        "section": "时代观察",
         "date": "2026-09-02",
         "tags": [
           "trust crisis",
@@ -5213,7 +6585,7 @@
       {
         "url": "/en/posts/era-observation/2026-09-07-pseudo-demand/",
         "title": "Pseudo-Demand: The “Want” That Was Mass-Produced for You",
-        "section": "posts",
+        "section": "时代观察",
         "date": "2026-09-07",
         "tags": [
           "pseudo-demand",
@@ -5226,7 +6598,7 @@
       {
         "url": "/posts/era-observation/2026-09-03-trust-ethics-addendum/",
         "title": "伦理总在迟到，社会总在重造它：信任·伦理篇补遗",
-        "section": "posts",
+        "section": "时代观察",
         "date": "2026-09-03",
         "tags": [
           "信任危机",
@@ -5237,7 +6609,7 @@
       {
         "url": "/posts/era-observation/2026-08-31-trust-crisis-group-side/",
         "title": "个体在换货币,群体在等重铸:信任危机 · 群体侧观察",
-        "section": "posts",
+        "section": "时代观察",
         "date": "2026-08-31",
         "tags": [
           "信任危机",
@@ -5248,7 +6620,7 @@
       {
         "url": "/posts/era-observation/2026-09-02-trust-origin/",
         "title": "信任不是道德,是生存底盘:信任本源论",
-        "section": "posts",
+        "section": "时代观察",
         "date": "2026-09-02",
         "tags": [
           "信任危机",
@@ -5259,7 +6631,7 @@
       {
         "url": "/posts/era-observation/2026-09-07-pseudo-demand/",
         "title": "伪需求：被替你量产好的“想要”",
-        "section": "posts",
+        "section": "时代观察",
         "date": "2026-09-07",
         "tags": [
           "伪需求",
@@ -5272,7 +6644,7 @@
       {
         "url": "/en/posts/era-observation/2026-08-31-trust-crisis-group-side/",
         "title": "Individuals Are Changing Currency; the Group Awaits Recasting: Trust Crisis · Group-Side Observation",
-        "section": "posts",
+        "section": "时代观察",
         "date": "2026-08-31",
         "tags": [
           "trust crisis",
@@ -5283,7 +6655,7 @@
       {
         "url": "/en/posts/era-observation/2026-09-02-trust-ethics/",
         "title": "Ethics Is Not Moral Preaching; It Is Trust's Water Supply: Trust · On Ethics",
-        "section": "posts",
+        "section": "时代观察",
         "date": "2026-09-02",
         "tags": [
           "trust crisis",
@@ -5294,7 +6666,7 @@
       {
         "url": "/en/posts/era-observation/2026-09-03-trust-ethics-addendum/",
         "title": "Ethics Is Always Late, and Society Keeps Rebuilding It: Trust · On Ethics, Addendum",
-        "section": "posts",
+        "section": "时代观察",
         "date": "2026-09-03",
         "tags": [
           "trust crisis",
@@ -5305,7 +6677,7 @@
       {
         "url": "/en/posts/era-observation/2026-09-07-pseudo-demand/",
         "title": "Pseudo-Demand: The “Want” That Was Mass-Produced for You",
-        "section": "posts",
+        "section": "时代观察",
         "date": "2026-09-07",
         "tags": [
           "pseudo-demand",
@@ -5318,7 +6690,7 @@
       {
         "url": "/posts/era-observation/2026-08-31-trust-crisis-group-side/",
         "title": "个体在换货币,群体在等重铸:信任危机 · 群体侧观察",
-        "section": "posts",
+        "section": "时代观察",
         "date": "2026-08-31",
         "tags": [
           "信任危机",
@@ -5329,7 +6701,7 @@
       {
         "url": "/posts/era-observation/2026-09-02-trust-ethics/",
         "title": "伦理不是道德说教,是信任的水源:信任·伦理篇",
-        "section": "posts",
+        "section": "时代观察",
         "date": "2026-09-02",
         "tags": [
           "信任危机",
@@ -5340,7 +6712,7 @@
       {
         "url": "/posts/era-observation/2026-09-03-trust-ethics-addendum/",
         "title": "伦理总在迟到，社会总在重造它：信任·伦理篇补遗",
-        "section": "posts",
+        "section": "时代观察",
         "date": "2026-09-03",
         "tags": [
           "信任危机",
@@ -5351,7 +6723,7 @@
       {
         "url": "/posts/era-observation/2026-09-07-pseudo-demand/",
         "title": "伪需求：被替你量产好的“想要”",
-        "section": "posts",
+        "section": "时代观察",
         "date": "2026-09-07",
         "tags": [
           "伪需求",
@@ -5364,7 +6736,7 @@
       {
         "url": "/en/posts/era-observation/2026-09-02-trust-ethics/",
         "title": "Ethics Is Not Moral Preaching; It Is Trust's Water Supply: Trust · On Ethics",
-        "section": "posts",
+        "section": "时代观察",
         "date": "2026-09-02",
         "tags": [
           "trust crisis",
@@ -5375,7 +6747,7 @@
       {
         "url": "/en/posts/era-observation/2026-08-31-trust-crisis-group-side/",
         "title": "Individuals Are Changing Currency; the Group Awaits Recasting: Trust Crisis · Group-Side Observation",
-        "section": "posts",
+        "section": "时代观察",
         "date": "2026-08-31",
         "tags": [
           "trust crisis",
@@ -5386,7 +6758,7 @@
       {
         "url": "/en/posts/era-observation/2026-09-02-trust-origin/",
         "title": "Trust Is Not Morality; It Is the Chassis of Survival: The Origin of Trust",
-        "section": "posts",
+        "section": "时代观察",
         "date": "2026-09-02",
         "tags": [
           "trust crisis",
@@ -5397,7 +6769,7 @@
       {
         "url": "/en/posts/era-observation/2026-09-07-pseudo-demand/",
         "title": "Pseudo-Demand: The “Want” That Was Mass-Produced for You",
-        "section": "posts",
+        "section": "时代观察",
         "date": "2026-09-07",
         "tags": [
           "pseudo-demand",
@@ -5410,7 +6782,7 @@
       {
         "url": "/posts/era-observation/2026-09-02-trust-ethics/",
         "title": "伦理不是道德说教,是信任的水源:信任·伦理篇",
-        "section": "posts",
+        "section": "时代观察",
         "date": "2026-09-02",
         "tags": [
           "信任危机",
@@ -5421,7 +6793,7 @@
       {
         "url": "/posts/era-observation/2026-08-31-trust-crisis-group-side/",
         "title": "个体在换货币,群体在等重铸:信任危机 · 群体侧观察",
-        "section": "posts",
+        "section": "时代观察",
         "date": "2026-08-31",
         "tags": [
           "信任危机",
@@ -5432,7 +6804,7 @@
       {
         "url": "/posts/era-observation/2026-09-02-trust-origin/",
         "title": "信任不是道德,是生存底盘:信任本源论",
-        "section": "posts",
+        "section": "时代观察",
         "date": "2026-09-02",
         "tags": [
           "信任危机",
@@ -5443,7 +6815,7 @@
       {
         "url": "/posts/era-observation/2026-09-07-pseudo-demand/",
         "title": "伪需求：被替你量产好的“想要”",
-        "section": "posts",
+        "section": "时代观察",
         "date": "2026-09-07",
         "tags": [
           "伪需求",
@@ -5456,7 +6828,7 @@
       {
         "url": "/en/posts/era-observation/2026-08-31-trust-crisis-group-side/",
         "title": "Individuals Are Changing Currency; the Group Awaits Recasting: Trust Crisis · Group-Side Observation",
-        "section": "posts",
+        "section": "时代观察",
         "date": "2026-08-31",
         "tags": [
           "trust crisis",
@@ -5467,7 +6839,7 @@
       {
         "url": "/en/posts/era-observation/2026-09-02-trust-ethics/",
         "title": "Ethics Is Not Moral Preaching; It Is Trust's Water Supply: Trust · On Ethics",
-        "section": "posts",
+        "section": "时代观察",
         "date": "2026-09-02",
         "tags": [
           "trust crisis",
@@ -5478,7 +6850,7 @@
       {
         "url": "/en/posts/era-observation/2026-09-02-trust-origin/",
         "title": "Trust Is Not Morality; It Is the Chassis of Survival: The Origin of Trust",
-        "section": "posts",
+        "section": "时代观察",
         "date": "2026-09-02",
         "tags": [
           "trust crisis",
@@ -5489,7 +6861,7 @@
       {
         "url": "/en/posts/era-observation/2026-09-03-trust-ethics-addendum/",
         "title": "Ethics Is Always Late, and Society Keeps Rebuilding It: Trust · On Ethics, Addendum",
-        "section": "posts",
+        "section": "时代观察",
         "date": "2026-09-03",
         "tags": [
           "trust crisis",
@@ -5502,7 +6874,7 @@
       {
         "url": "/posts/era-observation/2026-09-08-hidden-poverty/",
         "title": "托底之后：为什么“脱贫”不等于“富起来”",
-        "section": "posts",
+        "section": "时代观察",
         "date": "2026-09-08",
         "tags": [
           "隐性贫困",
@@ -5513,7 +6885,7 @@
       {
         "url": "/posts/era-observation/2026-08-31-trust-crisis-group-side/",
         "title": "个体在换货币,群体在等重铸:信任危机 · 群体侧观察",
-        "section": "posts",
+        "section": "时代观察",
         "date": "2026-08-31",
         "tags": [
           "信任危机",
@@ -5524,7 +6896,7 @@
       {
         "url": "/posts/era-observation/2026-09-02-trust-ethics/",
         "title": "伦理不是道德说教,是信任的水源:信任·伦理篇",
-        "section": "posts",
+        "section": "时代观察",
         "date": "2026-09-02",
         "tags": [
           "信任危机",
@@ -5535,7 +6907,7 @@
       {
         "url": "/posts/era-observation/2026-09-02-trust-origin/",
         "title": "信任不是道德,是生存底盘:信任本源论",
-        "section": "posts",
+        "section": "时代观察",
         "date": "2026-09-02",
         "tags": [
           "信任危机",
@@ -5548,7 +6920,7 @@
       {
         "url": "/posts/era-observation/2026-09-07-pseudo-demand/",
         "title": "伪需求：被替你量产好的“想要”",
-        "section": "posts",
+        "section": "时代观察",
         "date": "2026-09-07",
         "tags": [
           "伪需求",
@@ -5559,7 +6931,7 @@
       {
         "url": "/posts/era-observation/2026-08-31-trust-crisis-group-side/",
         "title": "个体在换货币,群体在等重铸:信任危机 · 群体侧观察",
-        "section": "posts",
+        "section": "时代观察",
         "date": "2026-08-31",
         "tags": [
           "信任危机",
@@ -5570,7 +6942,7 @@
       {
         "url": "/posts/era-observation/2026-09-02-trust-ethics/",
         "title": "伦理不是道德说教,是信任的水源:信任·伦理篇",
-        "section": "posts",
+        "section": "时代观察",
         "date": "2026-09-02",
         "tags": [
           "信任危机",
@@ -5581,7 +6953,7 @@
       {
         "url": "/posts/era-observation/2026-09-02-trust-origin/",
         "title": "信任不是道德,是生存底盘:信任本源论",
-        "section": "posts",
+        "section": "时代观察",
         "date": "2026-09-02",
         "tags": [
           "信任危机",
@@ -5590,49 +6962,154 @@
         ]
       }
     ],
+    "/posts/era-observation/2026-12-08-how-to-save-science/": [
+      {
+        "url": "/posts/era-observation/2026-08-31-trust-crisis-group-side/",
+        "title": "个体在换货币,群体在等重铸:信任危机 · 群体侧观察",
+        "section": "时代观察",
+        "date": "2026-08-31",
+        "tags": [
+          "信任危机",
+          "社会观察",
+          "时代观察"
+        ]
+      },
+      {
+        "url": "/posts/era-observation/2026-09-02-trust-ethics/",
+        "title": "伦理不是道德说教,是信任的水源:信任·伦理篇",
+        "section": "时代观察",
+        "date": "2026-09-02",
+        "tags": [
+          "信任危机",
+          "伦理",
+          "社会观察"
+        ]
+      },
+      {
+        "url": "/posts/era-observation/2026-09-02-trust-origin/",
+        "title": "信任不是道德,是生存底盘:信任本源论",
+        "section": "时代观察",
+        "date": "2026-09-02",
+        "tags": [
+          "信任危机",
+          "社会观察",
+          "时代观察"
+        ]
+      },
+      {
+        "url": "/posts/era-observation/2026-09-03-trust-ethics-addendum/",
+        "title": "伦理总在迟到，社会总在重造它：信任·伦理篇补遗",
+        "section": "时代观察",
+        "date": "2026-09-03",
+        "tags": [
+          "信任危机",
+          "伦理",
+          "社会观察"
+        ]
+      }
+    ],
+    "/posts/era-observation/2026-12-08-is-it-the-phones/": [
+      {
+        "url": "/posts/era-observation/2026-08-31-trust-crisis-group-side/",
+        "title": "个体在换货币,群体在等重铸:信任危机 · 群体侧观察",
+        "section": "时代观察",
+        "date": "2026-08-31",
+        "tags": [
+          "信任危机",
+          "社会观察",
+          "时代观察"
+        ]
+      },
+      {
+        "url": "/posts/era-observation/2026-09-02-trust-ethics/",
+        "title": "伦理不是道德说教,是信任的水源:信任·伦理篇",
+        "section": "时代观察",
+        "date": "2026-09-02",
+        "tags": [
+          "信任危机",
+          "伦理",
+          "社会观察"
+        ]
+      },
+      {
+        "url": "/posts/era-observation/2026-09-02-trust-origin/",
+        "title": "信任不是道德,是生存底盘:信任本源论",
+        "section": "时代观察",
+        "date": "2026-09-02",
+        "tags": [
+          "信任危机",
+          "社会观察",
+          "时代观察"
+        ]
+      },
+      {
+        "url": "/posts/era-observation/2026-09-03-trust-ethics-addendum/",
+        "title": "伦理总在迟到，社会总在重造它：信任·伦理篇补遗",
+        "section": "时代观察",
+        "date": "2026-09-03",
+        "tags": [
+          "信任危机",
+          "伦理",
+          "社会观察"
+        ]
+      }
+    ],
+    "/posts/era-observation/2026-12-08-singapore-strategies/": [
+      {
+        "url": "/posts/era-observation/2026-08-31-trust-crisis-group-side/",
+        "title": "个体在换货币,群体在等重铸:信任危机 · 群体侧观察",
+        "section": "时代观察",
+        "date": "2026-08-31",
+        "tags": [
+          "信任危机",
+          "社会观察",
+          "时代观察"
+        ]
+      },
+      {
+        "url": "/posts/era-observation/2026-09-02-trust-ethics/",
+        "title": "伦理不是道德说教,是信任的水源:信任·伦理篇",
+        "section": "时代观察",
+        "date": "2026-09-02",
+        "tags": [
+          "信任危机",
+          "伦理",
+          "社会观察"
+        ]
+      },
+      {
+        "url": "/posts/era-observation/2026-09-02-trust-origin/",
+        "title": "信任不是道德,是生存底盘:信任本源论",
+        "section": "时代观察",
+        "date": "2026-09-02",
+        "tags": [
+          "信任危机",
+          "社会观察",
+          "时代观察"
+        ]
+      },
+      {
+        "url": "/posts/era-observation/2026-09-03-trust-ethics-addendum/",
+        "title": "伦理总在迟到，社会总在重造它：信任·伦理篇补遗",
+        "section": "时代观察",
+        "date": "2026-09-03",
+        "tags": [
+          "信任危机",
+          "伦理",
+          "社会观察"
+        ]
+      }
+    ],
     "/en/posts/learning/2026-05-01-learning-as-kernel-reconstruction/": [
       {
         "url": "/en/posts/systems-thinking/pseudo-rest-cognitive-drain/",
         "title": "Why Does Modern Rest Leave You More Exhausted? “Energy Hemorrhage” Is the Biggest Scam",
-        "section": "posts",
+        "section": "系统思维",
         "date": "2026-05-18",
         "tags": [
           "social observation",
           "inner civilization",
           "cognitive science"
-        ]
-      },
-      {
-        "url": "/en/posts/era-observation/2026-08-31-trust-crisis-group-side/",
-        "title": "Individuals Are Changing Currency; the Group Awaits Recasting: Trust Crisis · Group-Side Observation",
-        "section": "posts",
-        "date": "2026-08-31",
-        "tags": [
-          "trust crisis",
-          "social observation",
-          "era observation"
-        ]
-      },
-      {
-        "url": "/en/posts/era-observation/2026-09-02-trust-ethics/",
-        "title": "Ethics Is Not Moral Preaching; It Is Trust's Water Supply: Trust · On Ethics",
-        "section": "posts",
-        "date": "2026-09-02",
-        "tags": [
-          "trust crisis",
-          "ethics",
-          "social observation"
-        ]
-      },
-      {
-        "url": "/en/posts/era-observation/2026-09-02-trust-origin/",
-        "title": "Trust Is Not Morality; It Is the Chassis of Survival: The Origin of Trust",
-        "section": "posts",
-        "date": "2026-09-02",
-        "tags": [
-          "trust crisis",
-          "social observation",
-          "era observation"
         ]
       }
     ],
@@ -5640,7 +7117,7 @@
       {
         "url": "/posts/systems-thinking/soul-index-reconstruction-in-system-noise/",
         "title": "在系统的噪音中，重构灵魂的索引",
-        "section": "posts",
+        "section": "系统思维",
         "date": "2026-05-01",
         "tags": [
           "叔本华",
@@ -5651,7 +7128,7 @@
       {
         "url": "/posts/systems-thinking/2026-06-18-ch5-qiongyao-part2/",
         "title": "第五章：一个女人的内心战争（下）——觉悟、偏执与觉醒之路",
-        "section": "posts",
+        "section": "系统思维",
         "date": "2026-06-18",
         "tags": [
           "琼瑶",
@@ -5662,7 +7139,7 @@
       {
         "url": "/posts/systems-thinking/2026-06-24-ch4-collective-escape/",
         "title": "一场集体的\"大逃离\"",
-        "section": "posts",
+        "section": "系统思维",
         "date": "2026-06-24",
         "tags": [
           "逃离",
@@ -5673,7 +7150,7 @@
       {
         "url": "/posts/systems-thinking/cognitive-arbitrage-loneliness/",
         "title": "认知套利：我们为何终其一生在对冲孤独？",
-        "section": "posts",
+        "section": "系统思维",
         "date": "2026-05-01",
         "tags": [
           "社交",
@@ -5686,7 +7163,7 @@
       {
         "url": "/posts/systems-thinking/civilization-key-factor/",
         "title": "文明进阶的关键因素",
-        "section": "posts",
+        "section": "系统思维",
         "date": "2026-06-12",
         "tags": [
           "文明",
@@ -5695,126 +7172,83 @@
         ]
       },
       {
-        "url": "/posts/era-observation/2026-08-31-trust-crisis-group-side/",
-        "title": "个体在换货币,群体在等重铸:信任危机 · 群体侧观察",
-        "section": "posts",
-        "date": "2026-08-31",
+        "url": "/posts/learning/2026-05-01-learning-as-kernel-reconstruction/",
+        "title": "学习的本质，是为内心「重新索引」——当学习心境成为AI时代的底层内核",
+        "section": "认知成长",
+        "date": "2026-05-01",
         "tags": [
-          "信任危机",
-          "社会观察",
-          "时代观察"
+          "学习",
+          "AI时代",
+          "心境"
         ]
       },
       {
-        "url": "/posts/era-observation/2026-09-02-trust-ethics/",
-        "title": "伦理不是道德说教,是信任的水源:信任·伦理篇",
-        "section": "posts",
-        "date": "2026-09-02",
+        "url": "/posts/learning/trigonometry-learning-guide/",
+        "title": "圆上的指针：为什么你不需要记住三角函数，却能用它解决一切",
+        "section": "认知成长",
+        "date": "2026-05-03",
         "tags": [
-          "信任危机",
-          "伦理",
-          "社会观察"
-        ]
-      },
-      {
-        "url": "/posts/era-observation/2026-09-02-trust-origin/",
-        "title": "信任不是道德,是生存底盘:信任本源论",
-        "section": "posts",
-        "date": "2026-09-02",
-        "tags": [
-          "信任危机",
-          "社会观察",
-          "时代观察"
+          "数学教育",
+          "系统思维"
         ]
       }
     ],
     "/posts/learning/trigonometry-learning-guide/": [
       {
-        "url": "/posts/systems-thinking/inner-civilization-cognitive-energy/",
-        "title": "「内在文明：认知能量工程——一次针对现代人心智状态的系统实验」",
-        "section": "posts",
-        "date": "2026-05-02",
+        "url": "/posts/systems-thinking/inner-civilization-cognition/",
+        "title": "内在文明与认知工程",
+        "section": "系统思维",
+        "date": "2026-06-12",
         "tags": [
-          "社会观察",
-          "系统思维geek"
+          "内在文明",
+          "认知工程",
+          "专注力"
         ]
       },
       {
-        "url": "/posts/systems-thinking/insect-food-processing-civilization/",
-        "title": "「向昆虫学习：食物'深加工'与文明进阶」",
-        "section": "posts",
-        "date": "2026-05-02",
+        "url": "/posts/systems-thinking/outward-and-inward/",
+        "title": "人生的向外与向内",
+        "section": "系统思维",
+        "date": "2026-06-12",
         "tags": [
-          "社会观察",
-          "系统思维geek"
+          "人生方向",
+          "社交",
+          "内在世界"
         ]
       },
       {
-        "url": "/posts/era-observation/2026-08-31-trust-crisis-group-side/",
-        "title": "个体在换货币,群体在等重铸:信任危机 · 群体侧观察",
-        "section": "posts",
-        "date": "2026-08-31",
+        "url": "/posts/learning/2026-05-01-learning-as-kernel-reconstruction/",
+        "title": "学习的本质，是为内心「重新索引」——当学习心境成为AI时代的底层内核",
+        "section": "认知成长",
+        "date": "2026-05-01",
         "tags": [
-          "信任危机",
-          "社会观察",
-          "时代观察"
+          "学习",
+          "AI时代",
+          "心境"
         ]
       },
       {
-        "url": "/posts/era-observation/2026-09-02-trust-ethics/",
-        "title": "伦理不是道德说教,是信任的水源:信任·伦理篇",
-        "section": "posts",
-        "date": "2026-09-02",
+        "url": "/posts/learning/economic-thinking/",
+        "title": "经济学思维：看清世界的另一双眼睛",
+        "section": "认知成长",
+        "date": "2026-06-12",
         "tags": [
-          "信任危机",
-          "伦理",
-          "社会观察"
+          "经济学",
+          "思维",
+          "认知"
         ]
       }
     ],
     "/en/posts/systems-thinking/2026-03-28-the-crisis-before-the-monsoon/": [
       {
-        "url": "/en/posts/era-observation/2026-08-31-trust-crisis-group-side/",
-        "title": "Individuals Are Changing Currency; the Group Awaits Recasting: Trust Crisis · Group-Side Observation",
-        "section": "posts",
-        "date": "2026-08-31",
+        "url": "/en/posts/systems-thinking/pseudo-rest-cognitive-drain/",
+        "title": "Why Does Modern Rest Leave You More Exhausted? “Energy Hemorrhage” Is the Biggest Scam",
+        "section": "系统思维",
+        "date": "2026-05-18",
         "tags": [
-          "trust crisis",
           "social observation",
-          "era observation"
-        ]
-      },
-      {
-        "url": "/en/posts/era-observation/2026-09-02-trust-ethics/",
-        "title": "Ethics Is Not Moral Preaching; It Is Trust's Water Supply: Trust · On Ethics",
-        "section": "posts",
-        "date": "2026-09-02",
-        "tags": [
-          "trust crisis",
-          "ethics",
-          "social observation"
-        ]
-      },
-      {
-        "url": "/en/posts/era-observation/2026-09-02-trust-origin/",
-        "title": "Trust Is Not Morality; It Is the Chassis of Survival: The Origin of Trust",
-        "section": "posts",
-        "date": "2026-09-02",
-        "tags": [
-          "trust crisis",
-          "social observation",
-          "era observation"
-        ]
-      },
-      {
-        "url": "/en/posts/era-observation/2026-09-03-trust-ethics-addendum/",
-        "title": "Ethics Is Always Late, and Society Keeps Rebuilding It: Trust · On Ethics, Addendum",
-        "section": "posts",
-        "date": "2026-09-03",
-        "tags": [
-          "trust crisis",
-          "ethics",
-          "social observation"
+          "inner civilization",
+          "cognitive science"
         ]
       }
     ],
@@ -5822,7 +7256,7 @@
       {
         "url": "/posts/systems-thinking/2026-06-08-signal-loss-in-yongde/",
         "title": "「当日报成为坟场：一个项目从数学危机到人道危机的72天」",
-        "section": "posts",
+        "section": "系统思维",
         "date": "2026-06-08",
         "tags": [
           "系统工程",
@@ -5831,36 +7265,36 @@
         ]
       },
       {
-        "url": "/posts/era-observation/2026-08-31-trust-crisis-group-side/",
-        "title": "个体在换货币,群体在等重铸:信任危机 · 群体侧观察",
-        "section": "posts",
-        "date": "2026-08-31",
+        "url": "/posts/systems-thinking/2026-05-01-modern-compensation-self-rescue/",
+        "title": "现代心灵的一场「代偿性自救」",
+        "section": "系统思维",
+        "date": "2026-05-01",
         "tags": [
-          "信任危机",
-          "社会观察",
-          "时代观察"
-        ]
-      },
-      {
-        "url": "/posts/era-observation/2026-09-02-trust-ethics/",
-        "title": "伦理不是道德说教,是信任的水源:信任·伦理篇",
-        "section": "posts",
-        "date": "2026-09-02",
-        "tags": [
-          "信任危机",
-          "伦理",
+          "AI",
+          "心理健康",
           "社会观察"
         ]
       },
       {
-        "url": "/posts/era-observation/2026-09-02-trust-origin/",
-        "title": "信任不是道德,是生存底盘:信任本源论",
-        "section": "posts",
-        "date": "2026-09-02",
+        "url": "/posts/systems-thinking/2026-05-01-the-api-of-relationships/",
+        "title": "社交关系的「API 接口」：为什么孤独沉思不能替代师徒对话",
+        "section": "系统思维",
+        "date": "2026-05-01",
         "tags": [
-          "信任危机",
-          "社会观察",
-          "时代观察"
+          "关系系统论",
+          "社交哲学",
+          "师徒"
+        ]
+      },
+      {
+        "url": "/posts/systems-thinking/2026-06-13-intro-literary-happiness/",
+        "title": "阅读指南：为什么文学比心理学更懂人心",
+        "section": "系统思维",
+        "date": "2026-06-13",
+        "tags": [
+          "文学",
+          "心灵圆满",
+          "幸福"
         ]
       }
     ],
@@ -5868,7 +7302,7 @@
       {
         "url": "/posts/systems-thinking/pseudo-rest-cognitive-drain/",
         "title": "为什么现代人越休息越累？「能量失血」才是最大的骗局",
-        "section": "posts",
+        "section": "系统思维",
         "date": "2026-05-18",
         "tags": [
           "社会观察",
@@ -5877,36 +7311,36 @@
         ]
       },
       {
-        "url": "/posts/era-observation/2026-08-31-trust-crisis-group-side/",
-        "title": "个体在换货币,群体在等重铸:信任危机 · 群体侧观察",
-        "section": "posts",
-        "date": "2026-08-31",
+        "url": "/posts/systems-thinking/2026-05-01-the-api-of-relationships/",
+        "title": "社交关系的「API 接口」：为什么孤独沉思不能替代师徒对话",
+        "section": "系统思维",
+        "date": "2026-05-01",
         "tags": [
-          "信任危机",
-          "社会观察",
-          "时代观察"
+          "关系系统论",
+          "社交哲学",
+          "师徒"
         ]
       },
       {
-        "url": "/posts/era-observation/2026-09-02-trust-ethics/",
-        "title": "伦理不是道德说教,是信任的水源:信任·伦理篇",
-        "section": "posts",
-        "date": "2026-09-02",
+        "url": "/posts/systems-thinking/2026-06-08-signal-loss-in-yongde/",
+        "title": "「当日报成为坟场：一个项目从数学危机到人道危机的72天」",
+        "section": "系统思维",
+        "date": "2026-06-08",
         "tags": [
-          "信任危机",
-          "伦理",
+          "系统工程",
+          "项目管理",
           "社会观察"
         ]
       },
       {
-        "url": "/posts/era-observation/2026-09-02-trust-origin/",
-        "title": "信任不是道德,是生存底盘:信任本源论",
-        "section": "posts",
-        "date": "2026-09-02",
+        "url": "/posts/systems-thinking/2026-06-22-ch2-instinct-vs-technology/",
+        "title": "当古老本能撞上现代科技",
+        "section": "系统思维",
+        "date": "2026-06-22",
         "tags": [
-          "信任危机",
-          "社会观察",
-          "时代观察"
+          "本能",
+          "科技",
+          "消费主义"
         ]
       }
     ],
@@ -5914,7 +7348,7 @@
       {
         "url": "/posts/systems-thinking/pseudo-rest-cognitive-drain/",
         "title": "为什么现代人越休息越累？「能量失血」才是最大的骗局",
-        "section": "posts",
+        "section": "系统思维",
         "date": "2026-05-18",
         "tags": [
           "社会观察",
@@ -5925,7 +7359,7 @@
       {
         "url": "/posts/systems-thinking/2026-05-01-modern-compensation-self-rescue/",
         "title": "现代心灵的一场「代偿性自救」",
-        "section": "posts",
+        "section": "系统思维",
         "date": "2026-05-01",
         "tags": [
           "AI",
@@ -5936,7 +7370,7 @@
       {
         "url": "/posts/tooling/tool-sovereignty-occams-razor/",
         "title": "当一个工程师决定用 AI 打造「个人内容工厂」：关于效率、规则与技术降维的真实实验",
-        "section": "posts",
+        "section": "效率工具",
         "date": "2026-05-18",
         "tags": [
           "效率",
@@ -5945,14 +7379,14 @@
         ]
       },
       {
-        "url": "/posts/era-observation/2026-08-31-trust-crisis-group-side/",
-        "title": "个体在换货币,群体在等重铸:信任危机 · 群体侧观察",
-        "section": "posts",
-        "date": "2026-08-31",
+        "url": "/posts/systems-thinking/2026-03-28-the-crisis-before-the-monsoon/",
+        "title": "雨季前的系统崩溃：对一个EPC项目的数学解剖",
+        "section": "系统思维",
+        "date": "2026-03-28",
         "tags": [
-          "信任危机",
-          "社会观察",
-          "时代观察"
+          "系统工程",
+          "项目管理",
+          "认知重构"
         ]
       }
     ],
@@ -5960,7 +7394,7 @@
       {
         "url": "/posts/systems-thinking/2026-03-28-the-crisis-before-the-monsoon/",
         "title": "雨季前的系统崩溃：对一个EPC项目的数学解剖",
-        "section": "posts",
+        "section": "系统思维",
         "date": "2026-03-28",
         "tags": [
           "系统工程",
@@ -5969,36 +7403,35 @@
         ]
       },
       {
-        "url": "/posts/era-observation/2026-08-31-trust-crisis-group-side/",
-        "title": "个体在换货币,群体在等重铸:信任危机 · 群体侧观察",
-        "section": "posts",
-        "date": "2026-08-31",
+        "url": "/posts/systems-thinking/2026-05-01-modern-compensation-self-rescue/",
+        "title": "现代心灵的一场「代偿性自救」",
+        "section": "系统思维",
+        "date": "2026-05-01",
         "tags": [
-          "信任危机",
-          "社会观察",
-          "时代观察"
-        ]
-      },
-      {
-        "url": "/posts/era-observation/2026-09-02-trust-ethics/",
-        "title": "伦理不是道德说教,是信任的水源:信任·伦理篇",
-        "section": "posts",
-        "date": "2026-09-02",
-        "tags": [
-          "信任危机",
-          "伦理",
+          "AI",
+          "心理健康",
           "社会观察"
         ]
       },
       {
-        "url": "/posts/era-observation/2026-09-02-trust-origin/",
-        "title": "信任不是道德,是生存底盘:信任本源论",
-        "section": "posts",
-        "date": "2026-09-02",
+        "url": "/posts/systems-thinking/fertility-anxiety/",
+        "title": "生育焦虑的背后",
+        "section": "系统思维",
+        "date": "2026-06-12",
         "tags": [
-          "信任危机",
+          "生育",
+          "哲学",
+          "社会观察"
+        ]
+      },
+      {
+        "url": "/posts/systems-thinking/inner-civilization-cognitive-energy/",
+        "title": "「内在文明：认知能量工程——一次针对现代人心智状态的系统实验」",
+        "section": "系统思维",
+        "date": "2026-05-02",
+        "tags": [
           "社会观察",
-          "时代观察"
+          "系统思维geek"
         ]
       }
     ],
@@ -6006,7 +7439,7 @@
       {
         "url": "/posts/systems-thinking/2026-06-14-ch1-children-know-answer/",
         "title": "第一章：孩子知道答案",
-        "section": "posts",
+        "section": "系统思维",
         "date": "2026-06-14",
         "tags": [
           "小王子",
@@ -6017,7 +7450,7 @@
       {
         "url": "/posts/systems-thinking/2026-06-19-ch6-dimension-upgrade/",
         "title": "终章：你的升维练习",
-        "section": "posts",
+        "section": "系统思维",
         "date": "2026-06-19",
         "tags": [
           "升维",
@@ -6028,7 +7461,7 @@
       {
         "url": "/posts/systems-thinking/2026-06-20-intro-thought-expression/",
         "title": "思想需要被说出来",
-        "section": "posts",
+        "section": "系统思维",
         "date": "2026-06-20",
         "tags": [
           "幸福",
@@ -6039,7 +7472,7 @@
       {
         "url": "/posts/systems-thinking/2026-06-21-ch1-transcending-instinct/",
         "title": "不断脱离本能绑架",
-        "section": "posts",
+        "section": "系统思维",
         "date": "2026-06-21",
         "tags": [
           "幸福",
@@ -6052,7 +7485,7 @@
       {
         "url": "/posts/systems-thinking/2026-06-13-intro-literary-happiness/",
         "title": "阅读指南：为什么文学比心理学更懂人心",
-        "section": "posts",
+        "section": "系统思维",
         "date": "2026-06-13",
         "tags": [
           "文学",
@@ -6063,7 +7496,7 @@
       {
         "url": "/posts/systems-thinking/2026-06-20-intro-thought-expression/",
         "title": "思想需要被说出来",
-        "section": "posts",
+        "section": "系统思维",
         "date": "2026-06-20",
         "tags": [
           "幸福",
@@ -6074,7 +7507,7 @@
       {
         "url": "/posts/systems-thinking/2026-06-21-ch1-transcending-instinct/",
         "title": "不断脱离本能绑架",
-        "section": "posts",
+        "section": "系统思维",
         "date": "2026-06-21",
         "tags": [
           "幸福",
@@ -6085,7 +7518,7 @@
       {
         "url": "/posts/systems-thinking/2026-06-27-finale-inner-ruler/",
         "title": "那把只属于你的内在尺子",
-        "section": "posts",
+        "section": "系统思维",
         "date": "2026-06-27",
         "tags": [
           "内在尺度",
@@ -6096,46 +7529,46 @@
     ],
     "/posts/systems-thinking/2026-06-15-ch2-farewell-lesson/": [
       {
-        "url": "/posts/era-observation/2026-08-31-trust-crisis-group-side/",
-        "title": "个体在换货币,群体在等重铸:信任危机 · 群体侧观察",
-        "section": "posts",
-        "date": "2026-08-31",
+        "url": "/posts/systems-thinking/2026-03-28-the-crisis-before-the-monsoon/",
+        "title": "雨季前的系统崩溃：对一个EPC项目的数学解剖",
+        "section": "系统思维",
+        "date": "2026-03-28",
         "tags": [
-          "信任危机",
-          "社会观察",
-          "时代观察"
+          "系统工程",
+          "项目管理",
+          "认知重构"
         ]
       },
       {
-        "url": "/posts/era-observation/2026-09-02-trust-ethics/",
-        "title": "伦理不是道德说教,是信任的水源:信任·伦理篇",
-        "section": "posts",
-        "date": "2026-09-02",
+        "url": "/posts/systems-thinking/2026-05-01-modern-compensation-self-rescue/",
+        "title": "现代心灵的一场「代偿性自救」",
+        "section": "系统思维",
+        "date": "2026-05-01",
         "tags": [
-          "信任危机",
-          "伦理",
+          "AI",
+          "心理健康",
           "社会观察"
         ]
       },
       {
-        "url": "/posts/era-observation/2026-09-02-trust-origin/",
-        "title": "信任不是道德,是生存底盘:信任本源论",
-        "section": "posts",
-        "date": "2026-09-02",
+        "url": "/posts/systems-thinking/2026-05-01-the-api-of-relationships/",
+        "title": "社交关系的「API 接口」：为什么孤独沉思不能替代师徒对话",
+        "section": "系统思维",
+        "date": "2026-05-01",
         "tags": [
-          "信任危机",
-          "社会观察",
-          "时代观察"
+          "关系系统论",
+          "社交哲学",
+          "师徒"
         ]
       },
       {
-        "url": "/posts/era-observation/2026-09-03-trust-ethics-addendum/",
-        "title": "伦理总在迟到，社会总在重造它：信任·伦理篇补遗",
-        "section": "posts",
-        "date": "2026-09-03",
+        "url": "/posts/systems-thinking/2026-06-08-signal-loss-in-yongde/",
+        "title": "「当日报成为坟场：一个项目从数学危机到人道危机的72天」",
+        "section": "系统思维",
+        "date": "2026-06-08",
         "tags": [
-          "信任危机",
-          "伦理",
+          "系统工程",
+          "项目管理",
           "社会观察"
         ]
       }
@@ -6144,7 +7577,7 @@
       {
         "url": "/posts/systems-thinking/2026-06-20-intro-thought-expression/",
         "title": "思想需要被说出来",
-        "section": "posts",
+        "section": "系统思维",
         "date": "2026-06-20",
         "tags": [
           "幸福",
@@ -6155,7 +7588,7 @@
       {
         "url": "/posts/systems-thinking/2026-06-27-finale-inner-ruler/",
         "title": "那把只属于你的内在尺子",
-        "section": "posts",
+        "section": "系统思维",
         "date": "2026-06-27",
         "tags": [
           "内在尺度",
@@ -6166,7 +7599,7 @@
       {
         "url": "/posts/systems-thinking/eternal-combat-as-system-architecture/",
         "title": "永恒争斗：一套系统架构的底层逻辑",
-        "section": "posts",
+        "section": "系统思维",
         "date": "2026-05-02",
         "tags": [
           "系统隐喻",
@@ -6177,7 +7610,7 @@
       {
         "url": "/posts/systems-thinking/fertility-anxiety/",
         "title": "生育焦虑的背后",
-        "section": "posts",
+        "section": "系统思维",
         "date": "2026-06-12",
         "tags": [
           "生育",
@@ -6190,7 +7623,7 @@
       {
         "url": "/posts/systems-thinking/2026-06-18-ch5-qiongyao-part2/",
         "title": "第五章：一个女人的内心战争（下）——觉悟、偏执与觉醒之路",
-        "section": "posts",
+        "section": "系统思维",
         "date": "2026-06-18",
         "tags": [
           "琼瑶",
@@ -6199,36 +7632,36 @@
         ]
       },
       {
-        "url": "/posts/era-observation/2026-08-31-trust-crisis-group-side/",
-        "title": "个体在换货币,群体在等重铸:信任危机 · 群体侧观察",
-        "section": "posts",
-        "date": "2026-08-31",
+        "url": "/posts/systems-thinking/2026-03-28-the-crisis-before-the-monsoon/",
+        "title": "雨季前的系统崩溃：对一个EPC项目的数学解剖",
+        "section": "系统思维",
+        "date": "2026-03-28",
         "tags": [
-          "信任危机",
-          "社会观察",
-          "时代观察"
+          "系统工程",
+          "项目管理",
+          "认知重构"
         ]
       },
       {
-        "url": "/posts/era-observation/2026-09-02-trust-ethics/",
-        "title": "伦理不是道德说教,是信任的水源:信任·伦理篇",
-        "section": "posts",
-        "date": "2026-09-02",
+        "url": "/posts/systems-thinking/2026-05-01-modern-compensation-self-rescue/",
+        "title": "现代心灵的一场「代偿性自救」",
+        "section": "系统思维",
+        "date": "2026-05-01",
         "tags": [
-          "信任危机",
-          "伦理",
+          "AI",
+          "心理健康",
           "社会观察"
         ]
       },
       {
-        "url": "/posts/era-observation/2026-09-02-trust-origin/",
-        "title": "信任不是道德,是生存底盘:信任本源论",
-        "section": "posts",
-        "date": "2026-09-02",
+        "url": "/posts/systems-thinking/2026-05-01-the-api-of-relationships/",
+        "title": "社交关系的「API 接口」：为什么孤独沉思不能替代师徒对话",
+        "section": "系统思维",
+        "date": "2026-05-01",
         "tags": [
-          "信任危机",
-          "社会观察",
-          "时代观察"
+          "关系系统论",
+          "社交哲学",
+          "师徒"
         ]
       }
     ],
@@ -6236,7 +7669,7 @@
       {
         "url": "/posts/systems-thinking/2026-06-17-ch4-qiongyao-part1/",
         "title": "第四章：一个女人的内心战争（上）——误读、幻象与敏感的灵魂",
-        "section": "posts",
+        "section": "系统思维",
         "date": "2026-06-17",
         "tags": [
           "琼瑶",
@@ -6245,20 +7678,9 @@
         ]
       },
       {
-        "url": "/posts/learning/2026-05-01-learning-as-kernel-reconstruction/",
-        "title": "学习的本质，是为内心「重新索引」——当学习心境成为AI时代的底层内核",
-        "section": "posts",
-        "date": "2026-05-01",
-        "tags": [
-          "学习",
-          "AI时代",
-          "心境"
-        ]
-      },
-      {
         "url": "/posts/systems-thinking/cognitive-arbitrage-loneliness/",
         "title": "认知套利：我们为何终其一生在对冲孤独？",
-        "section": "posts",
+        "section": "系统思维",
         "date": "2026-05-01",
         "tags": [
           "社交",
@@ -6269,12 +7691,23 @@
       {
         "url": "/posts/systems-thinking/eternal-combat-as-system-architecture/",
         "title": "永恒争斗：一套系统架构的底层逻辑",
-        "section": "posts",
+        "section": "系统思维",
         "date": "2026-05-02",
         "tags": [
           "系统隐喻",
           "哲学",
           "觉醒"
+        ]
+      },
+      {
+        "url": "/posts/systems-thinking/inner-civilization-cognition/",
+        "title": "内在文明与认知工程",
+        "section": "系统思维",
+        "date": "2026-06-12",
+        "tags": [
+          "内在文明",
+          "认知工程",
+          "专注力"
         ]
       }
     ],
@@ -6282,7 +7715,7 @@
       {
         "url": "/posts/systems-thinking/2026-06-13-intro-literary-happiness/",
         "title": "阅读指南：为什么文学比心理学更懂人心",
-        "section": "posts",
+        "section": "系统思维",
         "date": "2026-06-13",
         "tags": [
           "文学",
@@ -6291,36 +7724,36 @@
         ]
       },
       {
-        "url": "/posts/era-observation/2026-08-31-trust-crisis-group-side/",
-        "title": "个体在换货币,群体在等重铸:信任危机 · 群体侧观察",
-        "section": "posts",
-        "date": "2026-08-31",
+        "url": "/posts/systems-thinking/2026-03-28-the-crisis-before-the-monsoon/",
+        "title": "雨季前的系统崩溃：对一个EPC项目的数学解剖",
+        "section": "系统思维",
+        "date": "2026-03-28",
         "tags": [
-          "信任危机",
-          "社会观察",
-          "时代观察"
+          "系统工程",
+          "项目管理",
+          "认知重构"
         ]
       },
       {
-        "url": "/posts/era-observation/2026-09-02-trust-ethics/",
-        "title": "伦理不是道德说教,是信任的水源:信任·伦理篇",
-        "section": "posts",
-        "date": "2026-09-02",
+        "url": "/posts/systems-thinking/2026-05-01-modern-compensation-self-rescue/",
+        "title": "现代心灵的一场「代偿性自救」",
+        "section": "系统思维",
+        "date": "2026-05-01",
         "tags": [
-          "信任危机",
-          "伦理",
+          "AI",
+          "心理健康",
           "社会观察"
         ]
       },
       {
-        "url": "/posts/era-observation/2026-09-02-trust-origin/",
-        "title": "信任不是道德,是生存底盘:信任本源论",
-        "section": "posts",
-        "date": "2026-09-02",
+        "url": "/posts/systems-thinking/2026-05-01-the-api-of-relationships/",
+        "title": "社交关系的「API 接口」：为什么孤独沉思不能替代师徒对话",
+        "section": "系统思维",
+        "date": "2026-05-01",
         "tags": [
-          "信任危机",
-          "社会观察",
-          "时代观察"
+          "关系系统论",
+          "社交哲学",
+          "师徒"
         ]
       }
     ],
@@ -6328,7 +7761,7 @@
       {
         "url": "/posts/systems-thinking/2026-06-13-intro-literary-happiness/",
         "title": "阅读指南：为什么文学比心理学更懂人心",
-        "section": "posts",
+        "section": "系统思维",
         "date": "2026-06-13",
         "tags": [
           "文学",
@@ -6339,7 +7772,7 @@
       {
         "url": "/posts/systems-thinking/2026-06-14-ch1-children-know-answer/",
         "title": "第一章：孩子知道答案",
-        "section": "posts",
+        "section": "系统思维",
         "date": "2026-06-14",
         "tags": [
           "小王子",
@@ -6350,7 +7783,7 @@
       {
         "url": "/posts/systems-thinking/2026-06-16-ch3-four-faces-of-love/",
         "title": "第三章：爱的四种模样",
-        "section": "posts",
+        "section": "系统思维",
         "date": "2026-06-16",
         "tags": [
           "爱",
@@ -6361,7 +7794,7 @@
       {
         "url": "/posts/systems-thinking/2026-06-21-ch1-transcending-instinct/",
         "title": "不断脱离本能绑架",
-        "section": "posts",
+        "section": "系统思维",
         "date": "2026-06-21",
         "tags": [
           "幸福",
@@ -6374,7 +7807,7 @@
       {
         "url": "/posts/systems-thinking/2026-06-13-intro-literary-happiness/",
         "title": "阅读指南：为什么文学比心理学更懂人心",
-        "section": "posts",
+        "section": "系统思维",
         "date": "2026-06-13",
         "tags": [
           "文学",
@@ -6385,7 +7818,7 @@
       {
         "url": "/posts/systems-thinking/2026-06-14-ch1-children-know-answer/",
         "title": "第一章：孩子知道答案",
-        "section": "posts",
+        "section": "系统思维",
         "date": "2026-06-14",
         "tags": [
           "小王子",
@@ -6396,7 +7829,7 @@
       {
         "url": "/posts/systems-thinking/2026-06-20-intro-thought-expression/",
         "title": "思想需要被说出来",
-        "section": "posts",
+        "section": "系统思维",
         "date": "2026-06-20",
         "tags": [
           "幸福",
@@ -6407,7 +7840,7 @@
       {
         "url": "/posts/systems-thinking/2026-06-22-ch2-instinct-vs-technology/",
         "title": "当古老本能撞上现代科技",
-        "section": "posts",
+        "section": "系统思维",
         "date": "2026-06-22",
         "tags": [
           "本能",
@@ -6418,31 +7851,9 @@
     ],
     "/posts/systems-thinking/2026-06-22-ch2-instinct-vs-technology/": [
       {
-        "url": "/posts/era-observation/2026-09-07-pseudo-demand/",
-        "title": "伪需求：被替你量产好的“想要”",
-        "section": "posts",
-        "date": "2026-09-07",
-        "tags": [
-          "伪需求",
-          "消费主义",
-          "马尔库塞"
-        ]
-      },
-      {
-        "url": "/posts/era-observation/2026-09-08-hidden-poverty/",
-        "title": "托底之后：为什么“脱贫”不等于“富起来”",
-        "section": "posts",
-        "date": "2026-09-08",
-        "tags": [
-          "隐性贫困",
-          "脱贫攻坚",
-          "消费主义"
-        ]
-      },
-      {
         "url": "/posts/systems-thinking/2026-05-01-modern-compensation-self-rescue/",
         "title": "现代心灵的一场「代偿性自救」",
-        "section": "posts",
+        "section": "系统思维",
         "date": "2026-05-01",
         "tags": [
           "AI",
@@ -6453,12 +7864,34 @@
       {
         "url": "/posts/systems-thinking/2026-06-21-ch1-transcending-instinct/",
         "title": "不断脱离本能绑架",
-        "section": "posts",
+        "section": "系统思维",
         "date": "2026-06-21",
         "tags": [
           "幸福",
           "本能",
           "超越"
+        ]
+      },
+      {
+        "url": "/posts/systems-thinking/2026-06-23-ch3-stuck-in-history/",
+        "title": "被卡在历史的夹缝里",
+        "section": "系统思维",
+        "date": "2026-06-23",
+        "tags": [
+          "意义危机",
+          "现代性",
+          "精神空虚"
+        ]
+      },
+      {
+        "url": "/posts/systems-thinking/2026-07-23-deepseek-watershed/",
+        "title": "DeepSeek分水岭",
+        "section": "系统思维",
+        "date": "2026-07-23",
+        "tags": [
+          "DeepSeek",
+          "AI",
+          "管理"
         ]
       }
     ],
@@ -6466,7 +7899,7 @@
       {
         "url": "/posts/systems-thinking/2026-06-22-ch2-instinct-vs-technology/",
         "title": "当古老本能撞上现代科技",
-        "section": "posts",
+        "section": "系统思维",
         "date": "2026-06-22",
         "tags": [
           "本能",
@@ -6475,55 +7908,44 @@
         ]
       },
       {
-        "url": "/posts/era-observation/2026-08-31-trust-crisis-group-side/",
-        "title": "个体在换货币,群体在等重铸:信任危机 · 群体侧观察",
-        "section": "posts",
-        "date": "2026-08-31",
+        "url": "/posts/systems-thinking/2026-03-28-the-crisis-before-the-monsoon/",
+        "title": "雨季前的系统崩溃：对一个EPC项目的数学解剖",
+        "section": "系统思维",
+        "date": "2026-03-28",
         "tags": [
-          "信任危机",
-          "社会观察",
-          "时代观察"
+          "系统工程",
+          "项目管理",
+          "认知重构"
         ]
       },
       {
-        "url": "/posts/era-observation/2026-09-02-trust-ethics/",
-        "title": "伦理不是道德说教,是信任的水源:信任·伦理篇",
-        "section": "posts",
-        "date": "2026-09-02",
+        "url": "/posts/systems-thinking/2026-05-01-modern-compensation-self-rescue/",
+        "title": "现代心灵的一场「代偿性自救」",
+        "section": "系统思维",
+        "date": "2026-05-01",
         "tags": [
-          "信任危机",
-          "伦理",
+          "AI",
+          "心理健康",
           "社会观察"
         ]
       },
       {
-        "url": "/posts/era-observation/2026-09-02-trust-origin/",
-        "title": "信任不是道德,是生存底盘:信任本源论",
-        "section": "posts",
-        "date": "2026-09-02",
+        "url": "/posts/systems-thinking/2026-05-01-the-api-of-relationships/",
+        "title": "社交关系的「API 接口」：为什么孤独沉思不能替代师徒对话",
+        "section": "系统思维",
+        "date": "2026-05-01",
         "tags": [
-          "信任危机",
-          "社会观察",
-          "时代观察"
+          "关系系统论",
+          "社交哲学",
+          "师徒"
         ]
       }
     ],
     "/posts/systems-thinking/2026-06-24-ch4-collective-escape/": [
       {
-        "url": "/posts/learning/2026-05-01-learning-as-kernel-reconstruction/",
-        "title": "学习的本质，是为内心「重新索引」——当学习心境成为AI时代的底层内核",
-        "section": "posts",
-        "date": "2026-05-01",
-        "tags": [
-          "学习",
-          "AI时代",
-          "心境"
-        ]
-      },
-      {
         "url": "/posts/systems-thinking/soul-index-reconstruction-in-system-noise/",
         "title": "在系统的噪音中，重构灵魂的索引",
-        "section": "posts",
+        "section": "系统思维",
         "date": "2026-05-01",
         "tags": [
           "叔本华",
@@ -6532,116 +7954,127 @@
         ]
       },
       {
-        "url": "/posts/era-observation/2026-08-31-trust-crisis-group-side/",
-        "title": "个体在换货币,群体在等重铸:信任危机 · 群体侧观察",
-        "section": "posts",
-        "date": "2026-08-31",
+        "url": "/posts/learning/2026-05-01-learning-as-kernel-reconstruction/",
+        "title": "学习的本质，是为内心「重新索引」——当学习心境成为AI时代的底层内核",
+        "section": "认知成长",
+        "date": "2026-05-01",
         "tags": [
-          "信任危机",
-          "社会观察",
-          "时代观察"
+          "学习",
+          "AI时代",
+          "心境"
         ]
       },
       {
-        "url": "/posts/era-observation/2026-09-02-trust-ethics/",
-        "title": "伦理不是道德说教,是信任的水源:信任·伦理篇",
-        "section": "posts",
-        "date": "2026-09-02",
+        "url": "/posts/systems-thinking/2026-03-28-the-crisis-before-the-monsoon/",
+        "title": "雨季前的系统崩溃：对一个EPC项目的数学解剖",
+        "section": "系统思维",
+        "date": "2026-03-28",
         "tags": [
-          "信任危机",
-          "伦理",
+          "系统工程",
+          "项目管理",
+          "认知重构"
+        ]
+      },
+      {
+        "url": "/posts/systems-thinking/2026-05-01-modern-compensation-self-rescue/",
+        "title": "现代心灵的一场「代偿性自救」",
+        "section": "系统思维",
+        "date": "2026-05-01",
+        "tags": [
+          "AI",
+          "心理健康",
           "社会观察"
         ]
       }
     ],
     "/posts/systems-thinking/2026-06-25-ch5-from-should-to-want/": [
       {
-        "url": "/posts/era-observation/2026-08-31-trust-crisis-group-side/",
-        "title": "个体在换货币,群体在等重铸:信任危机 · 群体侧观察",
-        "section": "posts",
-        "date": "2026-08-31",
+        "url": "/posts/systems-thinking/2026-03-28-the-crisis-before-the-monsoon/",
+        "title": "雨季前的系统崩溃：对一个EPC项目的数学解剖",
+        "section": "系统思维",
+        "date": "2026-03-28",
         "tags": [
-          "信任危机",
-          "社会观察",
-          "时代观察"
+          "系统工程",
+          "项目管理",
+          "认知重构"
         ]
       },
       {
-        "url": "/posts/era-observation/2026-09-02-trust-ethics/",
-        "title": "伦理不是道德说教,是信任的水源:信任·伦理篇",
-        "section": "posts",
-        "date": "2026-09-02",
+        "url": "/posts/systems-thinking/2026-05-01-modern-compensation-self-rescue/",
+        "title": "现代心灵的一场「代偿性自救」",
+        "section": "系统思维",
+        "date": "2026-05-01",
         "tags": [
-          "信任危机",
-          "伦理",
+          "AI",
+          "心理健康",
           "社会观察"
         ]
       },
       {
-        "url": "/posts/era-observation/2026-09-02-trust-origin/",
-        "title": "信任不是道德,是生存底盘:信任本源论",
-        "section": "posts",
-        "date": "2026-09-02",
+        "url": "/posts/systems-thinking/2026-05-01-the-api-of-relationships/",
+        "title": "社交关系的「API 接口」：为什么孤独沉思不能替代师徒对话",
+        "section": "系统思维",
+        "date": "2026-05-01",
         "tags": [
-          "信任危机",
-          "社会观察",
-          "时代观察"
+          "关系系统论",
+          "社交哲学",
+          "师徒"
         ]
       },
       {
-        "url": "/posts/era-observation/2026-09-03-trust-ethics-addendum/",
-        "title": "伦理总在迟到，社会总在重造它：信任·伦理篇补遗",
-        "section": "posts",
-        "date": "2026-09-03",
+        "url": "/posts/systems-thinking/2026-06-08-signal-loss-in-yongde/",
+        "title": "「当日报成为坟场：一个项目从数学危机到人道危机的72天」",
+        "section": "系统思维",
+        "date": "2026-06-08",
         "tags": [
-          "信任危机",
-          "伦理",
+          "系统工程",
+          "项目管理",
           "社会观察"
         ]
       }
     ],
     "/posts/systems-thinking/2026-06-26-ch6-fourth-dimension/": [
       {
-        "url": "/posts/era-observation/2026-08-31-trust-crisis-group-side/",
-        "title": "个体在换货币,群体在等重铸:信任危机 · 群体侧观察",
-        "section": "posts",
-        "date": "2026-08-31",
+        "url": "/posts/systems-thinking/2026-03-28-the-crisis-before-the-monsoon/",
+        "title": "雨季前的系统崩溃：对一个EPC项目的数学解剖",
+        "section": "系统思维",
+        "date": "2026-03-28",
         "tags": [
-          "信任危机",
-          "社会观察",
-          "时代观察"
+          "系统工程",
+          "项目管理",
+          "认知重构"
         ]
       },
       {
-        "url": "/posts/era-observation/2026-09-02-trust-ethics/",
-        "title": "伦理不是道德说教,是信任的水源:信任·伦理篇",
-        "section": "posts",
-        "date": "2026-09-02",
+        "url": "/posts/systems-thinking/2026-05-01-modern-compensation-self-rescue/",
+        "title": "现代心灵的一场「代偿性自救」",
+        "section": "系统思维",
+        "date": "2026-05-01",
         "tags": [
-          "信任危机",
-          "伦理",
+          "AI",
+          "心理健康",
           "社会观察"
         ]
       },
       {
-        "url": "/posts/era-observation/2026-09-02-trust-origin/",
-        "title": "信任不是道德,是生存底盘:信任本源论",
-        "section": "posts",
-        "date": "2026-09-02",
+        "url": "/posts/systems-thinking/2026-05-01-the-api-of-relationships/",
+        "title": "社交关系的「API 接口」：为什么孤独沉思不能替代师徒对话",
+        "section": "系统思维",
+        "date": "2026-05-01",
         "tags": [
-          "信任危机",
-          "社会观察",
-          "时代观察"
+          "关系系统论",
+          "社交哲学",
+          "师徒"
         ]
       },
       {
-        "url": "/posts/era-observation/2026-09-03-trust-ethics-addendum/",
-        "title": "伦理总在迟到，社会总在重造它：信任·伦理篇补遗",
-        "section": "posts",
-        "date": "2026-09-03",
+        "url": "/posts/systems-thinking/2026-06-08-signal-loss-in-yongde/",
+        "title": "「当日报成为坟场：一个项目从数学危机到人道危机的72天」",
+        "section": "系统思维",
+        "date": "2026-06-08",
         "tags": [
-          "信任危机",
-          "伦理",
+          "系统工程",
+          "项目管理",
           "社会观察"
         ]
       }
@@ -6650,7 +8083,7 @@
       {
         "url": "/posts/systems-thinking/2026-06-13-intro-literary-happiness/",
         "title": "阅读指南：为什么文学比心理学更懂人心",
-        "section": "posts",
+        "section": "系统思维",
         "date": "2026-06-13",
         "tags": [
           "文学",
@@ -6661,7 +8094,7 @@
       {
         "url": "/posts/systems-thinking/2026-06-14-ch1-children-know-answer/",
         "title": "第一章：孩子知道答案",
-        "section": "posts",
+        "section": "系统思维",
         "date": "2026-06-14",
         "tags": [
           "小王子",
@@ -6672,7 +8105,7 @@
       {
         "url": "/posts/systems-thinking/2026-06-16-ch3-four-faces-of-love/",
         "title": "第三章：爱的四种模样",
-        "section": "posts",
+        "section": "系统思维",
         "date": "2026-06-16",
         "tags": [
           "爱",
@@ -6683,7 +8116,7 @@
       {
         "url": "/posts/systems-thinking/2026-06-20-intro-thought-expression/",
         "title": "思想需要被说出来",
-        "section": "posts",
+        "section": "系统思维",
         "date": "2026-06-20",
         "tags": [
           "幸福",
@@ -6696,7 +8129,7 @@
       {
         "url": "/posts/systems-thinking/2026-05-01-modern-compensation-self-rescue/",
         "title": "现代心灵的一场「代偿性自救」",
-        "section": "posts",
+        "section": "系统思维",
         "date": "2026-05-01",
         "tags": [
           "AI",
@@ -6707,7 +8140,7 @@
       {
         "url": "/posts/systems-thinking/2026-06-22-ch2-instinct-vs-technology/",
         "title": "当古老本能撞上现代科技",
-        "section": "posts",
+        "section": "系统思维",
         "date": "2026-06-22",
         "tags": [
           "本能",
@@ -6718,7 +8151,7 @@
       {
         "url": "/posts/systems-thinking/ai-no-means-yes/",
         "title": "AI说不行的时候",
-        "section": "posts",
+        "section": "系统思维",
         "date": "2026-06-11",
         "tags": [
           "AI",
@@ -6729,7 +8162,7 @@
       {
         "url": "/posts/tooling/ai-audit-ai/",
         "title": "AI审AI",
-        "section": "posts",
+        "section": "效率工具",
         "date": "2026-06-10",
         "tags": [
           "AI",
@@ -6742,7 +8175,7 @@
       {
         "url": "/posts/tooling/ai-audit-ai/",
         "title": "AI审AI",
-        "section": "posts",
+        "section": "效率工具",
         "date": "2026-06-10",
         "tags": [
           "AI",
@@ -6753,7 +8186,7 @@
       {
         "url": "/posts/systems-thinking/2026-05-01-modern-compensation-self-rescue/",
         "title": "现代心灵的一场「代偿性自救」",
-        "section": "posts",
+        "section": "系统思维",
         "date": "2026-05-01",
         "tags": [
           "AI",
@@ -6764,7 +8197,7 @@
       {
         "url": "/posts/systems-thinking/2026-06-22-ch2-instinct-vs-technology/",
         "title": "当古老本能撞上现代科技",
-        "section": "posts",
+        "section": "系统思维",
         "date": "2026-06-22",
         "tags": [
           "本能",
@@ -6775,7 +8208,7 @@
       {
         "url": "/posts/systems-thinking/2026-07-23-deepseek-watershed/",
         "title": "DeepSeek分水岭",
-        "section": "posts",
+        "section": "系统思维",
         "date": "2026-07-23",
         "tags": [
           "DeepSeek",
@@ -6786,20 +8219,9 @@
     ],
     "/posts/systems-thinking/civilization-key-factor/": [
       {
-        "url": "/posts/learning/economic-thinking/",
-        "title": "经济学思维：看清世界的另一双眼睛",
-        "section": "posts",
-        "date": "2026-06-12",
-        "tags": [
-          "经济学",
-          "思维",
-          "认知"
-        ]
-      },
-      {
         "url": "/posts/systems-thinking/2026-06-21-ch1-transcending-instinct/",
         "title": "不断脱离本能绑架",
-        "section": "posts",
+        "section": "系统思维",
         "date": "2026-06-21",
         "tags": [
           "幸福",
@@ -6808,24 +8230,35 @@
         ]
       },
       {
-        "url": "/posts/era-observation/2026-08-31-trust-crisis-group-side/",
-        "title": "个体在换货币,群体在等重铸:信任危机 · 群体侧观察",
-        "section": "posts",
-        "date": "2026-08-31",
+        "url": "/posts/learning/economic-thinking/",
+        "title": "经济学思维：看清世界的另一双眼睛",
+        "section": "认知成长",
+        "date": "2026-06-12",
         "tags": [
-          "信任危机",
-          "社会观察",
-          "时代观察"
+          "经济学",
+          "思维",
+          "认知"
         ]
       },
       {
-        "url": "/posts/era-observation/2026-09-02-trust-ethics/",
-        "title": "伦理不是道德说教,是信任的水源:信任·伦理篇",
-        "section": "posts",
-        "date": "2026-09-02",
+        "url": "/posts/systems-thinking/2026-03-28-the-crisis-before-the-monsoon/",
+        "title": "雨季前的系统崩溃：对一个EPC项目的数学解剖",
+        "section": "系统思维",
+        "date": "2026-03-28",
         "tags": [
-          "信任危机",
-          "伦理",
+          "系统工程",
+          "项目管理",
+          "认知重构"
+        ]
+      },
+      {
+        "url": "/posts/systems-thinking/2026-05-01-modern-compensation-self-rescue/",
+        "title": "现代心灵的一场「代偿性自救」",
+        "section": "系统思维",
+        "date": "2026-05-01",
+        "tags": [
+          "AI",
+          "心理健康",
           "社会观察"
         ]
       }
@@ -6834,7 +8267,7 @@
       {
         "url": "/posts/systems-thinking/loneliness-and-soul/",
         "title": "孤独与灵魂",
-        "section": "posts",
+        "section": "系统思维",
         "date": "2026-06-11",
         "tags": [
           "孤独",
@@ -6845,7 +8278,7 @@
       {
         "url": "/posts/systems-thinking/pseudo-rest-cognitive-drain/",
         "title": "为什么现代人越休息越累？「能量失血」才是最大的骗局",
-        "section": "posts",
+        "section": "系统思维",
         "date": "2026-05-18",
         "tags": [
           "社会观察",
@@ -6856,7 +8289,7 @@
       {
         "url": "/posts/systems-thinking/soul-index-reconstruction-in-system-noise/",
         "title": "在系统的噪音中，重构灵魂的索引",
-        "section": "posts",
+        "section": "系统思维",
         "date": "2026-05-01",
         "tags": [
           "叔本华",
@@ -6865,14 +8298,14 @@
         ]
       },
       {
-        "url": "/posts/learning/2026-05-01-learning-as-kernel-reconstruction/",
-        "title": "学习的本质，是为内心「重新索引」——当学习心境成为AI时代的底层内核",
-        "section": "posts",
-        "date": "2026-05-01",
+        "url": "/posts/systems-thinking/2026-06-18-ch5-qiongyao-part2/",
+        "title": "第五章：一个女人的内心战争（下）——觉悟、偏执与觉醒之路",
+        "section": "系统思维",
+        "date": "2026-06-18",
         "tags": [
-          "学习",
-          "AI时代",
-          "心境"
+          "琼瑶",
+          "觉悟",
+          "觉醒"
         ]
       }
     ],
@@ -6880,7 +8313,7 @@
       {
         "url": "/posts/systems-thinking/2026-06-16-ch3-four-faces-of-love/",
         "title": "第三章：爱的四种模样",
-        "section": "posts",
+        "section": "系统思维",
         "date": "2026-06-16",
         "tags": [
           "爱",
@@ -6891,7 +8324,7 @@
       {
         "url": "/posts/systems-thinking/2026-06-18-ch5-qiongyao-part2/",
         "title": "第五章：一个女人的内心战争（下）——觉悟、偏执与觉醒之路",
-        "section": "posts",
+        "section": "系统思维",
         "date": "2026-06-18",
         "tags": [
           "琼瑶",
@@ -6902,7 +8335,7 @@
       {
         "url": "/posts/systems-thinking/2026-06-20-intro-thought-expression/",
         "title": "思想需要被说出来",
-        "section": "posts",
+        "section": "系统思维",
         "date": "2026-06-20",
         "tags": [
           "幸福",
@@ -6913,7 +8346,7 @@
       {
         "url": "/posts/systems-thinking/fertility-anxiety/",
         "title": "生育焦虑的背后",
-        "section": "posts",
+        "section": "系统思维",
         "date": "2026-06-12",
         "tags": [
           "生育",
@@ -6924,66 +8357,55 @@
     ],
     "/posts/systems-thinking/fertility-anxiety/": [
       {
-        "url": "/posts/era-observation/2026-08-31-trust-crisis-group-side/",
-        "title": "个体在换货币,群体在等重铸:信任危机 · 群体侧观察",
-        "section": "posts",
-        "date": "2026-08-31",
+        "url": "/posts/systems-thinking/2026-05-01-modern-compensation-self-rescue/",
+        "title": "现代心灵的一场「代偿性自救」",
+        "section": "系统思维",
+        "date": "2026-05-01",
         "tags": [
-          "信任危机",
-          "社会观察",
-          "时代观察"
-        ]
-      },
-      {
-        "url": "/posts/era-observation/2026-09-02-trust-ethics/",
-        "title": "伦理不是道德说教,是信任的水源:信任·伦理篇",
-        "section": "posts",
-        "date": "2026-09-02",
-        "tags": [
-          "信任危机",
-          "伦理",
+          "AI",
+          "心理健康",
           "社会观察"
         ]
       },
       {
-        "url": "/posts/era-observation/2026-09-02-trust-origin/",
-        "title": "信任不是道德,是生存底盘:信任本源论",
-        "section": "posts",
-        "date": "2026-09-02",
+        "url": "/posts/systems-thinking/2026-06-08-signal-loss-in-yongde/",
+        "title": "「当日报成为坟场：一个项目从数学危机到人道危机的72天」",
+        "section": "系统思维",
+        "date": "2026-06-08",
         "tags": [
-          "信任危机",
-          "社会观察",
-          "时代观察"
+          "系统工程",
+          "项目管理",
+          "社会观察"
         ]
       },
       {
-        "url": "/posts/era-observation/2026-09-03-trust-ethics-addendum/",
-        "title": "伦理总在迟到，社会总在重造它：信任·伦理篇补遗",
-        "section": "posts",
-        "date": "2026-09-03",
+        "url": "/posts/systems-thinking/2026-06-16-ch3-four-faces-of-love/",
+        "title": "第三章：爱的四种模样",
+        "section": "系统思维",
+        "date": "2026-06-16",
         "tags": [
-          "信任危机",
-          "伦理",
-          "社会观察"
+          "爱",
+          "成长",
+          "人生阶段"
+        ]
+      },
+      {
+        "url": "/posts/systems-thinking/2026-06-20-intro-thought-expression/",
+        "title": "思想需要被说出来",
+        "section": "系统思维",
+        "date": "2026-06-20",
+        "tags": [
+          "幸福",
+          "思想",
+          "哲学"
         ]
       }
     ],
     "/posts/systems-thinking/inner-civilization-cognition/": [
       {
-        "url": "/posts/learning/2026-05-01-learning-as-kernel-reconstruction/",
-        "title": "学习的本质，是为内心「重新索引」——当学习心境成为AI时代的底层内核",
-        "section": "posts",
-        "date": "2026-05-01",
-        "tags": [
-          "学习",
-          "AI时代",
-          "心境"
-        ]
-      },
-      {
         "url": "/posts/systems-thinking/2026-06-18-ch5-qiongyao-part2/",
         "title": "第五章：一个女人的内心战争（下）——觉悟、偏执与觉醒之路",
-        "section": "posts",
+        "section": "系统思维",
         "date": "2026-06-18",
         "tags": [
           "琼瑶",
@@ -6994,7 +8416,7 @@
       {
         "url": "/posts/systems-thinking/cognitive-arbitrage-loneliness/",
         "title": "认知套利：我们为何终其一生在对冲孤独？",
-        "section": "posts",
+        "section": "系统思维",
         "date": "2026-05-01",
         "tags": [
           "社交",
@@ -7005,12 +8427,23 @@
       {
         "url": "/posts/systems-thinking/loneliness-and-soul/",
         "title": "孤独与灵魂",
-        "section": "posts",
+        "section": "系统思维",
         "date": "2026-06-11",
         "tags": [
           "孤独",
           "灵魂",
           "内在文明"
+        ]
+      },
+      {
+        "url": "/posts/systems-thinking/outward-and-inward/",
+        "title": "人生的向外与向内",
+        "section": "系统思维",
+        "date": "2026-06-12",
+        "tags": [
+          "人生方向",
+          "社交",
+          "内在世界"
         ]
       }
     ],
@@ -7018,7 +8451,7 @@
       {
         "url": "/posts/systems-thinking/insect-food-processing-civilization/",
         "title": "「向昆虫学习：食物'深加工'与文明进阶」",
-        "section": "posts",
+        "section": "系统思维",
         "date": "2026-05-02",
         "tags": [
           "社会观察",
@@ -7026,36 +8459,36 @@
         ]
       },
       {
-        "url": "/posts/era-observation/2026-08-31-trust-crisis-group-side/",
-        "title": "个体在换货币,群体在等重铸:信任危机 · 群体侧观察",
-        "section": "posts",
-        "date": "2026-08-31",
+        "url": "/posts/systems-thinking/2026-05-01-modern-compensation-self-rescue/",
+        "title": "现代心灵的一场「代偿性自救」",
+        "section": "系统思维",
+        "date": "2026-05-01",
         "tags": [
-          "信任危机",
-          "社会观察",
-          "时代观察"
-        ]
-      },
-      {
-        "url": "/posts/era-observation/2026-09-02-trust-ethics/",
-        "title": "伦理不是道德说教,是信任的水源:信任·伦理篇",
-        "section": "posts",
-        "date": "2026-09-02",
-        "tags": [
-          "信任危机",
-          "伦理",
+          "AI",
+          "心理健康",
           "社会观察"
         ]
       },
       {
-        "url": "/posts/era-observation/2026-09-02-trust-origin/",
-        "title": "信任不是道德,是生存底盘:信任本源论",
-        "section": "posts",
-        "date": "2026-09-02",
+        "url": "/posts/systems-thinking/2026-06-08-signal-loss-in-yongde/",
+        "title": "「当日报成为坟场：一个项目从数学危机到人道危机的72天」",
+        "section": "系统思维",
+        "date": "2026-06-08",
         "tags": [
-          "信任危机",
-          "社会观察",
-          "时代观察"
+          "系统工程",
+          "项目管理",
+          "社会观察"
+        ]
+      },
+      {
+        "url": "/posts/systems-thinking/fertility-anxiety/",
+        "title": "生育焦虑的背后",
+        "section": "系统思维",
+        "date": "2026-06-12",
+        "tags": [
+          "生育",
+          "哲学",
+          "社会观察"
         ]
       }
     ],
@@ -7063,7 +8496,7 @@
       {
         "url": "/posts/systems-thinking/inner-civilization-cognitive-energy/",
         "title": "「内在文明：认知能量工程——一次针对现代人心智状态的系统实验」",
-        "section": "posts",
+        "section": "系统思维",
         "date": "2026-05-02",
         "tags": [
           "社会观察",
@@ -7071,36 +8504,36 @@
         ]
       },
       {
-        "url": "/posts/era-observation/2026-08-31-trust-crisis-group-side/",
-        "title": "个体在换货币,群体在等重铸:信任危机 · 群体侧观察",
-        "section": "posts",
-        "date": "2026-08-31",
+        "url": "/posts/systems-thinking/2026-05-01-modern-compensation-self-rescue/",
+        "title": "现代心灵的一场「代偿性自救」",
+        "section": "系统思维",
+        "date": "2026-05-01",
         "tags": [
-          "信任危机",
-          "社会观察",
-          "时代观察"
-        ]
-      },
-      {
-        "url": "/posts/era-observation/2026-09-02-trust-ethics/",
-        "title": "伦理不是道德说教,是信任的水源:信任·伦理篇",
-        "section": "posts",
-        "date": "2026-09-02",
-        "tags": [
-          "信任危机",
-          "伦理",
+          "AI",
+          "心理健康",
           "社会观察"
         ]
       },
       {
-        "url": "/posts/era-observation/2026-09-02-trust-origin/",
-        "title": "信任不是道德,是生存底盘:信任本源论",
-        "section": "posts",
-        "date": "2026-09-02",
+        "url": "/posts/systems-thinking/2026-06-08-signal-loss-in-yongde/",
+        "title": "「当日报成为坟场：一个项目从数学危机到人道危机的72天」",
+        "section": "系统思维",
+        "date": "2026-06-08",
         "tags": [
-          "信任危机",
-          "社会观察",
-          "时代观察"
+          "系统工程",
+          "项目管理",
+          "社会观察"
+        ]
+      },
+      {
+        "url": "/posts/systems-thinking/fertility-anxiety/",
+        "title": "生育焦虑的背后",
+        "section": "系统思维",
+        "date": "2026-06-12",
+        "tags": [
+          "生育",
+          "哲学",
+          "社会观察"
         ]
       }
     ],
@@ -7108,7 +8541,7 @@
       {
         "url": "/posts/systems-thinking/cognitive-arbitrage-loneliness/",
         "title": "认知套利：我们为何终其一生在对冲孤独？",
-        "section": "posts",
+        "section": "系统思维",
         "date": "2026-05-01",
         "tags": [
           "社交",
@@ -7119,7 +8552,7 @@
       {
         "url": "/posts/systems-thinking/soul-index-reconstruction-in-system-noise/",
         "title": "在系统的噪音中，重构灵魂的索引",
-        "section": "posts",
+        "section": "系统思维",
         "date": "2026-05-01",
         "tags": [
           "叔本华",
@@ -7128,25 +8561,25 @@
         ]
       },
       {
-        "url": "/posts/learning/2026-05-01-learning-as-kernel-reconstruction/",
-        "title": "学习的本质，是为内心「重新索引」——当学习心境成为AI时代的底层内核",
-        "section": "posts",
-        "date": "2026-05-01",
-        "tags": [
-          "学习",
-          "AI时代",
-          "心境"
-        ]
-      },
-      {
         "url": "/posts/systems-thinking/2026-06-16-ch3-four-faces-of-love/",
         "title": "第三章：爱的四种模样",
-        "section": "posts",
+        "section": "系统思维",
         "date": "2026-06-16",
         "tags": [
           "爱",
           "成长",
           "人生阶段"
+        ]
+      },
+      {
+        "url": "/posts/systems-thinking/2026-06-18-ch5-qiongyao-part2/",
+        "title": "第五章：一个女人的内心战争（下）——觉悟、偏执与觉醒之路",
+        "section": "系统思维",
+        "date": "2026-06-18",
+        "tags": [
+          "琼瑶",
+          "觉悟",
+          "觉醒"
         ]
       }
     ],
@@ -7154,7 +8587,7 @@
       {
         "url": "/posts/systems-thinking/cognitive-arbitrage-loneliness/",
         "title": "认知套利：我们为何终其一生在对冲孤独？",
-        "section": "posts",
+        "section": "系统思维",
         "date": "2026-05-01",
         "tags": [
           "社交",
@@ -7165,7 +8598,7 @@
       {
         "url": "/posts/systems-thinking/inner-civilization-cognition/",
         "title": "内在文明与认知工程",
-        "section": "posts",
+        "section": "系统思维",
         "date": "2026-06-12",
         "tags": [
           "内在文明",
@@ -7176,7 +8609,7 @@
       {
         "url": "/posts/systems-thinking/past-wounds-future-search/",
         "title": "往日伤痛与未来追寻",
-        "section": "posts",
+        "section": "系统思维",
         "date": "2026-06-12",
         "tags": [
           "情感",
@@ -7185,33 +8618,21 @@
         ]
       },
       {
-        "url": "/posts/era-observation/2026-08-31-trust-crisis-group-side/",
-        "title": "个体在换货币,群体在等重铸:信任危机 · 群体侧观察",
-        "section": "posts",
-        "date": "2026-08-31",
+        "url": "/posts/learning/trigonometry-learning-guide/",
+        "title": "圆上的指针：为什么你不需要记住三角函数，却能用它解决一切",
+        "section": "认知成长",
+        "date": "2026-05-03",
         "tags": [
-          "信任危机",
-          "社会观察",
-          "时代观察"
+          "数学教育",
+          "系统思维"
         ]
       }
     ],
     "/posts/systems-thinking/pain-and-awakening/": [
       {
-        "url": "/posts/learning/2026-05-01-learning-as-kernel-reconstruction/",
-        "title": "学习的本质，是为内心「重新索引」——当学习心境成为AI时代的底层内核",
-        "section": "posts",
-        "date": "2026-05-01",
-        "tags": [
-          "学习",
-          "AI时代",
-          "心境"
-        ]
-      },
-      {
         "url": "/posts/systems-thinking/2026-06-18-ch5-qiongyao-part2/",
         "title": "第五章：一个女人的内心战争（下）——觉悟、偏执与觉醒之路",
-        "section": "posts",
+        "section": "系统思维",
         "date": "2026-06-18",
         "tags": [
           "琼瑶",
@@ -7222,7 +8643,7 @@
       {
         "url": "/posts/systems-thinking/cognitive-arbitrage-loneliness/",
         "title": "认知套利：我们为何终其一生在对冲孤独？",
-        "section": "posts",
+        "section": "系统思维",
         "date": "2026-05-01",
         "tags": [
           "社交",
@@ -7233,12 +8654,23 @@
       {
         "url": "/posts/systems-thinking/inner-civilization-cognition/",
         "title": "内在文明与认知工程",
-        "section": "posts",
+        "section": "系统思维",
         "date": "2026-06-12",
         "tags": [
           "内在文明",
           "认知工程",
           "专注力"
+        ]
+      },
+      {
+        "url": "/posts/systems-thinking/loneliness-and-soul/",
+        "title": "孤独与灵魂",
+        "section": "系统思维",
+        "date": "2026-06-11",
+        "tags": [
+          "孤独",
+          "灵魂",
+          "内在文明"
         ]
       }
     ],
@@ -7246,7 +8678,7 @@
       {
         "url": "/posts/systems-thinking/2026-06-16-ch3-four-faces-of-love/",
         "title": "第三章：爱的四种模样",
-        "section": "posts",
+        "section": "系统思维",
         "date": "2026-06-16",
         "tags": [
           "爱",
@@ -7257,7 +8689,7 @@
       {
         "url": "/posts/systems-thinking/2026-06-18-ch5-qiongyao-part2/",
         "title": "第五章：一个女人的内心战争（下）——觉悟、偏执与觉醒之路",
-        "section": "posts",
+        "section": "系统思维",
         "date": "2026-06-18",
         "tags": [
           "琼瑶",
@@ -7268,7 +8700,7 @@
       {
         "url": "/posts/systems-thinking/eternal-combat-as-system-architecture/",
         "title": "永恒争斗：一套系统架构的底层逻辑",
-        "section": "posts",
+        "section": "系统思维",
         "date": "2026-05-02",
         "tags": [
           "系统隐喻",
@@ -7279,7 +8711,7 @@
       {
         "url": "/posts/systems-thinking/outward-and-inward/",
         "title": "人生的向外与向内",
-        "section": "posts",
+        "section": "系统思维",
         "date": "2026-06-12",
         "tags": [
           "人生方向",
@@ -7292,7 +8724,7 @@
       {
         "url": "/en/posts/era-observation/2026-08-31-trust-crisis-group-side/",
         "title": "Individuals Are Changing Currency; the Group Awaits Recasting: Trust Crisis · Group-Side Observation",
-        "section": "posts",
+        "section": "时代观察",
         "date": "2026-08-31",
         "tags": [
           "trust crisis",
@@ -7303,7 +8735,7 @@
       {
         "url": "/en/posts/era-observation/2026-09-02-trust-ethics/",
         "title": "Ethics Is Not Moral Preaching; It Is Trust's Water Supply: Trust · On Ethics",
-        "section": "posts",
+        "section": "时代观察",
         "date": "2026-09-02",
         "tags": [
           "trust crisis",
@@ -7314,7 +8746,7 @@
       {
         "url": "/en/posts/era-observation/2026-09-02-trust-origin/",
         "title": "Trust Is Not Morality; It Is the Chassis of Survival: The Origin of Trust",
-        "section": "posts",
+        "section": "时代观察",
         "date": "2026-09-02",
         "tags": [
           "trust crisis",
@@ -7325,7 +8757,7 @@
       {
         "url": "/en/posts/era-observation/2026-09-03-trust-ethics-addendum/",
         "title": "Ethics Is Always Late, and Society Keeps Rebuilding It: Trust · On Ethics, Addendum",
-        "section": "posts",
+        "section": "时代观察",
         "date": "2026-09-03",
         "tags": [
           "trust crisis",
@@ -7338,7 +8770,7 @@
       {
         "url": "/posts/systems-thinking/2026-05-01-modern-compensation-self-rescue/",
         "title": "现代心灵的一场「代偿性自救」",
-        "section": "posts",
+        "section": "系统思维",
         "date": "2026-05-01",
         "tags": [
           "AI",
@@ -7349,7 +8781,7 @@
       {
         "url": "/posts/systems-thinking/2026-05-01-the-api-of-relationships/",
         "title": "社交关系的「API 接口」：为什么孤独沉思不能替代师徒对话",
-        "section": "posts",
+        "section": "系统思维",
         "date": "2026-05-01",
         "tags": [
           "关系系统论",
@@ -7360,7 +8792,7 @@
       {
         "url": "/posts/systems-thinking/cognitive-arbitrage-loneliness/",
         "title": "认知套利：我们为何终其一生在对冲孤独？",
-        "section": "posts",
+        "section": "系统思维",
         "date": "2026-05-01",
         "tags": [
           "社交",
@@ -7369,60 +8801,59 @@
         ]
       },
       {
-        "url": "/posts/era-observation/2026-08-31-trust-crisis-group-side/",
-        "title": "个体在换货币,群体在等重铸:信任危机 · 群体侧观察",
-        "section": "posts",
-        "date": "2026-08-31",
+        "url": "/posts/systems-thinking/2026-06-08-signal-loss-in-yongde/",
+        "title": "「当日报成为坟场：一个项目从数学危机到人道危机的72天」",
+        "section": "系统思维",
+        "date": "2026-06-08",
         "tags": [
-          "信任危机",
-          "社会观察",
-          "时代观察"
+          "系统工程",
+          "项目管理",
+          "社会观察"
         ]
       }
     ],
     "/posts/systems-thinking/social-memory-leak-gc/": [
       {
-        "url": "/posts/era-observation/2026-08-31-trust-crisis-group-side/",
-        "title": "个体在换货币,群体在等重铸:信任危机 · 群体侧观察",
-        "section": "posts",
-        "date": "2026-08-31",
+        "url": "/posts/systems-thinking/2026-05-01-modern-compensation-self-rescue/",
+        "title": "现代心灵的一场「代偿性自救」",
+        "section": "系统思维",
+        "date": "2026-05-01",
         "tags": [
-          "信任危机",
-          "社会观察",
-          "时代观察"
-        ]
-      },
-      {
-        "url": "/posts/era-observation/2026-09-02-trust-ethics/",
-        "title": "伦理不是道德说教,是信任的水源:信任·伦理篇",
-        "section": "posts",
-        "date": "2026-09-02",
-        "tags": [
-          "信任危机",
-          "伦理",
+          "AI",
+          "心理健康",
           "社会观察"
         ]
       },
       {
-        "url": "/posts/era-observation/2026-09-02-trust-origin/",
-        "title": "信任不是道德,是生存底盘:信任本源论",
-        "section": "posts",
-        "date": "2026-09-02",
+        "url": "/posts/systems-thinking/2026-06-08-signal-loss-in-yongde/",
+        "title": "「当日报成为坟场：一个项目从数学危机到人道危机的72天」",
+        "section": "系统思维",
+        "date": "2026-06-08",
         "tags": [
-          "信任危机",
-          "社会观察",
-          "时代观察"
+          "系统工程",
+          "项目管理",
+          "社会观察"
         ]
       },
       {
-        "url": "/posts/era-observation/2026-09-03-trust-ethics-addendum/",
-        "title": "伦理总在迟到，社会总在重造它：信任·伦理篇补遗",
-        "section": "posts",
-        "date": "2026-09-03",
+        "url": "/posts/systems-thinking/fertility-anxiety/",
+        "title": "生育焦虑的背后",
+        "section": "系统思维",
+        "date": "2026-06-12",
         "tags": [
-          "信任危机",
-          "伦理",
+          "生育",
+          "哲学",
           "社会观察"
+        ]
+      },
+      {
+        "url": "/posts/systems-thinking/inner-civilization-cognitive-energy/",
+        "title": "「内在文明：认知能量工程——一次针对现代人心智状态的系统实验」",
+        "section": "系统思维",
+        "date": "2026-05-02",
+        "tags": [
+          "社会观察",
+          "系统思维geek"
         ]
       }
     ],
@@ -7430,7 +8861,7 @@
       {
         "url": "/posts/learning/2026-05-01-learning-as-kernel-reconstruction/",
         "title": "学习的本质，是为内心「重新索引」——当学习心境成为AI时代的底层内核",
-        "section": "posts",
+        "section": "认知成长",
         "date": "2026-05-01",
         "tags": [
           "学习",
@@ -7441,7 +8872,7 @@
       {
         "url": "/posts/systems-thinking/cognitive-arbitrage-loneliness/",
         "title": "认知套利：我们为何终其一生在对冲孤独？",
-        "section": "posts",
+        "section": "系统思维",
         "date": "2026-05-01",
         "tags": [
           "社交",
@@ -7452,7 +8883,7 @@
       {
         "url": "/posts/systems-thinking/loneliness-and-soul/",
         "title": "孤独与灵魂",
-        "section": "posts",
+        "section": "系统思维",
         "date": "2026-06-11",
         "tags": [
           "孤独",
@@ -7463,7 +8894,7 @@
       {
         "url": "/posts/systems-thinking/2026-06-18-ch5-qiongyao-part2/",
         "title": "第五章：一个女人的内心战争（下）——觉悟、偏执与觉醒之路",
-        "section": "posts",
+        "section": "系统思维",
         "date": "2026-06-18",
         "tags": [
           "琼瑶",
@@ -7474,112 +8905,9 @@
     ],
     "/posts/tooling/2026-06-13-pitfall-knowledge-base/": [
       {
-        "url": "/posts/era-observation/2026-08-31-trust-crisis-group-side/",
-        "title": "个体在换货币,群体在等重铸:信任危机 · 群体侧观察",
-        "section": "posts",
-        "date": "2026-08-31",
-        "tags": [
-          "信任危机",
-          "社会观察",
-          "时代观察"
-        ]
-      },
-      {
-        "url": "/posts/era-observation/2026-09-02-trust-ethics/",
-        "title": "伦理不是道德说教,是信任的水源:信任·伦理篇",
-        "section": "posts",
-        "date": "2026-09-02",
-        "tags": [
-          "信任危机",
-          "伦理",
-          "社会观察"
-        ]
-      },
-      {
-        "url": "/posts/era-observation/2026-09-02-trust-origin/",
-        "title": "信任不是道德,是生存底盘:信任本源论",
-        "section": "posts",
-        "date": "2026-09-02",
-        "tags": [
-          "信任危机",
-          "社会观察",
-          "时代观察"
-        ]
-      },
-      {
-        "url": "/posts/era-observation/2026-09-03-trust-ethics-addendum/",
-        "title": "伦理总在迟到，社会总在重造它：信任·伦理篇补遗",
-        "section": "posts",
-        "date": "2026-09-03",
-        "tags": [
-          "信任危机",
-          "伦理",
-          "社会观察"
-        ]
-      }
-    ],
-    "/posts/tooling/ai-audit-ai/": [
-      {
-        "url": "/posts/systems-thinking/ai-no-means-yes/",
-        "title": "AI说不行的时候",
-        "section": "posts",
-        "date": "2026-06-11",
-        "tags": [
-          "AI",
-          "方法论",
-          "自动化"
-        ]
-      },
-      {
-        "url": "/posts/systems-thinking/2026-05-01-modern-compensation-self-rescue/",
-        "title": "现代心灵的一场「代偿性自救」",
-        "section": "posts",
-        "date": "2026-05-01",
-        "tags": [
-          "AI",
-          "心理健康",
-          "社会观察"
-        ]
-      },
-      {
-        "url": "/posts/systems-thinking/2026-06-22-ch2-instinct-vs-technology/",
-        "title": "当古老本能撞上现代科技",
-        "section": "posts",
-        "date": "2026-06-22",
-        "tags": [
-          "本能",
-          "科技",
-          "消费主义"
-        ]
-      },
-      {
-        "url": "/posts/systems-thinking/2026-07-23-deepseek-watershed/",
-        "title": "DeepSeek分水岭",
-        "section": "posts",
-        "date": "2026-07-23",
-        "tags": [
-          "DeepSeek",
-          "AI",
-          "管理"
-        ]
-      }
-    ],
-    "/posts/tooling/construction-documents-rebirth/": [
-      {
-        "url": "/posts/systems-thinking/ai-no-means-yes/",
-        "title": "AI说不行的时候",
-        "section": "posts",
-        "date": "2026-06-11",
-        "tags": [
-          "AI",
-          "方法论",
-          "自动化"
-        ]
-      },
-      {
         "url": "/posts/tooling/ai-audit-ai/",
         "title": "AI审AI",
-        "section": "posts",
+        "section": "效率工具",
         "date": "2026-06-10",
         "tags": [
           "AI",
@@ -7588,136 +8916,43 @@
         ]
       },
       {
-        "url": "/posts/era-observation/2026-08-31-trust-crisis-group-side/",
-        "title": "个体在换货币,群体在等重铸:信任危机 · 群体侧观察",
-        "section": "posts",
-        "date": "2026-08-31",
+        "url": "/posts/tooling/construction-documents-rebirth/",
+        "title": "「一份施工组织设计的重生：从报审表空壳到完整技术文档」",
+        "section": "效率工具",
+        "date": "2026-06-09",
         "tags": [
-          "信任危机",
-          "社会观察",
-          "时代观察"
+          "工程管理",
+          "信息论",
+          "方法论"
         ]
       },
       {
-        "url": "/posts/era-observation/2026-09-02-trust-ethics/",
-        "title": "伦理不是道德说教,是信任的水源:信任·伦理篇",
-        "section": "posts",
-        "date": "2026-09-02",
+        "url": "/posts/tooling/content-buffer-pool-design/",
+        "title": "自动化生存指南：如何用 Python 构建你的专属「内容缓冲池」？",
+        "section": "效率工具",
+        "date": "2026-05-01",
         "tags": [
-          "信任危机",
-          "伦理",
-          "社会观察"
-        ]
-      }
-    ],
-    "/posts/tooling/content-buffer-pool-design/": [
-      {
-        "url": "/posts/era-observation/2026-08-31-trust-crisis-group-side/",
-        "title": "个体在换货币,群体在等重铸:信任危机 · 群体侧观察",
-        "section": "posts",
-        "date": "2026-08-31",
-        "tags": [
-          "信任危机",
-          "社会观察",
-          "时代观察"
+          "Python",
+          "Workflow"
         ]
       },
       {
-        "url": "/posts/era-observation/2026-09-02-trust-ethics/",
-        "title": "伦理不是道德说教,是信任的水源:信任·伦理篇",
-        "section": "posts",
-        "date": "2026-09-02",
-        "tags": [
-          "信任危机",
-          "伦理",
-          "社会观察"
-        ]
-      },
-      {
-        "url": "/posts/era-observation/2026-09-02-trust-origin/",
-        "title": "信任不是道德,是生存底盘:信任本源论",
-        "section": "posts",
-        "date": "2026-09-02",
-        "tags": [
-          "信任危机",
-          "社会观察",
-          "时代观察"
-        ]
-      },
-      {
-        "url": "/posts/era-observation/2026-09-03-trust-ethics-addendum/",
-        "title": "伦理总在迟到，社会总在重造它：信任·伦理篇补遗",
-        "section": "posts",
-        "date": "2026-09-03",
-        "tags": [
-          "信任危机",
-          "伦理",
-          "社会观察"
-        ]
-      }
-    ],
-    "/en/posts/tooling/farewell-efficiency-refugees/": [
-      {
-        "url": "/en/posts/era-observation/2026-08-31-trust-crisis-group-side/",
-        "title": "Individuals Are Changing Currency; the Group Awaits Recasting: Trust Crisis · Group-Side Observation",
-        "section": "posts",
-        "date": "2026-08-31",
-        "tags": [
-          "trust crisis",
-          "social observation",
-          "era observation"
-        ]
-      },
-      {
-        "url": "/en/posts/era-observation/2026-09-02-trust-ethics/",
-        "title": "Ethics Is Not Moral Preaching; It Is Trust's Water Supply: Trust · On Ethics",
-        "section": "posts",
-        "date": "2026-09-02",
-        "tags": [
-          "trust crisis",
-          "ethics",
-          "social observation"
-        ]
-      },
-      {
-        "url": "/en/posts/era-observation/2026-09-02-trust-origin/",
-        "title": "Trust Is Not Morality; It Is the Chassis of Survival: The Origin of Trust",
-        "section": "posts",
-        "date": "2026-09-02",
-        "tags": [
-          "trust crisis",
-          "social observation",
-          "era observation"
-        ]
-      },
-      {
-        "url": "/en/posts/era-observation/2026-09-03-trust-ethics-addendum/",
-        "title": "Ethics Is Always Late, and Society Keeps Rebuilding It: Trust · On Ethics, Addendum",
-        "section": "posts",
-        "date": "2026-09-03",
-        "tags": [
-          "trust crisis",
-          "ethics",
-          "social observation"
-        ]
-      }
-    ],
-    "/posts/tooling/farewell-efficiency-refugees/": [
-      {
-        "url": "/posts/tooling/tool-sovereignty-occams-razor/",
-        "title": "当一个工程师决定用 AI 打造「个人内容工厂」：关于效率、规则与技术降维的真实实验",
-        "section": "posts",
-        "date": "2026-05-18",
+        "url": "/posts/tooling/farewell-efficiency-refugees/",
+        "title": "别再做效率难民：为什么一行粗糙的代码，胜过一万篇完美的干货？",
+        "section": "效率工具",
+        "date": "2026-05-01",
         "tags": [
           "效率",
           "自动化",
-          "工具哲学"
+          "Hugo"
         ]
-      },
+      }
+    ],
+    "/posts/tooling/ai-audit-ai/": [
       {
         "url": "/posts/systems-thinking/ai-no-means-yes/",
         "title": "AI说不行的时候",
-        "section": "posts",
+        "section": "系统思维",
         "date": "2026-06-11",
         "tags": [
           "AI",
@@ -7726,9 +8961,138 @@
         ]
       },
       {
+        "url": "/posts/tooling/construction-documents-rebirth/",
+        "title": "「一份施工组织设计的重生：从报审表空壳到完整技术文档」",
+        "section": "效率工具",
+        "date": "2026-06-09",
+        "tags": [
+          "工程管理",
+          "信息论",
+          "方法论"
+        ]
+      },
+      {
+        "url": "/posts/tooling/farewell-efficiency-refugees/",
+        "title": "别再做效率难民：为什么一行粗糙的代码，胜过一万篇完美的干货？",
+        "section": "效率工具",
+        "date": "2026-05-01",
+        "tags": [
+          "效率",
+          "自动化",
+          "Hugo"
+        ]
+      },
+      {
+        "url": "/posts/tooling/tool-sovereignty-occams-razor/",
+        "title": "当一个工程师决定用 AI 打造「个人内容工厂」：关于效率、规则与技术降维的真实实验",
+        "section": "效率工具",
+        "date": "2026-05-18",
+        "tags": [
+          "效率",
+          "自动化",
+          "工具哲学"
+        ]
+      }
+    ],
+    "/posts/tooling/construction-documents-rebirth/": [
+      {
         "url": "/posts/tooling/ai-audit-ai/",
         "title": "AI审AI",
-        "section": "posts",
+        "section": "效率工具",
+        "date": "2026-06-10",
+        "tags": [
+          "AI",
+          "审计",
+          "自动化"
+        ]
+      },
+      {
+        "url": "/posts/systems-thinking/ai-no-means-yes/",
+        "title": "AI说不行的时候",
+        "section": "系统思维",
+        "date": "2026-06-11",
+        "tags": [
+          "AI",
+          "方法论",
+          "自动化"
+        ]
+      },
+      {
+        "url": "/posts/tooling/2026-06-13-pitfall-knowledge-base/",
+        "title": "我整理了 16 条程序员真实踩坑，每条四步拆解：症状→根因→修复→避免",
+        "section": "效率工具",
+        "date": "2026-06-13",
+        "tags": []
+      },
+      {
+        "url": "/posts/tooling/content-buffer-pool-design/",
+        "title": "自动化生存指南：如何用 Python 构建你的专属「内容缓冲池」？",
+        "section": "效率工具",
+        "date": "2026-05-01",
+        "tags": [
+          "Python",
+          "Workflow"
+        ]
+      }
+    ],
+    "/posts/tooling/content-buffer-pool-design/": [
+      {
+        "url": "/posts/tooling/2026-06-13-pitfall-knowledge-base/",
+        "title": "我整理了 16 条程序员真实踩坑，每条四步拆解：症状→根因→修复→避免",
+        "section": "效率工具",
+        "date": "2026-06-13",
+        "tags": []
+      },
+      {
+        "url": "/posts/tooling/ai-audit-ai/",
+        "title": "AI审AI",
+        "section": "效率工具",
+        "date": "2026-06-10",
+        "tags": [
+          "AI",
+          "审计",
+          "自动化"
+        ]
+      },
+      {
+        "url": "/posts/tooling/construction-documents-rebirth/",
+        "title": "「一份施工组织设计的重生：从报审表空壳到完整技术文档」",
+        "section": "效率工具",
+        "date": "2026-06-09",
+        "tags": [
+          "工程管理",
+          "信息论",
+          "方法论"
+        ]
+      },
+      {
+        "url": "/posts/tooling/farewell-efficiency-refugees/",
+        "title": "别再做效率难民：为什么一行粗糙的代码，胜过一万篇完美的干货？",
+        "section": "效率工具",
+        "date": "2026-05-01",
+        "tags": [
+          "效率",
+          "自动化",
+          "Hugo"
+        ]
+      }
+    ],
+    "/posts/tooling/farewell-efficiency-refugees/": [
+      {
+        "url": "/posts/tooling/tool-sovereignty-occams-razor/",
+        "title": "当一个工程师决定用 AI 打造「个人内容工厂」：关于效率、规则与技术降维的真实实验",
+        "section": "效率工具",
+        "date": "2026-05-18",
+        "tags": [
+          "效率",
+          "自动化",
+          "工具哲学"
+        ]
+      },
+      {
+        "url": "/posts/tooling/ai-audit-ai/",
+        "title": "AI审AI",
+        "section": "效率工具",
         "date": "2026-06-10",
         "tags": [
           "AI",
@@ -7739,11 +9103,22 @@
       {
         "url": "/posts/tooling/wxpusher-polling-to-event-driven/",
         "title": "别再轮询了。你的人生应该 Event-Driven。",
-        "section": "posts",
+        "section": "效率工具",
         "date": "2026-05-02",
         "tags": [
           "WxPusher",
           "效率工具",
+          "自动化"
+        ]
+      },
+      {
+        "url": "/posts/systems-thinking/ai-no-means-yes/",
+        "title": "AI说不行的时候",
+        "section": "系统思维",
+        "date": "2026-06-11",
+        "tags": [
+          "AI",
+          "方法论",
           "自动化"
         ]
       }
@@ -7752,7 +9127,7 @@
       {
         "url": "/posts/tooling/farewell-efficiency-refugees/",
         "title": "别再做效率难民：为什么一行粗糙的代码，胜过一万篇完美的干货？",
-        "section": "posts",
+        "section": "效率工具",
         "date": "2026-05-01",
         "tags": [
           "效率",
@@ -7761,55 +9136,44 @@
         ]
       },
       {
+        "url": "/posts/tooling/ai-audit-ai/",
+        "title": "AI审AI",
+        "section": "效率工具",
+        "date": "2026-06-10",
+        "tags": [
+          "AI",
+          "审计",
+          "自动化"
+        ]
+      },
+      {
+        "url": "/posts/tooling/wxpusher-polling-to-event-driven/",
+        "title": "别再轮询了。你的人生应该 Event-Driven。",
+        "section": "效率工具",
+        "date": "2026-05-02",
+        "tags": [
+          "WxPusher",
+          "效率工具",
+          "自动化"
+        ]
+      },
+      {
         "url": "/posts/learning/2026-05-01-learning-as-kernel-reconstruction/",
         "title": "学习的本质，是为内心「重新索引」——当学习心境成为AI时代的底层内核",
-        "section": "posts",
+        "section": "认知成长",
         "date": "2026-05-01",
         "tags": [
           "学习",
           "AI时代",
           "心境"
         ]
-      },
-      {
-        "url": "/posts/systems-thinking/2026-05-01-the-api-of-relationships/",
-        "title": "社交关系的「API 接口」：为什么孤独沉思不能替代师徒对话",
-        "section": "posts",
-        "date": "2026-05-01",
-        "tags": [
-          "关系系统论",
-          "社交哲学",
-          "师徒"
-        ]
-      },
-      {
-        "url": "/posts/systems-thinking/ai-no-means-yes/",
-        "title": "AI说不行的时候",
-        "section": "posts",
-        "date": "2026-06-11",
-        "tags": [
-          "AI",
-          "方法论",
-          "自动化"
-        ]
       }
     ],
     "/posts/tooling/wxpusher-polling-to-event-driven/": [
       {
-        "url": "/posts/systems-thinking/ai-no-means-yes/",
-        "title": "AI说不行的时候",
-        "section": "posts",
-        "date": "2026-06-11",
-        "tags": [
-          "AI",
-          "方法论",
-          "自动化"
-        ]
-      },
-      {
         "url": "/posts/tooling/ai-audit-ai/",
         "title": "AI审AI",
-        "section": "posts",
+        "section": "效率工具",
         "date": "2026-06-10",
         "tags": [
           "AI",
@@ -7820,7 +9184,7 @@
       {
         "url": "/posts/tooling/farewell-efficiency-refugees/",
         "title": "别再做效率难民：为什么一行粗糙的代码，胜过一万篇完美的干货？",
-        "section": "posts",
+        "section": "效率工具",
         "date": "2026-05-01",
         "tags": [
           "效率",
@@ -7831,12 +9195,23 @@
       {
         "url": "/posts/tooling/tool-sovereignty-occams-razor/",
         "title": "当一个工程师决定用 AI 打造「个人内容工厂」：关于效率、规则与技术降维的真实实验",
-        "section": "posts",
+        "section": "效率工具",
         "date": "2026-05-18",
         "tags": [
           "效率",
           "自动化",
           "工具哲学"
+        ]
+      },
+      {
+        "url": "/posts/systems-thinking/ai-no-means-yes/",
+        "title": "AI说不行的时候",
+        "section": "系统思维",
+        "date": "2026-06-11",
+        "tags": [
+          "AI",
+          "方法论",
+          "自动化"
         ]
       }
     ]

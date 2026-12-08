@@ -31,7 +31,7 @@
   --brand-gold-light: #e6c86f;     /* 烛金 · hover/强调 */
   --brand-paper: #f8f6f2;          /* 米白 · 纸面 */
   --ink-soft: #6f6a5e;
-  --serif-stack: "Noto Serif SC", Georgia, "Songti SC", "SimSun", serif;
+  --serif-stack: "Noto Serif SC", "Source Han Serif SC", "Source Han Serif CN", "Songti SC", "STSong", "Noto Serif CJK SC", Georgia, "SimSun", serif;
   --mono-stack: "JetBrains Mono", "Cascadia Mono", Consolas, monospace;
 }
 

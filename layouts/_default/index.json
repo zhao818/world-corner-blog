@@ -4,18 +4,32 @@
     {{- $pages = $pages | append . -}}
   {{- end -}}
 {{- end -}}
+{{- $secMap := dict "systems-thinking" "系统思维" "era-observation" "时代观察" "learning" "认知成长" "tooling" "效率工具" "civilization-ladder" "文明阶梯" "pitfalls" "工程避坑" "audiobook" "听书馆" "collections" "合集" "downloads" "软件下载" "about" "关于" -}}
 {{- $index := slice -}}
 {{- range uniq $pages -}}
   {{- if and (not .Params.searchHidden) (ne .Layout "archives") (ne .Layout "search") -}}
-    {{- $summary := .Summary | plainify -}}
+    {{- $summary := .Summary | plainify | htmlUnescape | replaceRE "\\s+" " " | strings.TrimSpace -}}
     {{- if and (eq .Section "downloads") .Description -}}
-      {{- $summary = .Description -}}
+      {{- $summary = .Description | plainify | htmlUnescape | replaceRE "\\s+" " " | strings.TrimSpace -}}
     {{- end -}}
     {{- $tags := delimit (.Params.tags | default slice) " " -}}
     {{- $cats := delimit (.Params.categories | default slice) " " -}}
     {{- $snippet := $summary | truncate 160 -}}
     {{- $content := cond (ne $tags "") (printf "%s %s %s" $snippet $cats $tags) (printf "%s %s" $snippet $cats) -}}
-    {{- $index = $index | append (dict "title" .Title "content" ($content | strings.TrimSpace) "permalink" .Permalink "summary" $snippet) -}}
+    {{- $secKey := .Section -}}
+    {{- if and (eq .Section "posts") .File -}}
+      {{- $normDir := replace .File.Dir "\\" "/" -}}
+      {{- $dirParts := split (strings.Trim "/" $normDir) "/" -}}
+      {{- if ge (len $dirParts) 2 -}}
+        {{- $secKey = index $dirParts 1 -}}
+      {{- end -}}
+    {{- end -}}
+    {{- $secLabel := index $secMap $secKey | default $secKey -}}
+    {{- $dateStr := "" -}}
+    {{- if not .Date.IsZero -}}
+      {{- $dateStr = .Date.Format "2006-01-02" -}}
+    {{- end -}}
+    {{- $index = $index | append (dict "title" (.Title | htmlUnescape) "content" ($content | htmlUnescape | strings.TrimSpace) "permalink" .Permalink "summary" $snippet "date" $dateStr "section" $secLabel) -}}
   {{- end -}}
 {{- end -}}
 {{- $readBooks := slice

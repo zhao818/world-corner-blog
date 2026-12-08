@@ -9,8 +9,8 @@
 <meta name="description" content="In an age of exploding AI compute, learning is no longer knowledge acquisition — it is the re-indexing of the mind.">
 <meta name="author" content="Tianbing Zhao">
 <link rel="canonical" href="https://worldcorner.xyz/en/posts/learning/2026-05-01-learning-as-kernel-reconstruction/">
-<link crossorigin="anonymous" href="/assets/css/stylesheet.ec0319f4165bf6af95f7278ad6d2d56bf84511ebcfc1e9ec4d6a5e8e29034914.css" integrity="sha256-7AMZ9BZb9q&#43;V9yeK1tLVa/hFEevPwensTWpejikDSRQ=" rel="preload stylesheet" as="style">
-<script defer crossorigin="anonymous" src="/assets/js/highlight.f413e19d0714851f6474e7ee9632408e58ac146fbdbe62747134bea2fa3415e0.js" integrity="sha256-9BPhnQcUhR9kdOfuljJAjlisFG&#43;9vmJ0cTS&#43;ovo0FeA="
+<link crossorigin="anonymous" href="/assets/css/stylesheet.e707ed783c4b1f0dfcff7a90a47a0eaca7b92b0d4898db117df22ba5c6179df7.css" integrity="sha256-5wfteDxLHw38/3qQpHoOrKe5Kw1ImNsRffIrpcYXnfc=" rel="preload stylesheet" as="style">
+<script defer crossorigin="anonymous" src="/assets/js/highlight.acb54fd32bbc1982428b8850317e45d076b95012730a5936667e6bc21777692a.js" integrity="sha256-rLVP0yu8GYJCi4hQMX5F0Ha5UBJzClk2Zn5rwhd3aSo="
     onload="hljs.initHighlightingOnLoad();"></script>
 <link rel="icon" href="https://worldcorner.xyz/favicon.ico">
 <link rel="icon" type="image/png" sizes="16x16" href="https://worldcorner.xyz/favicon-16x16.png">
@@ -26,34 +26,6 @@
         #theme-toggle,
         .top-link {
             display: none;
-        }
-
-    </style>
-    <style>
-        @media (prefers-color-scheme: dark) {
-            :root {
-                --theme: rgb(29, 30, 32);
-                --entry: rgb(46, 46, 51);
-                --primary: rgb(218, 218, 219);
-                --secondary: rgb(155, 156, 157);
-                --tertiary: rgb(65, 66, 68);
-                --content: rgb(196, 196, 197);
-                --hljs-bg: rgb(46, 46, 51);
-                --code-bg: rgb(55, 56, 62);
-                --border: rgb(51, 51, 51);
-            }
-
-            .list {
-                background: var(--theme);
-            }
-
-            .list:not(.dark)::-webkit-scrollbar-track {
-                background: 0 0;
-            }
-
-            .list:not(.dark)::-webkit-scrollbar-thumb {
-                border-color: var(--theme);
-            }
         }
 
     </style>
@@ -239,9 +211,9 @@
 
     var css = document.createElement('style');
     css.textContent = [
-      '.ai-tr-btn{position:fixed;right:18px;bottom:18px;z-index:99;padding:9px 14px;border-radius:999px;',
-      'border:1px solid var(--secondary,#999);background:var(--theme,#fafafa);color:var(--primary,#111);',
-      'font-size:14px;cursor:pointer;opacity:.92;box-shadow:0 2px 10px rgba(0,0,0,.15);}',
+      '.ai-tr-btn{position:fixed;right:16px;bottom:18px;z-index:99;height:38px;display:inline-flex;align-items:center;padding:0 14px;border-radius:999px;',
+      'border:1px solid var(--border,rgba(128,128,128,.35));background:var(--theme,#fafafa);color:var(--primary,#111);',
+      'font-size:13px;cursor:pointer;opacity:.92;box-shadow:0 2px 10px rgba(0,0,0,.12);backdrop-filter:blur(6px);}',
       '.ai-tr-btn:hover{opacity:1}',
       '@media(max-width:767px){.ai-tr-tools{display:flex;justify-content:flex-end;margin:0 0 12px}.ai-tr-btn{position:static;min-height:44px}}',
       '.ai-tr-btn:disabled{cursor:wait;opacity:.7}',
@@ -333,19 +305,9 @@
 </head>
 <body class="" id="top">
 <script>
-    (() => {
-        const media = window.matchMedia('(prefers-color-scheme: dark)');
-        const syncTheme = () => {
-            let choice;
-            try { choice = localStorage.getItem('pref-theme'); } catch {}
-            document.body.classList.toggle('dark', choice === 'dark' || (choice !== 'light' && media.matches));
-        };
-        syncTheme();
-        if (media.addEventListener) media.addEventListener('change', syncTheme);
-        else if (media.addListener) media.addListener(syncTheme);
-        window.addEventListener('storage', e => { if (e.key === 'pref-theme' || e.key === null) syncTheme(); });
-        window.addEventListener('pageshow', syncTheme);
-    })();
+    if (localStorage.getItem("pref-theme") === "dark") {
+        document.body.classList.add('dark');
+    }
 
 </script>
 
@@ -397,9 +359,21 @@
                 </a>
             </li>
             <li>
+                <a href="https://worldcorner.xyz/en/posts/" title="Essays"
+                class="nav-btn nav-menu-posts">
+                    <span>Essays</span>
+                </a>
+            </li>
+            <li>
                 <a href="https://worldcorner.xyz/en/graph/" title="Graph"
                 class="nav-btn nav-menu-graph">
                     <span>Graph</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://worldcorner.xyz/en/archives/" title="Archives"
+                class="nav-btn nav-menu-archives">
+                    <span>Archives</span>
                 </a>
             </li>
             <li>
@@ -435,7 +409,7 @@ document.addEventListener('click', function (e) {
     <div class="post-description">
       In an age of exploding AI compute, learning is no longer knowledge acquisition — it is the re-indexing of the mind.
     </div>
-    <div class="post-meta"><span title='2026-05-01 00:00:00 +0000 UTC'>May 1, 2026</span>&nbsp;·&nbsp;Tianbing Zhao&nbsp;|&nbsp;Translations:
+    <div class="post-meta"><span title='2026-05-01'>May 1, 2026</span>&nbsp;·&nbsp;Tianbing Zhao&nbsp;|&nbsp;Translations:
 <ul class="i18n_list">
     <li>
         <a href="https://worldcorner.xyz/posts/learning/2026-05-01-learning-as-kernel-reconstruction/">Zh</a>
@@ -465,7 +439,7 @@ document.addEventListener('click', function (e) {
                     <a href="#23-algorithm-induced-resistance" aria-label="2.3 Algorithm-induced resistance">2.3 Algorithm-induced resistance</a></li></ul>
                 </li>
                 <li>
-                    <a href="#chapter-three-wu-wei--the-highest-form-of-compute-scheduling" aria-label="Chapter Three: &ldquo;Wu Wei&rdquo; — The Highest Form of Compute Scheduling">Chapter Three: &ldquo;Wu Wei&rdquo; — The Highest Form of Compute Scheduling</a></li>
+                    <a href="#chapter-three-wu-wei--the-highest-form-of-compute-scheduling" aria-label="Chapter Three: &amp;ldquo;Wu Wei&amp;rdquo; — The Highest Form of Compute Scheduling">Chapter Three: &ldquo;Wu Wei&rdquo; — The Highest Form of Compute Scheduling</a></li>
                 <li>
                     <a href="#chapter-four-re-indexing-the-self--when-learning-is-no-longer-acquisition" aria-label="Chapter Four: Re-Indexing the Self — When Learning Is No Longer Acquisition">Chapter Four: Re-Indexing the Self — When Learning Is No Longer Acquisition</a></li>
                 <li>
@@ -476,7 +450,7 @@ document.addEventListener('click', function (e) {
                 <li>
                     <a href="#2-environment-dimension-add-friction-to-input" aria-label="2. Environment dimension: add friction to input">2. Environment dimension: add friction to input</a></li>
                 <li>
-                    <a href="#3-observation-dimension-distinguish-system-interrupt-from-real-learning" aria-label="3. Observation dimension: distinguish &ldquo;system interrupt&rdquo; from &ldquo;real learning&rdquo;">3. Observation dimension: distinguish &ldquo;system interrupt&rdquo; from &ldquo;real learning&rdquo;</a></li>
+                    <a href="#3-observation-dimension-distinguish-system-interrupt-from-real-learning" aria-label="3. Observation dimension: distinguish &amp;ldquo;system interrupt&amp;rdquo; from &amp;ldquo;real learning&amp;rdquo;">3. Observation dimension: distinguish &ldquo;system interrupt&rdquo; from &ldquo;real learning&rdquo;</a></li>
                 <li>
                     <a href="#4-tool-dimension-let-ai-be-the-index-assistant-not-the-index-itself" aria-label="4. Tool dimension: let AI be the index assistant, not the index itself">4. Tool dimension: let AI be the index assistant, not the index itself</a></li></ul>
                 </li>
@@ -549,7 +523,8 @@ document.addEventListener('click', function (e) {
 <p>And the moment you truly achieve that, you&rsquo;ll be surprised to find:</p>
 <p>The road from anxiety to calm never required you to run faster. It only requires you to <strong>delete the redundant processes clogging your ports</strong> — and then let the natural computation happen.</p>
 <blockquote>
-<p><em>Learning was never acquisition. Only when you stop trying to stuff things into your head do you discover that what truly mattered has been waiting for you, for a long time, on some index path of that structure.</em></p></blockquote>
+<p><em>Learning was never acquisition. Only when you stop trying to stuff things into your head do you discover that what truly mattered has been waiting for you, for a long time, on some index path of that structure.</em></p>
+</blockquote>
 <hr>
 <p><em>World Corner · Issue 006</em></p>
 
@@ -604,6 +579,19 @@ document.addEventListener('click', function (e) {
       <li><a href="https://worldcorner.xyz/en/tags/inner-civilization/">Inner Civilization</a></li>
       <li><a href="https://worldcorner.xyz/en/tags/cognitive-architecture/">Cognitive Architecture</a></li>
     </ul>
+<nav class="paginav">
+  <a class="prev" href="https://worldcorner.xyz/en/posts/tooling/farewell-efficiency-refugees/">
+    <span class="title">« Prev</span>
+    <br>
+    <span>Stop Being an Efficiency Refugee: Why One Rough Line of Code Beats Ten Thousand Perfect Productivity Posts</span>
+  </a>
+  <a class="next" href="https://worldcorner.xyz/en/posts/systems-thinking/2026-03-28-the-crisis-before-the-monsoon/">
+    <span class="title">Next »</span>
+    <br>
+    <span>The System Breakdown Before the Monsoon: A Mathematical Autopsy of an EPC Project</span>
+  </a>
+</nav>
+
   </footer><div class="zen-knowledge-web" id="zen-knowledge-web" data-url="/en/posts/learning/2026-05-01-learning-as-kernel-reconstruction/" data-lang="en" style="display:none">
   
   <div class="zen-web-header">
@@ -995,20 +983,70 @@ body.dark .zen-rel-tag {
   </div>
   <p class="tip-fine">金额随意 · 感谢每一份心意</p>
 </section>
-<script src="https://giscus.app/client.js"
-        data-repo="zhao818/world-corner-blog"
-        data-repo-id="R_kgDOVAKMpQ"
-        data-category="Announcements"
-        data-category-id="DIC_kwDOVAKMpc4DHSzA"
-        data-mapping="pathname"
-        data-strict="0"
-        data-reactions-enabled="1"
-        data-emit-metadata="0"
-        data-input-position="bottom"
-        data-theme="preferred_color_scheme"
-        data-lang="zh-CN"
-        crossorigin="anonymous"
-        async>
+<div id="wc-comments-wrap" style="margin-top:24px;">
+  <div id="wc-giscus-container"></div>
+  <div id="wc-giscus-fallback" style="display:none;padding:16px 18px;border-radius:12px;border:1px dashed var(--border,rgba(36,75,62,0.18));background:var(--entry,rgba(36,75,62,0.03));font-size:0.88rem;line-height:1.65;color:var(--secondary,#6b7a73);text-align:center;">
+    
+      Comments powered by GitHub Discussions (Giscus) failed to load in this network. Feel free to <a href="mailto:tianbingzhao1@gmail.com" style="text-decoration:underline;">send an email</a> or refresh to retry.
+    
+  </div>
+</div>
+<script>
+(function () {
+  var container = document.getElementById('wc-giscus-container');
+  var fallback = document.getElementById('wc-giscus-fallback');
+  if (!container) return;
+
+  function getGiscusTheme() {
+    return document.body.classList.contains('dark') ? 'dark' : 'light';
+  }
+
+  var s = document.createElement('script');
+  s.src = 'https://giscus.app/client.js';
+  s.setAttribute('data-repo', 'zhao818/world-corner-blog');
+  s.setAttribute('data-repo-id', 'R_kgDOVAKMpQ');
+  s.setAttribute('data-category', 'Announcements');
+  s.setAttribute('data-category-id', 'DIC_kwDOVAKMpc4DHSzA');
+  s.setAttribute('data-mapping', 'pathname');
+  s.setAttribute('data-strict', '0');
+  s.setAttribute('data-reactions-enabled', '1');
+  s.setAttribute('data-emit-metadata', '0');
+  s.setAttribute('data-input-position', 'bottom');
+  s.setAttribute('data-theme', getGiscusTheme());
+  s.setAttribute('data-lang', 'en');
+  s.setAttribute('crossorigin', 'anonymous');
+  s.async = true;
+
+  var timer = setTimeout(function () {
+    var iframe = container.querySelector('iframe.giscus-frame');
+    if (!iframe && fallback) fallback.style.display = 'block';
+  }, 6500);
+
+  s.onerror = function () {
+    clearTimeout(timer);
+    if (fallback) fallback.style.display = 'block';
+  };
+  s.onload = function () {
+    clearTimeout(timer);
+  };
+
+  container.appendChild(s);
+
+  var toggle = document.getElementById('theme-toggle');
+  if (toggle) {
+    toggle.addEventListener('click', function () {
+      setTimeout(function () {
+        var iframe = document.querySelector('iframe.giscus-frame');
+        if (iframe && iframe.contentWindow) {
+          iframe.contentWindow.postMessage(
+            { giscus: { setConfig: { theme: getGiscusTheme() } } },
+            'https://giscus.app'
+          );
+        }
+      }, 30);
+    });
+  }
+})();
 </script>
 
 </article>
@@ -1023,8 +1061,14 @@ body.dark .zen-rel-tag {
     <a href="https://worldcorner.xyz/en/inner/" class="nav-btn nav-menu-inner">
       Sanctuary
     </a>
+    <a href="https://worldcorner.xyz/en/posts/" class="nav-btn nav-menu-posts active" aria-current="true">
+      Essays
+    </a>
     <a href="https://worldcorner.xyz/en/graph/" class="nav-btn nav-menu-graph">
       Graph
+    </a>
+    <a href="https://worldcorner.xyz/en/archives/" class="nav-btn nav-menu-archives">
+      Archives
     </a>
     <a href="https://worldcorner.xyz/en/search/" class="nav-btn nav-menu-search">
       Search
@@ -1054,6 +1098,10 @@ body.dark .zen-rel-tag {
 <footer class="footer">
     <span>&copy; 2026 <a href="https://worldcorner.xyz/en/">World Corner</a></span>
     <span>
+        <a href="https://worldcorner.xyz/en/index.xml" title="RSS">RSS</a>
+        &middot;
+        <a href="/en/archives/">Archives</a>
+        &middot;
         Powered by
         <a href="https://gohugo.io/" rel="noopener noreferrer" target="_blank">Hugo</a> &
         <a href="https://github.com/adityatelange/hugo-PaperMod/" rel="noopener" target="_blank">PaperMod</a>
@@ -1697,7 +1745,7 @@ if (typeof navigator !== 'undefined' && 'serviceWorker' in navigator && /^https?
     var mybutton = document.getElementById("top-link");
     if (mybutton) {
         window.addEventListener('scroll', function () {
-            if (document.body.scrollTop > 800 || document.documentElement.scrollTop > 800) {
+            if (document.body.scrollTop > 1200 || document.documentElement.scrollTop > 1200) {
                 mybutton.style.visibility = "visible";
                 mybutton.style.opacity = "1";
             } else {
@@ -1719,6 +1767,53 @@ if (typeof navigator !== 'undefined' && 'serviceWorker' in navigator && /^https?
         }
     })
 
+</script>
+<script>
+    document.querySelectorAll('pre > code').forEach((codeblock) => {
+        const container = codeblock.parentNode.parentNode;
+
+        const copybutton = document.createElement('button');
+        copybutton.classList.add('copy-code');
+        copybutton.innerHTML = 'copy';
+
+        function copyingDone() {
+            copybutton.innerHTML = 'copied!';
+            setTimeout(() => {
+                copybutton.innerHTML = 'copy';
+            }, 2000);
+        }
+
+        copybutton.addEventListener('click', (cb) => {
+            if ('clipboard' in navigator) {
+                navigator.clipboard.writeText(codeblock.textContent);
+                copyingDone();
+                return;
+            }
+
+            const range = document.createRange();
+            range.selectNodeContents(codeblock);
+            const selection = window.getSelection();
+            selection.removeAllRanges();
+            selection.addRange(range);
+            try {
+                document.execCommand('copy');
+                copyingDone();
+            } catch (e) { };
+            selection.removeRange(range);
+        });
+
+        if (container.classList.contains("highlight")) {
+            container.appendChild(copybutton);
+        } else if (container.parentNode.firstChild == container) {
+            
+        } else if (codeblock.parentNode.parentNode.parentNode.parentNode.parentNode.nodeName == "TABLE") {
+            
+            codeblock.parentNode.parentNode.parentNode.parentNode.parentNode.appendChild(copybutton);
+        } else {
+            
+            codeblock.parentNode.appendChild(copybutton);
+        }
+    });
 </script>
 </body>
 </html>

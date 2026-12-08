@@ -2,6 +2,10 @@
 <footer class="footer">
     <span>&copy; {{ now.Year }} <a href="{{ "" | absLangURL }}">{{ site.Title }}</a></span>
     <span>
+        <a href="{{ "index.xml" | absLangURL }}" title="RSS">RSS</a>
+        &middot;
+        <a href="{{ if eq .Lang "en" }}/en/archives/{{ else }}/archives/{{ end }}">{{ if eq .Lang "en" }}Archives{{ else }}归档{{ end }}</a>
+        &middot;
         {{ i18n "poweredByPre" }}
         <a href="https://gohugo.io/" rel="noopener noreferrer" target="_blank">Hugo</a> &
         <a href="https://github.com/adityatelange/hugo-PaperMod/" rel="noopener" target="_blank">PaperMod</a>
@@ -60,7 +64,7 @@
     var mybutton = document.getElementById("top-link");
     if (mybutton) {
         window.addEventListener('scroll', function () {
-            if (document.body.scrollTop > 800 || document.documentElement.scrollTop > 800) {
+            if (document.body.scrollTop > 1200 || document.documentElement.scrollTop > 1200) {
                 mybutton.style.visibility = "visible";
                 mybutton.style.opacity = "1";
             } else {

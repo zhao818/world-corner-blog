@@ -9,7 +9,7 @@
 <meta name="description" content="在算法洪流中，守护清醒的微光。">
 <meta name="author" content="Tianbing Zhao">
 <link rel="canonical" href="https://worldcorner.xyz/tags/%E9%98%85%E8%AF%BB/">
-<link crossorigin="anonymous" href="/assets/css/stylesheet.ec0319f4165bf6af95f7278ad6d2d56bf84511ebcfc1e9ec4d6a5e8e29034914.css" integrity="sha256-7AMZ9BZb9q&#43;V9yeK1tLVa/hFEevPwensTWpejikDSRQ=" rel="preload stylesheet" as="style">
+<link crossorigin="anonymous" href="/assets/css/stylesheet.e707ed783c4b1f0dfcff7a90a47a0eaca7b92b0d4898db117df22ba5c6179df7.css" integrity="sha256-5wfteDxLHw38/3qQpHoOrKe5Kw1ImNsRffIrpcYXnfc=" rel="preload stylesheet" as="style">
 <link rel="icon" href="https://worldcorner.xyz/favicon.ico">
 <link rel="icon" type="image/png" sizes="16x16" href="https://worldcorner.xyz/favicon-16x16.png">
 <link rel="icon" type="image/png" sizes="32x32" href="https://worldcorner.xyz/favicon-32x32.png">
@@ -24,34 +24,6 @@
         #theme-toggle,
         .top-link {
             display: none;
-        }
-
-    </style>
-    <style>
-        @media (prefers-color-scheme: dark) {
-            :root {
-                --theme: rgb(29, 30, 32);
-                --entry: rgb(46, 46, 51);
-                --primary: rgb(218, 218, 219);
-                --secondary: rgb(155, 156, 157);
-                --tertiary: rgb(65, 66, 68);
-                --content: rgb(196, 196, 197);
-                --hljs-bg: rgb(46, 46, 51);
-                --code-bg: rgb(55, 56, 62);
-                --border: rgb(51, 51, 51);
-            }
-
-            .list {
-                background: var(--theme);
-            }
-
-            .list:not(.dark)::-webkit-scrollbar-track {
-                background: 0 0;
-            }
-
-            .list:not(.dark)::-webkit-scrollbar-thumb {
-                border-color: var(--theme);
-            }
         }
 
     </style>
@@ -94,19 +66,9 @@
 </head>
 <body class="list" id="top">
 <script>
-    (() => {
-        const media = window.matchMedia('(prefers-color-scheme: dark)');
-        const syncTheme = () => {
-            let choice;
-            try { choice = localStorage.getItem('pref-theme'); } catch {}
-            document.body.classList.toggle('dark', choice === 'dark' || (choice !== 'light' && media.matches));
-        };
-        syncTheme();
-        if (media.addEventListener) media.addEventListener('change', syncTheme);
-        else if (media.addListener) media.addListener(syncTheme);
-        window.addEventListener('storage', e => { if (e.key === 'pref-theme' || e.key === null) syncTheme(); });
-        window.addEventListener('pageshow', syncTheme);
-    })();
+    if (localStorage.getItem("pref-theme") === "dark") {
+        document.body.classList.add('dark');
+    }
 
 </script>
 
@@ -152,9 +114,21 @@
                 </a>
             </li>
             <li>
+                <a href="https://worldcorner.xyz/posts/" title="文章"
+                class="nav-btn nav-menu-posts">
+                    <span>文章</span>
+                </a>
+            </li>
+            <li>
                 <a href="https://worldcorner.xyz/graph/" title="星图"
                 class="nav-btn nav-menu-graph">
                     <span>星图</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://worldcorner.xyz/archives/" title="归档"
+                class="nav-btn nav-menu-archives">
+                    <span>归档</span>
                 </a>
             </li>
             <li>
@@ -183,47 +157,15 @@ document.addEventListener('click', function (e) {
     阅读
   </h1>
 </header>
-
-<article class="post-entry tag-entry"> 
-  <header class="entry-header">
-    <h2>阅读指南：为什么文学比心理学更懂人心
-    </h2>
-  </header>
-  <div class="entry-content">
-    <p>你有没有过这样的体验：一本小说里的人物，比你身边的人更理解你？一段童话里的对话，比任何励志书都更精准地击中你的困境？
-这不是偶然。这是文学独有的力量——它不告诉你&#34;应该怎么想&#34;，它直接把你放进一个情境里，让你自己去感受、去判断、去困惑，然后去理解。
-这就是这本书的起点。
-为什么是文学，而不是心理学？ 心理学给你一张地图。地图是清晰的、可量化的、有路径可循的。但地图有一个致命的问题：它不能替你走路。
-文学相反。文学不给你地图。文学直接把你丢进一条雨中的森林小路，让你闻泥土的味道，踩湿滑的石头，在岔路口犹豫。你读完一部小说，没有收获任何&#34;方法论&#34;，但你体验了一个完整的人生情境。那种体验，比任何理论都更深刻地改变了你。
-✦ 心理学解释幸福。文学让你遇见幸福。
-这不是在贬低心理学。心理学给了我们关于认知、情绪和行为的宝贵框架。但&#34;心灵圆满&#34;这件事，从来不是一个能被拆解成步骤的问题。它是体验性的、情境性的、需要时间沉淀的。而文学，正是人类为这种体验发明的最好的容器。
-什么是&#34;心灵圆满&#34;？ 在开始之前，我需要先定义这本书的核心概念。
-心灵圆满不是永远快乐。不是没有痛苦。不是&#34;成功&#34;或&#34;富足&#34;或&#34;被人爱&#34;。
-心灵圆满是一种内在的状态：你理解了自己的来路，接纳了自己的局限，与过往和解，对未来开放。你不再被&#34;我应该是谁&#34;的焦虑驱动，而是从&#34;我是谁&#34;的认知出发去生活。你不完美，但你完整。
-✦ 圆满不是没有裂缝，而是裂缝里透进了光。
-这个概念不是我自己发明的。它散落在人类最伟大的文学作品中——从《小王子》到《城南旧事》，从《夏洛的网》到《卖火柴的小女孩》。这些作品不约而同地触及了同一个命题：人如何在这个不完美的世界里，活出一种完整的感觉。
-这本书做的事情很简单：把这些作品放在一起读，让它们互相照亮，从中提取出一条通往心灵圆满的可辨识路径。
-这本书将如何展开？ 全书共六章，依次递进：
-第一章 · 孩子知道答案：从儿童文学中寻找纯真的视角——小王子、夏洛、卖火柴的小女孩。他们为什么比大人更接近幸福的真相？
-第二章 · 告别课：心灵的圆满必须先学会面对失去。天蓝色的彼岸、北欧故事——在日落之前，我们如何完成和解？
-第三章 · 爱的四种模样：这是全书的核心框架。爱不是一种东西，它随着生命阶段而演化——从童年的感受之爱，到青年的激情之爱，到中年的创造之爱，到老年的慈悲之爱。四种哲学传统、四组文学原型，构成一张你可以对照自己人生的地图。
-第四章 · 一个女人的内心战争（上）：以琼瑶为例。她的&#34;误读爱情&#34;、完美爱情的幻象、敏感人格的形成——这些都是心灵不圆满的典型症候。
-第五章 · 一个女人的内心战争（下）：继续深入琼瑶的案例。阀门理论——心理能量如何寻找出口？觉悟与偏执的界限在哪？从接纳到觉醒，路怎么走？
-终章 · 你的升维练习：回到读者自身。从二维（物质&#43;精神）到三维（个体&#43;群体连接），如何把读到的智慧变成自己的练习？
-如何使用这本书？ 你可以从头到尾读，把它当作一次认知旅程。
-你也可以跳到你最感兴趣的那一章——第四章的琼瑶分析，第三章的爱的框架，或者终章的升维练习。每一章都独立成篇，都有自己的核心命题和可以带走的东西。
-但我最期待的是：你在某一段文字里读到自己的影子。然后放下书，想一会儿。然后继续走你的路。
-因为说到底，这本书不是在告诉你什么。它是在邀请你：用文学的眼睛，重新看一遍你的人生。那里面，有你自己还没发现的答案。
-核心要点 文学不解释幸福，它让你直接体验幸福的各种形态。 心理学给地图，文学陪你走路。 心灵圆满不是没有痛苦，而是你与痛苦和解、与过往和解、与自己和解之后的那种完整感。 这本书是一张用文学经典绘制的心灵地图。 从纯真到告别，从爱到觉醒，从别人的故事到你自己的练习。 </p>
-  </div>
-  <footer class="entry-footer"><span title='2026-06-13 00:00:00 +0000 UTC'>2026年6月13日</span>&nbsp;·&nbsp;美好需要创造</footer>
-  <a class="entry-link" aria-label="post link to 阅读指南：为什么文学比心理学更懂人心" href="https://worldcorner.xyz/posts/systems-thinking/2026-06-13-intro-literary-happiness/"></a>
-</article>
     </main>
     
 <footer class="footer">
     <span>&copy; 2026 <a href="https://worldcorner.xyz/">世界一隅</a></span>
     <span>
+        <a href="https://worldcorner.xyz/index.xml" title="RSS">RSS</a>
+        &middot;
+        <a href="/archives/">归档</a>
+        &middot;
         由
         <a href="https://gohugo.io/" rel="noopener noreferrer" target="_blank">Hugo</a> &
         <a href="https://github.com/adityatelange/hugo-PaperMod/" rel="noopener" target="_blank">PaperMod</a>
@@ -867,7 +809,7 @@ if (typeof navigator !== 'undefined' && 'serviceWorker' in navigator && /^https?
     var mybutton = document.getElementById("top-link");
     if (mybutton) {
         window.addEventListener('scroll', function () {
-            if (document.body.scrollTop > 800 || document.documentElement.scrollTop > 800) {
+            if (document.body.scrollTop > 1200 || document.documentElement.scrollTop > 1200) {
                 mybutton.style.visibility = "visible";
                 mybutton.style.opacity = "1";
             } else {

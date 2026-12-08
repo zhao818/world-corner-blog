@@ -9,7 +9,7 @@
 <meta name="description" content="在算法洪流中，守护清醒的微光。">
 <meta name="author" content="Tianbing Zhao">
 <link rel="canonical" href="https://worldcorner.xyz/tags/%E7%A7%91%E5%AD%A6/">
-<link crossorigin="anonymous" href="/assets/css/stylesheet.ec0319f4165bf6af95f7278ad6d2d56bf84511ebcfc1e9ec4d6a5e8e29034914.css" integrity="sha256-7AMZ9BZb9q&#43;V9yeK1tLVa/hFEevPwensTWpejikDSRQ=" rel="preload stylesheet" as="style">
+<link crossorigin="anonymous" href="/assets/css/stylesheet.e707ed783c4b1f0dfcff7a90a47a0eaca7b92b0d4898db117df22ba5c6179df7.css" integrity="sha256-5wfteDxLHw38/3qQpHoOrKe5Kw1ImNsRffIrpcYXnfc=" rel="preload stylesheet" as="style">
 <link rel="icon" href="https://worldcorner.xyz/favicon.ico">
 <link rel="icon" type="image/png" sizes="16x16" href="https://worldcorner.xyz/favicon-16x16.png">
 <link rel="icon" type="image/png" sizes="32x32" href="https://worldcorner.xyz/favicon-32x32.png">
@@ -24,34 +24,6 @@
         #theme-toggle,
         .top-link {
             display: none;
-        }
-
-    </style>
-    <style>
-        @media (prefers-color-scheme: dark) {
-            :root {
-                --theme: rgb(29, 30, 32);
-                --entry: rgb(46, 46, 51);
-                --primary: rgb(218, 218, 219);
-                --secondary: rgb(155, 156, 157);
-                --tertiary: rgb(65, 66, 68);
-                --content: rgb(196, 196, 197);
-                --hljs-bg: rgb(46, 46, 51);
-                --code-bg: rgb(55, 56, 62);
-                --border: rgb(51, 51, 51);
-            }
-
-            .list {
-                background: var(--theme);
-            }
-
-            .list:not(.dark)::-webkit-scrollbar-track {
-                background: 0 0;
-            }
-
-            .list:not(.dark)::-webkit-scrollbar-thumb {
-                border-color: var(--theme);
-            }
         }
 
     </style>
@@ -94,19 +66,9 @@
 </head>
 <body class="list" id="top">
 <script>
-    (() => {
-        const media = window.matchMedia('(prefers-color-scheme: dark)');
-        const syncTheme = () => {
-            let choice;
-            try { choice = localStorage.getItem('pref-theme'); } catch {}
-            document.body.classList.toggle('dark', choice === 'dark' || (choice !== 'light' && media.matches));
-        };
-        syncTheme();
-        if (media.addEventListener) media.addEventListener('change', syncTheme);
-        else if (media.addListener) media.addListener(syncTheme);
-        window.addEventListener('storage', e => { if (e.key === 'pref-theme' || e.key === null) syncTheme(); });
-        window.addEventListener('pageshow', syncTheme);
-    })();
+    if (localStorage.getItem("pref-theme") === "dark") {
+        document.body.classList.add('dark');
+    }
 
 </script>
 
@@ -152,9 +114,21 @@
                 </a>
             </li>
             <li>
+                <a href="https://worldcorner.xyz/posts/" title="文章"
+                class="nav-btn nav-menu-posts">
+                    <span>文章</span>
+                </a>
+            </li>
+            <li>
                 <a href="https://worldcorner.xyz/graph/" title="星图"
                 class="nav-btn nav-menu-graph">
                     <span>星图</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://worldcorner.xyz/archives/" title="归档"
+                class="nav-btn nav-menu-archives">
+                    <span>归档</span>
                 </a>
             </li>
             <li>
@@ -183,35 +157,15 @@ document.addEventListener('click', function (e) {
     科学
   </h1>
 </header>
-
-<article class="post-entry tag-entry"> 
-  <header class="entry-header">
-    <h2>科学不只是赚钱的工具，更是民主的前提——读 Boston Review《How to Save Science》
-    </h2>
-  </header>
-  <div class="entry-content">
-    <p> 深读笔记 · 归纳总结，不是逐字翻译。 核心观点：科学不只是赚钱的工具，更是民主的前提；要拯救科学，不能只恢复旧模式，而要让公众参与决定研究方向。 原文：Boston Review《How to Save Science》，作者 Zeynep Pamuk，2026 年 8 月 25 日，全文免费。
-开头：科学正在挨打 特朗普第二任政府上台后，美国科学遭遇了二战以来最大的打击：冻结或取消了国家卫生研究院（NIH）23 亿美元、国家科学基金会（NSF）7 亿美元的未用拨款，涉及几千个项目；还针对癌症、疫苗、环保、气候、公共卫生和多元化研究，裁掉了疾控中心、环保署、航天局等机构的几千名员工。政府还提议把 NIH 和 NSF 的预算砍掉近一半甚至更多，国会虽然在 2026 年联邦预算里否决了，但恐慌已经造成：四分之三的科学家说考虑过离开美国；据《科学》杂志统计，美国政府上台以来已经流失了一万多名 STEM 博士。
-但作者说，这些事的根子不在特朗普，而在几十年前就埋下了。
-战后的约定：科学家自己说了算 二战后，美国建立了一套全世界最大的公共基础研究资助体系：最近几年每年约 450 亿美元，约占联邦非国防自主性支出的 5%。这套体系有个不同寻常的特点：钱是政府出的，但具体给谁、花在哪，基本由科学家自己决定——通过同行评议（tóng háng píng yì），由大学里的科学家互相评审。
-这个设计的思想来自 1944 年罗斯福请工程师范内瓦·布什（Vannevar Bush）写的报告《科学，无尽的前沿》（Science, The Endless Frontier）。布什的理由有两个：第一，科学会带来实实在在的好处——更多工作、更高工资、更短工时、治病、防病；第二，科学家自由探索、按自己的好奇心选题，公众得到的回报最大。纳税人只要相信：科学家自由追求好奇心，好处自然会跟着来。就像亚当·斯密的&#34;看不见的手&#34;：个人追逐自己的兴趣，社会整体跟着受益。
-这套约定能成立，有一个前提：公众相信&#34;科学家按自己的好奇心做研究，对大家最好&#34;。但随着美国政治越来越极化——围绕气候变化、疫苗这些科学议题——这个信念越来越不确定了。
-另一条没走的路：基尔戈尔的方案 其实战后一开始就有另一个方案。1942 年，西弗吉尼亚州参议员哈利·基尔戈尔（Harley Kilgore）提议成立国家科学基金会，但他的设计完全不同：国会强力监督、资金按地区和任务分配、联邦资助研究的专利归公众所有。他的灵感来自新政的问责和反垄断理想：科学不该由少数精英说了算。
-但科学界的领袖强烈反对，说这会让科学受到政治干预；哈佛、麻省理工、约翰·霍普金斯、加州理工的校长们担心，钱会从他们的大学流向联邦政府。布什和盟友把基尔戈尔的方案比作苏联式的计划。经过漫长的立法斗争和 1947 年杜鲁门的一次否决，1950 年成立的 NSF 基本按布什的模式来：由知名科学家组成的董事会管理，按科学价值同行评议拨款。
-结果正如基尔戈尔预料的那样：NSF 很快把大部分钱投向少数顶尖大学的基础研究。1965 年，林登·约翰逊总统担忧地指出，20 所大学拿走了联邦科研经费的一半。
-哲学上的质疑：凭什么拿大家的钱？ 布什模式的正当性，从一开始就站不住脚。1971 年，哲学家约翰·罗尔斯在《正义论》里说：国家花钱可以分两类，一类是正义原则要求的（比如基本的社会制度），不用投票；另一类只是&#34;可以、但不是必须&#34;，科学资助就属于这一类。因为&#34;什么是好生活&#34;人人看法不同，国家不该强迫一部分人出钱，补贴另一部分人的价值观。所以科学资助的原则只能是个人受益：谁受益多，谁多交税。
-罗尔斯借用了瑞典经济学家维克塞尔 1896 年的&#34;一致同意原则&#34;：如果一项公共品真的有效率，一定存在一种分摊税负的办法，让所有人都同意。但这个理论有个毛病：每个人都有动机假装自己不需要，好少交税——经典的&#34;搭便车（dā biàn chē）“问题。结果就是公共品供给不足。
-经济学家米尔顿·弗里德曼走得更远：他反对公共资助科学，主张废除 NSF 和 NIH。1980 年他问：“你有什么道德理由，从别人手里拿走税金，花在不能给他们带来更大好处的事情上？“在他看来，科学研究多花一块钱，必须证明能给被拿钱的人带来超过一块钱的好处——这很难证明。
-...</p>
-  </div>
-  <footer class="entry-footer"><span title='2026-12-08 00:00:00 +0800 +0800'>2026年12月8日</span>&nbsp;·&nbsp;Tianbing Zhao</footer>
-  <a class="entry-link" aria-label="post link to 科学不只是赚钱的工具，更是民主的前提——读 Boston Review《How to Save Science》" href="https://worldcorner.xyz/posts/era-observation/2026-12-08-how-to-save-science/"></a>
-</article>
     </main>
     
 <footer class="footer">
     <span>&copy; 2026 <a href="https://worldcorner.xyz/">世界一隅</a></span>
     <span>
+        <a href="https://worldcorner.xyz/index.xml" title="RSS">RSS</a>
+        &middot;
+        <a href="/archives/">归档</a>
+        &middot;
         由
         <a href="https://gohugo.io/" rel="noopener noreferrer" target="_blank">Hugo</a> &
         <a href="https://github.com/adityatelange/hugo-PaperMod/" rel="noopener" target="_blank">PaperMod</a>
@@ -855,7 +809,7 @@ if (typeof navigator !== 'undefined' && 'serviceWorker' in navigator && /^https?
     var mybutton = document.getElementById("top-link");
     if (mybutton) {
         window.addEventListener('scroll', function () {
-            if (document.body.scrollTop > 800 || document.documentElement.scrollTop > 800) {
+            if (document.body.scrollTop > 1200 || document.documentElement.scrollTop > 1200) {
                 mybutton.style.visibility = "visible";
                 mybutton.style.opacity = "1";
             } else {

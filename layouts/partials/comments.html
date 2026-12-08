@@ -1,15 +1,67 @@
-<script src="https://giscus.app/client.js"
-        data-repo="zhao818/world-corner-blog"
-        data-repo-id="R_kgDOVAKMpQ"
-        data-category="Announcements"
-        data-category-id="DIC_kwDOVAKMpc4DHSzA"
-        data-mapping="pathname"
-        data-strict="0"
-        data-reactions-enabled="1"
-        data-emit-metadata="0"
-        data-input-position="bottom"
-        data-theme="preferred_color_scheme"
-        data-lang="zh-CN"
-        crossorigin="anonymous"
-        async>
+<div id="wc-comments-wrap" style="margin-top:24px;">
+  <div id="wc-giscus-container"></div>
+  <div id="wc-giscus-fallback" style="display:none;padding:16px 18px;border-radius:12px;border:1px dashed var(--border,rgba(36,75,62,0.18));background:var(--entry,rgba(36,75,62,0.03));font-size:0.88rem;line-height:1.65;color:var(--secondary,#6b7a73);text-align:center;">
+    {{ if eq .Lang "en" }}
+      Comments powered by GitHub Discussions (Giscus) failed to load in this network. Feel free to <a href="mailto:tianbingzhao1@gmail.com" style="text-decoration:underline;">send an email</a> or refresh to retry.
+    {{ else }}
+      💬 评论区（基于 GitHub Discussions）在当前网络下加载较慢或受限，欢迎刷新重试，或直接发送邮件至 <a href="mailto:tianbingzhao1@gmail.com" style="text-decoration:underline;">tianbingzhao1@gmail.com</a> 交流。
+    {{ end }}
+  </div>
+</div>
+<script>
+(function () {
+  var container = document.getElementById('wc-giscus-container');
+  var fallback = document.getElementById('wc-giscus-fallback');
+  if (!container) return;
+
+  function getGiscusTheme() {
+    return document.body.classList.contains('dark') ? 'dark' : 'light';
+  }
+
+  var s = document.createElement('script');
+  s.src = 'https://giscus.app/client.js';
+  s.setAttribute('data-repo', 'zhao818/world-corner-blog');
+  s.setAttribute('data-repo-id', 'R_kgDOVAKMpQ');
+  s.setAttribute('data-category', 'Announcements');
+  s.setAttribute('data-category-id', 'DIC_kwDOVAKMpc4DHSzA');
+  s.setAttribute('data-mapping', 'pathname');
+  s.setAttribute('data-strict', '0');
+  s.setAttribute('data-reactions-enabled', '1');
+  s.setAttribute('data-emit-metadata', '0');
+  s.setAttribute('data-input-position', 'bottom');
+  s.setAttribute('data-theme', getGiscusTheme());
+  s.setAttribute('data-lang', '{{ if eq .Lang "en" }}en{{ else }}zh-CN{{ end }}');
+  s.setAttribute('crossorigin', 'anonymous');
+  s.async = true;
+
+  var timer = setTimeout(function () {
+    var iframe = container.querySelector('iframe.giscus-frame');
+    if (!iframe && fallback) fallback.style.display = 'block';
+  }, 6500);
+
+  s.onerror = function () {
+    clearTimeout(timer);
+    if (fallback) fallback.style.display = 'block';
+  };
+  s.onload = function () {
+    clearTimeout(timer);
+  };
+
+  container.appendChild(s);
+
+  var toggle = document.getElementById('theme-toggle');
+  if (toggle) {
+    toggle.addEventListener('click', function () {
+      setTimeout(function () {
+        var iframe = document.querySelector('iframe.giscus-frame');
+        if (iframe && iframe.contentWindow) {
+          iframe.contentWindow.postMessage(
+            { giscus: { setConfig: { theme: getGiscusTheme() } } },
+            'https://giscus.app'
+          );
+        }
+      }, 30);
+    });
+  }
+})();
 </script>

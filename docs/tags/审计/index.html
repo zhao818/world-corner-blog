@@ -9,7 +9,7 @@
 <meta name="description" content="在算法洪流中，守护清醒的微光。">
 <meta name="author" content="Tianbing Zhao">
 <link rel="canonical" href="https://worldcorner.xyz/tags/%E5%AE%A1%E8%AE%A1/">
-<link crossorigin="anonymous" href="/assets/css/stylesheet.ec0319f4165bf6af95f7278ad6d2d56bf84511ebcfc1e9ec4d6a5e8e29034914.css" integrity="sha256-7AMZ9BZb9q&#43;V9yeK1tLVa/hFEevPwensTWpejikDSRQ=" rel="preload stylesheet" as="style">
+<link crossorigin="anonymous" href="/assets/css/stylesheet.e707ed783c4b1f0dfcff7a90a47a0eaca7b92b0d4898db117df22ba5c6179df7.css" integrity="sha256-5wfteDxLHw38/3qQpHoOrKe5Kw1ImNsRffIrpcYXnfc=" rel="preload stylesheet" as="style">
 <link rel="icon" href="https://worldcorner.xyz/favicon.ico">
 <link rel="icon" type="image/png" sizes="16x16" href="https://worldcorner.xyz/favicon-16x16.png">
 <link rel="icon" type="image/png" sizes="32x32" href="https://worldcorner.xyz/favicon-32x32.png">
@@ -24,34 +24,6 @@
         #theme-toggle,
         .top-link {
             display: none;
-        }
-
-    </style>
-    <style>
-        @media (prefers-color-scheme: dark) {
-            :root {
-                --theme: rgb(29, 30, 32);
-                --entry: rgb(46, 46, 51);
-                --primary: rgb(218, 218, 219);
-                --secondary: rgb(155, 156, 157);
-                --tertiary: rgb(65, 66, 68);
-                --content: rgb(196, 196, 197);
-                --hljs-bg: rgb(46, 46, 51);
-                --code-bg: rgb(55, 56, 62);
-                --border: rgb(51, 51, 51);
-            }
-
-            .list {
-                background: var(--theme);
-            }
-
-            .list:not(.dark)::-webkit-scrollbar-track {
-                background: 0 0;
-            }
-
-            .list:not(.dark)::-webkit-scrollbar-thumb {
-                border-color: var(--theme);
-            }
         }
 
     </style>
@@ -94,19 +66,9 @@
 </head>
 <body class="list" id="top">
 <script>
-    (() => {
-        const media = window.matchMedia('(prefers-color-scheme: dark)');
-        const syncTheme = () => {
-            let choice;
-            try { choice = localStorage.getItem('pref-theme'); } catch {}
-            document.body.classList.toggle('dark', choice === 'dark' || (choice !== 'light' && media.matches));
-        };
-        syncTheme();
-        if (media.addEventListener) media.addEventListener('change', syncTheme);
-        else if (media.addListener) media.addListener(syncTheme);
-        window.addEventListener('storage', e => { if (e.key === 'pref-theme' || e.key === null) syncTheme(); });
-        window.addEventListener('pageshow', syncTheme);
-    })();
+    if (localStorage.getItem("pref-theme") === "dark") {
+        document.body.classList.add('dark');
+    }
 
 </script>
 
@@ -152,9 +114,21 @@
                 </a>
             </li>
             <li>
+                <a href="https://worldcorner.xyz/posts/" title="文章"
+                class="nav-btn nav-menu-posts">
+                    <span>文章</span>
+                </a>
+            </li>
+            <li>
                 <a href="https://worldcorner.xyz/graph/" title="星图"
                 class="nav-btn nav-menu-graph">
                     <span>星图</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://worldcorner.xyz/archives/" title="归档"
+                class="nav-btn nav-menu-archives">
+                    <span>归档</span>
                 </a>
             </li>
             <li>
@@ -183,38 +157,15 @@ document.addEventListener('click', function (e) {
     审计
   </h1>
 </header>
-
-<article class="post-entry tag-entry"> 
-  <header class="entry-header">
-    <h2>AI审AI
-    </h2>
-  </header>
-  <div class="entry-content">
-    <p>上一个AI做的数据，让下一个AI来审，结果抓出一堆毛病。
-做工资专户数据录入。导出平台数据一看，有几个人的月薪高得离谱——普通工人月入七万？不是工人工资高，是上一个智能体把数据做坏了。应发那列明明写的是两千多，实发列被填成了七万多。数字前面凭空多了一位。几个人，几个月，几十条记录，全部污染。
-壹 · 四件套上场 不是随便看一眼就改。用的是审计四件套——四道关卡一轮轮过。
-① 规则脚本：字段级硬查。日期格式对不对、金额是不是正数、进账有没有对方账户。秒级跑完，数百条逐一筛查。
-② LangGraph：多步骤结构化审计。把收支表月出账总额和支付明细月实发总额逐月对比——有的月份差了好几万，有的月份干脆是零对十几万。
-③ 代码审查：让另一个Agent看生成脚本。边界情况、类型转换陷阱——脚本的bug和业务数据的问题，两回事，都要查。
-④ CrewAI：设计中的第四道关，多Agent协作做业务逻辑终审，当天未跑。同一套四件套在《施工组织设计的重生》里也用过，那次 CrewAI 同样是设计中的第四道关，当天未跑。
-贰 · 到底谁靠谱 前三道关跑完第一轮发现问题 → 修 → 再跑验证 → 全绿。
-不是AI靠不靠谱，是单靠一个AI不靠谱，四个互相审才靠谱。
-那个把两千写成七万的智能体，单独干活的时候没人盯着。现在有了四件套——四个方向，四个工具一起把关（前三道已跑，第四道当天未跑）。
-任何一个方向的检查单独拿出来都有盲区。规则脚本看不出&#34;这个人月薪不太对&#34;，代码审查发现不了&#34;进账比出账少&#34;。但四个凑在一起，盲区就重叠不起来了。
-叁 · 最后 不是什么高深的技术。就是把&#34;多看一眼&#34;这件事制度化了。四个维度，四个工具，跑完验证，不绿不交。
-别信任何一个AI的第一次输出。多过几道关，才是对数据负责。格式零错误，金额全对上，前三道关跑完，全绿入库。
-这跟《AI说不行的时候》讨论的是同一个底层逻辑——AI的能力不是问题，问题是你有没有给它足够的检查和反馈机制。单独一个AI的盲区，只有在多角度的交叉审视中才会暴露。
-核心要点 单靠一个AI不靠谱，四个互相审才靠谱。 任何一个方向的检查单独都有盲区，四个凑在一起盲区就重叠不起来。 审计不是查一次，是制度化。 把&#34;多看一眼&#34;变成四道关卡：规则→LangGraph→代码审查→CrewAI，不绿不交。 数据质量是底线。 一个数字多一位、一个月份对不上，就会污染几十条记录。格式零错误，金额全对上。 写于永德 · 2026.06.10
-</p>
-  </div>
-  <footer class="entry-footer"><span title='2026-06-10 00:00:00 +0000 UTC'>2026年6月10日</span>&nbsp;·&nbsp;美好需要创造</footer>
-  <a class="entry-link" aria-label="post link to AI审AI" href="https://worldcorner.xyz/posts/tooling/ai-audit-ai/"></a>
-</article>
     </main>
     
 <footer class="footer">
     <span>&copy; 2026 <a href="https://worldcorner.xyz/">世界一隅</a></span>
     <span>
+        <a href="https://worldcorner.xyz/index.xml" title="RSS">RSS</a>
+        &middot;
+        <a href="/archives/">归档</a>
+        &middot;
         由
         <a href="https://gohugo.io/" rel="noopener noreferrer" target="_blank">Hugo</a> &
         <a href="https://github.com/adityatelange/hugo-PaperMod/" rel="noopener" target="_blank">PaperMod</a>
@@ -858,7 +809,7 @@ if (typeof navigator !== 'undefined' && 'serviceWorker' in navigator && /^https?
     var mybutton = document.getElementById("top-link");
     if (mybutton) {
         window.addEventListener('scroll', function () {
-            if (document.body.scrollTop > 800 || document.documentElement.scrollTop > 800) {
+            if (document.body.scrollTop > 1200 || document.documentElement.scrollTop > 1200) {
                 mybutton.style.visibility = "visible";
                 mybutton.style.opacity = "1";
             } else {

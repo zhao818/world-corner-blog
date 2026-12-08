@@ -67,7 +67,7 @@
   object-fit: cover;
   border-radius: 10px;
   border: 1px solid rgba(200, 160, 60, .35);
-  background: #fff;
+  background: var(--zen-bg-subtle, #f5f0e6);
   padding: 6px;
   display: block;
   transition: transform .25s ease, box-shadow .25s ease;

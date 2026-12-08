@@ -9,14 +9,17 @@
 <meta name="description" content="症状
 
 你看到什么？
+
 git push 到 GitHub 报错：fatal: unable to access &#39;https://github.com/...&#39;: SSL connection error 或 TLS handshake failed。每次 push 都失败，ping 不通 GitHub。
 根因
 
 真正的原因是什么？
+
 Windows 环境下，Git 不会自动走系统代理（Clash/V2Ray）。之前只在单仓库设了 http.proxy，其他仓库和全局 .gitconfig 都没设，每次在新仓库 push 都重复踩坑。
 修复
 
 具体怎么修的？
+
 git config --global http.proxy http://127.0.0.1:7897
 git config --global https.proxy http://127.0.0.1:7897
 设完立刻生效，所有仓库自动走代理。当前 Clash 代理端口是 7897，如果你的代理端口不同需要改。
@@ -24,14 +27,15 @@ git config --global https.proxy http://127.0.0.1:7897
 
 下次怎么不踩？
 
+
 新机器/新系统第一件事：跑上面两行命令
 用 git config --global --list | grep proxy 确认已设
 别用单仓库 --local，那是坑的根源
 ">
 <meta name="author" content="Tianbing Zhao">
 <link rel="canonical" href="https://worldcorner.xyz/pitfalls/pit-git-push-ssl-proxy-fix/">
-<link crossorigin="anonymous" href="/assets/css/stylesheet.ec0319f4165bf6af95f7278ad6d2d56bf84511ebcfc1e9ec4d6a5e8e29034914.css" integrity="sha256-7AMZ9BZb9q&#43;V9yeK1tLVa/hFEevPwensTWpejikDSRQ=" rel="preload stylesheet" as="style">
-<script defer crossorigin="anonymous" src="/assets/js/highlight.f413e19d0714851f6474e7ee9632408e58ac146fbdbe62747134bea2fa3415e0.js" integrity="sha256-9BPhnQcUhR9kdOfuljJAjlisFG&#43;9vmJ0cTS&#43;ovo0FeA="
+<link crossorigin="anonymous" href="/assets/css/stylesheet.e707ed783c4b1f0dfcff7a90a47a0eaca7b92b0d4898db117df22ba5c6179df7.css" integrity="sha256-5wfteDxLHw38/3qQpHoOrKe5Kw1ImNsRffIrpcYXnfc=" rel="preload stylesheet" as="style">
+<script defer crossorigin="anonymous" src="/assets/js/highlight.acb54fd32bbc1982428b8850317e45d076b95012730a5936667e6bc21777692a.js" integrity="sha256-rLVP0yu8GYJCi4hQMX5F0Ha5UBJzClk2Zn5rwhd3aSo="
     onload="hljs.initHighlightingOnLoad();"></script>
 <link rel="icon" href="https://worldcorner.xyz/favicon.ico">
 <link rel="icon" type="image/png" sizes="16x16" href="https://worldcorner.xyz/favicon-16x16.png">
@@ -46,34 +50,6 @@ git config --global https.proxy http://127.0.0.1:7897
         #theme-toggle,
         .top-link {
             display: none;
-        }
-
-    </style>
-    <style>
-        @media (prefers-color-scheme: dark) {
-            :root {
-                --theme: rgb(29, 30, 32);
-                --entry: rgb(46, 46, 51);
-                --primary: rgb(218, 218, 219);
-                --secondary: rgb(155, 156, 157);
-                --tertiary: rgb(65, 66, 68);
-                --content: rgb(196, 196, 197);
-                --hljs-bg: rgb(46, 46, 51);
-                --code-bg: rgb(55, 56, 62);
-                --border: rgb(51, 51, 51);
-            }
-
-            .list {
-                background: var(--theme);
-            }
-
-            .list:not(.dark)::-webkit-scrollbar-track {
-                background: 0 0;
-            }
-
-            .list:not(.dark)::-webkit-scrollbar-thumb {
-                border-color: var(--theme);
-            }
         }
 
     </style>
@@ -259,9 +235,9 @@ git config --global https.proxy http://127.0.0.1:7897
 
     var css = document.createElement('style');
     css.textContent = [
-      '.ai-tr-btn{position:fixed;right:18px;bottom:18px;z-index:99;padding:9px 14px;border-radius:999px;',
-      'border:1px solid var(--secondary,#999);background:var(--theme,#fafafa);color:var(--primary,#111);',
-      'font-size:14px;cursor:pointer;opacity:.92;box-shadow:0 2px 10px rgba(0,0,0,.15);}',
+      '.ai-tr-btn{position:fixed;right:16px;bottom:18px;z-index:99;height:38px;display:inline-flex;align-items:center;padding:0 14px;border-radius:999px;',
+      'border:1px solid var(--border,rgba(128,128,128,.35));background:var(--theme,#fafafa);color:var(--primary,#111);',
+      'font-size:13px;cursor:pointer;opacity:.92;box-shadow:0 2px 10px rgba(0,0,0,.12);backdrop-filter:blur(6px);}',
       '.ai-tr-btn:hover{opacity:1}',
       '@media(max-width:767px){.ai-tr-tools{display:flex;justify-content:flex-end;margin:0 0 12px}.ai-tr-btn{position:static;min-height:44px}}',
       '.ai-tr-btn:disabled{cursor:wait;opacity:.7}',
@@ -281,20 +257,24 @@ git config --global https.proxy http://127.0.0.1:7897
 <meta property="og:description" content="症状
 
 你看到什么？
+
 git push 到 GitHub 报错：fatal: unable to access &#39;https://github.com/...&#39;: SSL connection error 或 TLS handshake failed。每次 push 都失败，ping 不通 GitHub。
 根因
 
 真正的原因是什么？
+
 Windows 环境下，Git 不会自动走系统代理（Clash/V2Ray）。之前只在单仓库设了 http.proxy，其他仓库和全局 .gitconfig 都没设，每次在新仓库 push 都重复踩坑。
 修复
 
 具体怎么修的？
+
 git config --global http.proxy http://127.0.0.1:7897
 git config --global https.proxy http://127.0.0.1:7897
 设完立刻生效，所有仓库自动走代理。当前 Clash 代理端口是 7897，如果你的代理端口不同需要改。
 怎么避免
 
 下次怎么不踩？
+
 
 新机器/新系统第一件事：跑上面两行命令
 用 git config --global --list | grep proxy 确认已设
@@ -311,20 +291,24 @@ git config --global https.proxy http://127.0.0.1:7897
 <meta name="twitter:description" content="症状
 
 你看到什么？
+
 git push 到 GitHub 报错：fatal: unable to access &#39;https://github.com/...&#39;: SSL connection error 或 TLS handshake failed。每次 push 都失败，ping 不通 GitHub。
 根因
 
 真正的原因是什么？
+
 Windows 环境下，Git 不会自动走系统代理（Clash/V2Ray）。之前只在单仓库设了 http.proxy，其他仓库和全局 .gitconfig 都没设，每次在新仓库 push 都重复踩坑。
 修复
 
 具体怎么修的？
+
 git config --global http.proxy http://127.0.0.1:7897
 git config --global https.proxy http://127.0.0.1:7897
 设完立刻生效，所有仓库自动走代理。当前 Clash 代理端口是 7897，如果你的代理端口不同需要改。
 怎么避免
 
 下次怎么不踩？
+
 
 新机器/新系统第一件事：跑上面两行命令
 用 git config --global --list | grep proxy 确认已设
@@ -389,19 +373,9 @@ git config --global https.proxy http://127.0.0.1:7897
 </head>
 <body class="" id="top">
 <script>
-    (() => {
-        const media = window.matchMedia('(prefers-color-scheme: dark)');
-        const syncTheme = () => {
-            let choice;
-            try { choice = localStorage.getItem('pref-theme'); } catch {}
-            document.body.classList.toggle('dark', choice === 'dark' || (choice !== 'light' && media.matches));
-        };
-        syncTheme();
-        if (media.addEventListener) media.addEventListener('change', syncTheme);
-        else if (media.addListener) media.addListener(syncTheme);
-        window.addEventListener('storage', e => { if (e.key === 'pref-theme' || e.key === null) syncTheme(); });
-        window.addEventListener('pageshow', syncTheme);
-    })();
+    if (localStorage.getItem("pref-theme") === "dark") {
+        document.body.classList.add('dark');
+    }
 
 </script>
 
@@ -447,9 +421,21 @@ git config --global https.proxy http://127.0.0.1:7897
                 </a>
             </li>
             <li>
+                <a href="https://worldcorner.xyz/posts/" title="文章"
+                class="nav-btn nav-menu-posts">
+                    <span>文章</span>
+                </a>
+            </li>
+            <li>
                 <a href="https://worldcorner.xyz/graph/" title="星图"
                 class="nav-btn nav-menu-graph">
                     <span>星图</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://worldcorner.xyz/archives/" title="归档"
+                class="nav-btn nav-menu-archives">
+                    <span>归档</span>
                 </a>
             </li>
             <li>
@@ -485,21 +471,25 @@ document.addEventListener('click', function (e) {
   <div class="pitfall-body">
     <h2 id="症状">症状</h2>
 <blockquote>
-<p>你看到什么？</p></blockquote>
+<p>你看到什么？</p>
+</blockquote>
 <p><code>git push</code> 到 GitHub 报错：<code>fatal: unable to access 'https://github.com/...': SSL connection error</code> 或 <code>TLS handshake failed</code>。每次 push 都失败，ping 不通 GitHub。</p>
 <h2 id="根因">根因</h2>
 <blockquote>
-<p>真正的原因是什么？</p></blockquote>
+<p>真正的原因是什么？</p>
+</blockquote>
 <p>Windows 环境下，Git 不会自动走系统代理（Clash/V2Ray）。之前只在单仓库设了 <code>http.proxy</code>，其他仓库和全局 <code>.gitconfig</code> 都没设，每次在新仓库 push 都重复踩坑。</p>
 <h2 id="修复">修复</h2>
 <blockquote>
-<p>具体怎么修的？</p></blockquote>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>git config --global http.proxy http://127.0.0.1:7897
+<p>具体怎么修的？</p>
+</blockquote>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span>git config --global http.proxy http://127.0.0.1:7897
 </span></span><span style="display:flex;"><span>git config --global https.proxy http://127.0.0.1:7897
 </span></span></code></pre></div><p>设完立刻生效，所有仓库自动走代理。当前 Clash 代理端口是 7897，如果你的代理端口不同需要改。</p>
 <h2 id="怎么避免">怎么避免</h2>
 <blockquote>
-<p>下次怎么不踩？</p></blockquote>
+<p>下次怎么不踩？</p>
+</blockquote>
 <ul>
 <li>新机器/新系统第一件事：跑上面两行命令</li>
 <li>用 <code>git config --global --list | grep proxy</code> 确认已设</li>
@@ -537,6 +527,10 @@ document.addEventListener('click', function (e) {
 <footer class="footer">
     <span>&copy; 2026 <a href="https://worldcorner.xyz/">世界一隅</a></span>
     <span>
+        <a href="https://worldcorner.xyz/index.xml" title="RSS">RSS</a>
+        &middot;
+        <a href="/archives/">归档</a>
+        &middot;
         由
         <a href="https://gohugo.io/" rel="noopener noreferrer" target="_blank">Hugo</a> &
         <a href="https://github.com/adityatelange/hugo-PaperMod/" rel="noopener" target="_blank">PaperMod</a>
@@ -1180,7 +1174,7 @@ if (typeof navigator !== 'undefined' && 'serviceWorker' in navigator && /^https?
     var mybutton = document.getElementById("top-link");
     if (mybutton) {
         window.addEventListener('scroll', function () {
-            if (document.body.scrollTop > 800 || document.documentElement.scrollTop > 800) {
+            if (document.body.scrollTop > 1200 || document.documentElement.scrollTop > 1200) {
                 mybutton.style.visibility = "visible";
                 mybutton.style.opacity = "1";
             } else {
@@ -1202,6 +1196,53 @@ if (typeof navigator !== 'undefined' && 'serviceWorker' in navigator && /^https?
         }
     })
 
+</script>
+<script>
+    document.querySelectorAll('pre > code').forEach((codeblock) => {
+        const container = codeblock.parentNode.parentNode;
+
+        const copybutton = document.createElement('button');
+        copybutton.classList.add('copy-code');
+        copybutton.innerHTML = '复制';
+
+        function copyingDone() {
+            copybutton.innerHTML = '已复制！';
+            setTimeout(() => {
+                copybutton.innerHTML = '复制';
+            }, 2000);
+        }
+
+        copybutton.addEventListener('click', (cb) => {
+            if ('clipboard' in navigator) {
+                navigator.clipboard.writeText(codeblock.textContent);
+                copyingDone();
+                return;
+            }
+
+            const range = document.createRange();
+            range.selectNodeContents(codeblock);
+            const selection = window.getSelection();
+            selection.removeAllRanges();
+            selection.addRange(range);
+            try {
+                document.execCommand('copy');
+                copyingDone();
+            } catch (e) { };
+            selection.removeRange(range);
+        });
+
+        if (container.classList.contains("highlight")) {
+            container.appendChild(copybutton);
+        } else if (container.parentNode.firstChild == container) {
+            
+        } else if (codeblock.parentNode.parentNode.parentNode.parentNode.parentNode.nodeName == "TABLE") {
+            
+            codeblock.parentNode.parentNode.parentNode.parentNode.parentNode.appendChild(copybutton);
+        } else {
+            
+            codeblock.parentNode.appendChild(copybutton);
+        }
+    });
 </script>
 </body>
 </html>

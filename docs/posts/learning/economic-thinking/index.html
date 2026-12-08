@@ -9,8 +9,8 @@
 <meta name="description" content="为什么钻石比水贵，水却比钻石重要？经济学的答案让你重新认识世界。">
 <meta name="author" content="美好需要创造">
 <link rel="canonical" href="https://worldcorner.xyz/posts/learning/economic-thinking/">
-<link crossorigin="anonymous" href="/assets/css/stylesheet.ec0319f4165bf6af95f7278ad6d2d56bf84511ebcfc1e9ec4d6a5e8e29034914.css" integrity="sha256-7AMZ9BZb9q&#43;V9yeK1tLVa/hFEevPwensTWpejikDSRQ=" rel="preload stylesheet" as="style">
-<script defer crossorigin="anonymous" src="/assets/js/highlight.f413e19d0714851f6474e7ee9632408e58ac146fbdbe62747134bea2fa3415e0.js" integrity="sha256-9BPhnQcUhR9kdOfuljJAjlisFG&#43;9vmJ0cTS&#43;ovo0FeA="
+<link crossorigin="anonymous" href="/assets/css/stylesheet.e707ed783c4b1f0dfcff7a90a47a0eaca7b92b0d4898db117df22ba5c6179df7.css" integrity="sha256-5wfteDxLHw38/3qQpHoOrKe5Kw1ImNsRffIrpcYXnfc=" rel="preload stylesheet" as="style">
+<script defer crossorigin="anonymous" src="/assets/js/highlight.acb54fd32bbc1982428b8850317e45d076b95012730a5936667e6bc21777692a.js" integrity="sha256-rLVP0yu8GYJCi4hQMX5F0Ha5UBJzClk2Zn5rwhd3aSo="
     onload="hljs.initHighlightingOnLoad();"></script>
 <link rel="icon" href="https://worldcorner.xyz/favicon.ico">
 <link rel="icon" type="image/png" sizes="16x16" href="https://worldcorner.xyz/favicon-16x16.png">
@@ -25,34 +25,6 @@
         #theme-toggle,
         .top-link {
             display: none;
-        }
-
-    </style>
-    <style>
-        @media (prefers-color-scheme: dark) {
-            :root {
-                --theme: rgb(29, 30, 32);
-                --entry: rgb(46, 46, 51);
-                --primary: rgb(218, 218, 219);
-                --secondary: rgb(155, 156, 157);
-                --tertiary: rgb(65, 66, 68);
-                --content: rgb(196, 196, 197);
-                --hljs-bg: rgb(46, 46, 51);
-                --code-bg: rgb(55, 56, 62);
-                --border: rgb(51, 51, 51);
-            }
-
-            .list {
-                background: var(--theme);
-            }
-
-            .list:not(.dark)::-webkit-scrollbar-track {
-                background: 0 0;
-            }
-
-            .list:not(.dark)::-webkit-scrollbar-thumb {
-                border-color: var(--theme);
-            }
         }
 
     </style>
@@ -238,9 +210,9 @@
 
     var css = document.createElement('style');
     css.textContent = [
-      '.ai-tr-btn{position:fixed;right:18px;bottom:18px;z-index:99;padding:9px 14px;border-radius:999px;',
-      'border:1px solid var(--secondary,#999);background:var(--theme,#fafafa);color:var(--primary,#111);',
-      'font-size:14px;cursor:pointer;opacity:.92;box-shadow:0 2px 10px rgba(0,0,0,.15);}',
+      '.ai-tr-btn{position:fixed;right:16px;bottom:18px;z-index:99;height:38px;display:inline-flex;align-items:center;padding:0 14px;border-radius:999px;',
+      'border:1px solid var(--border,rgba(128,128,128,.35));background:var(--theme,#fafafa);color:var(--primary,#111);',
+      'font-size:13px;cursor:pointer;opacity:.92;box-shadow:0 2px 10px rgba(0,0,0,.12);backdrop-filter:blur(6px);}',
       '.ai-tr-btn:hover{opacity:1}',
       '@media(max-width:767px){.ai-tr-tools{display:flex;justify-content:flex-end;margin:0 0 12px}.ai-tr-btn{position:static;min-height:44px}}',
       '.ai-tr-btn:disabled{cursor:wait;opacity:.7}',
@@ -332,19 +304,9 @@
 </head>
 <body class="" id="top">
 <script>
-    (() => {
-        const media = window.matchMedia('(prefers-color-scheme: dark)');
-        const syncTheme = () => {
-            let choice;
-            try { choice = localStorage.getItem('pref-theme'); } catch {}
-            document.body.classList.toggle('dark', choice === 'dark' || (choice !== 'light' && media.matches));
-        };
-        syncTheme();
-        if (media.addEventListener) media.addEventListener('change', syncTheme);
-        else if (media.addListener) media.addListener(syncTheme);
-        window.addEventListener('storage', e => { if (e.key === 'pref-theme' || e.key === null) syncTheme(); });
-        window.addEventListener('pageshow', syncTheme);
-    })();
+    if (localStorage.getItem("pref-theme") === "dark") {
+        document.body.classList.add('dark');
+    }
 
 </script>
 
@@ -390,9 +352,21 @@
                 </a>
             </li>
             <li>
+                <a href="https://worldcorner.xyz/posts/" title="文章"
+                class="nav-btn nav-menu-posts">
+                    <span>文章</span>
+                </a>
+            </li>
+            <li>
                 <a href="https://worldcorner.xyz/graph/" title="星图"
                 class="nav-btn nav-menu-graph">
                     <span>星图</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://worldcorner.xyz/archives/" title="归档"
+                class="nav-btn nav-menu-archives">
+                    <span>归档</span>
                 </a>
             </li>
             <li>
@@ -428,7 +402,7 @@ document.addEventListener('click', function (e) {
     <div class="post-description">
       为什么钻石比水贵，水却比钻石重要？经济学的答案让你重新认识世界。
     </div>
-    <div class="post-meta"><span title='2026-06-12 00:00:00 +0000 UTC'>2026年6月12日</span>&nbsp;·&nbsp;美好需要创造
+    <div class="post-meta"><span title='2026-06-12'>2026年6月12日</span>&nbsp;·&nbsp;美好需要创造
 
 </div>
   </header> <div class="toc">
@@ -443,7 +417,7 @@ document.addEventListener('click', function (e) {
                 <li>
                     <a href="#%e8%b4%b0--%e4%bd%a0%e9%80%89%e6%8b%a9%e7%9a%84%e6%af%8f%e4%b8%80%e6%a0%b7%e4%b8%9c%e8%a5%bf%e9%83%bd%e6%84%8f%e5%91%b3%e7%9d%80%e4%bd%a0%e6%94%be%e5%bc%83%e4%ba%86%e5%8f%a6%e4%b8%80%e6%a0%b7" aria-label="贰 · 你选择的每一样东西，都意味着你放弃了另一样">贰 · 你选择的每一样东西，都意味着你放弃了另一样</a></li>
                 <li>
-                    <a href="#%e5%8f%81--%e6%8a%8a%e7%90%86%e6%89%80%e5%bd%93%e7%84%b6%e5%8f%98%e6%88%90%e5%80%bc%e5%be%97%e8%bf%bd%e9%97%ae" aria-label="叁 · 把&quot;理所当然&quot;变成&quot;值得追问&quot;">叁 · 把&quot;理所当然&quot;变成&quot;值得追问&quot;</a></li>
+                    <a href="#%e5%8f%81--%e6%8a%8a%e7%90%86%e6%89%80%e5%bd%93%e7%84%b6%e5%8f%98%e6%88%90%e5%80%bc%e5%be%97%e8%bf%bd%e9%97%ae" aria-label="叁 · 把&amp;quot;理所当然&amp;quot;变成&amp;quot;值得追问&amp;quot;">叁 · 把&quot;理所当然&quot;变成&quot;值得追问&quot;</a></li>
                 <li>
                     <a href="#%e6%a0%b8%e5%bf%83%e8%a6%81%e7%82%b9" aria-label="核心要点">核心要点</a></li>
                 <li>
@@ -462,14 +436,16 @@ document.addEventListener('click', function (e) {
 <p>答案在于&quot;边际&quot;这个概念。价格不由&quot;总效用&quot;决定，而由&quot;边际效用&quot;决定。水虽然重要，但它在大多数地方极其丰富——你喝到的那最后一杯水的价值，决定了所有水的价格。而钻石极其稀缺，每一颗钻石的边际效用都很高。</p>
 <p>这个道理一旦学会，就能解释无数看似矛盾的现象。为什么空气不要钱，但氧气罐要钱？因为空气在大多数情况下是无限供应的，它的边际效用为零。为什么网红餐厅排队越长越火？排队的&quot;成本&quot;本身成了稀缺的信号，增加了边际效用。</p>
 <blockquote>
-<p>✦ 价格不反映重要性。价格只反映稀缺性。重要的东西如果遍地都是，它就是免费的。</p></blockquote>
+<p>✦ 价格不反映重要性。价格只反映稀缺性。重要的东西如果遍地都是，它就是免费的。</p>
+</blockquote>
 <hr>
 <h2 id="贰--你选择的每一样东西都意味着你放弃了另一样">贰 · 你选择的每一样东西，都意味着你放弃了另一样<a hidden class="anchor" aria-hidden="true" href="#贰--你选择的每一样东西都意味着你放弃了另一样">#</a></h2>
 <p>曼昆的《经济学原理》中有个核心洞察：人们面临权衡取舍。没有什么东西是免费的。你选择了A，就意味着放弃了B。</p>
 <p>这个道理简单到不值一提，但真正贯彻在每一个决策中的人，少之又少。因为大多数决策的成本是隐性的。你花两小时刷短视频，你没有付钱，你只是付出了两小时——这两小时就是你的&quot;机会成本&quot;。你可以用这两小时读书、运动、学一项技能、陪家人。但你选择把它交给了算法。</p>
 <p>经济学的核心洞察之一就是：所有成本都是机会成本。你花的每一块钱、每一分钟、每一分注意力，都在与其他可能的用途竞争。而大多数人不觉得&quot;时间&quot;是成本，直到时间用完了。</p>
 <blockquote>
-<p>✦ 你觉得自己没花钱。其实你花了生命。</p></blockquote>
+<p>✦ 你觉得自己没花钱。其实你花了生命。</p>
+</blockquote>
 <p>这不是说不能娱乐。经济学从来不反对消费——它只是坚持让你看到消费的真实代价。一个清醒的人和一个麻木的人，做同一件事的区别在于：前者知道自己在交易什么。</p>
 <hr>
 <h2 id="叁--把理所当然变成值得追问">叁 · 把&quot;理所当然&quot;变成&quot;值得追问&quot;<a hidden class="anchor" aria-hidden="true" href="#叁--把理所当然变成值得追问">#</a></h2>
@@ -542,6 +518,19 @@ document.addEventListener('click', function (e) {
       <li><a href="https://worldcorner.xyz/tags/%E6%80%9D%E7%BB%B4/">思维</a></li>
       <li><a href="https://worldcorner.xyz/tags/%E8%AE%A4%E7%9F%A5/">认知</a></li>
     </ul>
+<nav class="paginav">
+  <a class="prev" href="https://worldcorner.xyz/posts/systems-thinking/2026-06-13-intro-literary-happiness/">
+    <span class="title">« 上一页</span>
+    <br>
+    <span>阅读指南：为什么文学比心理学更懂人心</span>
+  </a>
+  <a class="next" href="https://worldcorner.xyz/posts/systems-thinking/inner-civilization-cognition/">
+    <span class="title">下一页 »</span>
+    <br>
+    <span>内在文明与认知工程</span>
+  </a>
+</nav>
+
   </footer><div class="zen-knowledge-web" id="zen-knowledge-web" data-url="/posts/learning/economic-thinking/" data-lang="zh" style="display:none">
   
   <div class="zen-web-header">
@@ -933,6 +922,71 @@ body.dark .zen-rel-tag {
   </div>
   <p class="tip-fine">金额随意 · 感谢每一份心意</p>
 </section>
+<div id="wc-comments-wrap" style="margin-top:24px;">
+  <div id="wc-giscus-container"></div>
+  <div id="wc-giscus-fallback" style="display:none;padding:16px 18px;border-radius:12px;border:1px dashed var(--border,rgba(36,75,62,0.18));background:var(--entry,rgba(36,75,62,0.03));font-size:0.88rem;line-height:1.65;color:var(--secondary,#6b7a73);text-align:center;">
+    
+      💬 评论区（基于 GitHub Discussions）在当前网络下加载较慢或受限，欢迎刷新重试，或直接发送邮件至 <a href="mailto:tianbingzhao1@gmail.com" style="text-decoration:underline;">tianbingzhao1@gmail.com</a> 交流。
+    
+  </div>
+</div>
+<script>
+(function () {
+  var container = document.getElementById('wc-giscus-container');
+  var fallback = document.getElementById('wc-giscus-fallback');
+  if (!container) return;
+
+  function getGiscusTheme() {
+    return document.body.classList.contains('dark') ? 'dark' : 'light';
+  }
+
+  var s = document.createElement('script');
+  s.src = 'https://giscus.app/client.js';
+  s.setAttribute('data-repo', 'zhao818/world-corner-blog');
+  s.setAttribute('data-repo-id', 'R_kgDOVAKMpQ');
+  s.setAttribute('data-category', 'Announcements');
+  s.setAttribute('data-category-id', 'DIC_kwDOVAKMpc4DHSzA');
+  s.setAttribute('data-mapping', 'pathname');
+  s.setAttribute('data-strict', '0');
+  s.setAttribute('data-reactions-enabled', '1');
+  s.setAttribute('data-emit-metadata', '0');
+  s.setAttribute('data-input-position', 'bottom');
+  s.setAttribute('data-theme', getGiscusTheme());
+  s.setAttribute('data-lang', 'zh-CN');
+  s.setAttribute('crossorigin', 'anonymous');
+  s.async = true;
+
+  var timer = setTimeout(function () {
+    var iframe = container.querySelector('iframe.giscus-frame');
+    if (!iframe && fallback) fallback.style.display = 'block';
+  }, 6500);
+
+  s.onerror = function () {
+    clearTimeout(timer);
+    if (fallback) fallback.style.display = 'block';
+  };
+  s.onload = function () {
+    clearTimeout(timer);
+  };
+
+  container.appendChild(s);
+
+  var toggle = document.getElementById('theme-toggle');
+  if (toggle) {
+    toggle.addEventListener('click', function () {
+      setTimeout(function () {
+        var iframe = document.querySelector('iframe.giscus-frame');
+        if (iframe && iframe.contentWindow) {
+          iframe.contentWindow.postMessage(
+            { giscus: { setConfig: { theme: getGiscusTheme() } } },
+            'https://giscus.app'
+          );
+        }
+      }, 30);
+    });
+  }
+})();
+</script>
 
 </article>
 
@@ -975,8 +1029,14 @@ body.dark .zen-rel-tag {
     <a href="https://worldcorner.xyz/inner/" class="nav-btn nav-menu-inner">
       静室
     </a>
+    <a href="https://worldcorner.xyz/posts/" class="nav-btn nav-menu-posts active" aria-current="true">
+      文章
+    </a>
     <a href="https://worldcorner.xyz/graph/" class="nav-btn nav-menu-graph">
       星图
+    </a>
+    <a href="https://worldcorner.xyz/archives/" class="nav-btn nav-menu-archives">
+      归档
     </a>
     <a href="https://worldcorner.xyz/search/" class="nav-btn nav-menu-search">
       搜索
@@ -1006,6 +1066,10 @@ body.dark .zen-rel-tag {
 <footer class="footer">
     <span>&copy; 2026 <a href="https://worldcorner.xyz/">世界一隅</a></span>
     <span>
+        <a href="https://worldcorner.xyz/index.xml" title="RSS">RSS</a>
+        &middot;
+        <a href="/archives/">归档</a>
+        &middot;
         由
         <a href="https://gohugo.io/" rel="noopener noreferrer" target="_blank">Hugo</a> &
         <a href="https://github.com/adityatelange/hugo-PaperMod/" rel="noopener" target="_blank">PaperMod</a>
@@ -1649,7 +1713,7 @@ if (typeof navigator !== 'undefined' && 'serviceWorker' in navigator && /^https?
     var mybutton = document.getElementById("top-link");
     if (mybutton) {
         window.addEventListener('scroll', function () {
-            if (document.body.scrollTop > 800 || document.documentElement.scrollTop > 800) {
+            if (document.body.scrollTop > 1200 || document.documentElement.scrollTop > 1200) {
                 mybutton.style.visibility = "visible";
                 mybutton.style.opacity = "1";
             } else {
@@ -1671,6 +1735,53 @@ if (typeof navigator !== 'undefined' && 'serviceWorker' in navigator && /^https?
         }
     })
 
+</script>
+<script>
+    document.querySelectorAll('pre > code').forEach((codeblock) => {
+        const container = codeblock.parentNode.parentNode;
+
+        const copybutton = document.createElement('button');
+        copybutton.classList.add('copy-code');
+        copybutton.innerHTML = '复制';
+
+        function copyingDone() {
+            copybutton.innerHTML = '已复制！';
+            setTimeout(() => {
+                copybutton.innerHTML = '复制';
+            }, 2000);
+        }
+
+        copybutton.addEventListener('click', (cb) => {
+            if ('clipboard' in navigator) {
+                navigator.clipboard.writeText(codeblock.textContent);
+                copyingDone();
+                return;
+            }
+
+            const range = document.createRange();
+            range.selectNodeContents(codeblock);
+            const selection = window.getSelection();
+            selection.removeAllRanges();
+            selection.addRange(range);
+            try {
+                document.execCommand('copy');
+                copyingDone();
+            } catch (e) { };
+            selection.removeRange(range);
+        });
+
+        if (container.classList.contains("highlight")) {
+            container.appendChild(copybutton);
+        } else if (container.parentNode.firstChild == container) {
+            
+        } else if (codeblock.parentNode.parentNode.parentNode.parentNode.parentNode.nodeName == "TABLE") {
+            
+            codeblock.parentNode.parentNode.parentNode.parentNode.parentNode.appendChild(copybutton);
+        } else {
+            
+            codeblock.parentNode.appendChild(copybutton);
+        }
+    });
 </script>
 </body>
 </html>

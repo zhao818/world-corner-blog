@@ -9,6 +9,7 @@
 <meta name="description" content="症状
 
 你看到什么？
+
 新文章 URL 可以正常访问（/posts/xxx/ 能打开），但：
 
 分类页看不到这篇文章
@@ -19,6 +20,7 @@
 根因
 
 到底为什么出问题？
+
 Hugo 是一个全量静态站点生成器——每篇文章的交叉引用、分类聚合、列表渲染，都需要 hugo -d docs/ 重新计算。手写单篇 HTML 扔进 docs/ 相当于绕过了整个生成引擎：
 ❌ 手写 HTML → docs/posts/xxx/index.html   ← 文章在，但分类/列表/首页从不更新
 ✅ hugo -d docs/                           ← 所有页面同步重建
@@ -26,6 +28,7 @@ Hugo 是一个全量静态站点生成器——每篇文章的交叉引用、分
 修复
 
 怎么做？
+
 # ✅ 唯一正确方式
 hugo --minify -d docs/ -F   # -F = --buildFuture，确保未来日期文章也生成
 git add docs/ content/
@@ -34,11 +37,18 @@ git push
 绝不允许：手写单篇 HTML 到 docs/、只复制个别文件、任何绕过 hugo 构建的操作。
 怎么避免
 
-下次怎么不踩？">
+下次怎么不踩？
+
+
+发布管线写死步骤：step 2 永远是 hugo --minify -d docs/ -F，不跳过
+写 pre-commit hook：检测 docs/ 下有新 HTML 但 content/ 无对应 markdown → 拒绝提交
+发布后验证：检查首页和分类页确认新文章出现在列表中
+记住金句：Hugo 不是 PHP——每篇文章的存在需要全站重新编译。看起来能访问 ≠ 发布成功。分类页/列表页/首页 都看到才算数
+">
 <meta name="author" content="Tianbing Zhao">
 <link rel="canonical" href="https://worldcorner.xyz/pitfalls/pit-hugo-skip-full-build/">
-<link crossorigin="anonymous" href="/assets/css/stylesheet.ec0319f4165bf6af95f7278ad6d2d56bf84511ebcfc1e9ec4d6a5e8e29034914.css" integrity="sha256-7AMZ9BZb9q&#43;V9yeK1tLVa/hFEevPwensTWpejikDSRQ=" rel="preload stylesheet" as="style">
-<script defer crossorigin="anonymous" src="/assets/js/highlight.f413e19d0714851f6474e7ee9632408e58ac146fbdbe62747134bea2fa3415e0.js" integrity="sha256-9BPhnQcUhR9kdOfuljJAjlisFG&#43;9vmJ0cTS&#43;ovo0FeA="
+<link crossorigin="anonymous" href="/assets/css/stylesheet.e707ed783c4b1f0dfcff7a90a47a0eaca7b92b0d4898db117df22ba5c6179df7.css" integrity="sha256-5wfteDxLHw38/3qQpHoOrKe5Kw1ImNsRffIrpcYXnfc=" rel="preload stylesheet" as="style">
+<script defer crossorigin="anonymous" src="/assets/js/highlight.acb54fd32bbc1982428b8850317e45d076b95012730a5936667e6bc21777692a.js" integrity="sha256-rLVP0yu8GYJCi4hQMX5F0Ha5UBJzClk2Zn5rwhd3aSo="
     onload="hljs.initHighlightingOnLoad();"></script>
 <link rel="icon" href="https://worldcorner.xyz/favicon.ico">
 <link rel="icon" type="image/png" sizes="16x16" href="https://worldcorner.xyz/favicon-16x16.png">
@@ -53,34 +63,6 @@ git push
         #theme-toggle,
         .top-link {
             display: none;
-        }
-
-    </style>
-    <style>
-        @media (prefers-color-scheme: dark) {
-            :root {
-                --theme: rgb(29, 30, 32);
-                --entry: rgb(46, 46, 51);
-                --primary: rgb(218, 218, 219);
-                --secondary: rgb(155, 156, 157);
-                --tertiary: rgb(65, 66, 68);
-                --content: rgb(196, 196, 197);
-                --hljs-bg: rgb(46, 46, 51);
-                --code-bg: rgb(55, 56, 62);
-                --border: rgb(51, 51, 51);
-            }
-
-            .list {
-                background: var(--theme);
-            }
-
-            .list:not(.dark)::-webkit-scrollbar-track {
-                background: 0 0;
-            }
-
-            .list:not(.dark)::-webkit-scrollbar-thumb {
-                border-color: var(--theme);
-            }
         }
 
     </style>
@@ -266,9 +248,9 @@ git push
 
     var css = document.createElement('style');
     css.textContent = [
-      '.ai-tr-btn{position:fixed;right:18px;bottom:18px;z-index:99;padding:9px 14px;border-radius:999px;',
-      'border:1px solid var(--secondary,#999);background:var(--theme,#fafafa);color:var(--primary,#111);',
-      'font-size:14px;cursor:pointer;opacity:.92;box-shadow:0 2px 10px rgba(0,0,0,.15);}',
+      '.ai-tr-btn{position:fixed;right:16px;bottom:18px;z-index:99;height:38px;display:inline-flex;align-items:center;padding:0 14px;border-radius:999px;',
+      'border:1px solid var(--border,rgba(128,128,128,.35));background:var(--theme,#fafafa);color:var(--primary,#111);',
+      'font-size:13px;cursor:pointer;opacity:.92;box-shadow:0 2px 10px rgba(0,0,0,.12);backdrop-filter:blur(6px);}',
       '.ai-tr-btn:hover{opacity:1}',
       '@media(max-width:767px){.ai-tr-tools{display:flex;justify-content:flex-end;margin:0 0 12px}.ai-tr-btn{position:static;min-height:44px}}',
       '.ai-tr-btn:disabled{cursor:wait;opacity:.7}',
@@ -288,6 +270,7 @@ git push
 <meta property="og:description" content="症状
 
 你看到什么？
+
 新文章 URL 可以正常访问（/posts/xxx/ 能打开），但：
 
 分类页看不到这篇文章
@@ -298,6 +281,7 @@ git push
 根因
 
 到底为什么出问题？
+
 Hugo 是一个全量静态站点生成器——每篇文章的交叉引用、分类聚合、列表渲染，都需要 hugo -d docs/ 重新计算。手写单篇 HTML 扔进 docs/ 相当于绕过了整个生成引擎：
 ❌ 手写 HTML → docs/posts/xxx/index.html   ← 文章在，但分类/列表/首页从不更新
 ✅ hugo -d docs/                           ← 所有页面同步重建
@@ -305,6 +289,7 @@ Hugo 是一个全量静态站点生成器——每篇文章的交叉引用、分
 修复
 
 怎么做？
+
 # ✅ 唯一正确方式
 hugo --minify -d docs/ -F   # -F = --buildFuture，确保未来日期文章也生成
 git add docs/ content/
@@ -313,7 +298,14 @@ git push
 绝不允许：手写单篇 HTML 到 docs/、只复制个别文件、任何绕过 hugo 构建的操作。
 怎么避免
 
-下次怎么不踩？" />
+下次怎么不踩？
+
+
+发布管线写死步骤：step 2 永远是 hugo --minify -d docs/ -F，不跳过
+写 pre-commit hook：检测 docs/ 下有新 HTML 但 content/ 无对应 markdown → 拒绝提交
+发布后验证：检查首页和分类页确认新文章出现在列表中
+记住金句：Hugo 不是 PHP——每篇文章的存在需要全站重新编译。看起来能访问 ≠ 发布成功。分类页/列表页/首页 都看到才算数
+" />
 <meta property="og:type" content="article" />
 <meta property="og:url" content="https://worldcorner.xyz/pitfalls/pit-hugo-skip-full-build/" /><meta property="article:section" content="pitfalls" />
 <meta property="article:published_time" content="2026-06-13T00:00:00+00:00" />
@@ -325,6 +317,7 @@ git push
 <meta name="twitter:description" content="症状
 
 你看到什么？
+
 新文章 URL 可以正常访问（/posts/xxx/ 能打开），但：
 
 分类页看不到这篇文章
@@ -335,6 +328,7 @@ git push
 根因
 
 到底为什么出问题？
+
 Hugo 是一个全量静态站点生成器——每篇文章的交叉引用、分类聚合、列表渲染，都需要 hugo -d docs/ 重新计算。手写单篇 HTML 扔进 docs/ 相当于绕过了整个生成引擎：
 ❌ 手写 HTML → docs/posts/xxx/index.html   ← 文章在，但分类/列表/首页从不更新
 ✅ hugo -d docs/                           ← 所有页面同步重建
@@ -342,6 +336,7 @@ Hugo 是一个全量静态站点生成器——每篇文章的交叉引用、分
 修复
 
 怎么做？
+
 # ✅ 唯一正确方式
 hugo --minify -d docs/ -F   # -F = --buildFuture，确保未来日期文章也生成
 git add docs/ content/
@@ -350,7 +345,14 @@ git push
 绝不允许：手写单篇 HTML 到 docs/、只复制个别文件、任何绕过 hugo 构建的操作。
 怎么避免
 
-下次怎么不踩？"/>
+下次怎么不踩？
+
+
+发布管线写死步骤：step 2 永远是 hugo --minify -d docs/ -F，不跳过
+写 pre-commit hook：检测 docs/ 下有新 HTML 但 content/ 无对应 markdown → 拒绝提交
+发布后验证：检查首页和分类页确认新文章出现在列表中
+记住金句：Hugo 不是 PHP——每篇文章的存在需要全站重新编译。看起来能访问 ≠ 发布成功。分类页/列表页/首页 都看到才算数
+"/>
 
 
 
@@ -380,11 +382,11 @@ git push
   "@type": "BlogPosting",
   "headline": "Hugo 手写单篇 HTML 跳过全量构建导致分类/列表页不更新",
   "name": "Hugo 手写单篇 HTML 跳过全量构建导致分类\/列表页不更新",
-  "description": "症状 你看到什么？\n新文章 URL 可以正常访问（\/posts\/xxx\/ 能打开），但：\n分类页看不到这篇文章 首页最新文章列表没有它 所有聚合\/列表页都不知道这篇文章存在 用户从分类入口进来找不到文章，以为没发布。\n根因 到底为什么出问题？\nHugo 是一个全量静态站点生成器——每篇文章的交叉引用、分类聚合、列表渲染，都需要 hugo -d docs\/ 重新计算。手写单篇 HTML 扔进 docs\/ 相当于绕过了整个生成引擎：\n❌ 手写 HTML → docs\/posts\/xxx\/index.html ← 文章在，但分类\/列表\/首页从不更新 ✅ hugo -d docs\/ ← 所有页面同步重建 这个错误已经犯过至少 3 次。\n修复 怎么做？\n# ✅ 唯一正确方式 hugo --minify -d docs\/ -F # -F = --buildFuture，确保未来日期文章也生成 git add docs\/ content\/ git commit -m \u0026#34;feat: \u0026lt;文章标题\u0026gt;\u0026#34; git push 绝不允许：手写单篇 HTML 到 docs\/、只复制个别文件、任何绕过 hugo 构建的操作。\n怎么避免 下次怎么不踩？\n",
+  "description": "症状 你看到什么？\n新文章 URL 可以正常访问（\/posts\/xxx\/ 能打开），但：\n分类页看不到这篇文章 首页最新文章列表没有它 所有聚合\/列表页都不知道这篇文章存在 用户从分类入口进来找不到文章，以为没发布。\n根因 到底为什么出问题？\nHugo 是一个全量静态站点生成器——每篇文章的交叉引用、分类聚合、列表渲染，都需要 hugo -d docs\/ 重新计算。手写单篇 HTML 扔进 docs\/ 相当于绕过了整个生成引擎：\n❌ 手写 HTML → docs\/posts\/xxx\/index.html ← 文章在，但分类\/列表\/首页从不更新\r✅ hugo -d docs\/ ← 所有页面同步重建 这个错误已经犯过至少 3 次。\n修复 怎么做？\n# ✅ 唯一正确方式 hugo --minify -d docs\/ -F # -F = --buildFuture，确保未来日期文章也生成 git add docs\/ content\/ git commit -m \u0026#34;feat: \u0026lt;文章标题\u0026gt;\u0026#34; git push 绝不允许：手写单篇 HTML 到 docs\/、只复制个别文件、任何绕过 hugo 构建的操作。\n怎么避免 下次怎么不踩？\n发布管线写死步骤：step 2 永远是 hugo --minify -d docs\/ -F，不跳过 写 pre-commit hook：检测 docs\/ 下有新 HTML 但 content\/ 无对应 markdown → 拒绝提交 发布后验证：检查首页和分类页确认新文章出现在列表中 记住金句：Hugo 不是 PHP——每篇文章的存在需要全站重新编译。看起来能访问 ≠ 发布成功。分类页\/列表页\/首页 都看到才算数 ",
   "keywords": [
     
   ],
-  "articleBody": "症状 你看到什么？\n新文章 URL 可以正常访问（\/posts\/xxx\/ 能打开），但：\n分类页看不到这篇文章 首页最新文章列表没有它 所有聚合\/列表页都不知道这篇文章存在 用户从分类入口进来找不到文章，以为没发布。\n根因 到底为什么出问题？\nHugo 是一个全量静态站点生成器——每篇文章的交叉引用、分类聚合、列表渲染，都需要 hugo -d docs\/ 重新计算。手写单篇 HTML 扔进 docs\/ 相当于绕过了整个生成引擎：\n❌ 手写 HTML → docs\/posts\/xxx\/index.html ← 文章在，但分类\/列表\/首页从不更新 ✅ hugo -d docs\/ ← 所有页面同步重建 这个错误已经犯过至少 3 次。\n修复 怎么做？\n# ✅ 唯一正确方式 hugo --minify -d docs\/ -F # -F = --buildFuture，确保未来日期文章也生成 git add docs\/ content\/ git commit -m \u0026#34;feat: \u0026lt;文章标题\u0026gt;\u0026#34; git push 绝不允许：手写单篇 HTML 到 docs\/、只复制个别文件、任何绕过 hugo 构建的操作。\n怎么避免 下次怎么不踩？\n发布管线写死步骤：step 2 永远是 hugo --minify -d docs\/ -F，不跳过 写 pre-commit hook：检测 docs\/ 下有新 HTML 但 content\/ 无对应 markdown → 拒绝提交 发布后验证：检查首页和分类页确认新文章出现在列表中 记住金句：Hugo 不是 PHP——每篇文章的存在需要全站重新编译。看起来能访问 ≠ 发布成功。分类页\/列表页\/首页 都看到才算数 ",
+  "articleBody": "症状 你看到什么？\n新文章 URL 可以正常访问（\/posts\/xxx\/ 能打开），但：\n分类页看不到这篇文章 首页最新文章列表没有它 所有聚合\/列表页都不知道这篇文章存在 用户从分类入口进来找不到文章，以为没发布。\n根因 到底为什么出问题？\nHugo 是一个全量静态站点生成器——每篇文章的交叉引用、分类聚合、列表渲染，都需要 hugo -d docs\/ 重新计算。手写单篇 HTML 扔进 docs\/ 相当于绕过了整个生成引擎：\n❌ 手写 HTML → docs\/posts\/xxx\/index.html ← 文章在，但分类\/列表\/首页从不更新\r✅ hugo -d docs\/ ← 所有页面同步重建 这个错误已经犯过至少 3 次。\n修复 怎么做？\n# ✅ 唯一正确方式 hugo --minify -d docs\/ -F # -F = --buildFuture，确保未来日期文章也生成 git add docs\/ content\/ git commit -m \u0026#34;feat: \u0026lt;文章标题\u0026gt;\u0026#34; git push 绝不允许：手写单篇 HTML 到 docs\/、只复制个别文件、任何绕过 hugo 构建的操作。\n怎么避免 下次怎么不踩？\n发布管线写死步骤：step 2 永远是 hugo --minify -d docs\/ -F，不跳过 写 pre-commit hook：检测 docs\/ 下有新 HTML 但 content\/ 无对应 markdown → 拒绝提交 发布后验证：检查首页和分类页确认新文章出现在列表中 记住金句：Hugo 不是 PHP——每篇文章的存在需要全站重新编译。看起来能访问 ≠ 发布成功。分类页\/列表页\/首页 都看到才算数 ",
   "wordCount" : "98",
   "inLanguage": "zh",
   "datePublished": "2026-06-13 00:00:00 \u002b0000 UTC",
@@ -410,19 +412,9 @@ git push
 </head>
 <body class="" id="top">
 <script>
-    (() => {
-        const media = window.matchMedia('(prefers-color-scheme: dark)');
-        const syncTheme = () => {
-            let choice;
-            try { choice = localStorage.getItem('pref-theme'); } catch {}
-            document.body.classList.toggle('dark', choice === 'dark' || (choice !== 'light' && media.matches));
-        };
-        syncTheme();
-        if (media.addEventListener) media.addEventListener('change', syncTheme);
-        else if (media.addListener) media.addListener(syncTheme);
-        window.addEventListener('storage', e => { if (e.key === 'pref-theme' || e.key === null) syncTheme(); });
-        window.addEventListener('pageshow', syncTheme);
-    })();
+    if (localStorage.getItem("pref-theme") === "dark") {
+        document.body.classList.add('dark');
+    }
 
 </script>
 
@@ -468,9 +460,21 @@ git push
                 </a>
             </li>
             <li>
+                <a href="https://worldcorner.xyz/posts/" title="文章"
+                class="nav-btn nav-menu-posts">
+                    <span>文章</span>
+                </a>
+            </li>
+            <li>
                 <a href="https://worldcorner.xyz/graph/" title="星图"
                 class="nav-btn nav-menu-graph">
                     <span>星图</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://worldcorner.xyz/archives/" title="归档"
+                class="nav-btn nav-menu-archives">
+                    <span>归档</span>
                 </a>
             </li>
             <li>
@@ -506,7 +510,8 @@ document.addEventListener('click', function (e) {
   <div class="pitfall-body">
     <h2 id="症状">症状</h2>
 <blockquote>
-<p>你看到什么？</p></blockquote>
+<p>你看到什么？</p>
+</blockquote>
 <p>新文章 URL 可以正常访问（<code>/posts/xxx/</code> 能打开），但：</p>
 <ul>
 <li>分类页看不到这篇文章</li>
@@ -516,15 +521,17 @@ document.addEventListener('click', function (e) {
 <p>用户从分类入口进来找不到文章，以为没发布。</p>
 <h2 id="根因">根因</h2>
 <blockquote>
-<p>到底为什么出问题？</p></blockquote>
+<p>到底为什么出问题？</p>
+</blockquote>
 <p>Hugo 是一个<strong>全量静态站点生成器</strong>——每篇文章的交叉引用、分类聚合、列表渲染，都需要 <code>hugo -d docs/</code> 重新计算。手写单篇 HTML 扔进 <code>docs/</code> 相当于绕过了整个生成引擎：</p>
 <pre tabindex="0"><code>❌ 手写 HTML → docs/posts/xxx/index.html   ← 文章在，但分类/列表/首页从不更新
 ✅ hugo -d docs/                           ← 所有页面同步重建
 </code></pre><p><strong>这个错误已经犯过至少 3 次</strong>。</p>
 <h2 id="修复">修复</h2>
 <blockquote>
-<p>怎么做？</p></blockquote>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#75715e"># ✅ 唯一正确方式</span>
+<p>怎么做？</p>
+</blockquote>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-bash" data-lang="bash"><span style="display:flex;"><span><span style="color:#75715e"># ✅ 唯一正确方式</span>
 </span></span><span style="display:flex;"><span>hugo --minify -d docs/ -F   <span style="color:#75715e"># -F = --buildFuture，确保未来日期文章也生成</span>
 </span></span><span style="display:flex;"><span>git add docs/ content/
 </span></span><span style="display:flex;"><span>git commit -m <span style="color:#e6db74">&#34;feat: &lt;文章标题&gt;&#34;</span>
@@ -532,7 +539,8 @@ document.addEventListener('click', function (e) {
 </span></span></code></pre></div><p><strong>绝不允许</strong>：手写单篇 HTML 到 <code>docs/</code>、只复制个别文件、任何绕过 hugo 构建的操作。</p>
 <h2 id="怎么避免">怎么避免</h2>
 <blockquote>
-<p>下次怎么不踩？</p></blockquote>
+<p>下次怎么不踩？</p>
+</blockquote>
 <ol>
 <li><strong>发布管线写死步骤</strong>：step 2 永远是 <code>hugo --minify -d docs/ -F</code>，不跳过</li>
 <li><strong>写 pre-commit hook</strong>：检测 docs/ 下有新 HTML 但 content/ 无对应 markdown → 拒绝提交</li>
@@ -571,6 +579,10 @@ document.addEventListener('click', function (e) {
 <footer class="footer">
     <span>&copy; 2026 <a href="https://worldcorner.xyz/">世界一隅</a></span>
     <span>
+        <a href="https://worldcorner.xyz/index.xml" title="RSS">RSS</a>
+        &middot;
+        <a href="/archives/">归档</a>
+        &middot;
         由
         <a href="https://gohugo.io/" rel="noopener noreferrer" target="_blank">Hugo</a> &
         <a href="https://github.com/adityatelange/hugo-PaperMod/" rel="noopener" target="_blank">PaperMod</a>
@@ -1214,7 +1226,7 @@ if (typeof navigator !== 'undefined' && 'serviceWorker' in navigator && /^https?
     var mybutton = document.getElementById("top-link");
     if (mybutton) {
         window.addEventListener('scroll', function () {
-            if (document.body.scrollTop > 800 || document.documentElement.scrollTop > 800) {
+            if (document.body.scrollTop > 1200 || document.documentElement.scrollTop > 1200) {
                 mybutton.style.visibility = "visible";
                 mybutton.style.opacity = "1";
             } else {
@@ -1236,6 +1248,53 @@ if (typeof navigator !== 'undefined' && 'serviceWorker' in navigator && /^https?
         }
     })
 
+</script>
+<script>
+    document.querySelectorAll('pre > code').forEach((codeblock) => {
+        const container = codeblock.parentNode.parentNode;
+
+        const copybutton = document.createElement('button');
+        copybutton.classList.add('copy-code');
+        copybutton.innerHTML = '复制';
+
+        function copyingDone() {
+            copybutton.innerHTML = '已复制！';
+            setTimeout(() => {
+                copybutton.innerHTML = '复制';
+            }, 2000);
+        }
+
+        copybutton.addEventListener('click', (cb) => {
+            if ('clipboard' in navigator) {
+                navigator.clipboard.writeText(codeblock.textContent);
+                copyingDone();
+                return;
+            }
+
+            const range = document.createRange();
+            range.selectNodeContents(codeblock);
+            const selection = window.getSelection();
+            selection.removeAllRanges();
+            selection.addRange(range);
+            try {
+                document.execCommand('copy');
+                copyingDone();
+            } catch (e) { };
+            selection.removeRange(range);
+        });
+
+        if (container.classList.contains("highlight")) {
+            container.appendChild(copybutton);
+        } else if (container.parentNode.firstChild == container) {
+            
+        } else if (codeblock.parentNode.parentNode.parentNode.parentNode.parentNode.nodeName == "TABLE") {
+            
+            codeblock.parentNode.parentNode.parentNode.parentNode.parentNode.appendChild(copybutton);
+        } else {
+            
+            codeblock.parentNode.appendChild(copybutton);
+        }
+    });
 </script>
 </body>
 </html>

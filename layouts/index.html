@@ -50,13 +50,13 @@
 
     <div class="wc-toolbar-right">
       <div class="wc-sort-pills" id="wc-sorts" role="group" aria-label="Sort order">
-        <button type="button" class="wc-sort-pill on" data-s="discover" onclick="wcSetSort('discover')">
+        <button type="button" class="wc-sort-pill on" data-s="discover" onclick="wcSetSort('discover')" title="{{ if $isEn }}Curated mix by time of day{{ else }}按当下时段为你随机铺开风景与书摘{{ end }}">
           {{ if $isEn }}✨ Discover{{ else }}✨ 漫游{{ end }}
         </button>
-        <button type="button" class="wc-sort-pill" data-s="latest" onclick="wcSetSort('latest')">
+        <button type="button" class="wc-sort-pill" data-s="latest" onclick="wcSetSort('latest')" title="{{ if $isEn }}Newest shared moments first{{ else }}按发布时间从新到旧排列{{ end }}">
           {{ if $isEn }}🕒 Latest{{ else }}🕒 最新{{ end }}
         </button>
-        <button type="button" class="wc-sort-pill" data-s="popular" onclick="wcSetSort('popular')">
+        <button type="button" class="wc-sort-pill" data-s="popular" onclick="wcSetSort('popular')" title="{{ if $isEn }}Most liked corners{{ else }}按点赞热度排列{{ end }}">
           {{ if $isEn }}♥ Popular{{ else }}♥ 热门{{ end }}
         </button>
       </div>
@@ -65,12 +65,12 @@
         <span id="wc-sort-cycle-label">{{ if $isEn }}✨ Discover ▾{{ else }}✨ 漫游 ▾{{ end }}</span>
       </button>
 
-      <button type="button" class="wc-shuffle-btn" id="wc-shuffle-btn" onclick="wcShuffleWall()" title="{{ if $isEn }}Shuffle next fresh batch{{ else }}换一组新鲜画面{{ end }}">
+      <button type="button" class="wc-shuffle-btn" id="wc-shuffle-btn" onclick="wcShuffleWall()" title="{{ if $isEn }}Shuffle next fresh batch{{ else }}换一组新鲜画面与书摘{{ end }}">
         <span class="wc-shuffle-icon">↻</span>
         <span>{{ if $isEn }}Shuffle{{ else }}换一批{{ end }}</span>
       </button>
 
-      <button type="button" class="wc-share-btn" onclick="wcOpenPublish()">
+      <button type="button" class="wc-share-btn" onclick="wcOpenPublish()" title="{{ if $isEn }}Share a photo of your view or book page{{ else }}上传一张眼前的风景或正在读的书页{{ end }}">
         <span>📷</span>
         <span>{{ if $isEn }}Share a Photo{{ else }}晒一张{{ end }}</span>
       </button>

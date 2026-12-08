@@ -9,8 +9,8 @@
 <meta name="description" content="在浏览器本地查看、测量和编辑二维 CAD 图纸。">
 <meta name="author" content="Tianbing Zhao">
 <link rel="canonical" href="https://worldcorner.xyz/downloads/litecad/">
-<link crossorigin="anonymous" href="/assets/css/stylesheet.ec0319f4165bf6af95f7278ad6d2d56bf84511ebcfc1e9ec4d6a5e8e29034914.css" integrity="sha256-7AMZ9BZb9q&#43;V9yeK1tLVa/hFEevPwensTWpejikDSRQ=" rel="preload stylesheet" as="style">
-<script defer crossorigin="anonymous" src="/assets/js/highlight.f413e19d0714851f6474e7ee9632408e58ac146fbdbe62747134bea2fa3415e0.js" integrity="sha256-9BPhnQcUhR9kdOfuljJAjlisFG&#43;9vmJ0cTS&#43;ovo0FeA="
+<link crossorigin="anonymous" href="/assets/css/stylesheet.e707ed783c4b1f0dfcff7a90a47a0eaca7b92b0d4898db117df22ba5c6179df7.css" integrity="sha256-5wfteDxLHw38/3qQpHoOrKe5Kw1ImNsRffIrpcYXnfc=" rel="preload stylesheet" as="style">
+<script defer crossorigin="anonymous" src="/assets/js/highlight.acb54fd32bbc1982428b8850317e45d076b95012730a5936667e6bc21777692a.js" integrity="sha256-rLVP0yu8GYJCi4hQMX5F0Ha5UBJzClk2Zn5rwhd3aSo="
     onload="hljs.initHighlightingOnLoad();"></script>
 <link rel="icon" href="https://worldcorner.xyz/favicon.ico">
 <link rel="icon" type="image/png" sizes="16x16" href="https://worldcorner.xyz/favicon-16x16.png">
@@ -25,34 +25,6 @@
         #theme-toggle,
         .top-link {
             display: none;
-        }
-
-    </style>
-    <style>
-        @media (prefers-color-scheme: dark) {
-            :root {
-                --theme: rgb(29, 30, 32);
-                --entry: rgb(46, 46, 51);
-                --primary: rgb(218, 218, 219);
-                --secondary: rgb(155, 156, 157);
-                --tertiary: rgb(65, 66, 68);
-                --content: rgb(196, 196, 197);
-                --hljs-bg: rgb(46, 46, 51);
-                --code-bg: rgb(55, 56, 62);
-                --border: rgb(51, 51, 51);
-            }
-
-            .list {
-                background: var(--theme);
-            }
-
-            .list:not(.dark)::-webkit-scrollbar-track {
-                background: 0 0;
-            }
-
-            .list:not(.dark)::-webkit-scrollbar-thumb {
-                border-color: var(--theme);
-            }
         }
 
     </style>
@@ -238,9 +210,9 @@
 
     var css = document.createElement('style');
     css.textContent = [
-      '.ai-tr-btn{position:fixed;right:18px;bottom:18px;z-index:99;padding:9px 14px;border-radius:999px;',
-      'border:1px solid var(--secondary,#999);background:var(--theme,#fafafa);color:var(--primary,#111);',
-      'font-size:14px;cursor:pointer;opacity:.92;box-shadow:0 2px 10px rgba(0,0,0,.15);}',
+      '.ai-tr-btn{position:fixed;right:16px;bottom:18px;z-index:99;height:38px;display:inline-flex;align-items:center;padding:0 14px;border-radius:999px;',
+      'border:1px solid var(--border,rgba(128,128,128,.35));background:var(--theme,#fafafa);color:var(--primary,#111);',
+      'font-size:13px;cursor:pointer;opacity:.92;box-shadow:0 2px 10px rgba(0,0,0,.12);backdrop-filter:blur(6px);}',
       '.ai-tr-btn:hover{opacity:1}',
       '@media(max-width:767px){.ai-tr-tools{display:flex;justify-content:flex-end;margin:0 0 12px}.ai-tr-btn{position:static;min-height:44px}}',
       '.ai-tr-btn:disabled{cursor:wait;opacity:.7}',
@@ -300,8 +272,8 @@
   "keywords": [
     
   ],
-  "articleBody": " 轻图 CAD 是「世界一隅」发布的轻量二维看图和量测工具。 可以点封闭区域算面积、连续填充，并把经常用到的图块留在本机。\n打开轻图 CAD 网页版\n下载 Windows 安装版 · 下载安卓试用版\n版本 0.1.10 · 0.71 MiB · Windows 10\/11，需已安装 Microsoft Edge。开图、量测和保存不需要联网。安装包未签名，Windows 可能显示「未知发布者」；请核对来源与校验值。\n安装包 SHA-2567060d8d9d9e5a6ec2b9d87f41f0d84fe5ea0c1f11f8ca6d98c0692e2183559f3 文件：当前公开版打开与另存 DXF；DWG 请先用原 CAD 另存为 DXF。开图和编辑在本机处理，不会自动上传图纸。 AI 附件和手绘描图：顶部「问 AI」可添加 PNG、JPG、WebP 或 UTF-8 CSV、TSV、TXT、JSON。支持看图的模型可识别草图上明确标出的总尺寸，核对后落成可编辑多段线；不是精确自动描图，不会自行改图。 GPS 点位与高程：在本机从 CSV、TSV、TXT 导入，确认列顺序、坐标系和单位后生成点及高程标注。DXF 保留 Z 值，不自动转换经纬度或高程基准。 CAD 参照：两张同单位、同坐标系的 DXF 可在本机对比模型空间，或选图层合入，整图不上传。仅在你主动发送已添加的匿名比对摘要时，模型才会收到摘要。 工程图编辑：新增图层管理、绘图特性预设、文字查找替换（Ctrl\u002bF）、可拖动弹窗和参照旋转。多段线回车结束，输入 C 再回车闭合。 工程坐标对齐可用两点定位、独立第三点校核，生成模型副本，原图和布局不变。 保存和算量：取消另存不会误报已保存，提供本机草稿恢复；支持导出算量明细 CSV，优化大图打开和视口操作。 重绘边界：在「算量」勾选封闭区域，点「重绘边界」生成可编辑的闭合多段线，原始边线保留；圆弧边界会作多段线近似。 登录：看图、测量和编辑不需要登录。发反馈时可用能收到邮件的常用邮箱验证，不限 QQ 邮箱。 反馈与诊断：底部「发送诊断」可先预览再直接提交。只附版本、近期操作阶段与耗时，不附图纸、路径、坐标、原始报错或密钥。 模型接入：使用自己的兼容模型。只有点击发送、提取或描图，才会按界面提示把附件内容、问题及可预览的选区摘要发送给所配置的模型；图片可能含原始元数据。网页版需 HTTPS，服务商须允许浏览器跨域访问。 访问统计：统计页面浏览量和匿名会话数，用于改进工具；不把邮箱和访问统计关联。 交付提醒：少数图元需要近似处理，另存前请阅读兼容性提示。可按纸张、比例与线宽输出 PDF；不能可靠转为矢量的内容会提示使用栅格或预览。正式出图前应复核比例和线宽。 0.1.5 更新 框选或按 Shift 多选后，可编辑图元分别显示夹点；拖动一个夹点不会移动其余图元。 草稿可先预览再恢复为副本。图纸体检只读，不会改图或上传。 在线提交诊断后，只有收到回执编号才显示已发送；本机导出的诊断仍由你决定是否分享。 修正 DXF 进出、封闭区算量和编辑中的多处问题。复杂代理图元、非标准三维和近似曲线仍需核对，保留原工程图。 Windows 0.1.10 顶部新增「← 世界一隅」和「分享应用」。主站另开窗口；分享只发送轻图 CAD 的公开下载页，不附带当前图纸。 Windows 0.1.9 应用内下载 有后续新版时，可在轻图 CAD 内下载并校验来自官网的安装包，不会自动关闭图纸或执行安装。 从旧版过渡时，请先保存、退出，再使用本页的新版安装包覆盖；不需要卸载。安装包仍未做 Windows 数字签名。 Windows 0.1.8 捕捉标记 加粗并放大交点、端点、中点和圆心等捕捉预览标记。底部「捕捉标记」可实时预览，默认 22 像素，可调 12–40 像素。只改变显示大小，不改变捕捉范围或落点。 保留 0.1.7 面积修复。覆盖前请保存图纸、关闭软件，不用先卸载。 Windows 0.1.7 面积修复 内置办公图可以直接点房间算面积；导入 DXF 遇到门窗干扰时，可以点「按墙线重算」。 已安装 0.1.6 的用户可保存图纸、关闭软件后覆盖安装，不用先卸载。 0.1.6 更新 手机网页在大图上新增测距和坐标标注时不再整图复制，减少落点后的停顿。 遇到旋转视口、非俯视、单视口冻结或不支持的剪裁时会提醒核对原图。 比例出图与适纸预览不同。正式打印选「实际大小／100%」，用已知线段核对；请保留原工程图。 网页版面积修复 内置办公图可直接点房间算面积；导入 DXF 遇到门窗干扰时，可点「按墙线重算」。\n安卓试用版 0.1.15 手机端不再自动打开示例图，新增本机最近打开、空白图绘制、尺寸输入、云线调整、可拖夹点。选中普通图块才显示「分解」。改善安卓开图和大图另存 DXF。\n0.1.17 顶部新增「← 世界一隅」和「分享应用」。打开主站后可以返回原图纸；分享只发送公开下载链接。\n下载轻图 CAD 安卓试用版 0.1.17（构建 17）\n支持 DXF 开图、面积和连续测距、坐标标注。已安装「轻图 CAD 试用」的用户可点「更多 → 检查更新」，或直接下载后覆盖安装，不用卸载。安装前请保存需要保留的图纸。\n安卓安装包 SHA-256e793c813f007cc531a11829fe763a2bed394a7ca247c8a4d10ceb5ba3e2b8530 Windows 怎么更新？ 从本页下载最新版，保存图纸、关闭轻图 CAD 后运行安装包覆盖即可，不用卸载。0.1.2 起，底部一直显示当前版本；点「检查更新」可对比官网版本，断网时不会误报为最新版。更新不会自动下载安装。\n手上只有 DWG？ 用原来能打开图纸的 CAD 软件选择「另存为」，格式选 DXF。保留原 DWG，再用轻图打开 DXF 副本。轻图里的「DWG 怎么打开」也有说明。当前不自动下载或安装解码器，不能只改文件后缀。\n第三方软件许可与说明\n",
-  "wordCount" : "157",
+  "articleBody": "\r轻图 CAD 是「世界一隅」发布的轻量二维看图和量测工具。 可以点封闭区域算面积、连续填充，并把经常用到的图块留在本机。\n打开轻图 CAD 网页版\n下载 Windows 安装版 · 下载安卓试用版\n版本 0.1.10 · 0.71 MiB · Windows 10\/11，需已安装 Microsoft Edge。开图、量测和保存不需要联网。安装包未签名，Windows 可能显示「未知发布者」；请核对来源与校验值。\n安装包 SHA-256 7060d8d9d9e5a6ec2b9d87f41f0d84fe5ea0c1f11f8ca6d98c0692e2183559f3\r文件：当前公开版打开与另存 DXF；DWG 请先用原 CAD 另存为 DXF。开图和编辑在本机处理，不会自动上传图纸。 AI 附件和手绘描图：顶部「问 AI」可添加 PNG、JPG、WebP 或 UTF-8 CSV、TSV、TXT、JSON。支持看图的模型可识别草图上明确标出的总尺寸，核对后落成可编辑多段线；不是精确自动描图，不会自行改图。 GPS 点位与高程：在本机从 CSV、TSV、TXT 导入，确认列顺序、坐标系和单位后生成点及高程标注。DXF 保留 Z 值，不自动转换经纬度或高程基准。 CAD 参照：两张同单位、同坐标系的 DXF 可在本机对比模型空间，或选图层合入，整图不上传。仅在你主动发送已添加的匿名比对摘要时，模型才会收到摘要。 工程图编辑：新增图层管理、绘图特性预设、文字查找替换（Ctrl\u002bF）、可拖动弹窗和参照旋转。多段线回车结束，输入 C 再回车闭合。 工程坐标对齐可用两点定位、独立第三点校核，生成模型副本，原图和布局不变。 保存和算量：取消另存不会误报已保存，提供本机草稿恢复；支持导出算量明细 CSV，优化大图打开和视口操作。 重绘边界：在「算量」勾选封闭区域，点「重绘边界」生成可编辑的闭合多段线，原始边线保留；圆弧边界会作多段线近似。 登录：看图、测量和编辑不需要登录。发反馈时可用能收到邮件的常用邮箱验证，不限 QQ 邮箱。 反馈与诊断：底部「发送诊断」可先预览再直接提交。只附版本、近期操作阶段与耗时，不附图纸、路径、坐标、原始报错或密钥。 模型接入：使用自己的兼容模型。只有点击发送、提取或描图，才会按界面提示把附件内容、问题及可预览的选区摘要发送给所配置的模型；图片可能含原始元数据。网页版需 HTTPS，服务商须允许浏览器跨域访问。 访问统计：统计页面浏览量和匿名会话数，用于改进工具；不把邮箱和访问统计关联。 交付提醒：少数图元需要近似处理，另存前请阅读兼容性提示。可按纸张、比例与线宽输出 PDF；不能可靠转为矢量的内容会提示使用栅格或预览。正式出图前应复核比例和线宽。 0.1.5 更新 框选或按 Shift 多选后，可编辑图元分别显示夹点；拖动一个夹点不会移动其余图元。 草稿可先预览再恢复为副本。图纸体检只读，不会改图或上传。 在线提交诊断后，只有收到回执编号才显示已发送；本机导出的诊断仍由你决定是否分享。 修正 DXF 进出、封闭区算量和编辑中的多处问题。复杂代理图元、非标准三维和近似曲线仍需核对，保留原工程图。 Windows 0.1.10 顶部新增「← 世界一隅」和「分享应用」。主站另开窗口；分享只发送轻图 CAD 的公开下载页，不附带当前图纸。 Windows 0.1.9 应用内下载 有后续新版时，可在轻图 CAD 内下载并校验来自官网的安装包，不会自动关闭图纸或执行安装。 从旧版过渡时，请先保存、退出，再使用本页的新版安装包覆盖；不需要卸载。安装包仍未做 Windows 数字签名。 Windows 0.1.8 捕捉标记 加粗并放大交点、端点、中点和圆心等捕捉预览标记。底部「捕捉标记」可实时预览，默认 22 像素，可调 12–40 像素。只改变显示大小，不改变捕捉范围或落点。 保留 0.1.7 面积修复。覆盖前请保存图纸、关闭软件，不用先卸载。 Windows 0.1.7 面积修复 内置办公图可以直接点房间算面积；导入 DXF 遇到门窗干扰时，可以点「按墙线重算」。 已安装 0.1.6 的用户可保存图纸、关闭软件后覆盖安装，不用先卸载。 0.1.6 更新 手机网页在大图上新增测距和坐标标注时不再整图复制，减少落点后的停顿。 遇到旋转视口、非俯视、单视口冻结或不支持的剪裁时会提醒核对原图。 比例出图与适纸预览不同。正式打印选「实际大小／100%」，用已知线段核对；请保留原工程图。 网页版面积修复 内置办公图可直接点房间算面积；导入 DXF 遇到门窗干扰时，可点「按墙线重算」。\n安卓试用版 0.1.15 手机端不再自动打开示例图，新增本机最近打开、空白图绘制、尺寸输入、云线调整、可拖夹点。选中普通图块才显示「分解」。改善安卓开图和大图另存 DXF。\n0.1.17 顶部新增「← 世界一隅」和「分享应用」。打开主站后可以返回原图纸；分享只发送公开下载链接。\n下载轻图 CAD 安卓试用版 0.1.17（构建 17）\n支持 DXF 开图、面积和连续测距、坐标标注。已安装「轻图 CAD 试用」的用户可点「更多 → 检查更新」，或直接下载后覆盖安装，不用卸载。安装前请保存需要保留的图纸。\n安卓安装包 SHA-256 e793c813f007cc531a11829fe763a2bed394a7ca247c8a4d10ceb5ba3e2b8530\rWindows 怎么更新？ 从本页下载最新版，保存图纸、关闭轻图 CAD 后运行安装包覆盖即可，不用卸载。0.1.2 起，底部一直显示当前版本；点「检查更新」可对比官网版本，断网时不会误报为最新版。更新不会自动下载安装。\n手上只有 DWG？ 用原来能打开图纸的 CAD 软件选择「另存为」，格式选 DXF。保留原 DWG，再用轻图打开 DXF 副本。轻图里的「DWG 怎么打开」也有说明。当前不自动下载或安装解码器，不能只改文件后缀。\n第三方软件许可与说明\n",
+  "wordCount" : "159",
   "inLanguage": "zh",
   "datePublished": "0001-01-01 00:00:00 \u002b0000 UTC",
   "dateModified": "0001-01-01 00:00:00 \u002b0000 UTC",
@@ -326,19 +298,9 @@
 </head>
 <body class="" id="top">
 <script>
-    (() => {
-        const media = window.matchMedia('(prefers-color-scheme: dark)');
-        const syncTheme = () => {
-            let choice;
-            try { choice = localStorage.getItem('pref-theme'); } catch {}
-            document.body.classList.toggle('dark', choice === 'dark' || (choice !== 'light' && media.matches));
-        };
-        syncTheme();
-        if (media.addEventListener) media.addEventListener('change', syncTheme);
-        else if (media.addListener) media.addListener(syncTheme);
-        window.addEventListener('storage', e => { if (e.key === 'pref-theme' || e.key === null) syncTheme(); });
-        window.addEventListener('pageshow', syncTheme);
-    })();
+    if (localStorage.getItem("pref-theme") === "dark") {
+        document.body.classList.add('dark');
+    }
 
 </script>
 
@@ -384,9 +346,21 @@
                 </a>
             </li>
             <li>
+                <a href="https://worldcorner.xyz/posts/" title="文章"
+                class="nav-btn nav-menu-posts">
+                    <span>文章</span>
+                </a>
+            </li>
+            <li>
                 <a href="https://worldcorner.xyz/graph/" title="星图"
                 class="nav-btn nav-menu-graph">
                     <span>星图</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://worldcorner.xyz/archives/" title="归档"
+                class="nav-btn nav-menu-archives">
+                    <span>归档</span>
                 </a>
             </li>
             <li>
@@ -534,6 +508,7 @@ document.addEventListener('click', function (e) {
   </script>
     <ul class="post-tags">
     </ul>
+
   </footer><div class="zen-knowledge-web" id="zen-knowledge-web" data-url="/downloads/litecad/" data-lang="zh" style="display:none">
   
   <div class="zen-web-header">
@@ -938,8 +913,14 @@ body.dark .zen-rel-tag {
     <a href="https://worldcorner.xyz/inner/" class="nav-btn nav-menu-inner">
       静室
     </a>
+    <a href="https://worldcorner.xyz/posts/" class="nav-btn nav-menu-posts">
+      文章
+    </a>
     <a href="https://worldcorner.xyz/graph/" class="nav-btn nav-menu-graph">
       星图
+    </a>
+    <a href="https://worldcorner.xyz/archives/" class="nav-btn nav-menu-archives">
+      归档
     </a>
     <a href="https://worldcorner.xyz/search/" class="nav-btn nav-menu-search">
       搜索
@@ -969,6 +950,10 @@ body.dark .zen-rel-tag {
 <footer class="footer">
     <span>&copy; 2026 <a href="https://worldcorner.xyz/">世界一隅</a></span>
     <span>
+        <a href="https://worldcorner.xyz/index.xml" title="RSS">RSS</a>
+        &middot;
+        <a href="/archives/">归档</a>
+        &middot;
         由
         <a href="https://gohugo.io/" rel="noopener noreferrer" target="_blank">Hugo</a> &
         <a href="https://github.com/adityatelange/hugo-PaperMod/" rel="noopener" target="_blank">PaperMod</a>
@@ -1612,7 +1597,7 @@ if (typeof navigator !== 'undefined' && 'serviceWorker' in navigator && /^https?
     var mybutton = document.getElementById("top-link");
     if (mybutton) {
         window.addEventListener('scroll', function () {
-            if (document.body.scrollTop > 800 || document.documentElement.scrollTop > 800) {
+            if (document.body.scrollTop > 1200 || document.documentElement.scrollTop > 1200) {
                 mybutton.style.visibility = "visible";
                 mybutton.style.opacity = "1";
             } else {
@@ -1634,6 +1619,53 @@ if (typeof navigator !== 'undefined' && 'serviceWorker' in navigator && /^https?
         }
     })
 
+</script>
+<script>
+    document.querySelectorAll('pre > code').forEach((codeblock) => {
+        const container = codeblock.parentNode.parentNode;
+
+        const copybutton = document.createElement('button');
+        copybutton.classList.add('copy-code');
+        copybutton.innerHTML = '复制';
+
+        function copyingDone() {
+            copybutton.innerHTML = '已复制！';
+            setTimeout(() => {
+                copybutton.innerHTML = '复制';
+            }, 2000);
+        }
+
+        copybutton.addEventListener('click', (cb) => {
+            if ('clipboard' in navigator) {
+                navigator.clipboard.writeText(codeblock.textContent);
+                copyingDone();
+                return;
+            }
+
+            const range = document.createRange();
+            range.selectNodeContents(codeblock);
+            const selection = window.getSelection();
+            selection.removeAllRanges();
+            selection.addRange(range);
+            try {
+                document.execCommand('copy');
+                copyingDone();
+            } catch (e) { };
+            selection.removeRange(range);
+        });
+
+        if (container.classList.contains("highlight")) {
+            container.appendChild(copybutton);
+        } else if (container.parentNode.firstChild == container) {
+            
+        } else if (codeblock.parentNode.parentNode.parentNode.parentNode.parentNode.nodeName == "TABLE") {
+            
+            codeblock.parentNode.parentNode.parentNode.parentNode.parentNode.appendChild(copybutton);
+        } else {
+            
+            codeblock.parentNode.appendChild(copybutton);
+        }
+    });
 </script>
 </body>
 </html>

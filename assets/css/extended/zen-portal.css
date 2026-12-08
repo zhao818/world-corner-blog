@@ -70,13 +70,24 @@
   max-width: 860px !important;
   margin: 0 auto;
   padding: 16px 20px;
+  align-items: center;
 }
-.nav-menu-search {
+#menu {
+  align-items: center;
+}
+#menu li {
   display: inline-flex;
   align-items: center;
-  line-height: 1.4;
-  height: auto;
-  padding: 5px 14px;
+}
+#menu .nav-btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  height: 32px;
+  line-height: 1.4 !important;
+  padding: 0 12px !important;
+  white-space: nowrap;
+}
+.nav-menu-search {
   border-radius: var(--zen-radius-pill);
   border: 1px solid var(--zen-border);
   background: var(--zen-bg-card);
@@ -87,6 +98,27 @@
 .nav-menu-search:hover {
   border-color: var(--zen-pine);
   color: var(--zen-pine);
+}
+
+/* 回到顶部按钮位置协调（与 AI 翻译按钮错开，避免遮挡正文） */
+.top-link {
+  right: 16px !important;
+  bottom: 68px !important;
+  width: 38px !important;
+  height: 38px !important;
+  padding: 9px !important;
+  z-index: 98 !important;
+  opacity: 0.86;
+  backdrop-filter: blur(6px);
+}
+@media (max-width: 900px) {
+  .top-link {
+    right: 12px !important;
+    bottom: 68px !important;
+    width: 34px !important;
+    height: 34px !important;
+    padding: 8px !important;
+  }
 }
 
 /* 顶部操作区与语言切换微调 (统一高度 28px 与垂直对齐) */

@@ -9,7 +9,7 @@
 <meta name="description" content="Guarding a flicker of clarity in the flood of algorithms.">
 <meta name="author" content="Tianbing Zhao">
 <link rel="canonical" href="https://worldcorner.xyz/en/tags/cognitive-reframing/">
-<link crossorigin="anonymous" href="/assets/css/stylesheet.ec0319f4165bf6af95f7278ad6d2d56bf84511ebcfc1e9ec4d6a5e8e29034914.css" integrity="sha256-7AMZ9BZb9q&#43;V9yeK1tLVa/hFEevPwensTWpejikDSRQ=" rel="preload stylesheet" as="style">
+<link crossorigin="anonymous" href="/assets/css/stylesheet.e707ed783c4b1f0dfcff7a90a47a0eaca7b92b0d4898db117df22ba5c6179df7.css" integrity="sha256-5wfteDxLHw38/3qQpHoOrKe5Kw1ImNsRffIrpcYXnfc=" rel="preload stylesheet" as="style">
 <link rel="icon" href="https://worldcorner.xyz/favicon.ico">
 <link rel="icon" type="image/png" sizes="16x16" href="https://worldcorner.xyz/favicon-16x16.png">
 <link rel="icon" type="image/png" sizes="32x32" href="https://worldcorner.xyz/favicon-32x32.png">
@@ -24,34 +24,6 @@
         #theme-toggle,
         .top-link {
             display: none;
-        }
-
-    </style>
-    <style>
-        @media (prefers-color-scheme: dark) {
-            :root {
-                --theme: rgb(29, 30, 32);
-                --entry: rgb(46, 46, 51);
-                --primary: rgb(218, 218, 219);
-                --secondary: rgb(155, 156, 157);
-                --tertiary: rgb(65, 66, 68);
-                --content: rgb(196, 196, 197);
-                --hljs-bg: rgb(46, 46, 51);
-                --code-bg: rgb(55, 56, 62);
-                --border: rgb(51, 51, 51);
-            }
-
-            .list {
-                background: var(--theme);
-            }
-
-            .list:not(.dark)::-webkit-scrollbar-track {
-                background: 0 0;
-            }
-
-            .list:not(.dark)::-webkit-scrollbar-thumb {
-                border-color: var(--theme);
-            }
         }
 
     </style>
@@ -94,19 +66,9 @@
 </head>
 <body class="list" id="top">
 <script>
-    (() => {
-        const media = window.matchMedia('(prefers-color-scheme: dark)');
-        const syncTheme = () => {
-            let choice;
-            try { choice = localStorage.getItem('pref-theme'); } catch {}
-            document.body.classList.toggle('dark', choice === 'dark' || (choice !== 'light' && media.matches));
-        };
-        syncTheme();
-        if (media.addEventListener) media.addEventListener('change', syncTheme);
-        else if (media.addListener) media.addListener(syncTheme);
-        window.addEventListener('storage', e => { if (e.key === 'pref-theme' || e.key === null) syncTheme(); });
-        window.addEventListener('pageshow', syncTheme);
-    })();
+    if (localStorage.getItem("pref-theme") === "dark") {
+        document.body.classList.add('dark');
+    }
 
 </script>
 
@@ -152,9 +114,21 @@
                 </a>
             </li>
             <li>
+                <a href="https://worldcorner.xyz/en/posts/" title="Essays"
+                class="nav-btn nav-menu-posts">
+                    <span>Essays</span>
+                </a>
+            </li>
+            <li>
                 <a href="https://worldcorner.xyz/en/graph/" title="Graph"
                 class="nav-btn nav-menu-graph">
                     <span>Graph</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://worldcorner.xyz/en/archives/" title="Archives"
+                class="nav-btn nav-menu-archives">
+                    <span>Archives</span>
                 </a>
             </li>
             <li>
@@ -183,26 +157,15 @@ document.addEventListener('click', function (e) {
     Cognitive Reframing
   </h1>
 </header>
-
-<article class="post-entry tag-entry"> 
-  <header class="entry-header">
-    <h2>The System Breakdown Before the Monsoon: A Mathematical Autopsy of an EPC Project
-    </h2>
-  </header>
-  <div class="entry-content">
-    <p>March 2026, Yongde County, Yunnan. 800 meters of steel pipe laid in 22 days — that was the report card delivered by the Banlao Village section.
-The project manager shook his head; the owner’s representative frowned. But no one pointed out the more fundamental fact: this is not a people problem. The system design itself has failed.
-I. System Noise Floor: When the KPI Sensors Fail Every feedback control system depends on one critical component: truthful sensor readings.
-...</p>
-  </div>
-  <footer class="entry-footer"><span title='2026-03-28 22:30:00 +0800 +0800'>Mar 28, 2026</span>&nbsp;·&nbsp;Tianbing Zhao</footer>
-  <a class="entry-link" aria-label="post link to The System Breakdown Before the Monsoon: A Mathematical Autopsy of an EPC Project" href="https://worldcorner.xyz/en/posts/systems-thinking/2026-03-28-the-crisis-before-the-monsoon/"></a>
-</article>
     </main>
     
 <footer class="footer">
     <span>&copy; 2026 <a href="https://worldcorner.xyz/en/">World Corner</a></span>
     <span>
+        <a href="https://worldcorner.xyz/en/index.xml" title="RSS">RSS</a>
+        &middot;
+        <a href="/en/archives/">Archives</a>
+        &middot;
         Powered by
         <a href="https://gohugo.io/" rel="noopener noreferrer" target="_blank">Hugo</a> &
         <a href="https://github.com/adityatelange/hugo-PaperMod/" rel="noopener" target="_blank">PaperMod</a>
@@ -846,7 +809,7 @@ if (typeof navigator !== 'undefined' && 'serviceWorker' in navigator && /^https?
     var mybutton = document.getElementById("top-link");
     if (mybutton) {
         window.addEventListener('scroll', function () {
-            if (document.body.scrollTop > 800 || document.documentElement.scrollTop > 800) {
+            if (document.body.scrollTop > 1200 || document.documentElement.scrollTop > 1200) {
                 mybutton.style.visibility = "visible";
                 mybutton.style.opacity = "1";
             } else {

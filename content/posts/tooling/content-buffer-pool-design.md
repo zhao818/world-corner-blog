@@ -28,7 +28,7 @@ Gmail 的红点、Telegram 群聊的未读、RSS 阅读器的计数、Slack 的�
 
 大多数人的信息摄取模式是 **Pull 模式**——主动去各个源拉取。Gmail 刷一遍，Telegram 刷一遍，Twitter 刷一遍。每次 Pull 都是一次注意力转移，每次转移都在消耗认知能量。
 
-|**内容缓冲池**的核心思想是把 Pull 变成 Push：
+**内容缓冲池**的核心思想是把 Pull 变成 Push：
 
 ```text
 Gmail (@buffer)     ───┐

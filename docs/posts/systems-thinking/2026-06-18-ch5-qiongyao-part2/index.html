@@ -9,8 +9,8 @@
 <meta name="description" content="觉悟与偏执只有一线之隔。琼瑶晚年看懂了什么？她的觉醒，给我们每一个在爱中迷路的人什么启示？">
 <meta name="author" content="美好需要创造">
 <link rel="canonical" href="https://worldcorner.xyz/posts/systems-thinking/2026-06-18-ch5-qiongyao-part2/">
-<link crossorigin="anonymous" href="/assets/css/stylesheet.ec0319f4165bf6af95f7278ad6d2d56bf84511ebcfc1e9ec4d6a5e8e29034914.css" integrity="sha256-7AMZ9BZb9q&#43;V9yeK1tLVa/hFEevPwensTWpejikDSRQ=" rel="preload stylesheet" as="style">
-<script defer crossorigin="anonymous" src="/assets/js/highlight.f413e19d0714851f6474e7ee9632408e58ac146fbdbe62747134bea2fa3415e0.js" integrity="sha256-9BPhnQcUhR9kdOfuljJAjlisFG&#43;9vmJ0cTS&#43;ovo0FeA="
+<link crossorigin="anonymous" href="/assets/css/stylesheet.e707ed783c4b1f0dfcff7a90a47a0eaca7b92b0d4898db117df22ba5c6179df7.css" integrity="sha256-5wfteDxLHw38/3qQpHoOrKe5Kw1ImNsRffIrpcYXnfc=" rel="preload stylesheet" as="style">
+<script defer crossorigin="anonymous" src="/assets/js/highlight.acb54fd32bbc1982428b8850317e45d076b95012730a5936667e6bc21777692a.js" integrity="sha256-rLVP0yu8GYJCi4hQMX5F0Ha5UBJzClk2Zn5rwhd3aSo="
     onload="hljs.initHighlightingOnLoad();"></script>
 <link rel="icon" href="https://worldcorner.xyz/favicon.ico">
 <link rel="icon" type="image/png" sizes="16x16" href="https://worldcorner.xyz/favicon-16x16.png">
@@ -25,34 +25,6 @@
         #theme-toggle,
         .top-link {
             display: none;
-        }
-
-    </style>
-    <style>
-        @media (prefers-color-scheme: dark) {
-            :root {
-                --theme: rgb(29, 30, 32);
-                --entry: rgb(46, 46, 51);
-                --primary: rgb(218, 218, 219);
-                --secondary: rgb(155, 156, 157);
-                --tertiary: rgb(65, 66, 68);
-                --content: rgb(196, 196, 197);
-                --hljs-bg: rgb(46, 46, 51);
-                --code-bg: rgb(55, 56, 62);
-                --border: rgb(51, 51, 51);
-            }
-
-            .list {
-                background: var(--theme);
-            }
-
-            .list:not(.dark)::-webkit-scrollbar-track {
-                background: 0 0;
-            }
-
-            .list:not(.dark)::-webkit-scrollbar-thumb {
-                border-color: var(--theme);
-            }
         }
 
     </style>
@@ -238,9 +210,9 @@
 
     var css = document.createElement('style');
     css.textContent = [
-      '.ai-tr-btn{position:fixed;right:18px;bottom:18px;z-index:99;padding:9px 14px;border-radius:999px;',
-      'border:1px solid var(--secondary,#999);background:var(--theme,#fafafa);color:var(--primary,#111);',
-      'font-size:14px;cursor:pointer;opacity:.92;box-shadow:0 2px 10px rgba(0,0,0,.15);}',
+      '.ai-tr-btn{position:fixed;right:16px;bottom:18px;z-index:99;height:38px;display:inline-flex;align-items:center;padding:0 14px;border-radius:999px;',
+      'border:1px solid var(--border,rgba(128,128,128,.35));background:var(--theme,#fafafa);color:var(--primary,#111);',
+      'font-size:13px;cursor:pointer;opacity:.92;box-shadow:0 2px 10px rgba(0,0,0,.12);backdrop-filter:blur(6px);}',
       '.ai-tr-btn:hover{opacity:1}',
       '@media(max-width:767px){.ai-tr-tools{display:flex;justify-content:flex-end;margin:0 0 12px}.ai-tr-btn{position:static;min-height:44px}}',
       '.ai-tr-btn:disabled{cursor:wait;opacity:.7}',
@@ -332,19 +304,9 @@
 </head>
 <body class="" id="top">
 <script>
-    (() => {
-        const media = window.matchMedia('(prefers-color-scheme: dark)');
-        const syncTheme = () => {
-            let choice;
-            try { choice = localStorage.getItem('pref-theme'); } catch {}
-            document.body.classList.toggle('dark', choice === 'dark' || (choice !== 'light' && media.matches));
-        };
-        syncTheme();
-        if (media.addEventListener) media.addEventListener('change', syncTheme);
-        else if (media.addListener) media.addListener(syncTheme);
-        window.addEventListener('storage', e => { if (e.key === 'pref-theme' || e.key === null) syncTheme(); });
-        window.addEventListener('pageshow', syncTheme);
-    })();
+    if (localStorage.getItem("pref-theme") === "dark") {
+        document.body.classList.add('dark');
+    }
 
 </script>
 
@@ -390,9 +352,21 @@
                 </a>
             </li>
             <li>
+                <a href="https://worldcorner.xyz/posts/" title="文章"
+                class="nav-btn nav-menu-posts">
+                    <span>文章</span>
+                </a>
+            </li>
+            <li>
                 <a href="https://worldcorner.xyz/graph/" title="星图"
                 class="nav-btn nav-menu-graph">
                     <span>星图</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://worldcorner.xyz/archives/" title="归档"
+                class="nav-btn nav-menu-archives">
+                    <span>归档</span>
                 </a>
             </li>
             <li>
@@ -428,7 +402,7 @@ document.addEventListener('click', function (e) {
     <div class="post-description">
       觉悟与偏执只有一线之隔。琼瑶晚年看懂了什么？她的觉醒，给我们每一个在爱中迷路的人什么启示？
     </div>
-    <div class="post-meta"><span title='2026-06-18 00:00:00 +0000 UTC'>2026年6月18日</span>&nbsp;·&nbsp;美好需要创造
+    <div class="post-meta"><span title='2026-06-18'>2026年6月18日</span>&nbsp;·&nbsp;美好需要创造
 
 </div>
   </header> <div class="toc">
@@ -463,7 +437,8 @@ document.addEventListener('click', function (e) {
 <p>偏执者的思想是一个封闭系统。它拥有一个不容置疑的核心教条，所有新的信息都被这个系统筛选、裁剪或曲解，以服务于和维护这个核心。它拒绝被证伪，对外部批评充满敌意。</p>
 <p>觉悟者的精神是一个开放系统。它的核心是&quot;求真&quot;与&quot;良知&quot;。它欢迎不同的视角，乐于接受批判性反馈，并能够根据新的证据和反思调整甚至颠覆自己之前的认知。它的特点是谦卑和&quot;无常&quot;——承认一切都在变化中，包括自己的认知。</p>
 <blockquote>
-<p>✦ 觉悟者说：&ldquo;我可能是错的。&ldquo;偏执者说：&ldquo;你们都是错的。&rdquo;</p></blockquote>
+<p>✦ 觉悟者说：&ldquo;我可能是错的。&ldquo;偏执者说：&ldquo;你们都是错的。&rdquo;</p>
+</blockquote>
 <p><strong>第二个标志：导向仇恨 vs 导向慈悲。</strong></p>
 <p>偏执的能量最终导向对&quot;异己&quot;的排斥、恐惧和仇恨。它通过树立一个外部的敌人来巩固内部的团结和自我认同。</p>
 <p>觉悟的能量最终导向对众生痛苦的深刻理解与慈悲。它认识到痛苦是普遍的，并致力于消除痛苦——包括自己的和他人的，而非归咎于某一群体。</p>
@@ -476,7 +451,8 @@ document.addEventListener('click', function (e) {
 <p>觉悟从来不是一个纯粹孤独的、内在的事件。它是个人与时代的相遇。</p>
 <p>公元前五世纪左右，在古希腊、古印度、古代中国，几乎同时而独立地涌现出苏格拉底、柏拉图、佛陀、孔子、老子等一大批思想巨人。这绝非偶然。这些地区当时都处于旧秩序瓦解、战乱频繁、人们充满不确定性和痛苦的时代。巨大的集体痛苦和意义危机，为根本性的思想突破提供了最强大的动力。同时，在轴心时代之前，人类已经积累了大量的神话、礼仪、天文、政治实践经验——这些知识如同堆砌的干柴，等待一个思想的火花将其点燃。</p>
 <blockquote>
-<p>✦ 觉悟是&quot;种子&quot;与&quot;土壤&quot;在特定历史时刻的完美邂逅。外在因素设定了觉悟的&quot;可能性空间&quot;，内在因素决定了种子能不能发芽。</p></blockquote>
+<p>✦ 觉悟是&quot;种子&quot;与&quot;土壤&quot;在特定历史时刻的完美邂逅。外在因素设定了觉悟的&quot;可能性空间&quot;，内在因素决定了种子能不能发芽。</p>
+</blockquote>
 <p>王阳明的&quot;龙场悟道&quot;看似是一个孤独的、内在的瞬间，但其背后是深厚的外在因素支撑：他饱读诗书的儒家、佛道知识传统，以及被贬蛮荒的极端环境——政治上的失败强行剥离了他所有的社会身份和世俗牵挂，将他逼入了绝境，从而为内在的突破创造了必要条件。</p>
 <p>这对我们意味着什么？<strong>我们不能只埋头内省，还必须主动为自己创造一个优良的&quot;外在精神环境&quot;。</strong> 去阅读经典——与先贤对话；结交益友——构建微观的&quot;思想市场&quot;；接触不同的文化——相当于为自己寻找一片更肥沃的思想土壤。觉悟不是关起门来&quot;想通&quot;的，而是在与世界的持续对话中逐渐清晰的。</p>
 <hr>
@@ -489,7 +465,8 @@ document.addEventListener('click', function (e) {
 <p><strong>觉醒的意义，就在于打破从&quot;理解&quot;滑向&quot;认同与重复&quot;的自动循环。</strong></p>
 <blockquote>
 <p>✦ 没有觉醒的状态：你在生命中反复陷入同一种模式，一次次经历类似的期待与失落，却始终不知道根源何在。你成了自身心理模式的奴隶。</p>
-<p>觉醒的状态：当你能看清这个模式，并且因为看清而不再被其盲目驱动时，你就获得了自由。</p></blockquote>
+<p>觉醒的状态：当你能看清这个模式，并且因为看清而不再被其盲目驱动时，你就获得了自由。</p>
+</blockquote>
 <p>琼瑶如果没有晚年的反思，她可能会在每一段关系中都不自觉地寻找父亲的影子。但当她看清了这个模式，她就有了选择。她可以选择进入关系，但不再是出于&quot;填补父爱&quot;的无意识匮乏；她也可以选择独处，但内心是充实的。</p>
 <p>这就是觉醒最核心的价值：<strong>从被动到主动。</strong> 不觉醒的人生，是被内在模式和外在环境推着走的人生，是&quot;被迫&quot;和&quot;重复&quot;的人生。觉醒的人生，是&quot;主动&quot;和&quot;创造&quot;的人生。即使有痛苦，这痛苦也能成为理解的契机、成长的养分。我们不再是心理创伤的被动反应者，而是自己生命故事的主动作者。</p>
 <hr>
@@ -498,7 +475,8 @@ document.addEventListener('click', function (e) {
 <p>老年人的觉悟，可能是100瓦的亮度，光芒稳定，能照亮整个房间和角落里的尘埃。年轻人的觉悟，可能只是5瓦、10瓦的微光。这5瓦的光重要吗？极其重要。在黑暗中，5瓦的光足以让你不会撞到桌角，能看清脚下的一小步路。</p>
 <p>这5瓦的光，就是琼瑶在年轻时，如果能有一瞬间的觉察：&ldquo;我对老师的感情，似乎不只是爱情，还混合了别的什么……&ldquo;哪怕这个念头一闪而过，很快又被欲望的浪潮淹没，但它存在过。</p>
 <blockquote>
-<p>✦ 我们讨论的&quot;年轻人的觉悟&rdquo;，不是指能达到老年那种通明透彻的100瓦状态，而是指能否在黑暗中，为自己点亮一盏哪怕微弱的心灯。</p></blockquote>
+<p>✦ 我们讨论的&quot;年轻人的觉悟&rdquo;，不是指能达到老年那种通明透彻的100瓦状态，而是指能否在黑暗中，为自己点亮一盏哪怕微弱的心灯。</p>
+</blockquote>
 <p>每次AI说&quot;不行&quot;的时候——引用我在另一篇文章中的概念——其实是缺了一块拼图。同样，每一次微小的自我觉察，都是为未来的宏大觉悟积累拼图。真正的路径不是等着年龄带走你的欲望然后自然觉悟，而是在欲望最盛时就开始练习如何与它共处——观察它、理解它、最终引导它。</p>
 <p>琼瑶晚年的觉悟，其最大价值不在于证明了&quot;老了就会懂&rdquo;。在于她完成了这种洞察——从&quot;我为什么总是在爱上受伤&quot;到&quot;原来我一直在找爸爸&rdquo;。而我们学习她的故事，就是为了在自己的生命中，更早地开始这场&quot;自我洞察&quot;与&quot;自我构建&quot;的伟大工程。</p>
 <hr>
@@ -562,6 +540,19 @@ document.addEventListener('click', function (e) {
       <li><a href="https://worldcorner.xyz/tags/%E5%BF%83%E7%81%B5%E6%88%90%E9%95%BF/">心灵成长</a></li>
       <li><a href="https://worldcorner.xyz/tags/%E5%86%85%E5%9C%A8%E6%96%87%E6%98%8E/">内在文明</a></li>
     </ul>
+<nav class="paginav">
+  <a class="prev" href="https://worldcorner.xyz/posts/systems-thinking/2026-06-19-ch6-dimension-upgrade/">
+    <span class="title">« 上一页</span>
+    <br>
+    <span>终章：你的升维练习</span>
+  </a>
+  <a class="next" href="https://worldcorner.xyz/posts/systems-thinking/2026-06-17-ch4-qiongyao-part1/">
+    <span class="title">下一页 »</span>
+    <br>
+    <span>第四章：一个女人的内心战争（上）——误读、幻象与敏感的灵魂</span>
+  </a>
+</nav>
+
   </footer><div class="zen-knowledge-web" id="zen-knowledge-web" data-url="/posts/systems-thinking/2026-06-18-ch5-qiongyao-part2/" data-lang="zh" style="display:none">
   
   <div class="zen-web-header">
@@ -953,6 +944,71 @@ body.dark .zen-rel-tag {
   </div>
   <p class="tip-fine">金额随意 · 感谢每一份心意</p>
 </section>
+<div id="wc-comments-wrap" style="margin-top:24px;">
+  <div id="wc-giscus-container"></div>
+  <div id="wc-giscus-fallback" style="display:none;padding:16px 18px;border-radius:12px;border:1px dashed var(--border,rgba(36,75,62,0.18));background:var(--entry,rgba(36,75,62,0.03));font-size:0.88rem;line-height:1.65;color:var(--secondary,#6b7a73);text-align:center;">
+    
+      💬 评论区（基于 GitHub Discussions）在当前网络下加载较慢或受限，欢迎刷新重试，或直接发送邮件至 <a href="mailto:tianbingzhao1@gmail.com" style="text-decoration:underline;">tianbingzhao1@gmail.com</a> 交流。
+    
+  </div>
+</div>
+<script>
+(function () {
+  var container = document.getElementById('wc-giscus-container');
+  var fallback = document.getElementById('wc-giscus-fallback');
+  if (!container) return;
+
+  function getGiscusTheme() {
+    return document.body.classList.contains('dark') ? 'dark' : 'light';
+  }
+
+  var s = document.createElement('script');
+  s.src = 'https://giscus.app/client.js';
+  s.setAttribute('data-repo', 'zhao818/world-corner-blog');
+  s.setAttribute('data-repo-id', 'R_kgDOVAKMpQ');
+  s.setAttribute('data-category', 'Announcements');
+  s.setAttribute('data-category-id', 'DIC_kwDOVAKMpc4DHSzA');
+  s.setAttribute('data-mapping', 'pathname');
+  s.setAttribute('data-strict', '0');
+  s.setAttribute('data-reactions-enabled', '1');
+  s.setAttribute('data-emit-metadata', '0');
+  s.setAttribute('data-input-position', 'bottom');
+  s.setAttribute('data-theme', getGiscusTheme());
+  s.setAttribute('data-lang', 'zh-CN');
+  s.setAttribute('crossorigin', 'anonymous');
+  s.async = true;
+
+  var timer = setTimeout(function () {
+    var iframe = container.querySelector('iframe.giscus-frame');
+    if (!iframe && fallback) fallback.style.display = 'block';
+  }, 6500);
+
+  s.onerror = function () {
+    clearTimeout(timer);
+    if (fallback) fallback.style.display = 'block';
+  };
+  s.onload = function () {
+    clearTimeout(timer);
+  };
+
+  container.appendChild(s);
+
+  var toggle = document.getElementById('theme-toggle');
+  if (toggle) {
+    toggle.addEventListener('click', function () {
+      setTimeout(function () {
+        var iframe = document.querySelector('iframe.giscus-frame');
+        if (iframe && iframe.contentWindow) {
+          iframe.contentWindow.postMessage(
+            { giscus: { setConfig: { theme: getGiscusTheme() } } },
+            'https://giscus.app'
+          );
+        }
+      }, 30);
+    });
+  }
+})();
+</script>
 
 </article>
 
@@ -960,7 +1016,7 @@ body.dark .zen-rel-tag {
     <aside class="series-sidebar">
       <div class="series-sidebar-header">
         <a href="https://worldcorner.xyz/posts/systems-thinking/" class="series-sidebar-title">系统思维</a>
-        <span class="series-sidebar-count">36 篇</span>
+        <span class="series-sidebar-count">35 篇</span>
       </div>
       <ul class="series-sidebar-list">
         <li>
@@ -1208,13 +1264,6 @@ body.dark .zen-rel-tag {
             雨季前的系统崩溃：对一个EPC项目的数学解剖
           </a>
         </li>
-        <li>
-          <a href="https://worldcorner.xyz/posts/systems-thinking/wechat-intro-literary-happiness/"
-             class="series-capsule series-systems-thinking"
-             title="">
-            
-          </a>
-        </li>
       </ul>
     </aside>
 
@@ -1226,8 +1275,14 @@ body.dark .zen-rel-tag {
     <a href="https://worldcorner.xyz/inner/" class="nav-btn nav-menu-inner">
       静室
     </a>
+    <a href="https://worldcorner.xyz/posts/" class="nav-btn nav-menu-posts active" aria-current="true">
+      文章
+    </a>
     <a href="https://worldcorner.xyz/graph/" class="nav-btn nav-menu-graph">
       星图
+    </a>
+    <a href="https://worldcorner.xyz/archives/" class="nav-btn nav-menu-archives">
+      归档
     </a>
     <a href="https://worldcorner.xyz/search/" class="nav-btn nav-menu-search">
       搜索
@@ -1257,6 +1312,10 @@ body.dark .zen-rel-tag {
 <footer class="footer">
     <span>&copy; 2026 <a href="https://worldcorner.xyz/">世界一隅</a></span>
     <span>
+        <a href="https://worldcorner.xyz/index.xml" title="RSS">RSS</a>
+        &middot;
+        <a href="/archives/">归档</a>
+        &middot;
         由
         <a href="https://gohugo.io/" rel="noopener noreferrer" target="_blank">Hugo</a> &
         <a href="https://github.com/adityatelange/hugo-PaperMod/" rel="noopener" target="_blank">PaperMod</a>
@@ -1900,7 +1959,7 @@ if (typeof navigator !== 'undefined' && 'serviceWorker' in navigator && /^https?
     var mybutton = document.getElementById("top-link");
     if (mybutton) {
         window.addEventListener('scroll', function () {
-            if (document.body.scrollTop > 800 || document.documentElement.scrollTop > 800) {
+            if (document.body.scrollTop > 1200 || document.documentElement.scrollTop > 1200) {
                 mybutton.style.visibility = "visible";
                 mybutton.style.opacity = "1";
             } else {
@@ -1922,6 +1981,53 @@ if (typeof navigator !== 'undefined' && 'serviceWorker' in navigator && /^https?
         }
     })
 
+</script>
+<script>
+    document.querySelectorAll('pre > code').forEach((codeblock) => {
+        const container = codeblock.parentNode.parentNode;
+
+        const copybutton = document.createElement('button');
+        copybutton.classList.add('copy-code');
+        copybutton.innerHTML = '复制';
+
+        function copyingDone() {
+            copybutton.innerHTML = '已复制！';
+            setTimeout(() => {
+                copybutton.innerHTML = '复制';
+            }, 2000);
+        }
+
+        copybutton.addEventListener('click', (cb) => {
+            if ('clipboard' in navigator) {
+                navigator.clipboard.writeText(codeblock.textContent);
+                copyingDone();
+                return;
+            }
+
+            const range = document.createRange();
+            range.selectNodeContents(codeblock);
+            const selection = window.getSelection();
+            selection.removeAllRanges();
+            selection.addRange(range);
+            try {
+                document.execCommand('copy');
+                copyingDone();
+            } catch (e) { };
+            selection.removeRange(range);
+        });
+
+        if (container.classList.contains("highlight")) {
+            container.appendChild(copybutton);
+        } else if (container.parentNode.firstChild == container) {
+            
+        } else if (codeblock.parentNode.parentNode.parentNode.parentNode.parentNode.nodeName == "TABLE") {
+            
+            codeblock.parentNode.parentNode.parentNode.parentNode.parentNode.appendChild(copybutton);
+        } else {
+            
+            codeblock.parentNode.appendChild(copybutton);
+        }
+    });
 </script>
 </body>
 </html>

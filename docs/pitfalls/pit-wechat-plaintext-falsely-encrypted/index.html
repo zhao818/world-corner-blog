@@ -9,10 +9,12 @@
 <meta name="description" content="症状
 
 你看到什么？
+
 微信后台配置为「明文模式」。修复了 XML 二次包装后，日志无报错、AI 正常生成回复、cached_xml 有值——但用户手机端仍然看不到任何自动回复。表现和 XML 嵌套完全一样，给排查造成极大困扰。
 根因
 
 到底为什么出问题？
+
 _maybe_encrypt() 函数不关心当前模式，只检查 nonce 和 timestamp 是否存在：
 def _maybe_encrypt(self, xml, nonce, timestamp):
     if xml and &#34;&lt;Encrypt&gt;&#34; not in xml and nonce and timestamp:
@@ -22,6 +24,7 @@ def _maybe_encrypt(self, xml, nonce, timestamp):
 修复
 
 怎么做？
+
 两层防护：
 第一层：明文模式分支中置空 nonce/timestamp：
 if not msg_signature:
@@ -32,8 +35,8 @@ if not msg_signature:
 第二层：增加类级别 _is_encrypted 标志：">
 <meta name="author" content="Tianbing Zhao">
 <link rel="canonical" href="https://worldcorner.xyz/pitfalls/pit-wechat-plaintext-falsely-encrypted/">
-<link crossorigin="anonymous" href="/assets/css/stylesheet.ec0319f4165bf6af95f7278ad6d2d56bf84511ebcfc1e9ec4d6a5e8e29034914.css" integrity="sha256-7AMZ9BZb9q&#43;V9yeK1tLVa/hFEevPwensTWpejikDSRQ=" rel="preload stylesheet" as="style">
-<script defer crossorigin="anonymous" src="/assets/js/highlight.f413e19d0714851f6474e7ee9632408e58ac146fbdbe62747134bea2fa3415e0.js" integrity="sha256-9BPhnQcUhR9kdOfuljJAjlisFG&#43;9vmJ0cTS&#43;ovo0FeA="
+<link crossorigin="anonymous" href="/assets/css/stylesheet.e707ed783c4b1f0dfcff7a90a47a0eaca7b92b0d4898db117df22ba5c6179df7.css" integrity="sha256-5wfteDxLHw38/3qQpHoOrKe5Kw1ImNsRffIrpcYXnfc=" rel="preload stylesheet" as="style">
+<script defer crossorigin="anonymous" src="/assets/js/highlight.acb54fd32bbc1982428b8850317e45d076b95012730a5936667e6bc21777692a.js" integrity="sha256-rLVP0yu8GYJCi4hQMX5F0Ha5UBJzClk2Zn5rwhd3aSo="
     onload="hljs.initHighlightingOnLoad();"></script>
 <link rel="icon" href="https://worldcorner.xyz/favicon.ico">
 <link rel="icon" type="image/png" sizes="16x16" href="https://worldcorner.xyz/favicon-16x16.png">
@@ -48,34 +51,6 @@ if not msg_signature:
         #theme-toggle,
         .top-link {
             display: none;
-        }
-
-    </style>
-    <style>
-        @media (prefers-color-scheme: dark) {
-            :root {
-                --theme: rgb(29, 30, 32);
-                --entry: rgb(46, 46, 51);
-                --primary: rgb(218, 218, 219);
-                --secondary: rgb(155, 156, 157);
-                --tertiary: rgb(65, 66, 68);
-                --content: rgb(196, 196, 197);
-                --hljs-bg: rgb(46, 46, 51);
-                --code-bg: rgb(55, 56, 62);
-                --border: rgb(51, 51, 51);
-            }
-
-            .list {
-                background: var(--theme);
-            }
-
-            .list:not(.dark)::-webkit-scrollbar-track {
-                background: 0 0;
-            }
-
-            .list:not(.dark)::-webkit-scrollbar-thumb {
-                border-color: var(--theme);
-            }
         }
 
     </style>
@@ -261,9 +236,9 @@ if not msg_signature:
 
     var css = document.createElement('style');
     css.textContent = [
-      '.ai-tr-btn{position:fixed;right:18px;bottom:18px;z-index:99;padding:9px 14px;border-radius:999px;',
-      'border:1px solid var(--secondary,#999);background:var(--theme,#fafafa);color:var(--primary,#111);',
-      'font-size:14px;cursor:pointer;opacity:.92;box-shadow:0 2px 10px rgba(0,0,0,.15);}',
+      '.ai-tr-btn{position:fixed;right:16px;bottom:18px;z-index:99;height:38px;display:inline-flex;align-items:center;padding:0 14px;border-radius:999px;',
+      'border:1px solid var(--border,rgba(128,128,128,.35));background:var(--theme,#fafafa);color:var(--primary,#111);',
+      'font-size:13px;cursor:pointer;opacity:.92;box-shadow:0 2px 10px rgba(0,0,0,.12);backdrop-filter:blur(6px);}',
       '.ai-tr-btn:hover{opacity:1}',
       '@media(max-width:767px){.ai-tr-tools{display:flex;justify-content:flex-end;margin:0 0 12px}.ai-tr-btn{position:static;min-height:44px}}',
       '.ai-tr-btn:disabled{cursor:wait;opacity:.7}',
@@ -283,10 +258,12 @@ if not msg_signature:
 <meta property="og:description" content="症状
 
 你看到什么？
+
 微信后台配置为「明文模式」。修复了 XML 二次包装后，日志无报错、AI 正常生成回复、cached_xml 有值——但用户手机端仍然看不到任何自动回复。表现和 XML 嵌套完全一样，给排查造成极大困扰。
 根因
 
 到底为什么出问题？
+
 _maybe_encrypt() 函数不关心当前模式，只检查 nonce 和 timestamp 是否存在：
 def _maybe_encrypt(self, xml, nonce, timestamp):
     if xml and &#34;&lt;Encrypt&gt;&#34; not in xml and nonce and timestamp:
@@ -296,6 +273,7 @@ def _maybe_encrypt(self, xml, nonce, timestamp):
 修复
 
 怎么做？
+
 两层防护：
 第一层：明文模式分支中置空 nonce/timestamp：
 if not msg_signature:
@@ -315,10 +293,12 @@ if not msg_signature:
 <meta name="twitter:description" content="症状
 
 你看到什么？
+
 微信后台配置为「明文模式」。修复了 XML 二次包装后，日志无报错、AI 正常生成回复、cached_xml 有值——但用户手机端仍然看不到任何自动回复。表现和 XML 嵌套完全一样，给排查造成极大困扰。
 根因
 
 到底为什么出问题？
+
 _maybe_encrypt() 函数不关心当前模式，只检查 nonce 和 timestamp 是否存在：
 def _maybe_encrypt(self, xml, nonce, timestamp):
     if xml and &#34;&lt;Encrypt&gt;&#34; not in xml and nonce and timestamp:
@@ -328,6 +308,7 @@ def _maybe_encrypt(self, xml, nonce, timestamp):
 修复
 
 怎么做？
+
 两层防护：
 第一层：明文模式分支中置空 nonce/timestamp：
 if not msg_signature:
@@ -395,19 +376,9 @@ if not msg_signature:
 </head>
 <body class="" id="top">
 <script>
-    (() => {
-        const media = window.matchMedia('(prefers-color-scheme: dark)');
-        const syncTheme = () => {
-            let choice;
-            try { choice = localStorage.getItem('pref-theme'); } catch {}
-            document.body.classList.toggle('dark', choice === 'dark' || (choice !== 'light' && media.matches));
-        };
-        syncTheme();
-        if (media.addEventListener) media.addEventListener('change', syncTheme);
-        else if (media.addListener) media.addListener(syncTheme);
-        window.addEventListener('storage', e => { if (e.key === 'pref-theme' || e.key === null) syncTheme(); });
-        window.addEventListener('pageshow', syncTheme);
-    })();
+    if (localStorage.getItem("pref-theme") === "dark") {
+        document.body.classList.add('dark');
+    }
 
 </script>
 
@@ -453,9 +424,21 @@ if not msg_signature:
                 </a>
             </li>
             <li>
+                <a href="https://worldcorner.xyz/posts/" title="文章"
+                class="nav-btn nav-menu-posts">
+                    <span>文章</span>
+                </a>
+            </li>
+            <li>
                 <a href="https://worldcorner.xyz/graph/" title="星图"
                 class="nav-btn nav-menu-graph">
                     <span>星图</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://worldcorner.xyz/archives/" title="归档"
+                class="nav-btn nav-menu-archives">
+                    <span>归档</span>
                 </a>
             </li>
             <li>
@@ -491,29 +474,32 @@ document.addEventListener('click', function (e) {
   <div class="pitfall-body">
     <h2 id="症状">症状</h2>
 <blockquote>
-<p>你看到什么？</p></blockquote>
+<p>你看到什么？</p>
+</blockquote>
 <p>微信后台配置为「明文模式」。修复了 XML 二次包装后，日志无报错、AI 正常生成回复、<code>cached_xml</code> 有值——但用户手机端仍然看不到任何自动回复。表现和 XML 嵌套完全一样，给排查造成极大困扰。</p>
 <h2 id="根因">根因</h2>
 <blockquote>
-<p>到底为什么出问题？</p></blockquote>
+<p>到底为什么出问题？</p>
+</blockquote>
 <p><code>_maybe_encrypt()</code> 函数不关心当前模式，只检查 <code>nonce</code> 和 <code>timestamp</code> 是否存在：</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#66d9ef">def</span> <span style="color:#a6e22e">_maybe_encrypt</span>(self, xml, nonce, timestamp):
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#66d9ef">def</span> <span style="color:#a6e22e">_maybe_encrypt</span>(self, xml, nonce, timestamp):
 </span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">if</span> xml <span style="color:#f92672">and</span> <span style="color:#e6db74">&#34;&lt;Encrypt&gt;&#34;</span> <span style="color:#f92672">not</span> <span style="color:#f92672">in</span> xml <span style="color:#f92672">and</span> nonce <span style="color:#f92672">and</span> timestamp:
 </span></span><span style="display:flex;"><span>        <span style="color:#66d9ef">return</span> self<span style="color:#f92672">.</span>crypto<span style="color:#f92672">.</span>encrypt_message(xml, nonce, timestamp)
 </span></span><span style="display:flex;"><span>    <span style="color:#66d9ef">return</span> xml <span style="color:#f92672">or</span> <span style="color:#e6db74">&#34;success&#34;</span>
 </span></span></code></pre></div><p><strong>微信在明文模式下的 POST 请求 URL 中仍然携带 <code>nonce</code> 和 <code>timestamp</code> 参数</strong>（用于 URL 签名验证，不是加解密），所以条件 <code>nonce and timestamp</code> 为真 → 执行加密 → 微信收到 <code>&lt;Encrypt&gt;</code> 标签的密文 → 明文模式下无法解析 → 静默丢弃 → 用户永远看不到回复。</p>
 <h2 id="修复">修复</h2>
 <blockquote>
-<p>怎么做？</p></blockquote>
+<p>怎么做？</p>
+</blockquote>
 <p>两层防护：</p>
 <p><strong>第一层</strong>：明文模式分支中置空 nonce/timestamp：</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#66d9ef">if</span> <span style="color:#f92672">not</span> msg_signature:
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#66d9ef">if</span> <span style="color:#f92672">not</span> msg_signature:
 </span></span><span style="display:flex;"><span>    logger<span style="color:#f92672">.</span>info(<span style="color:#e6db74">&#34;明文模式，直接解析消息。&#34;</span>)
 </span></span><span style="display:flex;"><span>    msg <span style="color:#f92672">=</span> parse_message(data<span style="color:#f92672">.</span>decode(<span style="color:#e6db74">&#34;utf-8&#34;</span>))
 </span></span><span style="display:flex;"><span>    nonce <span style="color:#f92672">=</span> <span style="color:#66d9ef">None</span>       <span style="color:#75715e"># ← 置空，跳过加密</span>
 </span></span><span style="display:flex;"><span>    timestamp <span style="color:#f92672">=</span> <span style="color:#66d9ef">None</span>   <span style="color:#75715e"># ← 置空，跳过加密</span>
 </span></span></code></pre></div><p><strong>第二层</strong>：增加类级别 <code>_is_encrypted</code> 标志：</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#75715e"># __init__ 中</span>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-python" data-lang="python"><span style="display:flex;"><span><span style="color:#75715e"># __init__ 中</span>
 </span></span><span style="display:flex;"><span>self<span style="color:#f92672">.</span>_is_encrypted: bool <span style="color:#f92672">=</span> <span style="color:#66d9ef">True</span>
 </span></span><span style="display:flex;"><span>
 </span></span><span style="display:flex;"><span><span style="color:#75715e"># handle_callback 中</span>
@@ -525,7 +511,8 @@ document.addEventListener('click', function (e) {
 </span></span><span style="display:flex;"><span><span style="color:#75715e"># 任一个为 False 就跳过加密</span>
 </span></span></code></pre></div><h2 id="怎么避免">怎么避免</h2>
 <blockquote>
-<p>下次怎么不踩？</p></blockquote>
+<p>下次怎么不踩？</p>
+</blockquote>
 <ol>
 <li><strong>加密函数必须显式检查模式</strong>：不能只靠 nonce/timestamp 是否存在——它们在明文模式下也存在</li>
 <li><strong>写测试覆盖四种场景</strong>：明文模式 / 安全模式 / 占位符 / 修复前复现</li>
@@ -564,6 +551,10 @@ document.addEventListener('click', function (e) {
 <footer class="footer">
     <span>&copy; 2026 <a href="https://worldcorner.xyz/">世界一隅</a></span>
     <span>
+        <a href="https://worldcorner.xyz/index.xml" title="RSS">RSS</a>
+        &middot;
+        <a href="/archives/">归档</a>
+        &middot;
         由
         <a href="https://gohugo.io/" rel="noopener noreferrer" target="_blank">Hugo</a> &
         <a href="https://github.com/adityatelange/hugo-PaperMod/" rel="noopener" target="_blank">PaperMod</a>
@@ -1207,7 +1198,7 @@ if (typeof navigator !== 'undefined' && 'serviceWorker' in navigator && /^https?
     var mybutton = document.getElementById("top-link");
     if (mybutton) {
         window.addEventListener('scroll', function () {
-            if (document.body.scrollTop > 800 || document.documentElement.scrollTop > 800) {
+            if (document.body.scrollTop > 1200 || document.documentElement.scrollTop > 1200) {
                 mybutton.style.visibility = "visible";
                 mybutton.style.opacity = "1";
             } else {
@@ -1229,6 +1220,53 @@ if (typeof navigator !== 'undefined' && 'serviceWorker' in navigator && /^https?
         }
     })
 
+</script>
+<script>
+    document.querySelectorAll('pre > code').forEach((codeblock) => {
+        const container = codeblock.parentNode.parentNode;
+
+        const copybutton = document.createElement('button');
+        copybutton.classList.add('copy-code');
+        copybutton.innerHTML = '复制';
+
+        function copyingDone() {
+            copybutton.innerHTML = '已复制！';
+            setTimeout(() => {
+                copybutton.innerHTML = '复制';
+            }, 2000);
+        }
+
+        copybutton.addEventListener('click', (cb) => {
+            if ('clipboard' in navigator) {
+                navigator.clipboard.writeText(codeblock.textContent);
+                copyingDone();
+                return;
+            }
+
+            const range = document.createRange();
+            range.selectNodeContents(codeblock);
+            const selection = window.getSelection();
+            selection.removeAllRanges();
+            selection.addRange(range);
+            try {
+                document.execCommand('copy');
+                copyingDone();
+            } catch (e) { };
+            selection.removeRange(range);
+        });
+
+        if (container.classList.contains("highlight")) {
+            container.appendChild(copybutton);
+        } else if (container.parentNode.firstChild == container) {
+            
+        } else if (codeblock.parentNode.parentNode.parentNode.parentNode.parentNode.nodeName == "TABLE") {
+            
+            codeblock.parentNode.parentNode.parentNode.parentNode.parentNode.appendChild(copybutton);
+        } else {
+            
+            codeblock.parentNode.appendChild(copybutton);
+        }
+    });
 </script>
 </body>
 </html>

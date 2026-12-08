@@ -147,7 +147,7 @@
         }
       });
 
-      updateStatsUI(data.stats);
+      updateStatsUI();
       restartSim();
 
       // 若有聚焦参数，居中并高亮该节点
@@ -157,13 +157,54 @@
       }
     }
 
-    function updateStatsUI(stats) {
+    function updateStatsUI() {
       var badge = document.getElementById('zen-graph-stats');
-      if (badge && stats) {
-        badge.textContent = isEn ?
-          (stats.articlesCount + ' essays · ' + stats.linksCount + ' links') :
-          (stats.articlesCount + ' 篇思考 · ' + stats.linksCount + ' 条思想交织');
+      if (!badge) return;
+      var visArticles = 0;
+      var visTags = 0;
+      var visLinks = 0;
+      for (var i = 0; i < nodes.length; i++) {
+        var n = nodes[i];
+        if (!isNodeVisible(n)) continue;
+        if (n.type === 'tag') visTags++;
+        else visArticles++;
       }
+      for (var j = 0; j < links.length; j++) {
+        if (isNodeVisible(links[j].source) && isNodeVisible(links[j].target)) visLinks++;
+      }
+      if (activeFilter === 'tag') {
+        badge.textContent = isEn ? (visTags + ' tags · ' + visLinks + ' links') : (visTags + ' 个标签 · ' + visLinks + ' 条关联');
+      } else {
+        badge.textContent = isEn ?
+          (visArticles + ' essays · ' + visLinks + ' links') :
+          (visArticles + ' 篇思考 · ' + visLinks + ' 条思想交织');
+      }
+    }
+
+    function fitVisibleNodes() {
+      var minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+      var count = 0;
+      for (var i = 0; i < nodes.length; i++) {
+        var n = nodes[i];
+        if (!isNodeVisible(n)) continue;
+        if (n.x < minX) minX = n.x;
+        if (n.x > maxX) maxX = n.x;
+        if (n.y < minY) minY = n.y;
+        if (n.y > maxY) maxY = n.y;
+        count++;
+      }
+      if (!count) {
+        transform = { x: width / 2, y: height / 2, k: 1 };
+        return;
+      }
+      var spanX = Math.max(120, maxX - minX);
+      var spanY = Math.max(120, maxY - minY);
+      var k = Math.min(1.6, Math.max(0.55, Math.min((width - 120) / spanX, (height - 100) / spanY)));
+      var cx = (minX + maxX) / 2;
+      var cy = (minY + maxY) / 2;
+      transform.k = k;
+      transform.x = width / 2 - cx * k;
+      transform.y = height / 2 - cy * k;
     }
 
     // 简单高效的力学迭代 (Verlet / Spring Repulsion)
@@ -249,7 +290,8 @@
         if (activeFilter === 'tag' && n.type !== 'tag') return false;
         if (activeFilter !== 'tag') {
           if (n.type === 'tag') return false;
-          if (n.sectionKey !== activeFilter && n.section !== activeFilter) return false;
+          var urlMatch = n.url && n.url.indexOf('/' + activeFilter + '/') !== -1;
+          if (n.sectionKey !== activeFilter && n.section !== activeFilter && !urlMatch) return false;
         }
       }
       return true;
@@ -306,6 +348,8 @@
       ctx.globalAlpha = 1;
 
       // 2. 绘制节点
+      var hasSearch = searchQuery.length > 0;
+      var placedLabelBoxes = [];
       for (var j = 0; j < nodes.length; j++) {
         var n = nodes[j];
         if (!isNodeVisible(n)) continue;
@@ -313,7 +357,7 @@
         var isMatch = isNodeMatchSearch(n);
         var isHov = (n === activeNode);
         var isNeighbor = activeNode && activeNode.neighbors.has(n);
-        var dim = (activeNode && !isHov && !isNeighbor) || (!isMatch);
+        var dim = (activeNode && !isHov && !isNeighbor) || (hasSearch && !isMatch);
 
         var radius = (n.val || 8);
         var baseColor = n.type === 'tag' ? palette.nodeTag : palette.nodeArticle;
@@ -340,8 +384,9 @@
         ctx.strokeStyle = isDarkMode() ? 'rgba(255,255,255,0.4)' : 'rgba(0,0,0,0.15)';
         ctx.stroke();
 
-        // 绘制文字标签 (在缩放合适或高亮时显示)
-        var shouldShowLabel = showLabels && (transform.k > 0.85 || isHov || isNeighbor || isMatch || n.val > 14);
+        // 绘制文字标签：仅高优先级/放大/搜索/悬停时显示，并做屏幕碰撞去重防重叠与边缘裁切
+        var priorityLabel = isHov || isNeighbor || (hasSearch && isMatch);
+        var shouldShowLabel = showLabels && (priorityLabel || activeFilter !== 'all' || transform.k > 1.05 || n.val >= 11);
         if (shouldShowLabel && !dim) {
           var fontSize = Math.max(10, Math.min(14, 12 / transform.k));
           ctx.font = (n.type === 'tag' ? 'italic ' : '') + (isHov ? '600 ' : '500 ') + fontSize + 'px sans-serif';
@@ -352,15 +397,43 @@
           var titleStr = n.title;
           if (titleStr.length > 14 && !isHov) titleStr = titleStr.substring(0, 13) + '…';
 
-          // 光晕文字阴影保证可读性
-          ctx.fillStyle = palette.textHalo;
-          for (var dx = -1; dx <= 1; dx++) {
-            for (var dy = -1; dy <= 1; dy++) {
-              ctx.fillText(titleStr, n.x + dx, labelY + dy);
+          var sxCenter = n.x * transform.k + transform.x;
+          var syTop = labelY * transform.k + transform.y;
+          var boxW = Math.min(180, titleStr.length * 11 + 12);
+          var boxH = 18;
+          var inViewport = sxCenter > boxW * 0.45 && sxCenter < width - boxW * 0.45 && syTop > 6 && syTop < height - 24;
+
+          var overlaps = false;
+          if (!priorityLabel) {
+            if (!inViewport) {
+              overlaps = true;
+            } else {
+              var x1 = sxCenter - boxW / 2, x2 = sxCenter + boxW / 2;
+              var y1 = syTop - 2, y2 = syTop + boxH;
+              for (var b = 0; b < placedLabelBoxes.length; b++) {
+                var pb = placedLabelBoxes[b];
+                if (x1 < pb.x2 && x2 > pb.x1 && y1 < pb.y2 && y2 > pb.y1) {
+                  overlaps = true;
+                  break;
+                }
+              }
             }
           }
-          ctx.fillStyle = palette.text;
-          ctx.fillText(titleStr, n.x, labelY);
+
+          if (!overlaps) {
+            if (!priorityLabel) {
+              placedLabelBoxes.push({ x1: sxCenter - boxW / 2, x2: sxCenter + boxW / 2, y1: syTop - 2, y2: syTop + boxH });
+            }
+            // 光晕文字阴影保证可读性
+            ctx.fillStyle = palette.textHalo;
+            for (var dx = -1; dx <= 1; dx++) {
+              for (var dy = -1; dy <= 1; dy++) {
+                ctx.fillText(titleStr, n.x + dx, labelY + dy);
+              }
+            }
+            ctx.fillStyle = palette.text;
+            ctx.fillText(titleStr, n.x, labelY);
+          }
         }
       }
 
@@ -590,6 +663,7 @@
       btnToggleTags.addEventListener('click', function() {
         showTags = !showTags;
         this.classList.toggle('active', showTags);
+        updateStatsUI();
         restartSim();
       });
     }
@@ -614,6 +688,8 @@
         document.querySelectorAll('.zen-filter-chip').forEach(function(c) { c.classList.remove('active'); });
         this.classList.add('active');
         activeFilter = this.getAttribute('data-filter') || 'all';
+        updateStatsUI();
+        fitVisibleNodes();
         restartSim();
       });
     });

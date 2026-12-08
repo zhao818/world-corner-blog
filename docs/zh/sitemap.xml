@@ -150,14 +150,14 @@
     <xhtml:link rel="alternate" hreflang="zh-cn" href="https://worldcorner.xyz/posts/systems-thinking/"/>
   </url>
   <url>
+    <loc>https://worldcorner.xyz/categories/systems-thinking/</loc>
+    <lastmod>2026-06-27T00:00:00+00:00</lastmod>
+  </url>
+  <url>
     <loc>https://worldcorner.xyz/categories/</loc>
     <lastmod>2026-06-27T00:00:00+00:00</lastmod>
     <xhtml:link rel="alternate" hreflang="en-us" href="https://worldcorner.xyz/en/categories/"/>
     <xhtml:link rel="alternate" hreflang="zh-cn" href="https://worldcorner.xyz/categories/"/>
-  </url>
-  <url>
-    <loc>https://worldcorner.xyz/categories/systems-thinking/</loc>
-    <lastmod>2026-06-27T00:00:00+00:00</lastmod>
   </url>
   <url>
     <loc>https://worldcorner.xyz/posts/systems-thinking/2026-06-27-finale-inner-ruler/</loc>
@@ -464,9 +464,6 @@
     <lastmod>2026-03-28T22:30:00+08:00</lastmod>
     <xhtml:link rel="alternate" hreflang="en-us" href="https://worldcorner.xyz/en/posts/systems-thinking/2026-03-28-the-crisis-before-the-monsoon/"/>
     <xhtml:link rel="alternate" hreflang="zh-cn" href="https://worldcorner.xyz/posts/systems-thinking/2026-03-28-the-crisis-before-the-monsoon/"/>
-  </url>
-  <url>
-    <loc>https://worldcorner.xyz/posts/systems-thinking/wechat-intro-literary-happiness/</loc>
   </url>
   <url>
     <loc>https://worldcorner.xyz/stats/</loc>

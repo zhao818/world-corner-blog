@@ -9,11 +9,13 @@
 <meta name="description" content="症状
 
 你看到什么？
+
 Cloudreve 云盘通过 Cloudflare Tunnel 暴露到公网。上传一个 15MB 的文件，浏览器进度条走得很慢，大约 2 分钟后显示&quot;上传失败&quot;。Cloudreve 日志里看不到明显错误。
 换小文件（&lt;5MB）上传正常。大文件必挂。
 根因
 
 到底为什么出问题？
+
 请求链路：
 浏览器 → Cloudflare CDN (100s 超时) → cloudflared tunnel → Docker Cloudreve:5212
 Cloudflare 免费版 HTTP 代理有硬性 100 秒超时。Cloudreve 默认分块大小较大（如 25MB），在网络慢的情况下，单块上传耗时 125 秒，超过 100 秒限制后 Cloudflare 直接切断连接。
@@ -21,6 +23,7 @@ Cloudflare 免费版 HTTP 代理有硬性 100 秒超时。Cloudreve 默认分块
 修复
 
 怎么做？
+
 去 Cloudreve 后台调整存储策略的分块大小：
 
 登录 Cloudreve 管理后台（/admin）
@@ -31,8 +34,8 @@ Cloudflare 免费版 HTTP 代理有硬性 100 秒超时。Cloudreve 默认分块
 这样 15MB 文件分成 3 块上传，每块控制在 30-40 秒内，不会触发 100 秒限制。">
 <meta name="author" content="Tianbing Zhao">
 <link rel="canonical" href="https://worldcorner.xyz/pitfalls/pit-cloudreve-upload-timeout-cloudflare/">
-<link crossorigin="anonymous" href="/assets/css/stylesheet.ec0319f4165bf6af95f7278ad6d2d56bf84511ebcfc1e9ec4d6a5e8e29034914.css" integrity="sha256-7AMZ9BZb9q&#43;V9yeK1tLVa/hFEevPwensTWpejikDSRQ=" rel="preload stylesheet" as="style">
-<script defer crossorigin="anonymous" src="/assets/js/highlight.f413e19d0714851f6474e7ee9632408e58ac146fbdbe62747134bea2fa3415e0.js" integrity="sha256-9BPhnQcUhR9kdOfuljJAjlisFG&#43;9vmJ0cTS&#43;ovo0FeA="
+<link crossorigin="anonymous" href="/assets/css/stylesheet.e707ed783c4b1f0dfcff7a90a47a0eaca7b92b0d4898db117df22ba5c6179df7.css" integrity="sha256-5wfteDxLHw38/3qQpHoOrKe5Kw1ImNsRffIrpcYXnfc=" rel="preload stylesheet" as="style">
+<script defer crossorigin="anonymous" src="/assets/js/highlight.acb54fd32bbc1982428b8850317e45d076b95012730a5936667e6bc21777692a.js" integrity="sha256-rLVP0yu8GYJCi4hQMX5F0Ha5UBJzClk2Zn5rwhd3aSo="
     onload="hljs.initHighlightingOnLoad();"></script>
 <link rel="icon" href="https://worldcorner.xyz/favicon.ico">
 <link rel="icon" type="image/png" sizes="16x16" href="https://worldcorner.xyz/favicon-16x16.png">
@@ -47,34 +50,6 @@ Cloudflare 免费版 HTTP 代理有硬性 100 秒超时。Cloudreve 默认分块
         #theme-toggle,
         .top-link {
             display: none;
-        }
-
-    </style>
-    <style>
-        @media (prefers-color-scheme: dark) {
-            :root {
-                --theme: rgb(29, 30, 32);
-                --entry: rgb(46, 46, 51);
-                --primary: rgb(218, 218, 219);
-                --secondary: rgb(155, 156, 157);
-                --tertiary: rgb(65, 66, 68);
-                --content: rgb(196, 196, 197);
-                --hljs-bg: rgb(46, 46, 51);
-                --code-bg: rgb(55, 56, 62);
-                --border: rgb(51, 51, 51);
-            }
-
-            .list {
-                background: var(--theme);
-            }
-
-            .list:not(.dark)::-webkit-scrollbar-track {
-                background: 0 0;
-            }
-
-            .list:not(.dark)::-webkit-scrollbar-thumb {
-                border-color: var(--theme);
-            }
         }
 
     </style>
@@ -260,9 +235,9 @@ Cloudflare 免费版 HTTP 代理有硬性 100 秒超时。Cloudreve 默认分块
 
     var css = document.createElement('style');
     css.textContent = [
-      '.ai-tr-btn{position:fixed;right:18px;bottom:18px;z-index:99;padding:9px 14px;border-radius:999px;',
-      'border:1px solid var(--secondary,#999);background:var(--theme,#fafafa);color:var(--primary,#111);',
-      'font-size:14px;cursor:pointer;opacity:.92;box-shadow:0 2px 10px rgba(0,0,0,.15);}',
+      '.ai-tr-btn{position:fixed;right:16px;bottom:18px;z-index:99;height:38px;display:inline-flex;align-items:center;padding:0 14px;border-radius:999px;',
+      'border:1px solid var(--border,rgba(128,128,128,.35));background:var(--theme,#fafafa);color:var(--primary,#111);',
+      'font-size:13px;cursor:pointer;opacity:.92;box-shadow:0 2px 10px rgba(0,0,0,.12);backdrop-filter:blur(6px);}',
       '.ai-tr-btn:hover{opacity:1}',
       '@media(max-width:767px){.ai-tr-tools{display:flex;justify-content:flex-end;margin:0 0 12px}.ai-tr-btn{position:static;min-height:44px}}',
       '.ai-tr-btn:disabled{cursor:wait;opacity:.7}',
@@ -282,11 +257,13 @@ Cloudflare 免费版 HTTP 代理有硬性 100 秒超时。Cloudreve 默认分块
 <meta property="og:description" content="症状
 
 你看到什么？
+
 Cloudreve 云盘通过 Cloudflare Tunnel 暴露到公网。上传一个 15MB 的文件，浏览器进度条走得很慢，大约 2 分钟后显示&quot;上传失败&quot;。Cloudreve 日志里看不到明显错误。
 换小文件（&lt;5MB）上传正常。大文件必挂。
 根因
 
 到底为什么出问题？
+
 请求链路：
 浏览器 → Cloudflare CDN (100s 超时) → cloudflared tunnel → Docker Cloudreve:5212
 Cloudflare 免费版 HTTP 代理有硬性 100 秒超时。Cloudreve 默认分块大小较大（如 25MB），在网络慢的情况下，单块上传耗时 125 秒，超过 100 秒限制后 Cloudflare 直接切断连接。
@@ -294,6 +271,7 @@ Cloudflare 免费版 HTTP 代理有硬性 100 秒超时。Cloudreve 默认分块
 修复
 
 怎么做？
+
 去 Cloudreve 后台调整存储策略的分块大小：
 
 登录 Cloudreve 管理后台（/admin）
@@ -313,11 +291,13 @@ Cloudflare 免费版 HTTP 代理有硬性 100 秒超时。Cloudreve 默认分块
 <meta name="twitter:description" content="症状
 
 你看到什么？
+
 Cloudreve 云盘通过 Cloudflare Tunnel 暴露到公网。上传一个 15MB 的文件，浏览器进度条走得很慢，大约 2 分钟后显示&quot;上传失败&quot;。Cloudreve 日志里看不到明显错误。
 换小文件（&lt;5MB）上传正常。大文件必挂。
 根因
 
 到底为什么出问题？
+
 请求链路：
 浏览器 → Cloudflare CDN (100s 超时) → cloudflared tunnel → Docker Cloudreve:5212
 Cloudflare 免费版 HTTP 代理有硬性 100 秒超时。Cloudreve 默认分块大小较大（如 25MB），在网络慢的情况下，单块上传耗时 125 秒，超过 100 秒限制后 Cloudflare 直接切断连接。
@@ -325,6 +305,7 @@ Cloudflare 免费版 HTTP 代理有硬性 100 秒超时。Cloudreve 默认分块
 修复
 
 怎么做？
+
 去 Cloudreve 后台调整存储策略的分块大小：
 
 登录 Cloudreve 管理后台（/admin）
@@ -392,19 +373,9 @@ Cloudflare 免费版 HTTP 代理有硬性 100 秒超时。Cloudreve 默认分块
 </head>
 <body class="" id="top">
 <script>
-    (() => {
-        const media = window.matchMedia('(prefers-color-scheme: dark)');
-        const syncTheme = () => {
-            let choice;
-            try { choice = localStorage.getItem('pref-theme'); } catch {}
-            document.body.classList.toggle('dark', choice === 'dark' || (choice !== 'light' && media.matches));
-        };
-        syncTheme();
-        if (media.addEventListener) media.addEventListener('change', syncTheme);
-        else if (media.addListener) media.addListener(syncTheme);
-        window.addEventListener('storage', e => { if (e.key === 'pref-theme' || e.key === null) syncTheme(); });
-        window.addEventListener('pageshow', syncTheme);
-    })();
+    if (localStorage.getItem("pref-theme") === "dark") {
+        document.body.classList.add('dark');
+    }
 
 </script>
 
@@ -450,9 +421,21 @@ Cloudflare 免费版 HTTP 代理有硬性 100 秒超时。Cloudreve 默认分块
                 </a>
             </li>
             <li>
+                <a href="https://worldcorner.xyz/posts/" title="文章"
+                class="nav-btn nav-menu-posts">
+                    <span>文章</span>
+                </a>
+            </li>
+            <li>
                 <a href="https://worldcorner.xyz/graph/" title="星图"
                 class="nav-btn nav-menu-graph">
                     <span>星图</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://worldcorner.xyz/archives/" title="归档"
+                class="nav-btn nav-menu-archives">
+                    <span>归档</span>
                 </a>
             </li>
             <li>
@@ -488,19 +471,22 @@ document.addEventListener('click', function (e) {
   <div class="pitfall-body">
     <h2 id="症状">症状</h2>
 <blockquote>
-<p>你看到什么？</p></blockquote>
+<p>你看到什么？</p>
+</blockquote>
 <p>Cloudreve 云盘通过 Cloudflare Tunnel 暴露到公网。上传一个 15MB 的文件，浏览器进度条走得很慢，大约 2 分钟后显示&quot;上传失败&quot;。Cloudreve 日志里看不到明显错误。</p>
 <p>换小文件（&lt;5MB）上传正常。大文件必挂。</p>
 <h2 id="根因">根因</h2>
 <blockquote>
-<p>到底为什么出问题？</p></blockquote>
+<p>到底为什么出问题？</p>
+</blockquote>
 <p>请求链路：</p>
 <pre tabindex="0"><code>浏览器 → Cloudflare CDN (100s 超时) → cloudflared tunnel → Docker Cloudreve:5212
 </code></pre><p><strong>Cloudflare 免费版 HTTP 代理有硬性 100 秒超时</strong>。Cloudreve 默认分块大小较大（如 25MB），在网络慢的情况下，单块上传耗时 125 秒，超过 100 秒限制后 Cloudflare 直接切断连接。</p>
 <p>这不是 Cloudreve 的 bug，也不是网络问题——是 Cloudflare 免费版的<strong>硬限制</strong>。付费版可以调超时时间（最长 600 秒）。</p>
 <h2 id="修复">修复</h2>
 <blockquote>
-<p>怎么做？</p></blockquote>
+<p>怎么做？</p>
+</blockquote>
 <p>去 Cloudreve 后台调整存储策略的分块大小：</p>
 <ol>
 <li>登录 Cloudreve 管理后台（<code>/admin</code>）</li>
@@ -516,7 +502,8 @@ document.addEventListener('click', function (e) {
 </ul>
 <h2 id="怎么避免">怎么避免</h2>
 <blockquote>
-<p>下次怎么不踩？</p></blockquote>
+<p>下次怎么不踩？</p>
+</blockquote>
 <ol>
 <li><strong>算清楚链路超时</strong>：部署任何文件上传服务前，画出完整代理链路，确认每一跳的超时上限</li>
 <li><strong>分块大小公式</strong>：<code>分块大小(MB) &lt; (超时上限(秒) - 20秒余量) × 最慢上行速度(MB/s)</code></li>
@@ -555,6 +542,10 @@ document.addEventListener('click', function (e) {
 <footer class="footer">
     <span>&copy; 2026 <a href="https://worldcorner.xyz/">世界一隅</a></span>
     <span>
+        <a href="https://worldcorner.xyz/index.xml" title="RSS">RSS</a>
+        &middot;
+        <a href="/archives/">归档</a>
+        &middot;
         由
         <a href="https://gohugo.io/" rel="noopener noreferrer" target="_blank">Hugo</a> &
         <a href="https://github.com/adityatelange/hugo-PaperMod/" rel="noopener" target="_blank">PaperMod</a>
@@ -1198,7 +1189,7 @@ if (typeof navigator !== 'undefined' && 'serviceWorker' in navigator && /^https?
     var mybutton = document.getElementById("top-link");
     if (mybutton) {
         window.addEventListener('scroll', function () {
-            if (document.body.scrollTop > 800 || document.documentElement.scrollTop > 800) {
+            if (document.body.scrollTop > 1200 || document.documentElement.scrollTop > 1200) {
                 mybutton.style.visibility = "visible";
                 mybutton.style.opacity = "1";
             } else {
@@ -1220,6 +1211,53 @@ if (typeof navigator !== 'undefined' && 'serviceWorker' in navigator && /^https?
         }
     })
 
+</script>
+<script>
+    document.querySelectorAll('pre > code').forEach((codeblock) => {
+        const container = codeblock.parentNode.parentNode;
+
+        const copybutton = document.createElement('button');
+        copybutton.classList.add('copy-code');
+        copybutton.innerHTML = '复制';
+
+        function copyingDone() {
+            copybutton.innerHTML = '已复制！';
+            setTimeout(() => {
+                copybutton.innerHTML = '复制';
+            }, 2000);
+        }
+
+        copybutton.addEventListener('click', (cb) => {
+            if ('clipboard' in navigator) {
+                navigator.clipboard.writeText(codeblock.textContent);
+                copyingDone();
+                return;
+            }
+
+            const range = document.createRange();
+            range.selectNodeContents(codeblock);
+            const selection = window.getSelection();
+            selection.removeAllRanges();
+            selection.addRange(range);
+            try {
+                document.execCommand('copy');
+                copyingDone();
+            } catch (e) { };
+            selection.removeRange(range);
+        });
+
+        if (container.classList.contains("highlight")) {
+            container.appendChild(copybutton);
+        } else if (container.parentNode.firstChild == container) {
+            
+        } else if (codeblock.parentNode.parentNode.parentNode.parentNode.parentNode.nodeName == "TABLE") {
+            
+            codeblock.parentNode.parentNode.parentNode.parentNode.parentNode.appendChild(copybutton);
+        } else {
+            
+            codeblock.parentNode.appendChild(copybutton);
+        }
+    });
 </script>
 </body>
 </html>

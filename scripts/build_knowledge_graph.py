@@ -92,7 +92,13 @@ def get_rel_permalink(file_path):
         
     # 规整化连续斜杠
     permalink = re.sub(r'/+', '/', permalink)
-    return permalink, is_en, path_parts[0] if path_parts else "root"
+    if path_parts and path_parts[0] == "posts" and len(path_parts) > 1:
+        section_key = path_parts[1]
+    elif path_parts:
+        section_key = path_parts[0]
+    else:
+        section_key = "root"
+    return permalink, is_en, section_key
 
 def main():
     print("🚀 开始构建知识拓扑与双链关系网络...")

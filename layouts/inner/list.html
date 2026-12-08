@@ -1,6 +1,7 @@
 {{- define "main" }}
 {{- $isEn := eq .Lang "en" -}}
 {{- $all := site.RegularPages -}}
+{{- $allPosts := where site.RegularPages "Section" "posts" -}}
 {{- $sysSec := site.GetPage "posts/systems-thinking" -}}
 {{- $learnSec := site.GetPage "posts/learning" -}}
 {{- $toolSec := site.GetPage "posts/tooling" -}}
@@ -77,6 +78,9 @@
   <div class="zen-instant-source" id="zen-player-source">
     {{ if $isEn }}✦ Guide Core Synthesis · Echoes from <em>Inner Cultivation (Prologue)</em> &amp; <em>Outward Striving and Inward Settlement</em>{{ else }}✦ 导读核心提炼 · 意蕴源自《内心的修炼·序言》与《人生的向外与向内》{{ end }}
   </div>
+  <p style="font-size:0.82rem;color:var(--zen-ink-muted);margin:6px 0 10px;">
+    {{ if $isEn }}Sanctuary offers 3-minute daily audio previews &amp; deep reading; visit the Audiobook Hall below for all 9 complete audiobooks.{{ else }}说明：静室提供每日三分钟原声试听与深度阅读；收听九部完整有声书全集请进入下方「听书馆」。{{ end }}
+  </p>
 
   <!-- 真实音频播放器 -->
   <audio id="zen-mini-audio" class="zen-player-audio" controls preload="none" src="/audio/neixin/01.mp3"></audio>
@@ -181,7 +185,7 @@
       <h2><span>📚</span> {{ if $isEn }}Gateway Guides · Rebuild Inner Order{{ else }}新人入门 · 认知基建精选{{ end }}</h2>
       <p class="zen-gateway-sub">{{ if $isEn }}Three foundational guides to begin with: identify friction, master real rest, anchor yourself{{ else }}从这三篇开始，读懂向内安顿与系统思维：辨识内耗、真实回血、安顿自心{{ end }}</p>
     </div>
-    <a href="{{ if $isEn }}/en/archives/{{ else }}/archives/{{ end }}" class="zen-wing-more">{{ if $isEn }}All essays ({{ len $all }}) →{{ else }}全部文章 ({{ len $all }}) →{{ end }}</a>
+    <a href="{{ if $isEn }}/en/archives/{{ else }}/archives/{{ end }}" class="zen-wing-more">{{ if $isEn }}All essays ({{ len $allPosts }}) →{{ else }}全部文章 ({{ len $allPosts }}) →{{ end }}</a>
   </div>
 
   <!-- 接着上次读提示条 (若存在localStorage) -->
@@ -321,9 +325,9 @@
       <div class="zen-atlas-col">
         <h4><span>📖</span> {{ if $isEn }}Intellectual Core{{ else }}思想书房{{ end }}</h4>
         <ul>
-          <li><a href="{{ if $isEn }}/en/posts/systems-thinking/{{ else }}/posts/systems-thinking/{{ end }}">{{ if $isEn }}Systems Thinking{{ else }}系统思维 (8篇){{ end }}</a></li>
-          <li><a href="{{ if $isEn }}/en/posts/learning/{{ else }}/posts/learning/{{ end }}">{{ if $isEn }}Learning Methods{{ else }}学习方法 (3篇){{ end }}</a></li>
-          <li><a href="{{ if $isEn }}/en/posts/tooling/{{ else }}/posts/tooling/{{ end }}">{{ if $isEn }}Productivity Tooling{{ else }}效率工具 (2篇){{ end }}</a></li>
+          <li><a href="{{ if $isEn }}/en/posts/systems-thinking/{{ else }}/posts/systems-thinking/{{ end }}">{{ if $isEn }}Systems Thinking{{ else }}系统思维{{ with $sysSec }} ({{ len .RegularPages }}篇){{ end }}{{ end }}</a></li>
+          <li><a href="{{ if $isEn }}/en/posts/learning/{{ else }}/posts/learning/{{ end }}">{{ if $isEn }}Learning Methods{{ else }}学习方法{{ with $learnSec }} ({{ len .RegularPages }}篇){{ end }}{{ end }}</a></li>
+          <li><a href="{{ if $isEn }}/en/posts/tooling/{{ else }}/posts/tooling/{{ end }}">{{ if $isEn }}Productivity Tooling{{ else }}效率工具{{ with $toolSec }} ({{ len .RegularPages }}篇){{ end }}{{ end }}</a></li>
           <li><a href="{{ if $isEn }}/en/collections/{{ else }}/collections/{{ end }}">{{ if $isEn }}Featured Collections{{ else }}精选合集 (专题){{ end }}</a></li>
         </ul>
       </div>
