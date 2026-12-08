@@ -13,8 +13,8 @@
   <link rel="manifest" href="manifest.json?v=wc-brand1">
   <link rel="icon" href="/math/icon-192.png?v=wc-brand1" type="image/png" sizes="192x192">
   <link rel="apple-touch-icon" sizes="180x180" href="/math/apple-touch-icon.png?v=wc-brand1">
-  <link rel="stylesheet" href="styles.css?v=be89b9a1">
-  <link rel="stylesheet" href="party.css?v=math-20261206-ui3">
+  <link rel="stylesheet" href="styles.css?v=261eb05c">
+  <link rel="stylesheet" href="party.css?v=fbee0491">
 <link rel="stylesheet" href="/js/wc-share-app.css?v=20261207-web-only1">
 <script src="/js/wc-share-app.js?v=20261207-web-only1" defer></script>
 </head>
@@ -116,7 +116,7 @@
             <div class="party-map-egg-ico" id="party-map-egg-ico" aria-hidden="true"></div>
             <div>
               <span class="party-map-kicker">NEW · 数学派对</span>
-              <h3 class="party-map-title">Q弹竞速 · 组队PK比成绩</h3>
+              <h3 class="party-map-title"><span class="nowrap-seg">Q弹竞速</span> · <span class="nowrap-seg">组队PK比成绩</span></h3>
               <p class="party-map-sub">元气中文配音 · 4种AI陪练 · 1v1/2v2好友房 · 幽灵挑战</p>
             </div>
           </div>
@@ -124,6 +124,18 @@
             🎉 开跑
           </button>
         </div>
+
+        <!-- 独立栏目：沙盘互动动画演示 -->
+        <section class="sandbox-anim-section" id="sandbox-anim-section" aria-label="沙盘互动动画">
+          <div class="sa-section-head">
+            <div>
+              <h3 class="sa-section-title">🎬 沙盘互动动画</h3>
+              <p class="sa-section-sub">数轴、可展开棱柱、等式天平与函数图像 · 可播放/暂停/调速/调参</p>
+            </div>
+            <button type="button" class="sa-all-btn" id="btn-open-all-anims">全部动画 →</button>
+          </div>
+          <div class="sa-rail" id="sandbox-anim-rail" role="list"></div>
+        </section>
 
         <!-- V3: 3D/2D 视图切换与三维交互世界沙盘 -->
         <div class="map-mode-bar">
@@ -145,6 +157,15 @@
             <button type="button" class="hud-chip" data-fly-unit="u1_ratios">🌊 苦海</button>
             <button type="button" class="hud-chip" data-fly-unit="u2_negatives">❄️ 寒渊</button>
             <button type="button" class="hud-chip" data-fly-unit="u3_equations">⛰️ 泰山</button>
+          </div>
+
+          <!-- 单元层快速跳转抽屉（点击左下角「第 X 层 / 共 N 层 ▾」或全部单元按钮展开） -->
+          <div class="map3d-layer-sheet" id="map3d-layer-sheet" hidden>
+            <div class="map3d-layer-head">
+              <span>选择沙盘楼层 / 单元</span>
+              <button type="button" class="map3d-layer-close" id="btn-layer-sheet-close" aria-label="关闭楼层列表">✕</button>
+            </div>
+            <div class="map3d-layer-list" id="map3d-layer-list"></div>
           </div>
 
           <!-- 右侧镜头控制钮 -->
@@ -169,6 +190,7 @@
             </div>
             <div class="map3d-pop-actions">
               <button type="button" class="btn-3d btn-green full-btn" id="btn-pop3d-play">进入本关闯关 →</button>
+              <button type="button" class="btn-outline full-btn map3d-pop-anim-btn" id="btn-pop3d-anim">🎬 看本关沙盘动画</button>
             </div>
           </div>
         </div>
@@ -445,6 +467,16 @@
             </div>
             <div class="setting-row">
               <div>
+                <div class="setting-name">微课语音与同步字幕</div>
+                <div class="setting-desc">微课卡与沙盘动画支持中文语音朗读及字幕高亮</div>
+              </div>
+              <label class="switch">
+                <input type="checkbox" id="toggle-lesson-voice" checked>
+                <span class="slider"></span>
+              </label>
+            </div>
+            <div class="setting-row">
+              <div>
                 <div class="setting-name">自动跳过已读微课卡</div>
                 <div class="setting-desc">重玩已通关关卡时直接进入答题</div>
               </div>
@@ -534,13 +566,17 @@
       <div class="lesson-card-scroll">
         <div class="lesson-kicker" id="lesson-kicker">第 1 单元 · 第 1 关</div>
         <h2 class="lesson-title" id="lesson-title">认识“比”</h2>
+        <div class="lesson-overview-bar" id="lesson-overview-bar">本关学习核心概念 · 完成后开始闯关</div>
+        <div class="lesson-speech-bar" id="lesson-speech-bar" hidden></div>
         <div class="lesson-mascot-row">
           <div class="lesson-mascot" id="lesson-mascot"></div>
           <div class="lesson-bubble" id="lesson-intro">核心直觉说明</div>
         </div>
+        <div class="lesson-visual" id="lesson-visual" hidden></div>
         <div class="lesson-formula-box" id="lesson-formula"></div>
         <div class="lesson-example-box" id="lesson-example"></div>
         <div class="lesson-tip-box" id="lesson-tip"></div>
+        <button type="button" class="btn-outline full-btn lesson-anim-btn" id="btn-lesson-anim">🎬 打开本关互动沙盘动画</button>
       </div>
       <div class="play-footer">
         <button type="button" class="btn-3d btn-green full-btn" id="btn-start-quiz">
@@ -688,11 +724,14 @@
     </div>
   </div>
 
-  <!-- 悬浮 AI 数学助教入口（循循善诱 · 答有所问） -->
-  <button type="button" class="tutor-fab" id="btn-tutor-fab" aria-label="打开 AI 数学助教">
-    <span class="tutor-fab-ico">🦊</span>
-    <span class="tutor-fab-txt">AI 助教</span>
-  </button>
+  <!-- 悬浮 AI 数学助教入口（可收起 · 可拖动 · 循循善诱） -->
+  <div class="tutor-fab-wrap" id="tutor-fab-wrap">
+    <button type="button" class="tutor-fab" id="btn-tutor-fab" aria-label="打开 AI 数学助教">
+      <span class="tutor-fab-ico">🦊</span>
+      <span class="tutor-fab-txt">AI 助教</span>
+    </button>
+    <button type="button" class="tutor-fab-toggle" id="btn-tutor-fab-toggle" aria-label="收起 AI 助教按钮" title="收起/展开">−</button>
+  </div>
 
   <!-- AI 数学助教底部抽屉 -->
   <div id="tutor-backdrop" class="tutor-backdrop" hidden>
@@ -727,19 +766,20 @@
   <script src="js/app-update.js?v=math-20261207-upd2" defer></script>
   <script src="js/sound.js?v=math-20261205-release1"></script>
   <script src="js/study-membership.js?v=math-20261206-study1"></script>
-  <script src="js/storage.js?v=e3939587"></script>
-  <script src="js/content-index.js?v=mxakh823"></script>
+  <script src="js/storage.js?v=4108051d"></script>
+  <script src="js/content-index.js?v=f78883d0"></script>
   <script src="js/curriculum.js?v=math-20261206-experience1"></script>
   <script src="js/rewards.js?v=math-20261206-study1"></script>
   <script src="js/world.js?v=math-20261205-release1"></script>
-  <script src="js/map3d.js?v=720d0b9c"></script>
-  <script src="js/map2d.js?v=math-20261205-release1"></script>
+  <script src="js/map3d.js?v=27848d2b"></script>
+  <script src="js/map2d.js?v=a7655066"></script>
   <script src="js/engine.js?v=math-20261207-keypad2"></script>
-  <script src="js/content-core.js?v=20261207-notation1"></script>
+  <script src="js/content-core.js?v=2e314d2f"></script>
   <script src="js/vendor/katex-0.19.1.min.js"></script>
-  <script src="js/scratchpad.js?v=f7d809fa"></script>
-  <script src="js/placement.js?v=5320550d"></script>
-  <script src="js/tutor.js?v=math-20261207-tutor1"></script>
+  <script src="js/scratchpad.js?v=eab30cd8"></script>
+  <script src="js/placement.js?v=5f721e3f"></script>
+  <script src="js/sandbox-anim.js?v=22baba72"></script>
+  <script src="js/tutor.js?v=9494b101"></script>
   <script src="js/party/scoring.js?v=20261202p2"></script>
   <script src="js/party/costumes.js?v=math-20261206-experience1"></script>
   <script src="/js/engagement.v1.js"></script>
@@ -747,7 +787,7 @@
   <script src="js/forum-entry.js?v=20261206-ui3"></script>
   <script src="js/feedback-viewport.js?v=20261206-ui3"></script>
   <script src="js/retry-insight.js?v=20261206-ui3"></script>
-  <script src="js/app.js?v=50c532d7"></script>
+  <script src="js/app.js?v=d166994e"></script>
 <script defer src="/js/android-device.v1.js"></script>
 </body>
 </html>

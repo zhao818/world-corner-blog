@@ -40,9 +40,15 @@
 
 .party-map-title {
   margin: 0;
-  font-size: 16px;
+  font-size: clamp(14px, 3.8vw, 15.5px);
+  line-height: 1.3;
   font-weight: 900;
   color: #1e293b;
+  text-wrap: balance;
+}
+.party-map-title .nowrap-seg {
+  display: inline-block;
+  white-space: nowrap;
 }
 
 .party-map-sub {

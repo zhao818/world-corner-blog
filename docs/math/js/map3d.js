@@ -125,8 +125,10 @@
     var skin = options.skin === 'galaxy' ? 'galaxy' : 'ascend';
     var onSelect = typeof options.onSelectLevel === 'function' ? options.onSelectLevel : function () {};
     var onHover = typeof options.onHoverChange === 'function' ? options.onHoverChange : function () {};
+    var onToggleLayerMenu = typeof options.onToggleLayerMenu === 'function' ? options.onToggleLayerMenu : null;
     var destroyed = false;
     var rafId = 0;
+    var celebration = null;
     var width = 1, height = 1, dpr = 1;
     var now = 0, lastFrame = 0;
     var hoverLevel = null;
@@ -664,22 +666,22 @@
     function drawBackdrop() {
       var galaxy = skin === 'galaxy';
       var sky = ctx.createLinearGradient(0, 0, 0, height);
-      sky.addColorStop(0, galaxy ? '#080e26' : '#132747');
-      sky.addColorStop(0.63, galaxy ? '#171d46' : '#225775');
-      sky.addColorStop(1, galaxy ? '#35295c' : '#927777');
+      sky.addColorStop(0, galaxy ? '#101b42' : '#1b4776');
+      sky.addColorStop(0.58, galaxy ? '#232d68' : '#347ea6');
+      sky.addColorStop(1, galaxy ? '#49387c' : '#d9b68c');
       ctx.fillStyle = sky;
       ctx.fillRect(0, 0, width, height);
       var mist = ctx.createRadialGradient(width * 0.68, height * 0.68, 1,
         width * 0.68, height * 0.68, Math.max(width, height) * 0.72);
-      mist.addColorStop(0, galaxy ? 'rgba(155,109,249,.28)' : 'rgba(255,202,146,.29)');
-      mist.addColorStop(1, 'rgba(255,217,182,0)');
+      mist.addColorStop(0, galaxy ? 'rgba(176,138,255,.34)' : 'rgba(255,222,175,.38)');
+      mist.addColorStop(1, 'rgba(255,226,188,0)');
       ctx.fillStyle = mist;
       ctx.fillRect(0, 0, width, height);
       ctx.save();
       for (var i = 0; i < (galaxy ? 90 : 36); i++) {
         var x = hash(i * 2 + 30) * width, y = hash(i * 2 + 91) * height;
-        ctx.globalAlpha = 0.12 + hash(i + 7) * (galaxy ? 0.55 : 0.28);
-        ctx.fillStyle = i % 8 ? '#c5edff' : '#ffe6af';
+        ctx.globalAlpha = 0.16 + hash(i + 7) * (galaxy ? 0.55 : 0.3);
+        ctx.fillStyle = i % 8 ? '#d6f3ff' : '#ffedb8';
         ctx.fillRect(x, y, i % 8 ? 1 : 2, i % 8 ? 1 : 2);
         if (galaxy && i % 16 === 0) {
           ctx.fillRect(x - 2, y + 0.5, 6, 1);
@@ -728,8 +730,14 @@
           screenPoly(face.geometry.pts, face.geometry.fill, alpha);
         });
         var current = active && active.unitIndex === island.index;
-        var edge = current ? '#b5ffdd' : island.palette[4];
-        projectPath(island.rim, edge, current ? 2 : 1, alpha * (current ? 0.95 : 0.67));
+        var clearedOnIsland = island.nodes.filter(function (nd) { return !!(completed && completed[nd.level.id]); }).length;
+        var islandRatio = island.nodes.length ? clearedOnIsland / island.nodes.length : 0;
+        var edge = current ? '#b5ffdd' : (islandRatio > 0 ? '#fde68a' : island.palette[4]);
+        projectPath(island.rim, edge, current ? 2.2 : 1.2, alpha * (current ? 0.96 : 0.78));
+        if (islandRatio > 0 && island.rim && island.rim.length > 2) {
+          var arcLimit = Math.max(2, Math.round(island.rim.length * islandRatio));
+          projectPath(island.rim.slice(0, arcLimit), '#fde047', 2.8, alpha * 0.85, [], '#fde047', false);
+        }
         if (focus === island && island.nodes.length > 1) {
           var track = [];
           for (var k = 0; k <= 36; k++) {
@@ -890,20 +898,24 @@
 
     function drawProgress() {
       if (islands.length < 2) return;
+      var focused = viewedUnit && islandFor(viewedUnit);
       var current = levelById[nextLevelId];
-      var index = current ? current.unitIndex : 0;
+      var index = focused ? focused.index : (current ? current.unitIndex : 0);
       ctx.save();
       ctx.font = '700 11px system-ui, sans-serif';
-      var text = '第 ' + (index + 1) + ' 层 / 共 ' + islands.length + ' 层';
-      var w = ctx.measureText(text).width + 20, y = height - 66;
-      progressRect = { x: 11, y: y, w: w, h: 22, priority: 4 };
-      roundRect(11, y, w, 22, 7);
-      ctx.fillStyle = 'rgba(11,24,45,.86)';
+      var text = '第 ' + (index + 1) + ' 层 / 共 ' + islands.length + ' 层 ▾';
+      var w = ctx.measureText(text).width + 22, y = height - 66;
+      progressRect = { x: 11, y: y, w: w, h: 24, priority: 4 };
+      roundRect(11, y, w, 24, 8);
+      ctx.fillStyle = 'rgba(11,24,45,.90)';
       ctx.fill();
+      ctx.strokeStyle = 'rgba(182,226,255,.45)';
+      ctx.lineWidth = 1;
+      ctx.stroke();
       ctx.fillStyle = '#e6f5ff';
       ctx.textAlign = 'left';
       ctx.textBaseline = 'middle';
-      ctx.fillText(text, 21, y + 11.5);
+      ctx.fillText(text, 21, y + 12.5);
       ctx.restore();
     }
 
@@ -1027,6 +1039,34 @@
       }
       drawCurrentBubble();
       drawLabels();
+      if (celebration && celebration.levelId) {
+        var cNode = levelById[celebration.levelId];
+        var cPt = cNode ? project(cNode.crown) : null;
+        if (cPt) {
+          var cp = clamp(celebration.elapsed / celebration.duration, 0, 1);
+          var ringR = 14 + cp * 42;
+          ctx.save();
+          ctx.globalAlpha = (1 - cp) * 0.85;
+          ctx.strokeStyle = '#fde047';
+          ctx.lineWidth = 3;
+          ctx.beginPath();
+          ctx.moveTo(cPt.x + ringR, cPt.y);
+          for (var a = 1; a <= 16; a++) {
+            var ang = a * TAU / 16;
+            ctx.lineTo(cPt.x + Math.cos(ang) * ringR, cPt.y + Math.sin(ang) * ringR);
+          }
+          ctx.stroke();
+          for (var sp = 0; sp < 6; sp++) {
+            var sa = sp * TAU / 6 + cp * 2.4;
+            var sr = 10 + cp * 34;
+            var sx = cPt.x + Math.cos(sa) * sr;
+            var sy = cPt.y + Math.sin(sa) * sr * 0.65 - cp * 18;
+            ctx.fillStyle = sp % 2 ? '#a7f3d0' : '#fef08a';
+            ctx.fillRect(sx - 2.5, sy - 2.5, 5, 5);
+          }
+          ctx.restore();
+        }
+      }
       if (legacy) drawHud();
     }
 
@@ -1065,8 +1105,12 @@
         movement.yaw = Math.abs(movement.yaw) > 0.0002 ? movement.yaw * 0.84 : 0;
         movement.rise = Math.abs(movement.rise) > 0.001 ? movement.rise * 0.84 : 0;
       }
+      if (celebration) {
+        celebration.elapsed += dt;
+        if (celebration.elapsed >= celebration.duration) celebration = null;
+      }
       draw();
-      if (flight || movement.yaw || movement.rise) invalidate();
+      if (flight || movement.yaw || movement.rise || celebration) invalidate();
       else lastFrame = 0;
     }
 
@@ -1097,12 +1141,17 @@
       if (best) return best;
       return near ? { node: near.node, state: near.state, near: true } : null;
     }
+    function hitProgress(x, y) {
+      return progressRect && x >= progressRect.x && x <= progressRect.x + progressRect.w &&
+        y >= progressRect.y && y <= progressRect.y + progressRect.h;
+    }
     function hitTest(x, y) { var h = nodeAt(x, y); return h ? h.node.level : null; }
     function updateHover(x, y) {
-      var hit = nodeAt(x, y), level = hit ? hit.node.level : null;
+      var onLayer = hitProgress(x, y);
+      var hit = onLayer ? null : nodeAt(x, y), level = hit ? hit.node.level : null;
+      if (canvas.style) canvas.style.cursor = (onLayer || level) ? 'pointer' : 'grab';
       if (level !== hoverLevel) {
         hoverLevel = level;
-        if (canvas.style) canvas.style.cursor = level ? 'pointer' : 'grab';
         onHover(level);
         invalidate();
       }
@@ -1165,10 +1214,15 @@
         var rect = canvas.getBoundingClientRect ? canvas.getBoundingClientRect() : { left: 0, top: 0 };
         var x = e.clientX - rect.left, y = e.clientY - rect.top;
         if (!wasDrag.moved) {
-          var hit = nodeAt(x, y, true);
-          // 全景里点到远处岛上的灯塔：先飞到那座岛，再在近景里挑关卡
-          if (hit && hit.near) focusUnit(hit.node.unit.id);
-          else select(hit, x, y);
+          if (hitProgress(x, y) && onToggleLayerMenu) {
+            var curIdx = viewedUnit && islandFor(viewedUnit) ? islandFor(viewedUnit).index : ((levelById[nextLevelId] && levelById[nextLevelId].unitIndex) || 0);
+            onToggleLayerMenu({ currentIndex: curIdx, units: units });
+          } else {
+            var hit = nodeAt(x, y, true);
+            // 全景里点到远处岛上的灯塔：先飞到那座岛，再在近景里挑关卡
+            if (hit && hit.near) focusUnit(hit.node.unit.id);
+            else select(hit, x, y);
+          }
         }
         drag = null;
       }
@@ -1404,8 +1458,17 @@
       pointerMap = Object.create(null); drag = null; pinch = null; flight = null;
     }
 
+    function celebrateLevel(levelId) {
+      if (destroyed || !levelId) return;
+      var target = levelById[levelId];
+      if (target && target.unit) focusUnit(target.unit.id);
+      celebration = { levelId: levelId, elapsed: 0, duration: 1800 };
+      invalidate();
+    }
+
     var controller = { setSkin: setSkin, updateData: updateData, focusCurrent: focusCurrent, focusUnit: focusUnit,
-      resetCamera: resetCamera, zoomBy: zoomBy, resize: resize, destroy: destroy, hitTest: hitTest };
+      resetCamera: resetCamera, zoomBy: zoomBy, resize: resize, destroy: destroy, hitTest: hitTest,
+      celebrateLevel: celebrateLevel };
     flatten();
     resize();
     return controller;

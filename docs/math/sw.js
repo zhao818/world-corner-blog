@@ -1,5 +1,5 @@
 /* 数学冒险离线缓存 Service Worker（纯本地运算题库支持断网闯关，API 走实时网络） */
-const CACHE_NAME = 'wc-math-shell-9f921995ec';
+const CACHE_NAME = 'wc-math-shell-472e61f113';
 const PRECACHE_URLS = [
   './',
   './index.html',
@@ -20,6 +20,7 @@ const PRECACHE_URLS = [
   './js/content-core.js',
   './js/scratchpad.js',
   './js/placement.js',
+  './js/sandbox-anim.js',
   './js/tutor.js',
   './js/peer-hints.js',
   './js/forum-entry.js',
