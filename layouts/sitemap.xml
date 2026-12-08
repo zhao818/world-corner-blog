@@ -28,4 +28,7 @@
   {{- end }}
   {{- end }}
   {{- end }}
+  {{- if eq .Site.Language.Lang "zh" }}
+  <url><loc>{{ "reading-guide/" | absURL }}</loc></url>
+  {{- end }}
 </urlset>
