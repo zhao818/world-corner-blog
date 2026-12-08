@@ -56,11 +56,11 @@ aliases:
 
 ## 相关阅读
 
-- 《人生的向外与向内》——注意力向外还是向内：/posts/systems-thinking/outward-and-inward/
-- 《新加坡的两种安全战略》——同样在问"安全值得付出多大代价"：/posts/era-observation/2026-12-08-singapore-strategies/
-- 《科学不只是赚钱的工具》——当"保护"变成监控和控制：/posts/era-observation/2026-12-08-how-to-save-science/
+- [《人生的向外与向内》](/posts/systems-thinking/outward-and-inward/)——注意力向外还是向内
+- [《新加坡的两种安全战略》](/posts/era-observation/2026-12-08-singapore-strategies/)——同样在问"安全值得付出多大代价"
+- [《科学不只是赚钱的工具》](/posts/era-observation/2026-12-08-how-to-save-science/)——当"保护"变成监控和控制
 
 ## 说明
 
 - 以上数字和研究结论都来自原文引用。
-- 原文链接：https://www.bostonreview.net/articles/is-it-the-phones/
+- 原文链接：[Boston Review 原文](https://www.bostonreview.net/articles/is-it-the-phones/)

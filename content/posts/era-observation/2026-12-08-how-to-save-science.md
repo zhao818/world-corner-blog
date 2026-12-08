@@ -101,11 +101,11 @@ aliases:
 
 ## 相关阅读
 
-- 《新加坡的两种安全战略》——技术能实现的目标，值不值得社会付出代价：/posts/era-observation/2026-12-08-singapore-strategies/
-- 《真的是手机造成的吗？》——当"保护"变成监控，代价由谁付：/posts/era-observation/2026-12-08-is-it-the-phones/
-- 《学习的本质，是为内心「重新索引」》——把碎片信息变成自己的知识结构：/posts/learning/2026-05-01-learning-as-kernel-reconstruction/
+- [《新加坡的两种安全战略》](/posts/era-observation/2026-12-08-singapore-strategies/)——技术能实现的目标，值不值得社会付出代价
+- [《真的是手机造成的吗？》](/posts/era-observation/2026-12-08-is-it-the-phones/)——当"保护"变成监控，代价由谁付
+- [《学习的本质，是为内心「重新索引」》](/posts/learning/2026-05-01-learning-as-kernel-reconstruction/)——把碎片信息变成自己的知识结构
 
 ## 说明
 
 - 以上数字和结论都来自原文引用。
-- 原文链接：https://www.bostonreview.net/forum/how-to-save-science/
+- 原文链接：[Boston Review 原文](https://www.bostonreview.net/forum/how-to-save-science/)

@@ -74,11 +74,11 @@ aliases:
 
 ## 相关阅读
 
-- 《真的是手机造成的吗？》——道德恐慌也是一笔"花大钱买安心"的账：/posts/era-observation/2026-12-08-is-it-the-phones/
-- 《科学不只是赚钱的工具》——公共品的钱该怎么花、谁说了算：/posts/era-observation/2026-12-08-how-to-save-science/
-- 静室 · 灵魂36问——"你正在为何种'虚假的安全感'持续消耗生命？"：/inner/
+- [《真的是手机造成的吗？》](/posts/era-observation/2026-12-08-is-it-the-phones/)——道德恐慌也是一笔"花大钱买安心"的账
+- [《科学不只是赚钱的工具》](/posts/era-observation/2026-12-08-how-to-save-science/)——公共品的钱该怎么花、谁说了算
+- [静室 · 灵魂36问](/inner/)——"你正在为何种'虚假的安全感'持续消耗生命？"
 
 ## 说明
 
 - 以上数字和结论都来自原文引用。
-- 原文链接：https://aeon.co/essays/did-singapore-go-wrong-in-its-quest-for-food-security
+- 原文链接：[Aeon 原文](https://aeon.co/essays/did-singapore-go-wrong-in-its-quest-for-food-security)
