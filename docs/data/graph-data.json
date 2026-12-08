@@ -1,10 +1,10 @@
 {
   "generatedAt": "2026-11-08",
   "stats": {
-    "articlesCount": 83,
-    "tagsCount": 168,
-    "nodesCount": 251,
-    "linksCount": 295,
+    "articlesCount": 84,
+    "tagsCount": 171,
+    "nodesCount": 255,
+    "linksCount": 300,
     "backlinksArticlesCount": 8
   },
   "nodes": [
@@ -1446,6 +1446,27 @@
       "outgoingCount": 3
     },
     {
+      "id": "/posts/era-observation/2026-12-08-how-to-save-science/",
+      "title": "科学不只是赚钱的工具，更是民主的前提——读 Boston Review《How to Save Science》",
+      "url": "/posts/era-observation/2026-12-08-how-to-save-science/",
+      "type": "article",
+      "lang": "zh",
+      "section": "posts",
+      "sectionKey": "posts",
+      "tags": [
+        "科学",
+        "公共品",
+        "民主",
+        "时代观察",
+        "认知成长"
+      ],
+      "date": "2026-12-08",
+      "description": "深读笔记 · Boston Review《How to Save Science》（Zeynep Pamuk，2026-08-25）：特朗普政府的打击只是导火索，战后科学资助模式本身就缺少民主正当性；作者主张把科学真正变成公共品，让公众参与决定研究方向。",
+      "val": 6,
+      "incomingCount": 0,
+      "outgoingCount": 0
+    },
+    {
       "id": "/posts/era-observation/2026-09-03-trust-ethics-addendum/",
       "title": "伦理总在迟到，社会总在重造它：信任·伦理篇补遗",
       "url": "/posts/era-observation/2026-09-03-trust-ethics-addendum/",
@@ -2802,16 +2823,16 @@
       "title": "#时代观察",
       "type": "tag",
       "name": "时代观察",
-      "val": 16.0,
-      "count": 8
+      "val": 17.5,
+      "count": 9
     },
     {
       "id": "tag:认知成长",
       "title": "#认知成长",
       "type": "tag",
       "name": "认知成长",
-      "val": 16.0,
-      "count": 8
+      "val": 17.5,
+      "count": 9
     },
     {
       "id": "tag:信任危机",
@@ -2898,6 +2919,30 @@
       "title": "#伪需求",
       "type": "tag",
       "name": "伪需求",
+      "val": 5.5,
+      "count": 1
+    },
+    {
+      "id": "tag:科学",
+      "title": "#科学",
+      "type": "tag",
+      "name": "科学",
+      "val": 5.5,
+      "count": 1
+    },
+    {
+      "id": "tag:公共品",
+      "title": "#公共品",
+      "type": "tag",
+      "name": "公共品",
+      "val": 5.5,
+      "count": 1
+    },
+    {
+      "id": "tag:民主",
+      "title": "#民主",
+      "type": "tag",
+      "name": "民主",
       "val": 5.5,
       "count": 1
     },
@@ -4293,7 +4338,7 @@
     },
     {
       "source": "/en/posts/era-observation/2026-09-02-trust-ethics/",
-      "target": "/posts/era-observation/2026-08-31-trust-crisis-group-side/",
+      "target": "/posts/era-observation/2026-09-03-trust-ethics-addendum/",
       "type": "link",
       "weight": 2.0
     },
@@ -4305,7 +4350,7 @@
     },
     {
       "source": "/en/posts/era-observation/2026-09-02-trust-ethics/",
-      "target": "/posts/era-observation/2026-09-03-trust-ethics-addendum/",
+      "target": "/posts/era-observation/2026-08-31-trust-crisis-group-side/",
       "type": "link",
       "weight": 2.0
     },
@@ -4514,10 +4559,34 @@
       "weight": 0.8
     },
     {
-      "source": "/posts/era-observation/2026-09-03-trust-ethics-addendum/",
-      "target": "/posts/era-observation/2026-09-02-trust-ethics/",
-      "type": "link",
-      "weight": 2.0
+      "source": "/posts/era-observation/2026-12-08-how-to-save-science/",
+      "target": "tag:科学",
+      "type": "tag-link",
+      "weight": 0.8
+    },
+    {
+      "source": "/posts/era-observation/2026-12-08-how-to-save-science/",
+      "target": "tag:公共品",
+      "type": "tag-link",
+      "weight": 0.8
+    },
+    {
+      "source": "/posts/era-observation/2026-12-08-how-to-save-science/",
+      "target": "tag:民主",
+      "type": "tag-link",
+      "weight": 0.8
+    },
+    {
+      "source": "/posts/era-observation/2026-12-08-how-to-save-science/",
+      "target": "tag:时代观察",
+      "type": "tag-link",
+      "weight": 0.8
+    },
+    {
+      "source": "/posts/era-observation/2026-12-08-how-to-save-science/",
+      "target": "tag:认知成长",
+      "type": "tag-link",
+      "weight": 0.8
     },
     {
       "source": "/posts/era-observation/2026-09-03-trust-ethics-addendum/",
@@ -4528,6 +4597,12 @@
     {
       "source": "/posts/era-observation/2026-09-03-trust-ethics-addendum/",
       "target": "/posts/era-observation/2026-08-31-trust-crisis-group-side/",
+      "type": "link",
+      "weight": 2.0
+    },
+    {
+      "source": "/posts/era-observation/2026-09-03-trust-ethics-addendum/",
+      "target": "/posts/era-observation/2026-09-02-trust-ethics/",
       "type": "link",
       "weight": 2.0
     },
@@ -4587,13 +4662,13 @@
     },
     {
       "source": "/en/posts/era-observation/2026-09-07-pseudo-demand/",
-      "target": "/posts/era-observation/2026-09-03-trust-ethics-addendum/",
+      "target": "/posts/era-observation/2026-09-02-trust-origin/",
       "type": "link",
       "weight": 2.0
     },
     {
       "source": "/en/posts/era-observation/2026-09-07-pseudo-demand/",
-      "target": "/posts/era-observation/2026-09-02-trust-origin/",
+      "target": "/posts/era-observation/2026-09-03-trust-ethics-addendum/",
       "type": "link",
       "weight": 2.0
     },
@@ -4635,7 +4710,7 @@
     },
     {
       "source": "/posts/era-observation/2026-09-02-trust-ethics/",
-      "target": "/posts/era-observation/2026-08-31-trust-crisis-group-side/",
+      "target": "/posts/era-observation/2026-09-03-trust-ethics-addendum/",
       "type": "link",
       "weight": 2.0
     },
@@ -4647,7 +4722,7 @@
     },
     {
       "source": "/posts/era-observation/2026-09-02-trust-ethics/",
-      "target": "/posts/era-observation/2026-09-03-trust-ethics-addendum/",
+      "target": "/posts/era-observation/2026-08-31-trust-crisis-group-side/",
       "type": "link",
       "weight": 2.0
     },
@@ -4707,29 +4782,29 @@
     }
   ],
   "backlinks": {
-    "/posts/era-observation/2026-08-31-trust-crisis-group-side/": [
+    "/posts/era-observation/2026-09-03-trust-ethics-addendum/": [
       {
         "sourceUrl": "/en/posts/era-observation/2026-09-02-trust-ethics/",
         "sourceTitle": "Ethics Is Not Moral Preaching; It Is Trust's Water Supply: Trust · On Ethics",
         "sourceSection": "posts",
         "sourceDate": "2026-09-02",
-        "excerpt": "…oiding, riding\n- The group mirror: [Trust Crisis · Group-Side Observation](/posts/era-observation/2026-08-31-trust-crisis-group-side/…",
+        "excerpt": "…👉 [Read the system's final chapter: On Ethics · Addendum — Ethics Is Always Late, and Society Keeps Rebuilding It →](/posts/era-observation/2026-09-03-trust-ethics-addendum/…",
         "type": "link"
       },
       {
-        "sourceUrl": "/en/posts/era-observation/2026-09-03-trust-ethics-addendum/",
-        "sourceTitle": "Ethics Is Always Late, and Society Keeps Rebuilding It: Trust · On Ethics, Addendum",
+        "sourceUrl": "/posts/era-observation/2026-09-07-pseudo-demand/",
+        "sourceTitle": "伪需求：被替你量产好的“想要”",
         "sourceSection": "posts",
-        "sourceDate": "2026-09-03",
-        "excerpt": "…gh the vacuum.\n- The group mirror: [Trust Crisis · Group-Side Observation](/posts/era-observation/2026-08-31-trust-crisis-group-side/…",
+        "sourceDate": "2026-09-07",
+        "excerpt": "…”换成“你应该”，灌装工艺一模一样，判别器还是同一把。\n\n那一层我们专门拆过：伦理篇补遗《伦理总在迟到，社会总在重造它》。…",
         "type": "link"
       },
       {
-        "sourceUrl": "/posts/era-observation/2026-09-03-trust-ethics-addendum/",
-        "sourceTitle": "伦理总在迟到，社会总在重造它：信任·伦理篇补遗",
+        "sourceUrl": "/en/posts/era-observation/2026-09-07-pseudo-demand/",
+        "sourceTitle": "Pseudo-Demand: The “Want” That Was Mass-Produced for You",
         "sourceSection": "posts",
-        "sourceDate": "2026-09-03",
-        "excerpt": "…xinqian/)——六坑五势，空窗期里个体怎么走。\n- 群体侧镜像：[《信任危机·群体侧观察》](/posts/era-observation/2026-08-31-trust-crisis-group-side/…",
+        "sourceDate": "2026-09-07",
+        "excerpt": "…We dissected that layer separately in \"Ethics Always Arrives Late, and Society Keeps Rebuilding It\"…",
         "type": "link"
       },
       {
@@ -4737,7 +4812,7 @@
         "sourceTitle": "伦理不是道德说教,是信任的水源:信任·伦理篇",
         "sourceSection": "posts",
         "sourceDate": "2026-09-02",
-        "excerpt": "…——空窗期里人怎么走:六坑五势,辨利弊、避坑、借势\n- 群体侧镜像: [《信任危机·群体侧观察》](/posts/era-observation/2026-08-31-trust-crisis-group-side/…",
+        "excerpt": "…善”激烈争吵？处于真空期里的普通人该怎么行动？  \n 👉 阅读体系终章：《伦理篇·补遗——伦理总在迟到，社会总在重造它》→…",
         "type": "link"
       }
     ],
@@ -4791,29 +4866,29 @@
         "type": "link"
       }
     ],
-    "/posts/era-observation/2026-09-03-trust-ethics-addendum/": [
+    "/posts/era-observation/2026-08-31-trust-crisis-group-side/": [
       {
         "sourceUrl": "/en/posts/era-observation/2026-09-02-trust-ethics/",
         "sourceTitle": "Ethics Is Not Moral Preaching; It Is Trust's Water Supply: Trust · On Ethics",
         "sourceSection": "posts",
         "sourceDate": "2026-09-02",
-        "excerpt": "…le inside the vacuum period act?\n 👉 Read the system's final chapter: On Ethics · Addendum — Ethics Is Always Late, and Society Keeps Rebuilding It →…",
+        "excerpt": "…oiding, riding\n- The group mirror: [Trust Crisis · Group-Side Observation](/posts/era-observation/2026-08-31-trust-crisis-group-side/…",
         "type": "link"
       },
       {
-        "sourceUrl": "/posts/era-observation/2026-09-07-pseudo-demand/",
-        "sourceTitle": "伪需求：被替你量产好的“想要”",
+        "sourceUrl": "/en/posts/era-observation/2026-09-03-trust-ethics-addendum/",
+        "sourceTitle": "Ethics Is Always Late, and Society Keeps Rebuilding It: Trust · On Ethics, Addendum",
         "sourceSection": "posts",
-        "sourceDate": "2026-09-07",
-        "excerpt": "…”换成“你应该”，灌装工艺一模一样，判别器还是同一把。\n\n那一层我们专门拆过：伦理篇补遗《伦理总在迟到，社会总在重造它》。…",
+        "sourceDate": "2026-09-03",
+        "excerpt": "…gh the vacuum.\n- The group mirror: [Trust Crisis · Group-Side Observation](/posts/era-observation/2026-08-31-trust-crisis-group-side/…",
         "type": "link"
       },
       {
-        "sourceUrl": "/en/posts/era-observation/2026-09-07-pseudo-demand/",
-        "sourceTitle": "Pseudo-Demand: The “Want” That Was Mass-Produced for You",
+        "sourceUrl": "/posts/era-observation/2026-09-03-trust-ethics-addendum/",
+        "sourceTitle": "伦理总在迟到，社会总在重造它：信任·伦理篇补遗",
         "sourceSection": "posts",
-        "sourceDate": "2026-09-07",
-        "excerpt": "…We dissected that layer separately in \"Ethics Always Arrives Late, and Society Keeps Rebuilding It\"…",
+        "sourceDate": "2026-09-03",
+        "excerpt": "…xinqian/)——六坑五势，空窗期里个体怎么走。\n- 群体侧镜像：[《信任危机·群体侧观察》](/posts/era-observation/2026-08-31-trust-crisis-group-side/…",
         "type": "link"
       },
       {
@@ -4821,7 +4896,7 @@
         "sourceTitle": "伦理不是道德说教,是信任的水源:信任·伦理篇",
         "sourceSection": "posts",
         "sourceDate": "2026-09-02",
-        "excerpt": "…善”激烈争吵？处于真空期里的普通人该怎么行动？  \n 👉 阅读体系终章：《伦理篇·补遗——伦理总在迟到，社会总在重造它》→…",
+        "excerpt": "…——空窗期里人怎么走:六坑五势,辨利弊、避坑、借势\n- 群体侧镜像: [《信任危机·群体侧观察》](/posts/era-observation/2026-08-31-trust-crisis-group-side/…",
         "type": "link"
       }
     ],
@@ -8015,6 +8090,52 @@
           "pseudo-demand",
           "consumerism",
           "Marcuse"
+        ]
+      }
+    ],
+    "/posts/era-observation/2026-12-08-how-to-save-science/": [
+      {
+        "url": "/posts/era-observation/2026-09-08-hidden-poverty/",
+        "title": "托底之后：为什么“脱贫”不等于“富起来”",
+        "section": "posts",
+        "date": "2026-09-08",
+        "tags": [
+          "隐性贫困",
+          "脱贫攻坚",
+          "消费主义"
+        ]
+      },
+      {
+        "url": "/posts/era-observation/2026-08-31-trust-crisis-group-side/",
+        "title": "个体在换货币,群体在等重铸:信任危机 · 群体侧观察",
+        "section": "posts",
+        "date": "2026-08-31",
+        "tags": [
+          "信任危机",
+          "社会观察",
+          "时代观察"
+        ]
+      },
+      {
+        "url": "/posts/era-observation/2026-12-08-is-it-the-phones/",
+        "title": "真的是手机造成的吗？——读 Boston Review《Is It the Phones?》",
+        "section": "posts",
+        "date": "2026-12-08",
+        "tags": [
+          "手机",
+          "社交媒体",
+          "道德恐慌"
+        ]
+      },
+      {
+        "url": "/posts/era-observation/2026-12-08-singapore-strategies/",
+        "title": "新加坡的两种安全战略：水成功了，食物没成——读 Aeon《The Singapore strategies》",
+        "section": "posts",
+        "date": "2026-12-08",
+        "tags": [
+          "新加坡",
+          "粮食安全",
+          "水安全"
         ]
       }
     ],
