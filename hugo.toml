@@ -80,7 +80,7 @@ defaultContentLanguage = 'zh'
   description = '在算法洪流中，守护清醒的微光。'
   DateFormat = '2006年1月2日'
   author = 'Tianbing Zhao'
-  defaultTheme = 'light'
+  defaultTheme = 'auto'
   [params.label]
     text = '世界一隅'
     icon = '/images/mark.svg'
