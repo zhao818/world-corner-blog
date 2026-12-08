@@ -1,10 +1,10 @@
 {
   "generatedAt": "2026-11-08",
   "stats": {
-    "articlesCount": 81,
-    "tagsCount": 163,
-    "nodesCount": 244,
-    "linksCount": 285,
+    "articlesCount": 82,
+    "tagsCount": 165,
+    "nodesCount": 247,
+    "linksCount": 290,
     "backlinksArticlesCount": 8
   },
   "nodes": [
@@ -1300,6 +1300,27 @@
       "outgoingCount": 0
     },
     {
+      "id": "/posts/era-observation/2026-12-08-is-it-the-phones/",
+      "title": "真的是手机造成的吗？——读 Boston Review《Is It the Phones?》",
+      "url": "/posts/era-observation/2026-12-08-is-it-the-phones/",
+      "type": "article",
+      "lang": "zh",
+      "section": "posts",
+      "sectionKey": "posts",
+      "tags": [
+        "手机",
+        "社交媒体",
+        "道德恐慌",
+        "时代观察",
+        "认知成长"
+      ],
+      "date": "2026-12-08",
+      "description": "深读笔记 · Boston Review《Is It the Phones?》（Lorna Finlayson，2026-11-12）：手机有害的证据被夸大了，像一场道德恐慌；禁手机和戒断也没什么用；作者真正担心的是监控和控制。",
+      "val": 6,
+      "incomingCount": 0,
+      "outgoingCount": 0
+    },
+    {
       "id": "/en/posts/era-observation/2026-09-02-trust-ethics/",
       "title": "Ethics Is Not Moral Preaching; It Is Trust's Water Supply: Trust · On Ethics",
       "url": "/en/posts/era-observation/2026-09-02-trust-ethics/",
@@ -2360,8 +2381,8 @@
       "title": "#社交媒体",
       "type": "tag",
       "name": "社交媒体",
-      "val": 5.5,
-      "count": 1
+      "val": 7.0,
+      "count": 2
     },
     {
       "id": "tag:焦虑",
@@ -2760,16 +2781,16 @@
       "title": "#时代观察",
       "type": "tag",
       "name": "时代观察",
-      "val": 13.0,
-      "count": 6
+      "val": 14.5,
+      "count": 7
     },
     {
       "id": "tag:认知成长",
       "title": "#认知成长",
       "type": "tag",
       "name": "认知成长",
-      "val": 13.0,
-      "count": 6
+      "val": 14.5,
+      "count": 7
     },
     {
       "id": "tag:信任危机",
@@ -2778,6 +2799,22 @@
       "name": "信任危机",
       "val": 11.5,
       "count": 5
+    },
+    {
+      "id": "tag:手机",
+      "title": "#手机",
+      "type": "tag",
+      "name": "手机",
+      "val": 5.5,
+      "count": 1
+    },
+    {
+      "id": "tag:道德恐慌",
+      "title": "#道德恐慌",
+      "type": "tag",
+      "name": "道德恐慌",
+      "val": 5.5,
+      "count": 1
     },
     {
       "id": "tag:trust crisis",
@@ -4180,14 +4217,44 @@
       "weight": 0.8
     },
     {
+      "source": "/posts/era-observation/2026-12-08-is-it-the-phones/",
+      "target": "tag:手机",
+      "type": "tag-link",
+      "weight": 0.8
+    },
+    {
+      "source": "/posts/era-observation/2026-12-08-is-it-the-phones/",
+      "target": "tag:社交媒体",
+      "type": "tag-link",
+      "weight": 0.8
+    },
+    {
+      "source": "/posts/era-observation/2026-12-08-is-it-the-phones/",
+      "target": "tag:道德恐慌",
+      "type": "tag-link",
+      "weight": 0.8
+    },
+    {
+      "source": "/posts/era-observation/2026-12-08-is-it-the-phones/",
+      "target": "tag:时代观察",
+      "type": "tag-link",
+      "weight": 0.8
+    },
+    {
+      "source": "/posts/era-observation/2026-12-08-is-it-the-phones/",
+      "target": "tag:认知成长",
+      "type": "tag-link",
+      "weight": 0.8
+    },
+    {
       "source": "/en/posts/era-observation/2026-09-02-trust-ethics/",
-      "target": "/posts/era-observation/2026-09-02-trust-origin/",
+      "target": "/posts/era-observation/2026-09-03-trust-ethics-addendum/",
       "type": "link",
       "weight": 2.0
     },
     {
       "source": "/en/posts/era-observation/2026-09-02-trust-ethics/",
-      "target": "/posts/era-observation/2026-09-03-trust-ethics-addendum/",
+      "target": "/posts/era-observation/2026-09-02-trust-origin/",
       "type": "link",
       "weight": 2.0
     },
@@ -4373,7 +4440,7 @@
     },
     {
       "source": "/posts/era-observation/2026-09-03-trust-ethics-addendum/",
-      "target": "/posts/era-observation/2026-08-31-trust-crisis-group-side/",
+      "target": "/posts/era-observation/2026-09-02-trust-ethics/",
       "type": "link",
       "weight": 2.0
     },
@@ -4385,7 +4452,7 @@
     },
     {
       "source": "/posts/era-observation/2026-09-03-trust-ethics-addendum/",
-      "target": "/posts/era-observation/2026-09-02-trust-ethics/",
+      "target": "/posts/era-observation/2026-08-31-trust-crisis-group-side/",
       "type": "link",
       "weight": 2.0
     },
@@ -4445,13 +4512,13 @@
     },
     {
       "source": "/en/posts/era-observation/2026-09-07-pseudo-demand/",
-      "target": "/posts/era-observation/2026-09-03-trust-ethics-addendum/",
+      "target": "/posts/era-observation/2026-09-02-trust-origin/",
       "type": "link",
       "weight": 2.0
     },
     {
       "source": "/en/posts/era-observation/2026-09-07-pseudo-demand/",
-      "target": "/posts/era-observation/2026-09-02-trust-origin/",
+      "target": "/posts/era-observation/2026-09-03-trust-ethics-addendum/",
       "type": "link",
       "weight": 2.0
     },
@@ -4493,12 +4560,6 @@
     },
     {
       "source": "/posts/era-observation/2026-09-02-trust-ethics/",
-      "target": "/posts/era-observation/2026-08-31-trust-crisis-group-side/",
-      "type": "link",
-      "weight": 2.0
-    },
-    {
-      "source": "/posts/era-observation/2026-09-02-trust-ethics/",
       "target": "/posts/era-observation/2026-09-02-trust-origin/",
       "type": "link",
       "weight": 2.0
@@ -4506,6 +4567,12 @@
     {
       "source": "/posts/era-observation/2026-09-02-trust-ethics/",
       "target": "/posts/era-observation/2026-09-03-trust-ethics-addendum/",
+      "type": "link",
+      "weight": 2.0
+    },
+    {
+      "source": "/posts/era-observation/2026-09-02-trust-ethics/",
+      "target": "/posts/era-observation/2026-08-31-trust-crisis-group-side/",
       "type": "link",
       "weight": 2.0
     },
@@ -4547,6 +4614,12 @@
     },
     {
       "source": "/downloads/",
+      "target": "/downloads/apps/",
+      "type": "link",
+      "weight": 2.0
+    },
+    {
+      "source": "/downloads/",
       "target": "/downloads/android-drop/",
       "type": "link",
       "weight": 2.0
@@ -4556,15 +4629,43 @@
       "target": "/downloads/litecad/",
       "type": "link",
       "weight": 2.0
-    },
-    {
-      "source": "/downloads/",
-      "target": "/downloads/apps/",
-      "type": "link",
-      "weight": 2.0
     }
   ],
   "backlinks": {
+    "/posts/era-observation/2026-09-03-trust-ethics-addendum/": [
+      {
+        "sourceUrl": "/en/posts/era-observation/2026-09-02-trust-ethics/",
+        "sourceTitle": "Ethics Is Not Moral Preaching; It Is Trust's Water Supply: Trust · On Ethics",
+        "sourceSection": "posts",
+        "sourceDate": "2026-09-02",
+        "excerpt": "…le inside the vacuum period act?\n 👉 Read the system's final chapter: On Ethics · Addendum — Ethics Is Always Late, and Society Keeps Rebuilding It →…",
+        "type": "link"
+      },
+      {
+        "sourceUrl": "/posts/era-observation/2026-09-07-pseudo-demand/",
+        "sourceTitle": "伪需求：被替你量产好的“想要”",
+        "sourceSection": "posts",
+        "sourceDate": "2026-09-07",
+        "excerpt": "…”换成“你应该”，灌装工艺一模一样，判别器还是同一把。\n\n那一层我们专门拆过：伦理篇补遗《伦理总在迟到，社会总在重造它》。…",
+        "type": "link"
+      },
+      {
+        "sourceUrl": "/en/posts/era-observation/2026-09-07-pseudo-demand/",
+        "sourceTitle": "Pseudo-Demand: The “Want” That Was Mass-Produced for You",
+        "sourceSection": "posts",
+        "sourceDate": "2026-09-07",
+        "excerpt": "…We dissected that layer separately in \"Ethics Always Arrives Late, and Society Keeps Rebuilding It\"…",
+        "type": "link"
+      },
+      {
+        "sourceUrl": "/posts/era-observation/2026-09-02-trust-ethics/",
+        "sourceTitle": "伦理不是道德说教,是信任的水源:信任·伦理篇",
+        "sourceSection": "posts",
+        "sourceDate": "2026-09-02",
+        "excerpt": "…人为什么会为“善”激烈争吵？处于真空期里的普通人该怎么行动？  \n 👉 阅读体系终章：《伦理篇·补遗——伦理总在迟到，社会总在重造它》→…",
+        "type": "link"
+      }
+    ],
     "/posts/era-observation/2026-09-02-trust-origin/": [
       {
         "sourceUrl": "/en/posts/era-observation/2026-09-02-trust-ethics/",
@@ -4612,40 +4713,6 @@
         "sourceSection": "posts",
         "sourceDate": "2026-09-02",
         "excerpt": "…当、人为何为善争吵、规范真空争夺与普通人的照旧出水\n- 下接需求侧: 《信任本源论》——信任这台机器靠什…",
-        "type": "link"
-      }
-    ],
-    "/posts/era-observation/2026-09-03-trust-ethics-addendum/": [
-      {
-        "sourceUrl": "/en/posts/era-observation/2026-09-02-trust-ethics/",
-        "sourceTitle": "Ethics Is Not Moral Preaching; It Is Trust's Water Supply: Trust · On Ethics",
-        "sourceSection": "posts",
-        "sourceDate": "2026-09-02",
-        "excerpt": "…👉 [Read the system's final chapter: On Ethics · Addendum — Ethics Is Always Late, and Society Keeps Rebuilding It →](/posts/era-observation/2026-09-03-trust-ethics-addendum/…",
-        "type": "link"
-      },
-      {
-        "sourceUrl": "/posts/era-observation/2026-09-07-pseudo-demand/",
-        "sourceTitle": "伪需求：被替你量产好的“想要”",
-        "sourceSection": "posts",
-        "sourceDate": "2026-09-07",
-        "excerpt": "…”换成“你应该”，灌装工艺一模一样，判别器还是同一把。\n\n那一层我们专门拆过：伦理篇补遗《伦理总在迟到，社会总在重造它》。…",
-        "type": "link"
-      },
-      {
-        "sourceUrl": "/en/posts/era-observation/2026-09-07-pseudo-demand/",
-        "sourceTitle": "Pseudo-Demand: The “Want” That Was Mass-Produced for You",
-        "sourceSection": "posts",
-        "sourceDate": "2026-09-07",
-        "excerpt": "…We dissected that layer separately in \"Ethics Always Arrives Late, and Society Keeps Rebuilding It\"…",
-        "type": "link"
-      },
-      {
-        "sourceUrl": "/posts/era-observation/2026-09-02-trust-ethics/",
-        "sourceTitle": "伦理不是道德说教,是信任的水源:信任·伦理篇",
-        "sourceSection": "posts",
-        "sourceDate": "2026-09-02",
-        "excerpt": "…人为什么会为“善”激烈争吵？处于真空期里的普通人该怎么行动？  \n 👉 阅读体系终章：《伦理篇·补遗——伦理总在迟到，社会总在重造它》→…",
         "type": "link"
       }
     ],
@@ -4711,6 +4778,16 @@
         "type": "link"
       }
     ],
+    "/downloads/apps/": [
+      {
+        "sourceUrl": "/downloads/",
+        "sourceTitle": "软件下载",
+        "sourceSection": "软件下载",
+        "sourceDate": "",
+        "excerpt": "安卓应用下载 · 世界一隅、工程填报、电熔焊机\n\n[轻图 CAD（DXF 网页版与 Windo…",
+        "type": "link"
+      }
+    ],
     "/downloads/android-drop/": [
       {
         "sourceUrl": "/downloads/",
@@ -4728,16 +4805,6 @@
         "sourceSection": "软件下载",
         "sourceDate": "",
         "excerpt": "…载](/downloads/apps/) · 世界一隅、工程填报、电熔焊机\n\n轻图 CAD（DXF 网页版与 Windows 安装版） · 本地看图、量测和编辑\n\n[安卓拖拽传文件（Windows 版）](/d…",
-        "type": "link"
-      }
-    ],
-    "/downloads/apps/": [
-      {
-        "sourceUrl": "/downloads/",
-        "sourceTitle": "软件下载",
-        "sourceSection": "软件下载",
-        "sourceDate": "",
-        "excerpt": "安卓应用下载 · 世界一隅、工程填报、电熔焊机\n\n[轻图 CAD（DXF 网页版与 Windo…",
         "type": "link"
       }
     ]
@@ -7486,6 +7553,17 @@
         ]
       },
       {
+        "url": "/posts/era-observation/2026-12-08-is-it-the-phones/",
+        "title": "真的是手机造成的吗？——读 Boston Review《Is It the Phones?》",
+        "section": "posts",
+        "date": "2026-12-08",
+        "tags": [
+          "手机",
+          "社交媒体",
+          "道德恐慌"
+        ]
+      },
+      {
         "url": "/posts/era-observation/2026-09-02-trust-origin/",
         "title": "信任不是道德,是生存底盘:信任本源论",
         "section": "posts",
@@ -7494,17 +7572,6 @@
           "信任危机",
           "社会观察",
           "时代观察"
-        ]
-      },
-      {
-        "url": "/posts/era-observation/2026-09-03-trust-ethics-addendum/",
-        "title": "伦理总在迟到，社会总在重造它：信任·伦理篇补遗",
-        "section": "posts",
-        "date": "2026-09-03",
-        "tags": [
-          "信任危机",
-          "伦理",
-          "社会观察"
         ]
       }
     ],
@@ -7540,6 +7607,52 @@
           "信任危机",
           "伦理",
           "社会观察"
+        ]
+      },
+      {
+        "url": "/posts/era-observation/2026-09-07-pseudo-demand/",
+        "title": "伪需求：被替你量产好的“想要”",
+        "section": "posts",
+        "date": "2026-09-07",
+        "tags": [
+          "伪需求",
+          "消费主义",
+          "马尔库塞"
+        ]
+      }
+    ],
+    "/posts/era-observation/2026-12-08-is-it-the-phones/": [
+      {
+        "url": "/posts/era-observation/2026-09-08-hidden-poverty/",
+        "title": "托底之后：为什么“脱贫”不等于“富起来”",
+        "section": "posts",
+        "date": "2026-09-08",
+        "tags": [
+          "隐性贫困",
+          "脱贫攻坚",
+          "消费主义"
+        ]
+      },
+      {
+        "url": "/posts/era-observation/2026-08-31-trust-crisis-group-side/",
+        "title": "个体在换货币,群体在等重铸:信任危机 · 群体侧观察",
+        "section": "posts",
+        "date": "2026-08-31",
+        "tags": [
+          "信任危机",
+          "社会观察",
+          "时代观察"
+        ]
+      },
+      {
+        "url": "/posts/era-observation/2026-09-02-trust-origin/",
+        "title": "信任不是道德,是生存底盘:信任本源论",
+        "section": "posts",
+        "date": "2026-09-02",
+        "tags": [
+          "信任危机",
+          "社会观察",
+          "时代观察"
         ]
       },
       {

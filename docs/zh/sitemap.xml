@@ -5,35 +5,39 @@
   xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
   <url>
     <loc>https://worldcorner.xyz/posts/</loc>
-    <lastmod>2026-09-08T00:00:00+08:00</lastmod>
+    <lastmod>2026-12-08T00:00:00+08:00</lastmod>
     <xhtml:link rel="alternate" hreflang="en-us" href="https://worldcorner.xyz/en/posts/"/>
     <xhtml:link rel="alternate" hreflang="zh-cn" href="https://worldcorner.xyz/posts/"/>
   </url>
   <url>
     <loc>https://worldcorner.xyz/tags/</loc>
-    <lastmod>2026-09-08T00:00:00+08:00</lastmod>
+    <lastmod>2026-12-08T00:00:00+08:00</lastmod>
     <xhtml:link rel="alternate" hreflang="en-us" href="https://worldcorner.xyz/en/tags/"/>
     <xhtml:link rel="alternate" hreflang="zh-cn" href="https://worldcorner.xyz/tags/"/>
   </url>
   <url>
     <loc>https://worldcorner.xyz/tags/%E8%AE%A4%E7%9F%A5%E6%88%90%E9%95%BF/</loc>
-    <lastmod>2026-09-08T00:00:00+08:00</lastmod>
+    <lastmod>2026-12-08T00:00:00+08:00</lastmod>
   </url>
   <url>
     <loc>https://worldcorner.xyz/posts/era-observation/</loc>
-    <lastmod>2026-09-08T00:00:00+08:00</lastmod>
+    <lastmod>2026-12-08T00:00:00+08:00</lastmod>
     <xhtml:link rel="alternate" hreflang="en-us" href="https://worldcorner.xyz/en/posts/era-observation/"/>
     <xhtml:link rel="alternate" hreflang="zh-cn" href="https://worldcorner.xyz/posts/era-observation/"/>
   </url>
   <url>
     <loc>https://worldcorner.xyz/tags/%E6%97%B6%E4%BB%A3%E8%A7%82%E5%AF%9F/</loc>
-    <lastmod>2026-09-08T00:00:00+08:00</lastmod>
+    <lastmod>2026-12-08T00:00:00+08:00</lastmod>
   </url>
   <url>
     <loc>https://worldcorner.xyz/</loc>
-    <lastmod>2026-09-08T00:00:00+08:00</lastmod>
+    <lastmod>2026-12-08T00:00:00+08:00</lastmod>
     <xhtml:link rel="alternate" hreflang="en-us" href="https://worldcorner.xyz/en/"/>
     <xhtml:link rel="alternate" hreflang="zh-cn" href="https://worldcorner.xyz/"/>
+  </url>
+  <url>
+    <loc>https://worldcorner.xyz/posts/era-observation/2026-12-08-is-it-the-phones/</loc>
+    <lastmod>2026-12-08T00:00:00+08:00</lastmod>
   </url>
   <url>
     <loc>https://worldcorner.xyz/posts/era-observation/2026-09-08-hidden-poverty/</loc>
