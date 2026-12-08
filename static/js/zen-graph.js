@@ -36,6 +36,7 @@
     var hoveredNode = null;
     var selectedNode = null;
     var focusedNodeId = null;
+    var pendingFit = false;
 
     // 物理仿真参数
     var alpha = 1;
@@ -187,24 +188,31 @@
       for (var i = 0; i < nodes.length; i++) {
         var n = nodes[i];
         if (!isNodeVisible(n)) continue;
-        if (n.x < minX) minX = n.x;
-        if (n.x > maxX) maxX = n.x;
-        if (n.y < minY) minY = n.y;
-        if (n.y > maxY) maxY = n.y;
+        var r = (n.val || 8) + 12;
+        if (n.x - r < minX) minX = n.x - r;
+        if (n.x + r > maxX) maxX = n.x + r;
+        if (n.y - r < minY) minY = n.y - r;
+        if (n.y + r > maxY) maxY = n.y + r;
         count++;
       }
       if (!count) {
         transform = { x: width / 2, y: height / 2, k: 1 };
         return;
       }
-      var spanX = Math.max(120, maxX - minX);
-      var spanY = Math.max(120, maxY - minY);
-      var k = Math.min(1.6, Math.max(0.55, Math.min((width - 120) / spanX, (height - 100) / spanY)));
+      var padLeft = width < 520 ? 58 : 48;
+      var padRight = 36;
+      var padTop = 36;
+      var padBottom = width < 520 ? 52 : 44;
+      var availW = Math.max(120, width - padLeft - padRight);
+      var availH = Math.max(120, height - padTop - padBottom);
+      var spanX = Math.max(90, maxX - minX);
+      var spanY = Math.max(90, maxY - minY);
+      var k = Math.min(1.5, Math.max(0.42, Math.min(availW / spanX, availH / spanY)));
       var cx = (minX + maxX) / 2;
       var cy = (minY + maxY) / 2;
       transform.k = k;
-      transform.x = width / 2 - cx * k;
-      transform.y = height / 2 - cy * k;
+      transform.x = padLeft + availW / 2 - cx * k;
+      transform.y = padTop + availH / 2 - cy * k;
     }
 
     // 简单高效的力学迭代 (Verlet / Spring Repulsion)
@@ -442,6 +450,10 @@
 
     function loop() {
       var running = tickPhysics();
+      if (pendingFit && (!running || alpha < 0.08)) {
+        fitVisibleNodes();
+        if (!running) pendingFit = false;
+      }
       draw();
       if (running || isDragging) {
         animFrameId = requestAnimationFrame(loop);
@@ -689,7 +701,10 @@
         this.classList.add('active');
         activeFilter = this.getAttribute('data-filter') || 'all';
         updateStatsUI();
+        alpha = 0.6;
+        for (var step = 0; step < 35; step++) tickPhysics();
         fitVisibleNodes();
+        pendingFit = true;
         restartSim();
       });
     });
