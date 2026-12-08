@@ -1,0 +1,1691 @@
+<!DOCTYPE html>
+<html lang="zh" dir="auto">
+<head><meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<meta name="robots" content="index, follow">
+<title>灯塔:我们唯一能做的事 | 世界一隅</title>
+<meta name="keywords" content="文明阶梯, 灯塔, 传灯">
+<meta name="description" content="幸福函数里装着别人的痛苦:你心修得再好,身处一个被消耗的世界,你无法独善其身。但这不是要你去&#39;利他&#39;,而是要让身边足够多的人注意到同一个焦点。灯塔只负责亮,不负责导航。">
+<meta name="author" content="Tianbing Zhao">
+<link rel="canonical" href="https://worldcorner.xyz/posts/civilization-ladder/04-lighthouse/">
+<link crossorigin="anonymous" href="/assets/css/stylesheet.ec0319f4165bf6af95f7278ad6d2d56bf84511ebcfc1e9ec4d6a5e8e29034914.css" integrity="sha256-7AMZ9BZb9q&#43;V9yeK1tLVa/hFEevPwensTWpejikDSRQ=" rel="preload stylesheet" as="style">
+<script defer crossorigin="anonymous" src="/assets/js/highlight.f413e19d0714851f6474e7ee9632408e58ac146fbdbe62747134bea2fa3415e0.js" integrity="sha256-9BPhnQcUhR9kdOfuljJAjlisFG&#43;9vmJ0cTS&#43;ovo0FeA="
+    onload="hljs.initHighlightingOnLoad();"></script>
+<link rel="icon" href="https://worldcorner.xyz/favicon.ico">
+<link rel="icon" type="image/png" sizes="16x16" href="https://worldcorner.xyz/favicon-16x16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="https://worldcorner.xyz/favicon-32x32.png">
+<link rel="apple-touch-icon" href="https://worldcorner.xyz/apple-touch-icon.png">
+<link rel="mask-icon" href="https://worldcorner.xyz/safari-pinned-tab.svg">
+<meta name="theme-color" content="#2e2e33">
+<meta name="msapplication-TileColor" content="#2e2e33">
+<link rel="alternate" hreflang="zh" href="https://worldcorner.xyz/posts/civilization-ladder/04-lighthouse/">
+<noscript>
+    <style>
+        #theme-toggle,
+        .top-link {
+            display: none;
+        }
+
+    </style>
+    <style>
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --theme: rgb(29, 30, 32);
+                --entry: rgb(46, 46, 51);
+                --primary: rgb(218, 218, 219);
+                --secondary: rgb(155, 156, 157);
+                --tertiary: rgb(65, 66, 68);
+                --content: rgb(196, 196, 197);
+                --hljs-bg: rgb(46, 46, 51);
+                --code-bg: rgb(55, 56, 62);
+                --border: rgb(51, 51, 51);
+            }
+
+            .list {
+                background: var(--theme);
+            }
+
+            .list:not(.dark)::-webkit-scrollbar-track {
+                background: 0 0;
+            }
+
+            .list:not(.dark)::-webkit-scrollbar-thumb {
+                border-color: var(--theme);
+            }
+        }
+
+    </style>
+</noscript><meta name="baidu-site-verification" content="codeva-NYTSXhST0l" /><link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png"><meta property="og:image" content="https://worldcorner.xyz/images/og-cover.jpg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" /><script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "世界一隅",
+  "alternateName": "认知能量工程",
+  "url": "https:\/\/worldcorner.xyz\/",
+  "logo": {
+    "@type": "ImageObject",
+    "url": "https:\/\/worldcorner.xyz\/images/mark.svg"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "世界一隅",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https:\/\/worldcorner.xyz\/images/mark.svg"
+    }
+  }
+}
+</script>
+<script>
+(function () {
+  function init() {
+    var content = document.querySelector('.post-content') || document.querySelector('.pitfall-single');
+    if (!content) return;
+    var titleEl = document.querySelector('.post-title') || content.querySelector('h1');
+    var lang = (document.documentElement.getAttribute('lang') || 'zh').slice(0, 2);
+    var target = lang === 'en' ? 'zh' : 'en';
+    var S = {
+      btn: "🌐 AI 翻译",
+      back: "↩ 返回原文",
+      loading: "AI 翻译中…长文约需一分钟",
+      done: "AI 译文（机器翻译，仅供参考 · 由 worldcorner API 提供）",
+      fail: "翻译失败，请稍后再试"
+    };
+    var API = 'https://api.worldcorner.xyz/community/api/translate';
+    var btn = document.createElement('button');
+    btn.className = 'ai-tr-btn';
+    btn.type = 'button';
+    btn.textContent = S.btn;
+    var tools = document.createElement('div');
+    tools.className = 'ai-tr-tools';
+    tools.appendChild(btn);
+    content.before(tools);
+
+    var panel = document.createElement('div');
+    panel.className = 'ai-tr-panel';
+    panel.hidden = true;
+    if (content.parentNode) content.parentNode.insertBefore(panel, content.nextSibling);
+
+    var state = 'orig';
+    var cache = null;
+
+    function esc(s) { var d = document.createElement('div'); d.textContent = s; return d.innerHTML; }
+    function toHtml(t) {
+      return t.split(/\n\n+/).map(function (p) { return '<p>' + esc(p).replace(/\n/g, '<br>') + '</p>'; }).join('');
+    }
+    function call(text) {
+      return fetch(API, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ text: text, target: target })
+      }).then(function (r) { return r.json(); }).then(function (j) {
+        if (j.error) throw new Error(j.error);
+        return j.translated;
+      });
+    }
+    function withRetry(fn, n) {
+      var p = fn();
+      for (var i = 0; i < (n || 1); i++) {
+        p = p.catch(function () { return new Promise(function (res) { setTimeout(res, 1500); }).then(fn); });
+      }
+      return p;
+    }
+    
+
+    function splitClient(text, max) {
+      var paras = text.split(/\n\n+/);
+      var chunks = [];
+      var buf = '';
+      for (var i = 0; i < paras.length; i++) {
+        var p = paras[i].trim();
+        if (!p) continue;
+        if (p.length > max) {
+          if (buf) { chunks.push(buf); buf = ''; }
+          for (var j = 0; j < p.length; j += max) chunks.push(p.slice(j, j + max));
+          continue;
+        }
+        if (buf && (buf + '\n\n' + p).length > max) { chunks.push(buf); buf = p; }
+        else buf = buf ? buf + '\n\n' + p : p;
+      }
+      if (buf) chunks.push(buf);
+      return chunks;
+    }
+    function fetchAll() {
+      if (cache) {
+        panel.innerHTML = (cache.title ? '<h1 class="ai-tr-title"></h1>' : '') + toHtml(cache.body);
+        if (cache.title) panel.querySelector('.ai-tr-title').textContent = cache.title;
+        var doneNote = document.createElement('p');
+        doneNote.className = 'ai-tr-note';
+        doneNote.textContent = S.done;
+        panel.appendChild(doneNote);
+        return Promise.resolve(cache);
+      }
+      var titleText = titleEl ? titleEl.innerText.trim() : '';
+      var chunks = splitClient(content.innerText.trim(), 650);
+      var results = new Array(chunks.length);
+      var done = 0;
+      var head = titleText ? '<h1 class="ai-tr-title"></h1>' : '';
+      var note = document.createElement('p');
+      note.className = 'ai-tr-note';
+      function render() {
+        var html = head;
+        for (var i = 0; i < results.length; i++) if (results[i]) html += toHtml(results[i]);
+        panel.innerHTML = html;
+        note.textContent = done < chunks.length ? done + '/' + chunks.length + ' · ' + S.loading : S.done;
+        panel.appendChild(note);
+      }
+      if (titleText) {
+        withRetry(function () { return call(titleText); }, 1).then(function (t) {
+          if (state === 'trans') { var h1 = panel.querySelector('.ai-tr-title'); if (h1) h1.textContent = t; }
+        }).catch(function () {});
+      }
+      var idx = 0;
+      function lane() {
+        return new Promise(function (resolve) {
+          function next() {
+            if (idx >= chunks.length) return resolve();
+            var i = idx++;
+            withRetry(function () { return call(chunks[i]); }, 2).then(function (t) {
+              results[i] = t; done++; render(); next();
+            }).catch(function () {
+              results[i] = '⚠ ' + S.fail; done++; render(); next();
+            });
+          }
+          next();
+        });
+      }
+      render();
+      return Promise.all([lane(), lane()]).then(function () {
+        cache = { title: titleText, body: results.join('\n\n') };
+        return cache;
+      });
+    }
+    btn.addEventListener('click', function () {
+      if (state === 'trans') {
+        state = 'orig';
+        panel.hidden = true;
+        content.style.display = '';
+        if (titleEl) titleEl.style.display = '';
+        btn.textContent = S.btn;
+        return;
+      }
+      if (btn.disabled) return;
+      btn.disabled = true;
+      btn.textContent = S.loading;
+      if (state === 'orig') {
+        panel.hidden = false;
+        content.style.display = 'none';
+        if (titleEl) titleEl.style.display = 'none';
+        state = 'trans';
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+      fetchAll().then(function () {
+        state = 'trans';
+        btn.disabled = false;
+        btn.textContent = S.back;
+      }).catch(function () {
+        btn.disabled = false;
+        btn.textContent = S.btn;
+        panel.innerHTML = '<p class="ai-tr-note">' + esc(S.fail) + '</p>';
+        panel.hidden = false;
+        state = 'orig';
+      });
+    });
+
+    var css = document.createElement('style');
+    css.textContent = [
+      '.ai-tr-btn{position:fixed;right:18px;bottom:18px;z-index:99;padding:9px 14px;border-radius:999px;',
+      'border:1px solid var(--secondary,#999);background:var(--theme,#fafafa);color:var(--primary,#111);',
+      'font-size:14px;cursor:pointer;opacity:.92;box-shadow:0 2px 10px rgba(0,0,0,.15);}',
+      '.ai-tr-btn:hover{opacity:1}',
+      '@media(max-width:767px){.ai-tr-tools{display:flex;justify-content:flex-end;margin:0 0 12px}.ai-tr-btn{position:static;min-height:44px}}',
+      '.ai-tr-btn:disabled{cursor:wait;opacity:.7}',
+      '.ai-tr-panel{border:1px dashed var(--secondary,#bbb);border-radius:8px;padding:18px 22px;margin:24px 0;line-height:1.8}',
+      '.ai-tr-panel[hidden]{display:none}',
+      '.ai-tr-note{font-size:12px;color:var(--secondary,#888);margin:0 0 12px}',
+      '.ai-tr-title{font-size:1.4em;margin:0 0 16px}'
+    ].join('');
+    document.head.appendChild(css);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+</script>
+
+<meta property="og:title" content="灯塔:我们唯一能做的事" />
+<meta property="og:description" content="幸福函数里装着别人的痛苦:你心修得再好,身处一个被消耗的世界,你无法独善其身。但这不是要你去&#39;利他&#39;,而是要让身边足够多的人注意到同一个焦点。灯塔只负责亮,不负责导航。" />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://worldcorner.xyz/posts/civilization-ladder/04-lighthouse/" /><meta property="article:section" content="posts" />
+<meta property="article:published_time" content="2026-08-27T00:00:00+00:00" />
+<meta property="article:modified_time" content="2026-08-27T00:00:00+00:00" /><meta property="og:site_name" content="世界一隅" />
+
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="https://worldcorner.xyz/images/og-cover.jpg" />
+<meta name="twitter:title" content="灯塔:我们唯一能做的事"/>
+<meta name="twitter:description" content="幸福函数里装着别人的痛苦:你心修得再好,身处一个被消耗的世界,你无法独善其身。但这不是要你去&#39;利他&#39;,而是要让身边足够多的人注意到同一个焦点。灯塔只负责亮,不负责导航。"/>
+
+
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position":  1 ,
+      "name": "Posts",
+      "item": "https://worldcorner.xyz/posts/"
+    }, 
+    {
+      "@type": "ListItem",
+      "position":  2 ,
+      "name": "文明的阶梯",
+      "item": "https://worldcorner.xyz/posts/civilization-ladder/"
+    }, 
+    {
+      "@type": "ListItem",
+      "position":  3 ,
+      "name": "灯塔:我们唯一能做的事",
+      "item": "https://worldcorner.xyz/posts/civilization-ladder/04-lighthouse/"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "灯塔:我们唯一能做的事",
+  "name": "灯塔:我们唯一能做的事",
+  "description": "幸福函数里装着别人的痛苦:你心修得再好,身处一个被消耗的世界,你无法独善其身。但这不是要你去\u0027利他\u0027,而是要让身边足够多的人注意到同一个焦点。灯塔只负责亮,不负责导航。",
+  "keywords": [
+    "文明阶梯", "灯塔", "传灯"
+  ],
+  "articleBody": "上一篇,我们立下了全书最重要的一个判断:幸福就是升级——它们是同一个东西,站在个人和群体两个尺度上的两个名字。\n但这个判断,立刻逼出一个让人不太舒服的问题:\n如果我的幸福,真的和\u0026quot;一群人\u0026quot;绑在一起——那么,我一个人闷头修炼,到底够不够?\n答案可能让你意外:不够。而且,一个人越认真修炼,就越会撞上这个\u0026rsquo;不够\u0026rsquo;。\n先讲一个有点残酷的道理:幸福是锁在人群里的。\n你可以做一个思想实验。想象一个人,把自己修得很好:内心安定,欲望清明,知道自己为什么活着。放在任何衡量标准下,他都是一个\u0026quot;境界很高\u0026quot;的人。\n现在,把他放进一个混乱的世界:身边的人都在互相消耗,都在焦虑,都在被收割着、伤害着彼此。每天一睁眼,听到的是争吵,看到的是困顿,感觉到的是人与人之间的提防和冷漠。\n你觉得,这个境界很高的人,还能幸福吗?\n不能。不是因为他的修行是假的,而是因为——幸福不是一个人的事。 人是关系的动物,他的幸福里,天生装着别人。你无法在身边的人都在受苦时,独善其身地\u0026quot;过得好\u0026quot;。那个\u0026quot;好\u0026quot;,会因为你看见了他们的痛苦,而被整个抽走。\n这甚至不用上升到\u0026quot;境界\u0026quot;的高度。你回想一下自己:你是不是也会因为身边的人过得不好,而感到揪心?你是不是也会因为一句\u0026quot;我懂你\u0026quot;,而感到温暖?你从来不是一个孤岛——你的喜怒哀乐里,一直有别人。 这不是缺点,这是人的天性。\n所以,一个残酷又温柔的结论浮现了:\n个人的修炼,永远抵达不了完整的幸福。 因为幸福是一座桥,不是一间房。你把自己修得再坚固,如果桥的那一端是空的,这桥就没有意义。\n这就是为什么,很多认真修炼的人,最后会走向一种孤独。他们自己走得越来越远,回头一看,身边的人还在原地,于是既放不下,又回不去。这不是\u0026quot;个人英雄主义\u0026quot;吗?——一个人把自己修成灯塔,却在照亮一片没有航船的海。\n那么,该怎么办?\n你可能会脱口而出:那就去\u0026quot;利他\u0026quot;啊,去帮助别人啊。\n请允许我在这里停下来,说一句可能不受欢迎的话:\u0026ldquo;利他\u0026quot;这个词,已经坏了。\n你打开手机,满屏都是\u0026quot;利他思维\u0026quot;\u0026ldquo;极致利他\u0026quot;\u0026ldquo;利他,才能利己\u0026rdquo;。这些话,出自谁的口?出自想卖你课的人,想让你转发的人,想割你韭菜的人。他们用\u0026quot;利他\u0026quot;造了一个又一个概念,再把概念卖给焦虑的人。到头来,\u0026ldquo;利他\u0026quot;成了一个口号,一个工具,一个标榜自己的装饰——它不再指向善意,它指向流量。\n而且,就算\u0026quot;利他\u0026quot;没被污染,它也不是答案。因为道理太浅了:谁不知道要对人好?你缺的从来不是\u0026quot;知道该做好人\u0026rdquo;,你缺的是\u0026quot;知道往哪走\u0026rdquo;。 你告诉一个在海上迷失方向的人\u0026quot;你应该善良\u0026rdquo;,他只会更绝望——他需要的不是道德,是一盏灯。\n这就是我们全部想法的核心。请看清它:\n当代人真正缺的,不是善,是方向。\n不是道德感消失了,是时间被收割了、内心被填满了、注意力被引走了——人不是在\u0026quot;作恶\u0026quot;,人是没有焦点。他停不下来,不是因为他选择堕落,是因为没有一盏灯告诉他:海上有方向。\n所以我们唯一能做的,不是劝人向善,不是教育谁,更不是拯救谁。我们只做一件事:\n把灯塔点亮。\n灯塔是什么?灯塔不是船,不是导航,不是替你想好航线的目的地。灯塔只是亮着——让每一个在海上飘着的人,远远地看见:哦,那里有方向。\n而方向,不需要你替他想清楚。你只需要让他看见一个问题就够了:\n\u0026ldquo;你的时间去哪了?你为什么停不下来?你的内心,丰盈吗?\u0026rdquo;\n——只要他开始思考这个问题,他就已经被点亮了。因为思考本身,就是第一级阶梯。 剩下的路,他自己会走。你见过几个人,一旦开始问\u0026quot;我为什么这么空\u0026quot;,还会无动于衷地继续空下去?不会的。人会自己去找答案,这是天性。\n我们做的所有事——写文章,做音频,建这个网站,也包括你此刻在读的这本书——本质上,都是同一件事:\n亮着。 让看见的人,知道海上有个方向。\n那么,你呢?\n这是我们这本书,问你的最后一个问题。\n如果你认同前面的路,如果你也想往前走——那么,你不需要成为一个圣人,不需要\u0026quot;利他\u0026quot;,不需要做任何惊天动地的事。你只需要做一件事:\n传灯。\n把你正在思考的,正在读的,正在写的,正在认真过的——分享给身边一个人。不是劝,不是教,不是\u0026quot;你应该\u0026quot;。\u0026ldquo;你应该\u0026quot;会把灯吹灭。你只需要让他看见:你在这条路上。 你在认真吃饭,你在认真读书,你在安静地想问题,你活得专注、丰盈、有方向。\n看见,就是焦点。焦点,就是灯塔。\n你不需要照亮整片海。你只需要成为一盏灯,让身边的人知道——哦,有人亮着,那我也许也能亮起来。\n一个人的幸福,锁在人群里;一群人的幸福,才是文明。 这句话的完整意思是:\n你修得再好,孤灯一盏,照不亮自己,也照不亮海。但如果你身边,足够多的人,也一个接一个地亮起来——灯多了,海就亮了,而每一盏灯,也都不再孤独。\n这才是\u0026quot;个人英雄主义\u0026quot;真正的解药:不是靠一个人成圣去感化世界,是每个人都做一束光,让身边的人也看见光。\n文明的阶梯,从来不是一个人爬上去的。是一群人,你拉我一把,我托你一下,一级一级,一起站上去的。\n而今天,你只需要做那一件很小的事:把你正在看见的光,分给身边一个人。\n· 每日必修 · 传灯\n今天,把你正在思考的一个问题,或者正在读的一段话,分享给一个人。\n不是\u0026quot;教育\u0026quot;他,不是\u0026quot;劝\u0026quot;他。就是自然地,让你正在做的那件事,被他看见。比如,吃饭的时候放下手机,说一句:\u0026ldquo;我今天读到一段话,很有意思……\u0026rdquo;\n不解释,不追问,不求回应。让光自己说话。\n你不需要说服任何人。你只需要亮着。 看见的人,自会看见;亮起来的灯,自会一盏接一盏。\n",
+  "wordCount" : "58",
+  "inLanguage": "zh",
+  "datePublished": "2026-08-27 00:00:00 \u002b0000 UTC",
+  "dateModified": "2026-08-27 00:00:00 \u002b0000 UTC",
+  "author":{
+    "@type": "Person",
+    "name": "Tianbing Zhao"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https:\/\/worldcorner.xyz\/posts\/civilization-ladder\/04-lighthouse\/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "世界一隅",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https:\/\/worldcorner.xyz\/favicon.ico"
+    }
+  }
+}
+</script>
+</head>
+<body class="" id="top">
+<script>
+    (() => {
+        const media = window.matchMedia('(prefers-color-scheme: dark)');
+        const syncTheme = () => {
+            let choice;
+            try { choice = localStorage.getItem('pref-theme'); } catch {}
+            document.body.classList.toggle('dark', choice === 'dark' || (choice !== 'light' && media.matches));
+        };
+        syncTheme();
+        if (media.addEventListener) media.addEventListener('change', syncTheme);
+        else if (media.addListener) media.addListener(syncTheme);
+        window.addEventListener('storage', e => { if (e.key === 'pref-theme' || e.key === null) syncTheme(); });
+        window.addEventListener('pageshow', syncTheme);
+    })();
+
+</script>
+
+<header class="header">
+    <nav class="nav">
+        <div class="logo">
+            <a href="https://worldcorner.xyz/" accesskey="h" title="世界一隅 (Alt + H)">
+                <img src="https://worldcorner.xyz/images/mark.svg" alt="" aria-label="logo"
+                    height="32">世界一隅</a>
+            <div class="logo-switches">
+                <button id="theme-toggle" accesskey="t" title="(Alt + T)">
+                    <svg id="moon" xmlns="http://www.w3.org/2000/svg" width="24" height="18" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                    <svg id="sun" xmlns="http://www.w3.org/2000/svg" width="24" height="18" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="5"></circle>
+                        <line x1="12" y1="1" x2="12" y2="3"></line>
+                        <line x1="12" y1="21" x2="12" y2="23"></line>
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                        <line x1="1" y1="12" x2="3" y2="12"></line>
+                        <line x1="21" y1="12" x2="23" y2="12"></line>
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                    </svg>
+                </button>
+                <ul class="lang-switch">
+                </ul>
+                <button class="nav-toggle" type="button" aria-label="打开导航菜单" aria-expanded="false" onclick="toggleNav()">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </div>
+        <ul id="menu">
+            <li>
+                <a href="https://worldcorner.xyz/inner/" title="静室"
+                class="nav-btn nav-menu-inner">
+                    <span>静室</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://worldcorner.xyz/graph/" title="星图"
+                class="nav-btn nav-menu-graph">
+                    <span>星图</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://worldcorner.xyz/search/" title="搜索 (Alt &#43; /)" accesskey=/
+                class="nav-btn nav-menu-search">
+                    <span>搜索</span>
+                </a>
+            </li>
+        </ul>
+    </nav>
+</header>
+<script>
+function toggleNav() {
+    var b = document.querySelector('.nav-toggle');
+    var open = document.body.classList.toggle('nav-open');
+    if (b) b.setAttribute('aria-expanded', open ? 'true' : 'false');
+}
+document.addEventListener('click', function (e) {
+    if (!document.body.classList.contains('nav-open')) return;
+    if (e.target.closest && e.target.closest('#menu a')) toggleNav();
+});
+</script>
+<main class="main">
+
+<div class="post-with-sidebar">
+
+<article class="post-single">
+  <header class="post-header">
+    
+    <h1 class="post-title entry-hint-parent">
+      灯塔:我们唯一能做的事
+    </h1>
+    <div class="post-description">
+      幸福函数里装着别人的痛苦:你心修得再好,身处一个被消耗的世界,你无法独善其身。但这不是要你去&#39;利他&#39;,而是要让身边足够多的人注意到同一个焦点。灯塔只负责亮,不负责导航。
+    </div>
+    <div class="post-meta"><span title='2026-08-27 00:00:00 +0000 UTC'>2026年8月27日</span>&nbsp;·&nbsp;Tianbing Zhao
+
+</div>
+  </header> 
+
+  <div class="post-content md-content"><p>上一篇,我们立下了全书最重要的一个判断:幸福就是升级——它们是同一个东西,站在个人和群体两个尺度上的两个名字。</p>
+<p>但这个判断,立刻逼出一个让人不太舒服的问题:</p>
+<p>如果我的幸福,真的和&quot;一群人&quot;绑在一起——那么,我一个人闷头修炼,到底够不够?</p>
+<p>答案可能让你意外:<strong>不够。而且,一个人越认真修炼,就越会撞上这个&rsquo;不够&rsquo;。</strong></p>
+<p><strong>先讲一个有点残酷的道理:幸福是锁在人群里的。</strong></p>
+<p>你可以做一个思想实验。想象一个人,把自己修得很好:内心安定,欲望清明,知道自己为什么活着。放在任何衡量标准下,他都是一个&quot;境界很高&quot;的人。</p>
+<p>现在,把他放进一个混乱的世界:身边的人都在互相消耗,都在焦虑,都在被收割着、伤害着彼此。每天一睁眼,听到的是争吵,看到的是困顿,感觉到的是人与人之间的提防和冷漠。</p>
+<p>你觉得,这个境界很高的人,还能幸福吗?</p>
+<p>不能。不是因为他的修行是假的,而是因为——<strong>幸福不是一个人的事。</strong> 人是关系的动物,他的幸福里,天生装着别人。你无法在身边的人都在受苦时,独善其身地&quot;过得好&quot;。那个&quot;好&quot;,会因为你看见了他们的痛苦,而被整个抽走。</p>
+<p>这甚至不用上升到&quot;境界&quot;的高度。你回想一下自己:你是不是也会因为身边的人过得不好,而感到揪心?你是不是也会因为一句&quot;我懂你&quot;,而感到温暖?<strong>你从来不是一个孤岛——你的喜怒哀乐里,一直有别人。</strong> 这不是缺点,这是人的天性。</p>
+<p>所以,一个残酷又温柔的结论浮现了:</p>
+<p><strong>个人的修炼,永远抵达不了完整的幸福。</strong> 因为幸福是一座桥,不是一间房。你把自己修得再坚固,如果桥的那一端是空的,这桥就没有意义。</p>
+<p>这就是为什么,很多认真修炼的人,最后会走向一种孤独。他们自己走得越来越远,回头一看,身边的人还在原地,于是既放不下,又回不去。这不是&quot;个人英雄主义&quot;吗?——一个人把自己修成灯塔,却在照亮一片没有航船的海。</p>
+<p><strong>那么,该怎么办?</strong></p>
+<p>你可能会脱口而出:那就去&quot;利他&quot;啊,去帮助别人啊。</p>
+<p>请允许我在这里停下来,说一句可能不受欢迎的话:<strong>&ldquo;利他&quot;这个词,已经坏了。</strong></p>
+<p>你打开手机,满屏都是&quot;利他思维&quot;&ldquo;极致利他&quot;&ldquo;利他,才能利己&rdquo;。这些话,出自谁的口?出自想卖你课的人,想让你转发的人,想割你韭菜的人。他们用&quot;利他&quot;造了一个又一个概念,再把概念卖给焦虑的人。到头来,&ldquo;利他&quot;成了一个口号,一个工具,一个标榜自己的装饰——它不再指向善意,它指向流量。</p>
+<p>而且,就算&quot;利他&quot;没被污染,它也不是答案。因为道理太浅了:谁不知道要对人好?<strong>你缺的从来不是&quot;知道该做好人&rdquo;,你缺的是&quot;知道往哪走&rdquo;。</strong> 你告诉一个在海上迷失方向的人&quot;你应该善良&rdquo;,他只会更绝望——他需要的不是道德,是一盏灯。</p>
+<p><strong>这就是我们全部想法的核心。请看清它:</strong></p>
+<p>当代人真正缺的,不是善,是<strong>方向</strong>。</p>
+<p>不是道德感消失了,是时间被收割了、内心被填满了、注意力被引走了——人不是在&quot;作恶&quot;,人是<strong>没有焦点</strong>。他停不下来,不是因为他选择堕落,是因为没有一盏灯告诉他:海上有方向。</p>
+<p>所以我们唯一能做的,不是劝人向善,不是教育谁,更不是拯救谁。我们只做一件事:</p>
+<p><strong>把灯塔点亮。</strong></p>
+<p>灯塔是什么?灯塔不是船,不是导航,不是替你想好航线的目的地。灯塔只是<strong>亮着</strong>——让每一个在海上飘着的人,远远地看见:哦,那里有方向。</p>
+<p>而方向,不需要你替他想清楚。你只需要让他看见一个问题就够了:</p>
+<p>&ldquo;你的时间去哪了?你为什么停不下来?你的内心,丰盈吗?&rdquo;</p>
+<p>——只要他开始思考这个问题,他就已经被点亮了。因为<strong>思考本身,就是第一级阶梯。</strong> 剩下的路,他自己会走。你见过几个人,一旦开始问&quot;我为什么这么空&quot;,还会无动于衷地继续空下去?不会的。人会自己去找答案,这是天性。</p>
+<p>我们做的所有事——写文章,做音频,建这个网站,也包括你此刻在读的这本书——本质上,都是同一件事:</p>
+<p><strong>亮着。</strong> 让看见的人,知道海上有个方向。</p>
+<p><strong>那么,你呢?</strong></p>
+<p>这是我们这本书,问你的最后一个问题。</p>
+<p>如果你认同前面的路,如果你也想往前走——那么,你不需要成为一个圣人,不需要&quot;利他&quot;,不需要做任何惊天动地的事。你只需要做一件事:</p>
+<p><strong>传灯。</strong></p>
+<p>把你正在思考的,正在读的,正在写的,正在认真过的——分享给身边一个人。不是劝,不是教,不是&quot;你应该&quot;。&ldquo;你应该&quot;会把灯吹灭。你只需要让他看见:<strong>你在这条路上。</strong> 你在认真吃饭,你在认真读书,你在安静地想问题,你活得专注、丰盈、有方向。</p>
+<p>看见,就是焦点。焦点,就是灯塔。</p>
+<p>你不需要照亮整片海。你只需要成为一盏灯,让身边的人知道——哦,有人亮着,那我也许也能亮起来。</p>
+<p><strong>一个人的幸福,锁在人群里;一群人的幸福,才是文明。</strong> 这句话的完整意思是:</p>
+<p>你修得再好,孤灯一盏,照不亮自己,也照不亮海。但如果你身边,足够多的人,也一个接一个地亮起来——灯多了,海就亮了,而每一盏灯,也都不再孤独。</p>
+<p>这才是&quot;个人英雄主义&quot;真正的解药:不是靠一个人成圣去感化世界,是<strong>每个人都做一束光,让身边的人也看见光。</strong></p>
+<p>文明的阶梯,从来不是一个人爬上去的。是一群人,你拉我一把,我托你一下,一级一级,一起站上去的。</p>
+<p>而今天,你只需要做那一件很小的事:<strong>把你正在看见的光,分给身边一个人。</strong></p>
+<hr>
+<p><strong>· 每日必修 · 传灯</strong></p>
+<p>今天,把你正在思考的一个问题,或者正在读的一段话,分享给一个人。</p>
+<p>不是&quot;教育&quot;他,不是&quot;劝&quot;他。就是自然地,让你正在做的那件事,被他看见。比如,吃饭的时候放下手机,说一句:&ldquo;我今天读到一段话,很有意思……&rdquo;</p>
+<p>不解释,不追问,不求回应。让光自己说话。</p>
+<p><strong>你不需要说服任何人。你只需要亮着。</strong> 看见的人,自会看见;亮起来的灯,自会一盏接一盏。</p>
+
+
+  </div>
+
+  <footer class="post-footer">
+  <div class="post-share" style="margin: 28px 0 8px; text-align: center;">
+    <button type="button" id="share-article-btn" style="display: inline-flex; align-items: center; gap: 8px; padding: 10px 22px; border: none; border-radius: 999px; background: #285640; color: #fff; font-size: 15px; font-weight: 600; cursor: pointer;">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+      <span id="share-article-label">分享这篇文章</span>
+    </button>
+    <div id="share-article-tip" role="status" style="margin-top: 8px; font-size: 13px; color: var(--secondary, #888); min-height: 1em;"></div>
+  </div>
+  <script>
+  (function () {
+    var btn = document.getElementById('share-article-btn');
+    var tip = document.getElementById('share-article-tip');
+    var label = document.getElementById('share-article-label');
+    if (!btn) return;
+    function articleTitle() {
+      var h1 = document.querySelector('h1.post-title');
+      if (h1 && h1.textContent.trim()) return h1.textContent.trim();
+      return document.title.replace(/\s*\|\s*世界一隅\s*$/, '').trim() || document.title;
+    }
+    btn.addEventListener('click', function () {
+      var url = window.location.href;
+      var title = articleTitle();
+      var text = title + '\n' + url;
+      function copied() {
+        if (label) { label.textContent = '已复制标题和链接 ✓'; setTimeout(function () { label.textContent = '分享这篇文章'; }, 2500); }
+        if (tip) tip.textContent = '已复制标题和链接，去粘贴分享吧';
+      }
+      if (navigator.share) {
+        navigator.share({ title: title, text: title, url: url }).catch(function () {});
+      } else if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(copied, function () { if (tip) tip.textContent = '复制失败，长按地址栏复制链接'; });
+      } else {
+        var ta = document.createElement('textarea');
+        ta.value = text; document.body.appendChild(ta); ta.select();
+        try { document.execCommand('copy'); copied(); } catch (e) { if (tip) tip.textContent = '复制失败，长按地址栏复制链接'; }
+        document.body.removeChild(ta);
+      }
+    });
+  })();
+  </script>
+    <ul class="post-tags">
+      <li><a href="https://worldcorner.xyz/tags/%E6%96%87%E6%98%8E%E9%98%B6%E6%A2%AF/">文明阶梯</a></li>
+      <li><a href="https://worldcorner.xyz/tags/%E7%81%AF%E5%A1%94/">灯塔</a></li>
+      <li><a href="https://worldcorner.xyz/tags/%E4%BC%A0%E7%81%AF/">传灯</a></li>
+    </ul>
+  </footer><div class="zen-knowledge-web" id="zen-knowledge-web" data-url="/posts/civilization-ladder/04-lighthouse/" data-lang="zh" style="display:none">
+  
+  <div class="zen-web-header">
+    <div class="zen-web-title-wrap">
+      <span class="zen-web-icon" id="zen-web-header-icon">🔗</span>
+      <h3 class="zen-web-title" id="zen-web-header-title">
+        思维交织 · 反向链接与知识共鸣
+      </h3>
+      <span class="zen-web-badge" id="zen-web-count-badge">0</span>
+    </div>
+    <a href="/graph/?focus=%2fposts%2fcivilization-ladder%2f04-lighthouse%2f" class="zen-web-graph-btn" title="在全站知识星图中查看本文脉络">
+      <span>🌌 知识星图</span>
+      <span class="zen-web-arrow">→</span>
+    </a>
+  </div>
+
+  
+  <div id="zen-backlinks-section" style="display:none">
+    <div class="zen-sub-label">被以下篇章引用与延伸探讨：</div>
+    <div class="zen-backlinks-grid" id="zen-backlinks-list"></div>
+  </div>
+
+  
+  <div id="zen-related-section" style="display:none">
+    <div class="zen-sub-label">同频星宿 · 深度关联探讨：</div>
+    <div class="zen-related-grid" id="zen-related-list"></div>
+  </div>
+</div>
+
+<style>
+ 
+.zen-knowledge-web {
+  margin: 32px 0 24px;
+  padding: 24px 22px;
+  background: var(--zen-bg-card, #ffffff);
+  border: 1px solid var(--zen-border, rgba(36, 75, 62, 0.12));
+  border-radius: 14px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.03);
+  transition: all 0.25s ease;
+}
+
+:root[data-theme="dark"] .zen-knowledge-web,
+body.dark .zen-knowledge-web {
+  background: var(--zen-bg-card, #1a201d);
+  border-color: var(--zen-border, rgba(95, 203, 167, 0.18));
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+}
+
+.zen-web-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--zen-border, rgba(36, 75, 62, 0.1));
+  margin-bottom: 16px;
+}
+
+.zen-web-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.zen-web-icon {
+  font-size: 1.25rem;
+}
+
+.zen-web-title {
+  margin: 0;
+  font-size: 1.08rem;
+  font-weight: 600;
+  color: var(--zen-pine, #244b3e);
+  letter-spacing: -0.01em;
+}
+
+:root[data-theme="dark"] .zen-web-title,
+body.dark .zen-web-title {
+  color: var(--zen-mint, #5FCBA7);
+}
+
+.zen-web-badge {
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 2px 7px;
+  border-radius: 10px;
+  background: rgba(36, 75, 62, 0.08);
+  color: var(--zen-pine, #244b3e);
+}
+
+:root[data-theme="dark"] .zen-web-badge,
+body.dark .zen-web-badge {
+  background: rgba(95, 203, 167, 0.15);
+  color: var(--zen-mint, #5FCBA7);
+}
+
+.zen-web-graph-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  font-size: 0.82rem;
+  font-weight: 500;
+  border-radius: 20px;
+  background: rgba(36, 75, 62, 0.06);
+  color: var(--zen-pine, #244b3e);
+  border: 1px solid var(--zen-border, rgba(36, 75, 62, 0.15));
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.zen-web-graph-btn:hover {
+  background: var(--zen-pine, #244b3e);
+  color: #ffffff !important;
+  transform: translateY(-1px);
+}
+
+:root[data-theme="dark"] .zen-web-graph-btn,
+body.dark .zen-web-graph-btn {
+  background: rgba(95, 203, 167, 0.12);
+  color: var(--zen-mint, #5FCBA7);
+  border-color: rgba(95, 203, 167, 0.25);
+}
+
+:root[data-theme="dark"] .zen-web-graph-btn:hover,
+body.dark .zen-web-graph-btn:hover {
+  background: var(--zen-mint, #5FCBA7);
+  color: #141816 !important;
+}
+
+.zen-sub-label {
+  font-size: 0.8rem;
+  color: var(--zen-sub, #6b7a73);
+  margin-bottom: 12px;
+  font-weight: 500;
+}
+
+:root[data-theme="dark"] .zen-sub-label,
+body.dark .zen-sub-label {
+  color: #9cb1a7;
+}
+
+.zen-backlinks-grid, .zen-related-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.zen-bl-card {
+  display: block;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: var(--zen-bg-subtle, rgba(36, 75, 62, 0.03));
+  border: 1px solid var(--zen-border, rgba(36, 75, 62, 0.08));
+  text-decoration: none;
+  color: inherit;
+  transition: all 0.2s ease;
+}
+
+.zen-bl-card:hover {
+  border-color: var(--zen-pine, #244b3e);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+:root[data-theme="dark"] .zen-bl-card,
+body.dark .zen-bl-card {
+  background: rgba(255, 255, 255, 0.03);
+  border-color: rgba(95, 203, 167, 0.12);
+}
+
+:root[data-theme="dark"] .zen-bl-card:hover,
+body.dark .zen-bl-card:hover {
+  border-color: var(--zen-mint, #5FCBA7);
+  background: rgba(95, 203, 167, 0.06);
+}
+
+.zen-bl-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 6px;
+  font-size: 0.72rem;
+}
+
+.zen-bl-sec {
+  font-weight: 600;
+  color: var(--zen-pine, #244b3e);
+  background: rgba(36, 75, 62, 0.08);
+  padding: 1px 6px;
+  border-radius: 4px;
+}
+
+:root[data-theme="dark"] .zen-bl-sec,
+body.dark .zen-bl-sec {
+  color: var(--zen-mint, #5FCBA7);
+  background: rgba(95, 203, 167, 0.15);
+}
+
+.zen-bl-date {
+  color: var(--zen-sub, #7b8882);
+}
+
+.zen-bl-title {
+  font-size: 0.94rem;
+  font-weight: 600;
+  line-height: 1.4;
+  margin-bottom: 6px;
+  color: var(--zen-text, #2c3330);
+}
+
+:root[data-theme="dark"] .zen-bl-title,
+body.dark .zen-bl-title {
+  color: #e2e8e5;
+}
+
+.zen-bl-excerpt {
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: var(--zen-sub, #6b7a73);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  font-style: italic;
+}
+
+:root[data-theme="dark"] .zen-bl-excerpt,
+body.dark .zen-bl-excerpt {
+  color: #9cb1a7;
+}
+
+.zen-rel-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 6px;
+}
+
+.zen-rel-tag {
+  font-size: 0.7rem;
+  padding: 1px 5px;
+  border-radius: 3px;
+  background: rgba(0, 0, 0, 0.04);
+  color: var(--zen-sub, #6b7a73);
+}
+
+:root[data-theme="dark"] .zen-rel-tag,
+body.dark .zen-rel-tag {
+  background: rgba(255, 255, 255, 0.06);
+  color: #a0b2aa;
+}
+</style>
+
+<script>
+(function() {
+  var container = document.getElementById('zen-knowledge-web');
+  if (!container) return;
+  var targetUrl = container.getAttribute('data-url');
+  var isEn = container.getAttribute('data-lang') === 'en';
+  if (!targetUrl) return;
+
+  function norm(u) {
+    return (u || '').replace(/\/+$/, '') + '/';
+  }
+
+  var currentNorm = norm(targetUrl);
+
+  function render(data) {
+    if (!data) return;
+    var backlinksMap = data.backlinks || {};
+    var relatedMap = data.related || {};
+
+    var myBacklinks = backlinksMap[currentNorm] || [];
+    var myRelated = relatedMap[currentNorm] || [];
+
+    
+    if (myBacklinks.length === 0) {
+      for (var k in backlinksMap) {
+        if (k.indexOf(currentNorm) !== -1 || currentNorm.indexOf(k) !== -1) {
+          myBacklinks = backlinksMap[k];
+          break;
+        }
+      }
+    }
+    if (myRelated.length === 0) {
+      for (var rk in relatedMap) {
+        if (rk.indexOf(currentNorm) !== -1 || currentNorm.indexOf(rk) !== -1) {
+          myRelated = relatedMap[rk];
+          break;
+        }
+      }
+    }
+
+    var hasBacklinks = myBacklinks && myBacklinks.length > 0;
+    var hasRelated = myRelated && myRelated.length > 0;
+
+    if (!hasBacklinks && !hasRelated) {
+      return; 
+    }
+
+    var badge = document.getElementById('zen-web-count-badge');
+    var blSec = document.getElementById('zen-backlinks-section');
+    var blList = document.getElementById('zen-backlinks-list');
+    var relSec = document.getElementById('zen-related-section');
+    var relList = document.getElementById('zen-related-list');
+
+    var totalCount = (hasBacklinks ? myBacklinks.length : 0) + (hasRelated ? myRelated.length : 0);
+    if (badge) badge.textContent = totalCount;
+
+    if (hasBacklinks && blSec && blList) {
+      blSec.style.display = 'block';
+      var blHtml = '';
+      myBacklinks.forEach(function(item) {
+        blHtml += '<a href="' + item.sourceUrl + '" class="zen-bl-card">' +
+          '<div class="zen-bl-top">' +
+            '<span class="zen-bl-sec">' + (item.sourceSection || (isEn ? 'Article' : '思考')) + '</span>' +
+            '<span class="zen-bl-date">' + (item.sourceDate || '') + '</span>' +
+          '</div>' +
+          '<div class="zen-bl-title">' + item.sourceTitle + '</div>' +
+          (item.excerpt ? '<div class="zen-bl-excerpt">“' + item.excerpt + '”</div>' : '') +
+        '</a>';
+      });
+      blList.innerHTML = blHtml;
+    }
+
+    if (hasRelated && relSec && relList) {
+      relSec.style.display = 'block';
+      var relHtml = '';
+      myRelated.forEach(function(rel) {
+        var tagsHtml = '';
+        if (rel.tags && rel.tags.length > 0) {
+          tagsHtml = '<div class="zen-rel-tags">' +
+            rel.tags.map(function(t) { return '<span class="zen-rel-tag">#' + t + '</span>'; }).join('') +
+          '</div>';
+        }
+        relHtml += '<a href="' + rel.url + '" class="zen-bl-card">' +
+          '<div class="zen-bl-top">' +
+            '<span class="zen-bl-sec">' + (rel.section || (isEn ? 'Related' : '关联')) + '</span>' +
+            '<span class="zen-bl-date">' + (rel.date || '') + '</span>' +
+          '</div>' +
+          '<div class="zen-bl-title">' + rel.title + '</div>' +
+          tagsHtml +
+        '</a>';
+      });
+      relList.innerHTML = relHtml;
+    }
+
+    container.style.display = 'block';
+  }
+
+  
+  if (window.zenGraphData) {
+    render(window.zenGraphData);
+  } else {
+    fetch('/data/graph-data.json')
+      .then(function(res) { return res.json(); })
+      .then(function(data) {
+        window.zenGraphData = data;
+        render(data);
+      })
+      .catch(function(err) {
+        
+      });
+  }
+})();
+</script>
+
+<section class="tipbox" aria-label="赞赏支持">
+  <div class="tip-lead">
+    <span class="tip-badge"><span class="tip-badge-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8h1a4 4 0 0 1 0 8h-1"></path><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"></path><line x1="6" y1="1" x2="6" y2="4"></line><line x1="10" y1="1" x2="10" y2="4"></line><line x1="14" y1="1" x2="14" y2="4"></line></svg></span>
+</span>
+    <div class="tip-lead-txt">
+      <h3>请作者喝杯茶</h3>
+      <p>如果这些文字对你有一点点用处,欢迎请我喝杯茶。一两块也是心意,够这盏灯多亮一会儿。</p>
+    </div>
+  </div>
+  <div class="tip-codes">
+      <figure class="tip-code">
+        <img src="/tip/weixinpay.jpg" alt="微信赞赏" loading="lazy" width="180" height="180" />
+        <figcaption>微信赞赏</figcaption>
+      </figure>
+      <figure class="tip-code">
+        <img src="/tip/alipay.jpg" alt="支付宝赞赏" loading="lazy" width="180" height="180" />
+        <figcaption>支付宝赞赏</figcaption>
+      </figure>
+  </div>
+  <p class="tip-fine">金额随意 · 感谢每一份心意</p>
+</section>
+
+</article>
+
+
+    <aside class="series-sidebar">
+      <div class="series-sidebar-header">
+        <a href="https://worldcorner.xyz/posts/civilization-ladder/" class="series-sidebar-title">文明的阶梯</a>
+        <span class="series-sidebar-count">7 篇</span>
+      </div>
+      <ul class="series-sidebar-list">
+        <li>
+          <a href="https://worldcorner.xyz/posts/civilization-ladder/00-intro/"
+             class="series-capsule series-civilization-ladder"
+             title="我们为什么要爬一座看不见的阶梯">
+            我们为什么要爬一座看不见的阶梯
+          </a>
+        </li>
+        <li>
+          <a href="https://worldcorner.xyz/posts/civilization-ladder/01-feed-the-first-step/"
+             class="series-capsule series-civilization-ladder"
+             title="喂饱:文明的第一级阶梯">
+            喂饱:文明的第一级阶梯
+          </a>
+        </li>
+        <li>
+          <a href="https://worldcorner.xyz/posts/civilization-ladder/02-hungry-beyond-the-body/"
+             class="series-capsule series-civilization-ladder"
+             title="人不止一层饿">
+            人不止一层饿
+          </a>
+        </li>
+        <li>
+          <a href="https://worldcorner.xyz/posts/civilization-ladder/03-happiness-is-upgrade/"
+             class="series-capsule series-civilization-ladder"
+             title="幸福就是升级">
+            幸福就是升级
+          </a>
+        </li>
+        <li>
+          <a href="https://worldcorner.xyz/posts/civilization-ladder/04-lighthouse/"
+             class="series-capsule series-civilization-ladder active"
+             title="灯塔:我们唯一能做的事">
+            灯塔:我们唯一能做的事
+          </a>
+        </li>
+        <li>
+          <a href="https://worldcorner.xyz/posts/civilization-ladder/05-daily-practice/"
+             class="series-capsule series-civilization-ladder"
+             title="文明的阶梯:每日必修与总纲">
+            文明的阶梯:每日必修与总纲
+          </a>
+        </li>
+        <li>
+          <a href="https://worldcorner.xyz/posts/civilization-ladder/06-epilogue/"
+             class="series-capsule series-civilization-ladder"
+             title="一群人亮起来">
+            一群人亮起来
+          </a>
+        </li>
+      </ul>
+    </aside>
+
+
+</div>
+
+
+<nav class="section-nav-row" aria-label="专栏导航">
+    <a href="https://worldcorner.xyz/inner/" class="nav-btn nav-menu-inner">
+      静室
+    </a>
+    <a href="https://worldcorner.xyz/graph/" class="nav-btn nav-menu-graph">
+      星图
+    </a>
+    <a href="https://worldcorner.xyz/search/" class="nav-btn nav-menu-search">
+      搜索
+    </a>
+</nav>
+
+
+
+<script>
+(function() {
+  try {
+    var title = "灯塔:我们唯一能做的事";
+    var url = "/posts/civilization-ladder/04-lighthouse/";
+    var skip = /^\/(?:en\/)?(?:downloads|search|offline|email-updates|about|archives|tags|categories)(?:\/|$)/i;
+    if (title && url && !skip.test(url)) {
+      localStorage.setItem('zen_last_read', JSON.stringify({
+        title: title,
+        url: url,
+        time: Date.now()
+      }));
+    }
+  } catch(e) {}
+})();
+</script>
+    </main>
+    
+<footer class="footer">
+    <span>&copy; 2026 <a href="https://worldcorner.xyz/">世界一隅</a></span>
+    <span>
+        由
+        <a href="https://gohugo.io/" rel="noopener noreferrer" target="_blank">Hugo</a> &
+        <a href="https://github.com/adityatelange/hugo-PaperMod/" rel="noopener" target="_blank">PaperMod</a>
+        驱动
+    </span>
+</footer>
+<a href="#top" aria-label="go to top" title="Go to Top (Alt + G)" class="top-link" id="top-link" accesskey="g">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12 6" fill="currentColor">
+        <path d="M12 6H0l6-6z" />
+    </svg>
+</a><label style="display:block;margin:0.6rem auto;text-align:center;font-size:0.8rem"><input id="wc-engagement-choice" type="checkbox" data-app="worldcorner"> 允许匿名统计页面停留时间（可随时关闭）</label>
+<script defer src="/js/engagement.v1.js"></script><script>
+(function () {
+  try {
+    if (location.protocol === 'file:' || /^(localhost|127\.0\.0\.1)$/i.test(location.hostname)) return;
+    if (/^\/(?:en\/)?stats(?:\/|$)/i.test(location.pathname || '')) return;
+    var EP = 'https://api.worldcorner.xyz/community/api/pv';
+    var ADMIN_EP = 'https://site.worldcorner.xyz/api/analytics/collect';
+    var sid = sessionStorage.getItem('wc_sid');
+    if (!sid) {
+      sid = (Math.random().toString(36).slice(2) + Date.now().toString(36)).slice(0, 24);
+      sessionStorage.setItem('wc_sid', sid);
+    }
+    var p = new URLSearchParams(location.search);
+    var src = p.get('from') || p.get('utm_source') || p.get('src') || '';
+    var camp = p.get('utm_campaign') || p.get('ep') || p.get('camp') || '';
+    if (src) sessionStorage.setItem('wc_src', src); else src = sessionStorage.getItem('wc_src') || '';
+    if (camp) sessionStorage.setItem('wc_camp', camp); else camp = sessionStorage.getItem('wc_camp') || '';
+    var refHost = '';
+    if (document.referrer) {
+      try {
+        var rh = new URL(document.referrer).hostname.toLowerCase();
+        if (rh && !/(^|\.)worldcorner\.xyz$/.test(rh)) refHost = rh;
+      } catch (_) {}
+    }
+    var device = window.innerWidth <= 768 ? 'mobile' : 'desktop';
+    var shell = window.Capacitor ? 'android_apk' : ((window.navigator.standalone || (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches)) ? 'ios_pwa' : 'web');
+    var lang = (document.documentElement.getAttribute('lang') || 'zh').slice(0, 2) === 'en' ? 'en' : 'zh';
+    var fired = {};
+    function postBeacon(url, payload) {
+      var body = JSON.stringify(payload);
+      if (navigator.sendBeacon && navigator.sendBeacon(url, new Blob([body], { type: 'text/plain;charset=UTF-8' }))) return;
+      fetch(url, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=UTF-8' }, body: body, keepalive: true }).catch(function () {});
+    }
+    function send(ev) {
+      try {
+        postBeacon(EP, {
+          path: location.pathname || '/',
+          src: src,
+          campaign: camp,
+          ref_host: refHost,
+          lang: lang,
+          device: device,
+          event: ev,
+          sid: sid
+        });
+        postBeacon(ADMIN_EP, {
+          app: 'worldcorner',
+          event: ev,
+          path: location.pathname || '/',
+          sid: sid,
+          device: device,
+          shell: shell,
+          lang: lang,
+          src: src,
+          ref_host: refHost,
+          meta: camp ? { campaign: camp } : {}
+        });
+      } catch (_) {}
+    }
+    send('pv');
+    document.addEventListener('play', function (e) {
+      if (e.target && e.target.tagName === 'AUDIO' && !fired.audio) {
+        fired.audio = 1;
+        send('audio_play');
+      }
+    }, true);
+    document.addEventListener('click', function (e) {
+      var a = e.target && e.target.closest ? e.target.closest('a') : null;
+      if (!a || !a.href || fired.inner) return;
+      try {
+        var u = new URL(a.href, location.origin);
+        if (u.pathname.indexOf('/inner/') !== -1) {
+          fired.inner = 1;
+          send('enter_inner');
+        }
+      } catch (_) {}
+    }, true);
+  } catch (_) {}
+})();
+</script><script>
+(function () {
+  if (window.__wcAppBridgeHelperReady) return;
+  window.__wcAppBridgeHelperReady = true;
+
+  var cap = window.Capacitor;
+  if (!cap || !cap.Plugins) return;
+
+  var VERSION_URL = 'https://worldcorner.xyz/downloads/apps/version.json';
+  var APPS_BASE_URL = 'https://worldcorner.xyz/downloads/apps/';
+  var FALLBACK_LATEST = {
+    versionCode: 6,
+    versionName: '1.0.5',
+    fileName: 'worldcorner-v1.0.5.apk',
+    sizeMB: 6.19,
+    changelog: '升级系统浏览器统一账号中心，彻底免疫华为/小米后台拦截，一次登录全端互通'
+  };
+  var DOWNLOAD_EXT_RE = /\.(?:apk|exe|zip|rar|7z|msi|dmg|pdf)$/i;
+
+  function openExternalUrl(url) {
+    var Browser = cap.Plugins && cap.Plugins.Browser;
+    if (Browser && typeof Browser.open === 'function') {
+      Browser.open({ url: url }).catch(function () {
+        window.open(url, '_blank', 'noopener,noreferrer');
+      });
+      return true;
+    }
+    window.open(url, '_blank', 'noopener,noreferrer');
+    return true;
+  }
+
+  
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+    if (!a) return;
+    var href = a.getAttribute('href') || '';
+    if (!href || href.startsWith('#') || href.startsWith('javascript:') || href.startsWith('mailto:') || href.startsWith('tel:')) return;
+    var url;
+    try { url = new URL(href, window.location.href); } catch (_) { return; }
+    if (url.protocol !== 'http:' && url.protocol !== 'https:') return;
+    if (!a.hasAttribute('download') && !DOWNLOAD_EXT_RE.test(url.pathname || '')) return;
+    var Browser = cap.Plugins && cap.Plugins.Browser;
+    if (Browser && typeof Browser.open === 'function') {
+      e.preventDefault();
+      e.stopPropagation();
+      openExternalUrl(url.href);
+    }
+  }, true);
+
+  
+  var appPlugin = cap.Plugins && cap.Plugins.App;
+  if (!appPlugin || typeof appPlugin.getInfo !== 'function') return;
+
+  var state = { checked: false, current: null, latest: FALLBACK_LATEST, hasUpdate: false };
+
+  function injectUpdateStyles() {
+    if (document.getElementById('wc-app-update-style')) return;
+    var style = document.createElement('style');
+    style.id = 'wc-app-update-style';
+    style.textContent = [
+      '#wc-app-update-btn{display:inline-flex;align-items:center;gap:4px;height:30px;padding:0 10px;margin-left:8px;border-radius:999px;border:1px solid var(--border,rgba(128,128,128,.35));background:var(--entry,#fff);color:var(--primary,#1f2937);font-size:12px;font-weight:600;line-height:1;cursor:pointer;white-space:nowrap;}',
+      '#wc-app-update-btn.has-update{background:#f59e0b;border-color:#d97706;color:#111827;}',
+      '#wc-app-update-banner{display:none;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;max-width:var(--main-width,720px);margin:8px auto 0;padding:10px 14px;border-radius:10px;border:1px solid #f59e0b;background:rgba(245,158,11,.12);color:var(--primary,#1f2937);font-size:13px;}',
+      '#wc-app-update-banner.show{display:flex;}',
+      '#wc-app-update-banner-actions{display:flex;align-items:center;gap:8px;flex-shrink:0;}',
+      '.wc-upd-btn{display:inline-flex;align-items:center;justify-content:center;min-height:34px;padding:0 12px;border-radius:8px;border:1px solid var(--border,rgba(128,128,128,.35));background:var(--entry,#fff);color:var(--primary,#1f2937);font-size:13px;font-weight:600;cursor:pointer;text-decoration:none;}',
+      '.wc-upd-btn-primary{background:#225b50;border-color:#225b50;color:#fff;}',
+      '#wc-app-update-modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;align-items:center;justify-content:center;padding:16px;z-index:99999;}',
+      '#wc-app-update-modal-bg.open{display:flex;}',
+      '#wc-app-update-modal{width:100%;max-width:420px;background:var(--theme,#fff);color:var(--primary,#1f2937);border:1px solid var(--border,rgba(128,128,128,.25));border-radius:14px;padding:18px;box-shadow:0 14px 36px rgba(0,0,0,.28);}',
+      '#wc-app-update-modal h3{margin:0 0 10px;font-size:17px;font-weight:700;}',
+      '#wc-app-update-meta{padding:10px 12px;border-radius:10px;border:1px solid var(--border,rgba(128,128,128,.25));background:var(--entry,#f8fafc);font-size:13px;line-height:1.65;margin-bottom:10px;}',
+      '#wc-app-update-status{min-height:1.4em;margin:6px 0 12px;font-size:13px;color:var(--secondary,#6b7280);}',
+      '.wc-upd-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;}',
+      '.wc-upd-links{margin-top:10px;font-size:12.5px;text-align:center;}',
+      '.wc-upd-links a{color:#225b50;font-weight:600;text-decoration:underline;}'
+    ].join('\n');
+    (document.head || document.documentElement).appendChild(style);
+  }
+
+  function getApkUrl(latest) {
+    var fileName = (latest && latest.fileName) ? latest.fileName : FALLBACK_LATEST.fileName;
+    return APPS_BASE_URL + encodeURIComponent(fileName);
+  }
+
+  function ensureUpdateUI() {
+    injectUpdateStyles();
+
+    var btn = document.getElementById('wc-app-update-btn');
+    if (!btn) {
+      btn = document.createElement('button');
+      btn.type = 'button';
+      btn.id = 'wc-app-update-btn';
+      btn.textContent = '🔄 更新';
+      btn.setAttribute('aria-label', '检查应用更新');
+      btn.addEventListener('click', function () { openModal(true); });
+
+      var switches = document.querySelector('.logo-switches');
+      var navToggle = switches ? switches.querySelector('.nav-toggle') : null;
+      if (switches && navToggle) {
+        switches.insertBefore(btn, navToggle);
+      } else if (switches) {
+        switches.appendChild(btn);
+      } else {
+        var menu = document.getElementById('menu');
+        if (menu) {
+          var li = document.createElement('li');
+          li.appendChild(btn);
+          menu.appendChild(li);
+        }
+      }
+    }
+
+    var banner = document.getElementById('wc-app-update-banner');
+    if (!banner) {
+      banner = document.createElement('div');
+      banner.id = 'wc-app-update-banner';
+      banner.setAttribute('role', 'region');
+      banner.setAttribute('aria-label', '应用更新提示');
+
+      var txt = document.createElement('span');
+      txt.id = 'wc-app-update-banner-text';
+
+      var actions = document.createElement('div');
+      actions.id = 'wc-app-update-banner-actions';
+
+      var dlBtn = document.createElement('button');
+      dlBtn.type = 'button';
+      dlBtn.id = 'wc-app-update-banner-dl';
+      dlBtn.className = 'wc-upd-btn wc-upd-btn-primary';
+      dlBtn.addEventListener('click', function () {
+        openExternalUrl(getApkUrl(state.latest || FALLBACK_LATEST));
+      });
+
+      var closeBanner = document.createElement('button');
+      closeBanner.type = 'button';
+      closeBanner.className = 'wc-upd-btn';
+      closeBanner.textContent = '稍后';
+      closeBanner.addEventListener('click', function () {
+        banner.classList.remove('show');
+      });
+
+      actions.appendChild(dlBtn);
+      actions.appendChild(closeBanner);
+      banner.appendChild(txt);
+      banner.appendChild(actions);
+
+      var header = document.querySelector('header.header');
+      if (header && header.parentNode) {
+        header.parentNode.insertBefore(banner, header.nextSibling);
+      } else if (document.body) {
+        document.body.insertBefore(banner, document.body.firstChild);
+      }
+    }
+
+    var modalBg = document.getElementById('wc-app-update-modal-bg');
+    if (!modalBg && document.body) {
+      modalBg = document.createElement('div');
+      modalBg.id = 'wc-app-update-modal-bg';
+      modalBg.addEventListener('click', function (e) {
+        if (e.target === modalBg) modalBg.classList.remove('open');
+      });
+
+      var modal = document.createElement('div');
+      modal.id = 'wc-app-update-modal';
+      modal.setAttribute('role', 'dialog');
+      modal.setAttribute('aria-modal', 'true');
+      modal.setAttribute('aria-labelledby', 'wc-app-update-title');
+
+      var h3 = document.createElement('h3');
+      h3.id = 'wc-app-update-title';
+      h3.textContent = '📲 世界一隅 App 更新';
+
+      var meta = document.createElement('div');
+      meta.id = 'wc-app-update-meta';
+
+      var hint = document.createElement('p');
+      hint.style.cssText = 'font-size:12.5px;color:var(--secondary,#6b7280);margin:0 0 6px;line-height:1.5;';
+      hint.textContent = '提示：点击下载将通过系统浏览器获取安装包；下载后直接覆盖安装即可，无需卸载。';
+
+      var status = document.createElement('p');
+      status.id = 'wc-app-update-status';
+      status.setAttribute('role', 'status');
+
+      var grid = document.createElement('div');
+      grid.className = 'wc-upd-grid';
+
+      var recheckBtn = document.createElement('button');
+      recheckBtn.type = 'button';
+      recheckBtn.id = 'wc-app-update-recheck';
+      recheckBtn.className = 'wc-upd-btn';
+      recheckBtn.textContent = '🔄 重新检查';
+      recheckBtn.addEventListener('click', function () {
+        checkUpdate({ force: true, showModalStatus: true });
+      });
+
+      var modalDlBtn = document.createElement('button');
+      modalDlBtn.type = 'button';
+      modalDlBtn.id = 'wc-app-update-modal-dl';
+      modalDlBtn.className = 'wc-upd-btn wc-upd-btn-primary';
+      modalDlBtn.addEventListener('click', function () {
+        openExternalUrl(getApkUrl(state.latest || FALLBACK_LATEST));
+      });
+
+      var closeBtn = document.createElement('button');
+      closeBtn.type = 'button';
+      closeBtn.className = 'wc-upd-btn';
+      closeBtn.style.gridColumn = '1 / -1';
+      closeBtn.textContent = '关闭';
+      closeBtn.addEventListener('click', function () {
+        modalBg.classList.remove('open');
+      });
+
+      grid.appendChild(recheckBtn);
+      grid.appendChild(modalDlBtn);
+      grid.appendChild(closeBtn);
+
+      var links = document.createElement('div');
+      links.className = 'wc-upd-links';
+      var allAppsLink = document.createElement('a');
+      allAppsLink.href = '/downloads/apps/';
+      allAppsLink.textContent = '打开全部应用下载页 →';
+      allAppsLink.addEventListener('click', function () {
+        modalBg.classList.remove('open');
+      });
+      links.appendChild(allAppsLink);
+
+      modal.appendChild(h3);
+      modal.appendChild(meta);
+      modal.appendChild(hint);
+      modal.appendChild(status);
+      modal.appendChild(grid);
+      modal.appendChild(links);
+      modalBg.appendChild(modal);
+      document.body.appendChild(modalBg);
+    }
+  }
+
+  function renderUpdateUI(showModalStatus) {
+    ensureUpdateUI();
+    var latest = state.latest || FALLBACK_LATEST;
+    var verLabel = 'v' + (latest.versionName || FALLBACK_LATEST.versionName);
+
+    var btn = document.getElementById('wc-app-update-btn');
+    var banner = document.getElementById('wc-app-update-banner');
+    var bannerTxt = document.getElementById('wc-app-update-banner-text');
+    var bannerDl = document.getElementById('wc-app-update-banner-dl');
+    var modalDl = document.getElementById('wc-app-update-modal-dl');
+    var metaEl = document.getElementById('wc-app-update-meta');
+    var statusEl = document.getElementById('wc-app-update-status');
+
+    if (btn) {
+      if (state.hasUpdate) {
+        btn.classList.add('has-update');
+        btn.textContent = '⬆️ 更新 ' + verLabel;
+      } else {
+        btn.classList.remove('has-update');
+        btn.textContent = '🔄 更新';
+      }
+    }
+
+    if (bannerDl) bannerDl.textContent = '⬇️ 立即更新 ' + verLabel;
+    if (modalDl) {
+      modalDl.textContent = state.hasUpdate ? ('⬇️ 立即更新 ' + verLabel) : ('⬇️ 下载安装包 ' + verLabel);
+    }
+
+    if (banner && bannerTxt) {
+      if (state.hasUpdate) {
+        bannerTxt.textContent = '发现世界一隅新版本 ' + verLabel + (latest.changelog ? '：' + latest.changelog : '，点击下载覆盖安装。');
+        banner.classList.add('show');
+      } else {
+        banner.classList.remove('show');
+      }
+    }
+
+    if (metaEl) {
+      metaEl.replaceChildren();
+      var lines = [
+        '当前版本：' + (state.current ? ('v' + state.current.versionName + ' (Build ' + state.current.versionCode + ')') : '未知版本'),
+        '最新版本：' + verLabel + ' (Build ' + (latest.versionCode || '-') + ')' + (latest.sizeMB ? ' · ' + latest.sizeMB + ' MB' : ''),
+        '更新内容：' + (latest.changelog || '常规优化与问题修复')
+      ];
+      for (var i = 0; i < lines.length; i++) {
+        var row = document.createElement('div');
+        row.textContent = lines[i];
+        metaEl.appendChild(row);
+      }
+    }
+
+    if (statusEl && showModalStatus) {
+      if (state.hasUpdate) {
+        statusEl.style.color = '#b45309';
+        statusEl.textContent = '已发现新版本 ' + verLabel + '，点击下方按钮即可通过浏览器下载覆盖安装。';
+      } else {
+        statusEl.style.color = '#15803d';
+        statusEl.textContent = '当前已是最新版本 ' + verLabel + '，如需重装也可点击下方下载。';
+      }
+    }
+  }
+
+  function openModal(recheck) {
+    ensureUpdateUI();
+    var modalBg = document.getElementById('wc-app-update-modal-bg');
+    if (modalBg) modalBg.classList.add('open');
+    renderUpdateUI(true);
+    if (recheck || !state.checked) {
+      checkUpdate({ force: Boolean(recheck), showModalStatus: true });
+    }
+  }
+
+  async function checkUpdate(opts) {
+    opts = opts || {};
+    var force = Boolean(opts.force);
+    var showModalStatus = Boolean(opts.showModalStatus);
+    var statusEl = document.getElementById('wc-app-update-status');
+    var recheckBtn = document.getElementById('wc-app-update-recheck');
+    if (showModalStatus && statusEl) {
+      statusEl.style.color = 'var(--secondary,#6b7280)';
+      statusEl.textContent = '正在检查最新版本…';
+    }
+    if (recheckBtn && force) recheckBtn.disabled = true;
+
+    try {
+      var info = await appPlugin.getInfo();
+      var appId = info && info.id ? String(info.id) : '';
+      var isWorldCornerHost = /^((?:www\.)?worldcorner\.xyz)$/i.test(window.location.hostname || '');
+      if (appId !== 'xyz.worldcorner.audio' && !(isWorldCornerHost && info && (info.version || info.build))) {
+        return;
+      }
+      var current = {
+        versionName: String((info && info.version) || ''),
+        versionCode: Number(info && info.build) || 0
+      };
+      var latest = state.latest || FALLBACK_LATEST;
+      if (force || !state.checked) {
+        var res = await fetch(VERSION_URL + '?t=' + Date.now(), { cache: 'no-store' });
+        if (res.ok) {
+          var json = await res.json();
+          if (json && json.apps && json.apps.worldcorner) latest = json.apps.worldcorner;
+        }
+      }
+      var hasUpdate = Boolean(current.versionCode && latest && Number(latest.versionCode) > Number(current.versionCode));
+      state = { checked: true, current: current, latest: latest, hasUpdate: hasUpdate };
+      renderUpdateUI(showModalStatus);
+    } catch (_) {
+      renderUpdateUI(false);
+      if (showModalStatus && statusEl) {
+        statusEl.style.color = '#b45309';
+        statusEl.textContent = '版本检查暂时超时，已为您准备最新安装包直链，可直接点击下载。';
+      }
+    } finally {
+      if (recheckBtn) recheckBtn.disabled = false;
+    }
+  }
+
+  function boot() {
+    appPlugin.getInfo().then(function (info) {
+      var appId = info && info.id ? String(info.id) : '';
+      var isWorldCornerHost = /^((?:www\.)?worldcorner\.xyz)$/i.test(window.location.hostname || '');
+      if (appId !== 'xyz.worldcorner.audio' && !(isWorldCornerHost && info && (info.version || info.build))) {
+        return;
+      }
+      state.current = {
+        versionName: String((info && info.version) || ''),
+        versionCode: Number(info && info.build) || 0
+      };
+      ensureUpdateUI();
+      renderUpdateUI(false);
+      checkUpdate({ force: true, showModalStatus: false });
+    }).catch(function () {});
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', boot, { once: true });
+  } else {
+    boot();
+  }
+})();
+</script><script src="/js/wc-auth.js?v=20261207-email-updates1" defer></script>
+<script>
+(function () {
+  var syncVer = null;
+  var lastSnap = '';
+
+  function readLocalSnapshot() {
+    var audio = null;
+    var read = null;
+    try { audio = JSON.parse(localStorage.getItem('zen_last_audio') || 'null'); } catch (_) {}
+    try { read = JSON.parse(localStorage.getItem('zen_last_read') || 'null'); } catch (_) {}
+    var extras = (window.WorldCornerReaderSync && typeof window.WorldCornerReaderSync.collectExtras === 'function')
+      ? window.WorldCornerReaderSync.collectExtras() : { audio_progress: {}, read_positions: {} };
+    var hasAudioProg = extras.audio_progress && Object.keys(extras.audio_progress).length > 0;
+    var hasReadPos = extras.read_positions && Object.keys(extras.read_positions).length > 0;
+    if (!audio && !read && !hasAudioProg && !hasReadPos) return null;
+    return {
+      zen_last_audio: audio,
+      zen_last_read: read,
+      audio_progress: extras.audio_progress,
+      read_positions: extras.read_positions,
+      updatedAt: Date.now()
+    };
+  }
+
+  function applyRemoteSnapshot(remote) {
+    if (!remote || typeof remote !== 'object') return;
+    try {
+      if (remote.zen_last_audio && !localStorage.getItem('zen_last_audio')) {
+        localStorage.setItem('zen_last_audio', JSON.stringify(remote.zen_last_audio));
+      }
+      if (remote.zen_last_read && !localStorage.getItem('zen_last_read')) {
+        localStorage.setItem('zen_last_read', JSON.stringify(remote.zen_last_read));
+      }
+      if (window.WorldCornerReaderSync && typeof window.WorldCornerReaderSync.mergeExtras === 'function') {
+        window.WorldCornerReaderSync.mergeExtras(remote);
+      }
+    } catch (_) {}
+  }
+
+  async function pullAndPushWorldCorner() {
+    var Auth = window.WorldCornerAuth;
+    if (!Auth || !Auth.getCurrentUser()) return;
+    try {
+      var pulled = await Auth.pullSync('worldcorner');
+      if (pulled && pulled.state) applyRemoteSnapshot(pulled.state);
+      syncVer = pulled && typeof pulled.version === 'number' ? pulled.version : 0;
+      var local = readLocalSnapshot();
+      if (local) {
+        var serialized = JSON.stringify(local);
+        if (serialized !== lastSnap) {
+          var res = await Auth.pushSync('worldcorner', local, syncVer);
+          if (res && typeof res.version === 'number') syncVer = res.version;
+          lastSnap = serialized;
+        }
+      }
+    } catch (_) {}
+  }
+
+  function refreshAccountPill() {
+    var btn = document.getElementById('zen-account-pill');
+    var lbl = document.getElementById('zen-account-label');
+    var Auth = window.WorldCornerAuth;
+    if (!btn || !lbl || !Auth) return;
+    var u = Auth.getCurrentUser();
+    var isEn = (document.documentElement.getAttribute('lang') || '').slice(0, 2) === 'en';
+    if (u && u.email) {
+      var shortMail = u.email.length > 20 ? (u.email.slice(0, 17) + '…') : u.email;
+      lbl.textContent = shortMail + (isEn ? ' · Sign out' : ' · 退出');
+    } else {
+      lbl.textContent = isEn ? 'Email Sync' : '登录云同步';
+    }
+  }
+
+  function initSsoBridge() {
+    var Auth = window.WorldCornerAuth;
+    if (!Auth) return;
+    var pill = document.getElementById('zen-account-pill');
+    if (pill && !pill.dataset.bound) {
+      pill.dataset.bound = '1';
+      pill.addEventListener('click', function () {
+        var u = Auth.getCurrentUser();
+        if (u && u.email) {
+          if (window.confirm('当前已登录：' + u.email + '\n是否退出统一账号？')) {
+            Auth.logout().then(refreshAccountPill);
+          }
+        } else {
+          Auth.openModal({
+            app: 'worldcorner',
+            title: '世界一隅 · 邮箱云同步',
+            subtitle: '一次登录，全站听书断点、阅读记录与数学冒险进度互通',
+            onSuccess: function () {
+              refreshAccountPill();
+              pullAndPushWorldCorner();
+            }
+          });
+        }
+      });
+    }
+    window.addEventListener('wc-auth-change', refreshAccountPill);
+    Auth.getSession().then(function (u) {
+      refreshAccountPill();
+      if (u) pullAndPushWorldCorner();
+    });
+    function flushLocalSync() {
+      if (!Auth.getCurrentUser()) return;
+      var local = readLocalSnapshot();
+      if (!local) return;
+      var serialized = JSON.stringify(local);
+      if (serialized === lastSnap) return;
+      lastSnap = serialized;
+      Auth.pushSync('worldcorner', local, syncVer).then(function (r) {
+        if (r && r.version) syncVer = r.version;
+      }).catch(function () {});
+    }
+    window.addEventListener('pagehide', flushLocalSync);
+    document.addEventListener('visibilitychange', function () {
+      if (document.hidden) flushLocalSync();
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initSsoBridge, { once: true });
+  } else {
+    initSsoBridge();
+  }
+})();
+</script>
+
+<script defer src="/js/android-device.v1.js"></script>
+<script>
+if (typeof navigator !== 'undefined' && 'serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
+  navigator.serviceWorker.register('/sw.js', { scope: '/' }).catch(function () {});
+}
+</script>
+
+
+<script>
+    let menu = document.getElementById('menu')
+    if (menu) {
+        menu.scrollLeft = localStorage.getItem("menu-scroll-position");
+        menu.onscroll = function () {
+            localStorage.setItem("menu-scroll-position", menu.scrollLeft);
+        }
+    }
+
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener("click", function (e) {
+            var href = this.getAttribute("href");
+            if (!href || !href.startsWith("#")) return;
+            var id = href.slice(1);
+            var target = document.getElementById(decodeURIComponent(id));
+            if (!target) return;
+
+            e.preventDefault();
+            if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                target.scrollIntoView({
+                    behavior: "smooth"
+                });
+            } else {
+                target.scrollIntoView();
+            }
+            if (id === "top") {
+                history.replaceState(null, null, " ");
+            } else {
+                history.pushState(null, null, `#${id}`);
+            }
+        });
+    });
+
+</script>
+<script>
+    var mybutton = document.getElementById("top-link");
+    if (mybutton) {
+        window.addEventListener('scroll', function () {
+            if (document.body.scrollTop > 800 || document.documentElement.scrollTop > 800) {
+                mybutton.style.visibility = "visible";
+                mybutton.style.opacity = "1";
+            } else {
+                mybutton.style.visibility = "hidden";
+                mybutton.style.opacity = "0";
+            }
+        });
+    }
+
+</script>
+<script>
+    document.getElementById("theme-toggle").addEventListener("click", () => {
+        if (document.body.className.includes("dark")) {
+            document.body.classList.remove('dark');
+            localStorage.setItem("pref-theme", 'light');
+        } else {
+            document.body.classList.add('dark');
+            localStorage.setItem("pref-theme", 'dark');
+        }
+    })
+
+</script>
+</body>
+</html>

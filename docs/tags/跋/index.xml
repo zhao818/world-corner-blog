@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>跋 on 世界一隅</title>
+    <link>https://worldcorner.xyz/tags/%E8%B7%8B/</link>
+    <description>Recent content in 跋 on 世界一隅</description>
+    <generator>Hugo -- gohugo.io</generator>
+    <language>zh-cn</language>
+    <managingEditor>Tianbing Zhao</managingEditor>
+    <webMaster>Tianbing Zhao</webMaster>
+    <lastBuildDate>Thu, 27 Aug 2026 00:00:00 +0000</lastBuildDate><atom:link href="https://worldcorner.xyz/tags/%E8%B7%8B/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>一群人亮起来</title>
+      <link>https://worldcorner.xyz/posts/civilization-ladder/06-epilogue/</link>
+      <pubDate>Thu, 27 Aug 2026 00:00:00 +0000</pubDate>
+      <author>Tianbing Zhao</author>
+      <guid>https://worldcorner.xyz/posts/civilization-ladder/06-epilogue/</guid>
+      <description>跋。回望全书:喂饱→内心之饿→幸福即升级→传灯。文明的每一级台阶,都是一群人一起站上去的。你不需要成为灯塔,你只需要先亮起来。</description>
+    </item>
+    
+  </channel>
+</rss>

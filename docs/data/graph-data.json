@@ -1,11 +1,11 @@
 {
   "generatedAt": "2026-11-08",
   "stats": {
-    "articlesCount": 84,
-    "tagsCount": 171,
-    "nodesCount": 255,
-    "linksCount": 308,
-    "backlinksArticlesCount": 13
+    "articlesCount": 91,
+    "tagsCount": 182,
+    "nodesCount": 273,
+    "linksCount": 337,
+    "backlinksArticlesCount": 19
   },
   "nodes": [
     {
@@ -64,9 +64,9 @@
       "tags": [],
       "date": "2026-06-13",
       "description": "",
-      "val": 6,
+      "val": 7,
       "incomingCount": 0,
-      "outgoingCount": 0
+      "outgoingCount": 1
     },
     {
       "id": "/pitfalls/pit-wsl-write-tool-path-failure/",
@@ -139,8 +139,8 @@
       "tags": [],
       "date": "2026-06-13",
       "description": "",
-      "val": 6,
-      "incomingCount": 0,
+      "val": 9,
+      "incomingCount": 1,
       "outgoingCount": 0
     },
     {
@@ -526,8 +526,8 @@
       ],
       "date": "2026-06-11",
       "description": "AI的'不'不是拒绝，是缺了一块拼图。你补上，它就通了。",
-      "val": 6,
-      "incomingCount": 0,
+      "val": 9,
+      "incomingCount": 1,
       "outgoingCount": 0
     },
     {
@@ -651,8 +651,8 @@
       ],
       "date": "2026-06-20",
       "description": "思想不是天生的火把，而是碰撞后擦出的火星——它必须先被说出来，才能找到属于它的真理之路。",
-      "val": 6,
-      "incomingCount": 0,
+      "val": 9,
+      "incomingCount": 1,
       "outgoingCount": 0
     },
     {
@@ -671,8 +671,8 @@
       ],
       "date": "2026-06-12",
       "description": "真正的进步，始于我们如何优化自己的认知操作系统。",
-      "val": 6,
-      "incomingCount": 0,
+      "val": 9,
+      "incomingCount": 1,
       "outgoingCount": 0
     },
     {
@@ -691,8 +691,8 @@
       ],
       "date": "2026-06-12",
       "description": "帝王将相追逐的是向外，思想家探索的是向内。你选哪条路？",
-      "val": 9,
-      "incomingCount": 1,
+      "val": 12,
+      "incomingCount": 2,
       "outgoingCount": 0
     },
     {
@@ -1060,9 +1060,9 @@
       ],
       "date": "2026-06-10",
       "description": "上一个AI做的数据，让下一个AI来审，结果抓出一堆毛病。",
-      "val": 6,
+      "val": 8,
       "incomingCount": 0,
-      "outgoingCount": 0
+      "outgoingCount": 2
     },
     {
       "id": "/posts/tooling/farewell-efficiency-refugees/",
@@ -1134,9 +1134,9 @@
       ],
       "date": "2026-05-18",
       "description": "他用两天时间在 API 文档的迷宫中碰壁，又用 2 分钟完成了整条内容管线的贯通。这不是技术的胜利，而是一个个体对自己工具主权的夺回——在 API 的高墙下，真正的自由从不来自遵循规范，而来自对“轻量化”近乎偏执的坚持。",
-      "val": 6,
+      "val": 7,
       "incomingCount": 0,
-      "outgoingCount": 0
+      "outgoingCount": 1
     },
     {
       "id": "/posts/tooling/construction-documents-rebirth/",
@@ -1153,8 +1153,8 @@
       ],
       "date": "2026-06-09",
       "description": "一次完整的工程资料审计与重建过程。不只是修了哪些bug的工作日志，更是对几个底层问题的追问：合同数据和设计数据谁说了算？为什么隐藏行是最危险的陷阱？为什么生成器模式比手动改文档靠谱一千倍？",
-      "val": 6,
-      "incomingCount": 0,
+      "val": 9,
+      "incomingCount": 1,
       "outgoingCount": 0
     },
     {
@@ -1177,6 +1177,136 @@
       "outgoingCount": 0
     },
     {
+      "id": "/posts/civilization-ladder/05-daily-practice/",
+      "title": "文明的阶梯:每日必修与总纲",
+      "url": "/posts/civilization-ladder/05-daily-practice/",
+      "type": "article",
+      "lang": "zh",
+      "section": "posts",
+      "sectionKey": "posts",
+      "tags": [
+        "文明阶梯",
+        "每日必修",
+        "知行合一"
+      ],
+      "date": "2026-08-27",
+      "description": "知行合一:四篇论证延伸出四样每日必修。早晨喂身体,定刻喂思想,日中觉察需求,夜晚传灯。把'文明在内心升级'这个大命题,落成一天里看得见、做得到的四件事。",
+      "val": 6,
+      "incomingCount": 0,
+      "outgoingCount": 0
+    },
+    {
+      "id": "/posts/civilization-ladder/01-feed-the-first-step/",
+      "title": "喂饱:文明的第一级阶梯",
+      "url": "/posts/civilization-ladder/01-feed-the-first-step/",
+      "type": "article",
+      "lang": "zh",
+      "section": "posts",
+      "sectionKey": "posts",
+      "tags": [
+        "文明阶梯",
+        "喂养"
+      ],
+      "date": "2026-08-27",
+      "description": "从狩猎采集到农业到工业食品,人一次次从'找吃的'里被解放;解放出的时间和精力,才是思想、科学、艺术的前提。工具是延伸,喂养是发动机。",
+      "val": 6,
+      "incomingCount": 0,
+      "outgoingCount": 0
+    },
+    {
+      "id": "/posts/civilization-ladder/00-intro/",
+      "title": "我们为什么要爬一座看不见的阶梯",
+      "url": "/posts/civilization-ladder/00-intro/",
+      "type": "article",
+      "lang": "zh",
+      "section": "posts",
+      "sectionKey": "posts",
+      "tags": [
+        "文明阶梯",
+        "序言"
+      ],
+      "date": "2026-08-27",
+      "description": "从'安静坐五分钟'的难受说起:一个时代的人同时感到空、同时停不下来,这不是个人的病,是文明走到某级台阶的必然。外部已被喂饱,下一个没被喂饱的是内心——这就是我们点亮灯塔的原因。",
+      "val": 6,
+      "incomingCount": 0,
+      "outgoingCount": 0
+    },
+    {
+      "id": "/posts/civilization-ladder/04-lighthouse/",
+      "title": "灯塔:我们唯一能做的事",
+      "url": "/posts/civilization-ladder/04-lighthouse/",
+      "type": "article",
+      "lang": "zh",
+      "section": "posts",
+      "sectionKey": "posts",
+      "tags": [
+        "文明阶梯",
+        "灯塔",
+        "传灯"
+      ],
+      "date": "2026-08-27",
+      "description": "幸福函数里装着别人的痛苦:你心修得再好,身处一个被消耗的世界,你无法独善其身。但这不是要你去'利他',而是要让身边足够多的人注意到同一个焦点。灯塔只负责亮,不负责导航。",
+      "val": 6,
+      "incomingCount": 0,
+      "outgoingCount": 0
+    },
+    {
+      "id": "/posts/civilization-ladder/02-hungry-beyond-the-body/",
+      "title": "人不止一层饿",
+      "url": "/posts/civilization-ladder/02-hungry-beyond-the-body/",
+      "type": "article",
+      "lang": "zh",
+      "section": "posts",
+      "sectionKey": "posts",
+      "tags": [
+        "文明阶梯",
+        "饥饿",
+        "精神喂养"
+      ],
+      "date": "2026-08-27",
+      "description": "饿是有共同症状的:空虚、渴求、烦躁、停不下来。刷视频的当代人,是饿疯了乱吃的人——算法喂的是没有营养的'假食物'。下一场真正的文明升级,是把思想变成人人可得的'口粮'。",
+      "val": 6,
+      "incomingCount": 0,
+      "outgoingCount": 0
+    },
+    {
+      "id": "/posts/civilization-ladder/06-epilogue/",
+      "title": "一群人亮起来",
+      "url": "/posts/civilization-ladder/06-epilogue/",
+      "type": "article",
+      "lang": "zh",
+      "section": "posts",
+      "sectionKey": "posts",
+      "tags": [
+        "文明阶梯",
+        "跋"
+      ],
+      "date": "2026-08-27",
+      "description": "跋。回望全书:喂饱→内心之饿→幸福即升级→传灯。文明的每一级台阶,都是一群人一起站上去的。你不需要成为灯塔,你只需要先亮起来。",
+      "val": 6,
+      "incomingCount": 0,
+      "outgoingCount": 0
+    },
+    {
+      "id": "/posts/civilization-ladder/03-happiness-is-upgrade/",
+      "title": "幸福就是升级",
+      "url": "/posts/civilization-ladder/03-happiness-is-upgrade/",
+      "type": "article",
+      "lang": "zh",
+      "section": "posts",
+      "sectionKey": "posts",
+      "tags": [
+        "文明阶梯",
+        "幸福",
+        "升级"
+      ],
+      "date": "2026-08-27",
+      "description": "修炼=追求幸福,文明升级=让更多人更层的需求被满足。两个看似无关的目标,其实是同一件事:把'需求被满足的水平'再推高一级。看清自己饿在哪一层,就是幸福的起点。",
+      "val": 6,
+      "incomingCount": 0,
+      "outgoingCount": 0
+    },
+    {
       "id": "/posts/learning/trigonometry-learning-guide/",
       "title": "圆上的指针：为什么你不需要记住三角函数，却能用它解决一切",
       "url": "/posts/learning/trigonometry-learning-guide/",
@@ -1186,13 +1316,13 @@
       "sectionKey": "posts",
       "tags": [
         "数学教育",
-        "系统思维geek"
+        "系统思维"
       ],
       "date": "2026-05-03",
       "description": "把角度当作时间，把圆当作状态空间，把 sin 和 cos 当作投影函数——三角函数不是需要背诵的公式库，而是一个几何直觉的 API。",
-      "val": 6,
+      "val": 9,
       "incomingCount": 0,
-      "outgoingCount": 0
+      "outgoingCount": 3
     },
     {
       "id": "/en/posts/learning/2026-05-01-learning-as-kernel-reconstruction/",
@@ -1231,8 +1361,8 @@
       ],
       "date": "2026-06-12",
       "description": "为什么钻石比水贵，水却比钻石重要？经济学的答案让你重新认识世界。",
-      "val": 6,
-      "incomingCount": 0,
+      "val": 9,
+      "incomingCount": 1,
       "outgoingCount": 0
     },
     {
@@ -1253,8 +1383,8 @@
       ],
       "date": "2026-05-01",
       "description": "在AI算力爆炸时代，学习不再是知识获取，而是内心的重新索引。",
-      "val": 9,
-      "incomingCount": 1,
+      "val": 12,
+      "incomingCount": 2,
       "outgoingCount": 0
     },
     {
@@ -1295,9 +1425,9 @@
       ],
       "date": "2026-08-31",
       "description": "个体侧讲完『你怎么走』,还剩一个问题:整个时代处在什么状况?七个症状、一套索引、五条边界——旧信任体系整体失灵,社会进入信用重铸期。",
-      "val": 18,
-      "incomingCount": 4,
-      "outgoingCount": 0
+      "val": 22,
+      "incomingCount": 5,
+      "outgoingCount": 1
     },
     {
       "id": "/posts/era-observation/2026-12-08-is-it-the-phones/",
@@ -1379,8 +1509,8 @@
       "date": "2026-09-02",
       "description": "信任系列 · 本源篇(底层总纲):信任不是道德品性,是群居生物对他人行为可预测性的依赖——一个生存装置。装置崩坏,人先慌;慌到极致,人往两头跑;跑出去的样子,被安全感模型焊死一辈子。个体侧讲『怎么走』,群体侧讲『往哪走』,这篇讲的是它们共同的地基:信任是什么、为什么必须信任、为什么裂痕缝不上。",
       "val": 24,
-      "incomingCount": 6,
-      "outgoingCount": 0
+      "incomingCount": 7,
+      "outgoingCount": 3
     },
     {
       "id": "/en/posts/era-observation/2026-09-02-trust-origin/",
@@ -1546,8 +1676,8 @@
       ],
       "date": "2026-09-02",
       "description": "信任系列 · 上游篇(供给篇):本源论讲需求侧——个体这台机器靠可预测性活命;这篇讲供给侧——那份「说话算话」,社会是怎么一年年生产出来的。伦理不是道德说教,是那台给行为可预测性供货的供水机。边界是磨出来的、法律是伦理的欠条;伦理有工厂,工厂有厂主,厂主抢的是对错的出厂设置。",
-      "val": 15,
-      "incomingCount": 2,
+      "val": 18,
+      "incomingCount": 3,
       "outgoingCount": 3
     },
     {
@@ -1743,8 +1873,8 @@
       "title": "#幸福",
       "type": "tag",
       "name": "幸福",
-      "val": 11.5,
-      "count": 5
+      "val": 13.0,
+      "count": 6
     },
     {
       "id": "tag:心安",
@@ -2135,8 +2265,8 @@
       "title": "#系统思维geek",
       "type": "tag",
       "name": "系统思维geek",
-      "val": 8.5,
-      "count": 3
+      "val": 7.0,
+      "count": 2
     },
     {
       "id": "tag:能量管理",
@@ -2215,8 +2345,8 @@
       "title": "#系统思维",
       "type": "tag",
       "name": "系统思维",
-      "val": 7.0,
-      "count": 2
+      "val": 8.5,
+      "count": 3
     },
     {
       "id": "tag:人生方向",
@@ -2715,6 +2845,94 @@
       "count": 1
     },
     {
+      "id": "tag:文明阶梯",
+      "title": "#文明阶梯",
+      "type": "tag",
+      "name": "文明阶梯",
+      "val": 14.5,
+      "count": 7
+    },
+    {
+      "id": "tag:每日必修",
+      "title": "#每日必修",
+      "type": "tag",
+      "name": "每日必修",
+      "val": 5.5,
+      "count": 1
+    },
+    {
+      "id": "tag:知行合一",
+      "title": "#知行合一",
+      "type": "tag",
+      "name": "知行合一",
+      "val": 5.5,
+      "count": 1
+    },
+    {
+      "id": "tag:喂养",
+      "title": "#喂养",
+      "type": "tag",
+      "name": "喂养",
+      "val": 5.5,
+      "count": 1
+    },
+    {
+      "id": "tag:序言",
+      "title": "#序言",
+      "type": "tag",
+      "name": "序言",
+      "val": 5.5,
+      "count": 1
+    },
+    {
+      "id": "tag:灯塔",
+      "title": "#灯塔",
+      "type": "tag",
+      "name": "灯塔",
+      "val": 5.5,
+      "count": 1
+    },
+    {
+      "id": "tag:传灯",
+      "title": "#传灯",
+      "type": "tag",
+      "name": "传灯",
+      "val": 5.5,
+      "count": 1
+    },
+    {
+      "id": "tag:饥饿",
+      "title": "#饥饿",
+      "type": "tag",
+      "name": "饥饿",
+      "val": 5.5,
+      "count": 1
+    },
+    {
+      "id": "tag:精神喂养",
+      "title": "#精神喂养",
+      "type": "tag",
+      "name": "精神喂养",
+      "val": 5.5,
+      "count": 1
+    },
+    {
+      "id": "tag:跋",
+      "title": "#跋",
+      "type": "tag",
+      "name": "跋",
+      "val": 5.5,
+      "count": 1
+    },
+    {
+      "id": "tag:升级",
+      "title": "#升级",
+      "type": "tag",
+      "name": "升级",
+      "val": 5.5,
+      "count": 1
+    },
+    {
       "id": "tag:数学教育",
       "title": "#数学教育",
       "type": "tag",
@@ -2980,6 +3198,12 @@
     }
   ],
   "links": [
+    {
+      "source": "/pitfalls/pit-gitee-mirror-dual-push/",
+      "target": "/pitfalls/pit-gitee-duplicate-repo-check/",
+      "type": "link",
+      "weight": 2.0
+    },
     {
       "source": "/posts/systems-thinking/cognitive-arbitrage-loneliness/",
       "target": "tag:社交",
@@ -4020,6 +4244,18 @@
     },
     {
       "source": "/posts/tooling/ai-audit-ai/",
+      "target": "/posts/tooling/construction-documents-rebirth/",
+      "type": "link",
+      "weight": 2.0
+    },
+    {
+      "source": "/posts/tooling/ai-audit-ai/",
+      "target": "/posts/systems-thinking/ai-no-means-yes/",
+      "type": "link",
+      "weight": 2.0
+    },
+    {
+      "source": "/posts/tooling/ai-audit-ai/",
       "target": "tag:AI",
       "type": "tag-link",
       "weight": 0.8
@@ -4071,6 +4307,12 @@
       "target": "tag:Workflow",
       "type": "tag-link",
       "weight": 0.8
+    },
+    {
+      "source": "/posts/tooling/tool-sovereignty-occams-razor/",
+      "target": "/posts/systems-thinking/inner-civilization-cognition/",
+      "type": "link",
+      "weight": 2.0
     },
     {
       "source": "/posts/tooling/tool-sovereignty-occams-razor/",
@@ -4145,6 +4387,132 @@
       "weight": 0.8
     },
     {
+      "source": "/posts/civilization-ladder/05-daily-practice/",
+      "target": "tag:文明阶梯",
+      "type": "tag-link",
+      "weight": 0.8
+    },
+    {
+      "source": "/posts/civilization-ladder/05-daily-practice/",
+      "target": "tag:每日必修",
+      "type": "tag-link",
+      "weight": 0.8
+    },
+    {
+      "source": "/posts/civilization-ladder/05-daily-practice/",
+      "target": "tag:知行合一",
+      "type": "tag-link",
+      "weight": 0.8
+    },
+    {
+      "source": "/posts/civilization-ladder/01-feed-the-first-step/",
+      "target": "tag:文明阶梯",
+      "type": "tag-link",
+      "weight": 0.8
+    },
+    {
+      "source": "/posts/civilization-ladder/01-feed-the-first-step/",
+      "target": "tag:喂养",
+      "type": "tag-link",
+      "weight": 0.8
+    },
+    {
+      "source": "/posts/civilization-ladder/00-intro/",
+      "target": "tag:文明阶梯",
+      "type": "tag-link",
+      "weight": 0.8
+    },
+    {
+      "source": "/posts/civilization-ladder/00-intro/",
+      "target": "tag:序言",
+      "type": "tag-link",
+      "weight": 0.8
+    },
+    {
+      "source": "/posts/civilization-ladder/04-lighthouse/",
+      "target": "tag:文明阶梯",
+      "type": "tag-link",
+      "weight": 0.8
+    },
+    {
+      "source": "/posts/civilization-ladder/04-lighthouse/",
+      "target": "tag:灯塔",
+      "type": "tag-link",
+      "weight": 0.8
+    },
+    {
+      "source": "/posts/civilization-ladder/04-lighthouse/",
+      "target": "tag:传灯",
+      "type": "tag-link",
+      "weight": 0.8
+    },
+    {
+      "source": "/posts/civilization-ladder/02-hungry-beyond-the-body/",
+      "target": "tag:文明阶梯",
+      "type": "tag-link",
+      "weight": 0.8
+    },
+    {
+      "source": "/posts/civilization-ladder/02-hungry-beyond-the-body/",
+      "target": "tag:饥饿",
+      "type": "tag-link",
+      "weight": 0.8
+    },
+    {
+      "source": "/posts/civilization-ladder/02-hungry-beyond-the-body/",
+      "target": "tag:精神喂养",
+      "type": "tag-link",
+      "weight": 0.8
+    },
+    {
+      "source": "/posts/civilization-ladder/06-epilogue/",
+      "target": "tag:文明阶梯",
+      "type": "tag-link",
+      "weight": 0.8
+    },
+    {
+      "source": "/posts/civilization-ladder/06-epilogue/",
+      "target": "tag:跋",
+      "type": "tag-link",
+      "weight": 0.8
+    },
+    {
+      "source": "/posts/civilization-ladder/03-happiness-is-upgrade/",
+      "target": "tag:文明阶梯",
+      "type": "tag-link",
+      "weight": 0.8
+    },
+    {
+      "source": "/posts/civilization-ladder/03-happiness-is-upgrade/",
+      "target": "tag:幸福",
+      "type": "tag-link",
+      "weight": 0.8
+    },
+    {
+      "source": "/posts/civilization-ladder/03-happiness-is-upgrade/",
+      "target": "tag:升级",
+      "type": "tag-link",
+      "weight": 0.8
+    },
+    {
+      "source": "/posts/learning/trigonometry-learning-guide/",
+      "target": "/posts/learning/economic-thinking/",
+      "type": "link",
+      "weight": 2.0
+    },
+    {
+      "source": "/posts/learning/trigonometry-learning-guide/",
+      "target": "/posts/systems-thinking/outward-and-inward/",
+      "type": "link",
+      "weight": 2.0
+    },
+    {
+      "source": "/posts/learning/trigonometry-learning-guide/",
+      "target": "/posts/learning/2026-05-01-learning-as-kernel-reconstruction/",
+      "type": "link",
+      "weight": 2.0
+    },
+    {
       "source": "/posts/learning/trigonometry-learning-guide/",
       "target": "tag:数学教育",
       "type": "tag-link",
@@ -4152,7 +4520,7 @@
     },
     {
       "source": "/posts/learning/trigonometry-learning-guide/",
-      "target": "tag:系统思维geek",
+      "target": "tag:系统思维",
       "type": "tag-link",
       "weight": 0.8
     },
@@ -4284,6 +4652,12 @@
     },
     {
       "source": "/posts/era-observation/2026-08-31-trust-crisis-group-side/",
+      "target": "/posts/era-observation/2026-09-02-trust-origin/",
+      "type": "link",
+      "weight": 2.0
+    },
+    {
+      "source": "/posts/era-observation/2026-08-31-trust-crisis-group-side/",
       "target": "tag:信任危机",
       "type": "tag-link",
       "weight": 0.8
@@ -4308,13 +4682,13 @@
     },
     {
       "source": "/posts/era-observation/2026-12-08-is-it-the-phones/",
-      "target": "/posts/era-observation/2026-12-08-how-to-save-science/",
+      "target": "/posts/systems-thinking/outward-and-inward/",
       "type": "link",
       "weight": 2.0
     },
     {
       "source": "/posts/era-observation/2026-12-08-is-it-the-phones/",
-      "target": "/posts/systems-thinking/outward-and-inward/",
+      "target": "/posts/era-observation/2026-12-08-how-to-save-science/",
       "type": "link",
       "weight": 2.0
     },
@@ -4362,13 +4736,13 @@
     },
     {
       "source": "/en/posts/era-observation/2026-09-02-trust-ethics/",
-      "target": "/posts/era-observation/2026-08-31-trust-crisis-group-side/",
+      "target": "/posts/era-observation/2026-09-02-trust-origin/",
       "type": "link",
       "weight": 2.0
     },
     {
       "source": "/en/posts/era-observation/2026-09-02-trust-ethics/",
-      "target": "/posts/era-observation/2026-09-02-trust-origin/",
+      "target": "/posts/era-observation/2026-08-31-trust-crisis-group-side/",
       "type": "link",
       "weight": 2.0
     },
@@ -4404,13 +4778,13 @@
     },
     {
       "source": "/posts/era-observation/2026-12-08-singapore-strategies/",
-      "target": "/posts/era-observation/2026-12-08-how-to-save-science/",
+      "target": "/posts/era-observation/2026-12-08-is-it-the-phones/",
       "type": "link",
       "weight": 2.0
     },
     {
       "source": "/posts/era-observation/2026-12-08-singapore-strategies/",
-      "target": "/posts/era-observation/2026-12-08-is-it-the-phones/",
+      "target": "/posts/era-observation/2026-12-08-how-to-save-science/",
       "type": "link",
       "weight": 2.0
     },
@@ -4443,6 +4817,24 @@
       "target": "tag:认知成长",
       "type": "tag-link",
       "weight": 0.8
+    },
+    {
+      "source": "/posts/era-observation/2026-09-02-trust-origin/",
+      "target": "/posts/era-observation/2026-08-31-trust-crisis-group-side/",
+      "type": "link",
+      "weight": 2.0
+    },
+    {
+      "source": "/posts/era-observation/2026-09-02-trust-origin/",
+      "target": "/posts/era-observation/2026-09-02-trust-ethics/",
+      "type": "link",
+      "weight": 2.0
+    },
+    {
+      "source": "/posts/era-observation/2026-09-02-trust-origin/",
+      "target": "/posts/systems-thinking/2026-06-20-intro-thought-expression/",
+      "type": "link",
+      "weight": 2.0
     },
     {
       "source": "/posts/era-observation/2026-09-02-trust-origin/",
@@ -4494,13 +4886,13 @@
     },
     {
       "source": "/posts/era-observation/2026-09-07-pseudo-demand/",
-      "target": "/posts/era-observation/2026-09-02-trust-origin/",
+      "target": "/posts/era-observation/2026-09-03-trust-ethics-addendum/",
       "type": "link",
       "weight": 2.0
     },
     {
       "source": "/posts/era-observation/2026-09-07-pseudo-demand/",
-      "target": "/posts/era-observation/2026-09-03-trust-ethics-addendum/",
+      "target": "/posts/era-observation/2026-09-02-trust-origin/",
       "type": "link",
       "weight": 2.0
     },
@@ -4548,13 +4940,13 @@
     },
     {
       "source": "/en/posts/era-observation/2026-09-03-trust-ethics-addendum/",
-      "target": "/posts/era-observation/2026-08-31-trust-crisis-group-side/",
+      "target": "/posts/era-observation/2026-09-02-trust-origin/",
       "type": "link",
       "weight": 2.0
     },
     {
       "source": "/en/posts/era-observation/2026-09-03-trust-ethics-addendum/",
-      "target": "/posts/era-observation/2026-09-02-trust-origin/",
+      "target": "/posts/era-observation/2026-08-31-trust-crisis-group-side/",
       "type": "link",
       "weight": 2.0
     },
@@ -4590,13 +4982,13 @@
     },
     {
       "source": "/posts/era-observation/2026-12-08-how-to-save-science/",
-      "target": "/posts/learning/2026-05-01-learning-as-kernel-reconstruction/",
+      "target": "/posts/era-observation/2026-12-08-is-it-the-phones/",
       "type": "link",
       "weight": 2.0
     },
     {
       "source": "/posts/era-observation/2026-12-08-how-to-save-science/",
-      "target": "/posts/era-observation/2026-12-08-is-it-the-phones/",
+      "target": "/posts/learning/2026-05-01-learning-as-kernel-reconstruction/",
       "type": "link",
       "weight": 2.0
     },
@@ -4638,13 +5030,13 @@
     },
     {
       "source": "/posts/era-observation/2026-09-03-trust-ethics-addendum/",
-      "target": "/posts/era-observation/2026-09-02-trust-ethics/",
+      "target": "/posts/era-observation/2026-08-31-trust-crisis-group-side/",
       "type": "link",
       "weight": 2.0
     },
     {
       "source": "/posts/era-observation/2026-09-03-trust-ethics-addendum/",
-      "target": "/posts/era-observation/2026-08-31-trust-crisis-group-side/",
+      "target": "/posts/era-observation/2026-09-02-trust-ethics/",
       "type": "link",
       "weight": 2.0
     },
@@ -4764,13 +5156,13 @@
     },
     {
       "source": "/posts/era-observation/2026-09-02-trust-ethics/",
-      "target": "/posts/era-observation/2026-08-31-trust-crisis-group-side/",
+      "target": "/posts/era-observation/2026-09-02-trust-origin/",
       "type": "link",
       "weight": 2.0
     },
     {
       "source": "/posts/era-observation/2026-09-02-trust-ethics/",
-      "target": "/posts/era-observation/2026-09-02-trust-origin/",
+      "target": "/posts/era-observation/2026-08-31-trust-crisis-group-side/",
       "type": "link",
       "weight": 2.0
     },
@@ -4812,13 +5204,13 @@
     },
     {
       "source": "/downloads/",
-      "target": "/downloads/android-drop/",
+      "target": "/downloads/apps/",
       "type": "link",
       "weight": 2.0
     },
     {
       "source": "/downloads/",
-      "target": "/downloads/apps/",
+      "target": "/downloads/android-drop/",
       "type": "link",
       "weight": 2.0
     },
@@ -4830,6 +5222,150 @@
     }
   ],
   "backlinks": {
+    "/pitfalls/pit-gitee-duplicate-repo-check/": [
+      {
+        "sourceUrl": "/pitfalls/pit-gitee-mirror-dual-push/",
+        "sourceTitle": "Gitee 已配镜像还手动 push gitee，做了多余操作",
+        "sourceSection": "工程避坑",
+        "sourceDate": "2026-06-13",
+        "excerpt": "…只需要 push 源头，目标不用管\n\n相关阅读\n 相关的坑。\n\n- Gitee 建仓库前没查已有仓库，建了重复仓库",
+        "type": "link"
+      }
+    ],
+    "/posts/tooling/construction-documents-rebirth/": [
+      {
+        "sourceUrl": "/posts/tooling/ai-audit-ai/",
+        "sourceTitle": "AI审AI",
+        "sourceSection": "posts",
+        "sourceDate": "2026-06-10",
+        "excerpt": "…I：设计中的第四道关，多Agent协作做业务逻辑终审，当天未跑。同一套四件套在《施工组织设计的重生》里也用过，那次 Cre…",
+        "type": "link"
+      }
+    ],
+    "/posts/systems-thinking/ai-no-means-yes/": [
+      {
+        "sourceUrl": "/posts/tooling/ai-audit-ai/",
+        "sourceTitle": "AI审AI",
+        "sourceSection": "posts",
+        "sourceDate": "2026-06-10",
+        "excerpt": "…道关，才是对数据负责。格式零错误，金额全对上，前三道关跑完，全绿入库。\n\n这跟《AI说不行的时候》讨论的是同一个底层逻辑——AI的能…",
+        "type": "link"
+      }
+    ],
+    "/posts/systems-thinking/inner-civilization-cognition/": [
+      {
+        "sourceUrl": "/posts/tooling/tool-sovereignty-occams-razor/",
+        "sourceTitle": "当一个工程师决定用 AI 打造「个人内容工厂」：关于效率、规则与技术降维的真实实验",
+        "sourceSection": "posts",
+        "sourceDate": "2026-05-18",
+        "excerpt": "…术问题。这是一个系统性问题。\n\n二、深潜：被“标准化”驯服的创作者\n\n从“内在文明”框架来看…",
+        "type": "link"
+      }
+    ],
+    "/posts/learning/economic-thinking/": [
+      {
+        "sourceUrl": "/posts/learning/trigonometry-learning-guide/",
+        "sourceTitle": "圆上的指针：为什么你不需要记住三角函数，却能用它解决一切",
+        "sourceSection": "posts",
+        "sourceDate": "2026-05-03",
+        "excerpt": "…-learning-as-kernel-reconstruction/)\n- 《经济学思维》\n- [《人生的向外与向内》](/posts/…",
+        "type": "link"
+      }
+    ],
+    "/posts/systems-thinking/outward-and-inward/": [
+      {
+        "sourceUrl": "/posts/learning/trigonometry-learning-guide/",
+        "sourceTitle": "圆上的指针：为什么你不需要记住三角函数，却能用它解决一切",
+        "sourceSection": "posts",
+        "sourceDate": "2026-05-03",
+        "excerpt": "…(/posts/learning/economic-thinking/)\n- 《人生的向外与向内》",
+        "type": "link"
+      },
+      {
+        "sourceUrl": "/posts/era-observation/2026-12-08-is-it-the-phones/",
+        "sourceTitle": "真的是手机造成的吗？——读 Boston Review《Is It the Phones?》",
+        "sourceSection": "posts",
+        "sourceDate": "2026-12-08",
+        "excerpt": "…题。\n\n别忘了，禁令本身也有代价：算上代价，再决定。\n\n相关阅读\n\n- 《人生的向外与向内》——注意力向外还是向内\n-…",
+        "type": "link"
+      }
+    ],
+    "/posts/learning/2026-05-01-learning-as-kernel-reconstruction/": [
+      {
+        "sourceUrl": "/posts/learning/trigonometry-learning-guide/",
+        "sourceTitle": "圆上的指针：为什么你不需要记住三角函数，却能用它解决一切",
+        "sourceSection": "posts",
+        "sourceDate": "2026-05-03",
+        "excerpt": "…公式只是这个模型的速记，模型本身才是随身带的工具。\n\n相关阅读\n\n- [《学习的本质，是为内心「重新索引」》](/posts/learning/2026-05-01-learning-as-kernel-reconstructi…",
+        "type": "link"
+      },
+      {
+        "sourceUrl": "/posts/era-observation/2026-12-08-how-to-save-science/",
+        "sourceTitle": "科学不只是赚钱的工具，更是民主的前提——读 Boston Review《How to Save Science》",
+        "sourceSection": "posts",
+        "sourceDate": "2026-12-08",
+        "excerpt": "…-is-it-the-phones/)——当\"保护\"变成监控，代价由谁付\n- [《学习的本质，是为内心「重新索引」》](/posts/learning/2026-05-01-learning-as-kernel-reconstructi…",
+        "type": "link"
+      }
+    ],
+    "/posts/era-observation/2026-09-02-trust-origin/": [
+      {
+        "sourceUrl": "/posts/era-observation/2026-08-31-trust-crisis-group-side/",
+        "sourceTitle": "个体在换货币,群体在等重铸:信任危机 · 群体侧观察",
+        "sourceSection": "posts",
+        "sourceDate": "2026-08-31",
+        "excerpt": "…ngjian/)——文明走向与\"科技服务农业\"的健康链\n- 往底层钻:《信任本源论》——信任为什么是生存…",
+        "type": "link"
+      },
+      {
+        "sourceUrl": "/en/posts/era-observation/2026-09-02-trust-ethics/",
+        "sourceTitle": "Ethics Is Not Moral Preaching; It Is Trust's Water Supply: Trust · On Ethics",
+        "sourceSection": "posts",
+        "sourceDate": "2026-09-02",
+        "excerpt": "…r flowing\n- Next, the demand side: The Origin of Trust — what th…",
+        "type": "link"
+      },
+      {
+        "sourceUrl": "/posts/era-observation/2026-09-07-pseudo-demand/",
+        "sourceTitle": "伪需求：被替你量产好的“想要”",
+        "sourceSection": "posts",
+        "sourceDate": "2026-09-07",
+        "excerpt": "…想从需求侧看整台机器为什么存在——人为什么非信不可、信了又为什么会崩——可以从本源论《信任不是道德，是生存底盘》读起。\n\n临了，也给…",
+        "type": "link"
+      },
+      {
+        "sourceUrl": "/en/posts/era-observation/2026-09-03-trust-ethics-addendum/",
+        "sourceTitle": "Ethics Is Always Late, and Society Keeps Rebuilding It: Trust · On Ethics, Addendum",
+        "sourceSection": "posts",
+        "sourceDate": "2026-09-03",
+        "excerpt": "…he foundation (demand-side outline): The Origin of Trust — what th…",
+        "type": "link"
+      },
+      {
+        "sourceUrl": "/posts/era-observation/2026-09-03-trust-ethics-addendum/",
+        "sourceTitle": "伦理总在迟到，社会总在重造它：信任·伦理篇补遗",
+        "sourceSection": "posts",
+        "sourceDate": "2026-09-03",
+        "excerpt": "…——拆解给行为可预测性供货的主干生产线。\n- 底层地基（需求侧总纲）：《信任本源论》——信任这台机器靠什…",
+        "type": "link"
+      },
+      {
+        "sourceUrl": "/en/posts/era-observation/2026-09-07-pseudo-demand/",
+        "sourceTitle": "Pseudo-Demand: The “Want” That Was Mass-Produced for You",
+        "sourceSection": "posts",
+        "sourceDate": "2026-09-07",
+        "excerpt": "…and why belief collapses — start with \"Trust Is Not Morality; It Is the Chassis of Survival\" (in Chine…",
+        "type": "link"
+      },
+      {
+        "sourceUrl": "/posts/era-observation/2026-09-02-trust-ethics/",
+        "sourceTitle": "伦理不是道德说教,是信任的水源:信任·伦理篇",
+        "sourceSection": "posts",
+        "sourceDate": "2026-09-02",
+        "excerpt": "…当、人为何为善争吵、规范真空争夺与普通人的照旧出水\n- 下接需求侧: 《信任本源论》——信任这台机器靠什…",
+        "type": "link"
+      }
+    ],
     "/posts/era-observation/2026-12-08-how-to-save-science/": [
       {
         "sourceUrl": "/posts/era-observation/2026-12-08-is-it-the-phones/",
@@ -4845,16 +5381,6 @@
         "sourceSection": "posts",
         "sourceDate": "2026-12-08",
         "excerpt": "…-it-the-phones/)——道德恐慌也是一笔\"花大钱买安心\"的账\n- 《科学不只是赚钱的工具》——公…",
-        "type": "link"
-      }
-    ],
-    "/posts/systems-thinking/outward-and-inward/": [
-      {
-        "sourceUrl": "/posts/era-observation/2026-12-08-is-it-the-phones/",
-        "sourceTitle": "真的是手机造成的吗？——读 Boston Review《Is It the Phones?》",
-        "sourceSection": "posts",
-        "sourceDate": "2026-12-08",
-        "excerpt": "…题。\n\n别忘了，禁令本身也有代价：算上代价，再决定。\n\n相关阅读\n\n- 《人生的向外与向内》——注意力向外还是向内\n-…",
         "type": "link"
       }
     ],
@@ -4906,7 +5432,7 @@
         "sourceTitle": "伦理不是道德说教,是信任的水源:信任·伦理篇",
         "sourceSection": "posts",
         "sourceDate": "2026-09-02",
-        "excerpt": "…人为什么会为“善”激烈争吵？处于真空期里的普通人该怎么行动？  \n 👉 阅读体系终章：《伦理篇·补遗——伦理总在迟到，社会总在重造它》→…",
+        "excerpt": "…善”激烈争吵？处于真空期里的普通人该怎么行动？  \n 👉 阅读体系终章：《伦理篇·补遗——伦理总在迟到，社会总在重造它》→…",
         "type": "link"
       }
     ],
@@ -4917,6 +5443,14 @@
         "sourceSection": "posts",
         "sourceDate": "2026-09-02",
         "excerpt": "…oiding, riding\n- The group mirror: [Trust Crisis · Group-Side Observation](/posts/era-observation/2026-08-31-trust-crisis-group-side/…",
+        "type": "link"
+      },
+      {
+        "sourceUrl": "/posts/era-observation/2026-09-02-trust-origin/",
+        "sourceTitle": "信任不是道德,是生存底盘:信任本源论",
+        "sourceSection": "posts",
+        "sourceDate": "2026-09-02",
+        "excerpt": "…—空窗期里人怎么走:六坑五势,辨利弊、避坑、借势\n- 再看群体那半边:[《信任危机·群体侧观察》](/posts/era-observation/2026-08-31-trust-crisis-group-side/…",
         "type": "link"
       },
       {
@@ -4944,56 +5478,6 @@
         "type": "link"
       }
     ],
-    "/posts/era-observation/2026-09-02-trust-origin/": [
-      {
-        "sourceUrl": "/en/posts/era-observation/2026-09-02-trust-ethics/",
-        "sourceTitle": "Ethics Is Not Moral Preaching; It Is Trust's Water Supply: Trust · On Ethics",
-        "sourceSection": "posts",
-        "sourceDate": "2026-09-02",
-        "excerpt": "…r flowing\n- Next, the demand side: The Origin of Trust — what th…",
-        "type": "link"
-      },
-      {
-        "sourceUrl": "/posts/era-observation/2026-09-07-pseudo-demand/",
-        "sourceTitle": "伪需求：被替你量产好的“想要”",
-        "sourceSection": "posts",
-        "sourceDate": "2026-09-07",
-        "excerpt": "…想从需求侧看整台机器为什么存在——人为什么非信不可、信了又为什么会崩——可以从本源论《信任不是道德，是生存底盘》读起。\n\n临了，也给…",
-        "type": "link"
-      },
-      {
-        "sourceUrl": "/en/posts/era-observation/2026-09-03-trust-ethics-addendum/",
-        "sourceTitle": "Ethics Is Always Late, and Society Keeps Rebuilding It: Trust · On Ethics, Addendum",
-        "sourceSection": "posts",
-        "sourceDate": "2026-09-03",
-        "excerpt": "…he foundation (demand-side outline): The Origin of Trust — what th…",
-        "type": "link"
-      },
-      {
-        "sourceUrl": "/posts/era-observation/2026-09-03-trust-ethics-addendum/",
-        "sourceTitle": "伦理总在迟到，社会总在重造它：信任·伦理篇补遗",
-        "sourceSection": "posts",
-        "sourceDate": "2026-09-03",
-        "excerpt": "…——拆解给行为可预测性供货的主干生产线。\n- 底层地基（需求侧总纲）：《信任本源论》——信任这台机器靠什…",
-        "type": "link"
-      },
-      {
-        "sourceUrl": "/en/posts/era-observation/2026-09-07-pseudo-demand/",
-        "sourceTitle": "Pseudo-Demand: The “Want” That Was Mass-Produced for You",
-        "sourceSection": "posts",
-        "sourceDate": "2026-09-07",
-        "excerpt": "…and why belief collapses — start with \"Trust Is Not Morality; It Is the Chassis of Survival\" (in Chine…",
-        "type": "link"
-      },
-      {
-        "sourceUrl": "/posts/era-observation/2026-09-02-trust-ethics/",
-        "sourceTitle": "伦理不是道德说教,是信任的水源:信任·伦理篇",
-        "sourceSection": "posts",
-        "sourceDate": "2026-09-02",
-        "excerpt": "…当、人为何为善争吵、规范真空争夺与普通人的照旧出水\n- 下接需求侧: 《信任本源论》——信任这台机器靠什…",
-        "type": "link"
-      }
-    ],
     "/posts/era-observation/2026-12-08-is-it-the-phones/": [
       {
         "sourceUrl": "/posts/era-observation/2026-12-08-singapore-strategies/",
@@ -5014,6 +5498,14 @@
     ],
     "/posts/era-observation/2026-09-02-trust-ethics/": [
       {
+        "sourceUrl": "/posts/era-observation/2026-09-02-trust-origin/",
+        "sourceTitle": "信任不是道德,是生存底盘:信任本源论",
+        "sourceSection": "posts",
+        "sourceDate": "2026-09-02",
+        "excerpt": "…往哪下脚。\n\n\n---\n\n进阶阅读\n\n- 接住那句没拆完的话:《信任·伦理篇》(上游篇·供给侧)—…",
+        "type": "link"
+      },
+      {
         "sourceUrl": "/en/posts/era-observation/2026-09-03-trust-ethics-addendum/",
         "sourceTitle": "Ethics Is Always Late, and Society Keeps Rebuilding It: Trust · On Ethics, Addendum",
         "sourceSection": "posts",
@@ -5030,13 +5522,13 @@
         "type": "link"
       }
     ],
-    "/posts/learning/2026-05-01-learning-as-kernel-reconstruction/": [
+    "/posts/systems-thinking/2026-06-20-intro-thought-expression/": [
       {
-        "sourceUrl": "/posts/era-observation/2026-12-08-how-to-save-science/",
-        "sourceTitle": "科学不只是赚钱的工具，更是民主的前提——读 Boston Review《How to Save Science》",
+        "sourceUrl": "/posts/era-observation/2026-09-02-trust-origin/",
+        "sourceTitle": "信任不是道德,是生存底盘:信任本源论",
         "sourceSection": "posts",
-        "sourceDate": "2026-12-08",
-        "excerpt": "…-is-it-the-phones/)——当\"保护\"变成监控，代价由谁付\n- [《学习的本质，是为内心「重新索引」》](/posts/learning/2026-05-01-learning-as-kernel-reconstructi…",
+        "sourceDate": "2026-09-02",
+        "excerpt": "…在整整一代人的身体里,烙下同一道纹路。\n\n这套\"模型/灌入/刷漆\"的语言,和你[《幸福的内在》](/posts/systems-thinking/2026-06-20-intro-thought-expressio…",
         "type": "link"
       }
     ],
@@ -5050,16 +5542,6 @@
         "type": "link"
       }
     ],
-    "/downloads/android-drop/": [
-      {
-        "sourceUrl": "/downloads/",
-        "sourceTitle": "软件下载",
-        "sourceSection": "软件下载",
-        "sourceDate": "",
-        "excerpt": "…版）](/downloads/litecad/) · 本地看图、量测和编辑\n\n安卓拖拽传文件（Windows 版） · 从电脑发送文件到安卓手机\n\n[下载天正建筑 9.0（ZIP，…",
-        "type": "link"
-      }
-    ],
     "/downloads/apps/": [
       {
         "sourceUrl": "/downloads/",
@@ -5067,6 +5549,16 @@
         "sourceSection": "软件下载",
         "sourceDate": "",
         "excerpt": "安卓应用下载 · 世界一隅、工程填报、电熔焊机\n\n[轻图 CAD（DXF 网页版与 Windo…",
+        "type": "link"
+      }
+    ],
+    "/downloads/android-drop/": [
+      {
+        "sourceUrl": "/downloads/",
+        "sourceTitle": "软件下载",
+        "sourceSection": "软件下载",
+        "sourceDate": "",
+        "excerpt": "…版）](/downloads/litecad/) · 本地看图、量测和编辑\n\n安卓拖拽传文件（Windows 版） · 从电脑发送文件到安卓手机\n\n[下载天正建筑 9.0（ZIP，…",
         "type": "link"
       }
     ],
@@ -6510,14 +7002,13 @@
         ]
       },
       {
-        "url": "/posts/systems-thinking/civilization-key-factor/",
-        "title": "文明进阶的关键因素",
+        "url": "/posts/learning/trigonometry-learning-guide/",
+        "title": "圆上的指针：为什么你不需要记住三角函数，却能用它解决一切",
         "section": "posts",
-        "date": "2026-06-12",
+        "date": "2026-05-03",
         "tags": [
-          "文明",
-          "进化",
-          "食物加工"
+          "数学教育",
+          "系统思维"
         ]
       }
     ],
@@ -7619,25 +8110,339 @@
         ]
       }
     ],
-    "/posts/learning/trigonometry-learning-guide/": [
+    "/posts/civilization-ladder/05-daily-practice/": [
       {
-        "url": "/posts/systems-thinking/inner-civilization-cognitive-energy/",
-        "title": "「内在文明：认知能量工程——一次针对现代人心智状态的系统实验」",
+        "url": "/posts/civilization-ladder/01-feed-the-first-step/",
+        "title": "喂饱:文明的第一级阶梯",
         "section": "posts",
-        "date": "2026-05-02",
+        "date": "2026-08-27",
         "tags": [
-          "社会观察",
-          "系统思维geek"
+          "文明阶梯",
+          "喂养"
         ]
       },
       {
-        "url": "/posts/systems-thinking/insect-food-processing-civilization/",
-        "title": "「向昆虫学习：食物'深加工'与文明进阶」",
+        "url": "/posts/civilization-ladder/00-intro/",
+        "title": "我们为什么要爬一座看不见的阶梯",
         "section": "posts",
-        "date": "2026-05-02",
+        "date": "2026-08-27",
         "tags": [
-          "社会观察",
-          "系统思维geek"
+          "文明阶梯",
+          "序言"
+        ]
+      },
+      {
+        "url": "/posts/civilization-ladder/04-lighthouse/",
+        "title": "灯塔:我们唯一能做的事",
+        "section": "posts",
+        "date": "2026-08-27",
+        "tags": [
+          "文明阶梯",
+          "灯塔",
+          "传灯"
+        ]
+      },
+      {
+        "url": "/posts/civilization-ladder/02-hungry-beyond-the-body/",
+        "title": "人不止一层饿",
+        "section": "posts",
+        "date": "2026-08-27",
+        "tags": [
+          "文明阶梯",
+          "饥饿",
+          "精神喂养"
+        ]
+      }
+    ],
+    "/posts/civilization-ladder/01-feed-the-first-step/": [
+      {
+        "url": "/posts/civilization-ladder/05-daily-practice/",
+        "title": "文明的阶梯:每日必修与总纲",
+        "section": "posts",
+        "date": "2026-08-27",
+        "tags": [
+          "文明阶梯",
+          "每日必修",
+          "知行合一"
+        ]
+      },
+      {
+        "url": "/posts/civilization-ladder/00-intro/",
+        "title": "我们为什么要爬一座看不见的阶梯",
+        "section": "posts",
+        "date": "2026-08-27",
+        "tags": [
+          "文明阶梯",
+          "序言"
+        ]
+      },
+      {
+        "url": "/posts/civilization-ladder/04-lighthouse/",
+        "title": "灯塔:我们唯一能做的事",
+        "section": "posts",
+        "date": "2026-08-27",
+        "tags": [
+          "文明阶梯",
+          "灯塔",
+          "传灯"
+        ]
+      },
+      {
+        "url": "/posts/civilization-ladder/02-hungry-beyond-the-body/",
+        "title": "人不止一层饿",
+        "section": "posts",
+        "date": "2026-08-27",
+        "tags": [
+          "文明阶梯",
+          "饥饿",
+          "精神喂养"
+        ]
+      }
+    ],
+    "/posts/civilization-ladder/00-intro/": [
+      {
+        "url": "/posts/civilization-ladder/05-daily-practice/",
+        "title": "文明的阶梯:每日必修与总纲",
+        "section": "posts",
+        "date": "2026-08-27",
+        "tags": [
+          "文明阶梯",
+          "每日必修",
+          "知行合一"
+        ]
+      },
+      {
+        "url": "/posts/civilization-ladder/01-feed-the-first-step/",
+        "title": "喂饱:文明的第一级阶梯",
+        "section": "posts",
+        "date": "2026-08-27",
+        "tags": [
+          "文明阶梯",
+          "喂养"
+        ]
+      },
+      {
+        "url": "/posts/civilization-ladder/04-lighthouse/",
+        "title": "灯塔:我们唯一能做的事",
+        "section": "posts",
+        "date": "2026-08-27",
+        "tags": [
+          "文明阶梯",
+          "灯塔",
+          "传灯"
+        ]
+      },
+      {
+        "url": "/posts/civilization-ladder/02-hungry-beyond-the-body/",
+        "title": "人不止一层饿",
+        "section": "posts",
+        "date": "2026-08-27",
+        "tags": [
+          "文明阶梯",
+          "饥饿",
+          "精神喂养"
+        ]
+      }
+    ],
+    "/posts/civilization-ladder/04-lighthouse/": [
+      {
+        "url": "/posts/civilization-ladder/05-daily-practice/",
+        "title": "文明的阶梯:每日必修与总纲",
+        "section": "posts",
+        "date": "2026-08-27",
+        "tags": [
+          "文明阶梯",
+          "每日必修",
+          "知行合一"
+        ]
+      },
+      {
+        "url": "/posts/civilization-ladder/01-feed-the-first-step/",
+        "title": "喂饱:文明的第一级阶梯",
+        "section": "posts",
+        "date": "2026-08-27",
+        "tags": [
+          "文明阶梯",
+          "喂养"
+        ]
+      },
+      {
+        "url": "/posts/civilization-ladder/00-intro/",
+        "title": "我们为什么要爬一座看不见的阶梯",
+        "section": "posts",
+        "date": "2026-08-27",
+        "tags": [
+          "文明阶梯",
+          "序言"
+        ]
+      },
+      {
+        "url": "/posts/civilization-ladder/02-hungry-beyond-the-body/",
+        "title": "人不止一层饿",
+        "section": "posts",
+        "date": "2026-08-27",
+        "tags": [
+          "文明阶梯",
+          "饥饿",
+          "精神喂养"
+        ]
+      }
+    ],
+    "/posts/civilization-ladder/02-hungry-beyond-the-body/": [
+      {
+        "url": "/posts/civilization-ladder/05-daily-practice/",
+        "title": "文明的阶梯:每日必修与总纲",
+        "section": "posts",
+        "date": "2026-08-27",
+        "tags": [
+          "文明阶梯",
+          "每日必修",
+          "知行合一"
+        ]
+      },
+      {
+        "url": "/posts/civilization-ladder/01-feed-the-first-step/",
+        "title": "喂饱:文明的第一级阶梯",
+        "section": "posts",
+        "date": "2026-08-27",
+        "tags": [
+          "文明阶梯",
+          "喂养"
+        ]
+      },
+      {
+        "url": "/posts/civilization-ladder/00-intro/",
+        "title": "我们为什么要爬一座看不见的阶梯",
+        "section": "posts",
+        "date": "2026-08-27",
+        "tags": [
+          "文明阶梯",
+          "序言"
+        ]
+      },
+      {
+        "url": "/posts/civilization-ladder/04-lighthouse/",
+        "title": "灯塔:我们唯一能做的事",
+        "section": "posts",
+        "date": "2026-08-27",
+        "tags": [
+          "文明阶梯",
+          "灯塔",
+          "传灯"
+        ]
+      }
+    ],
+    "/posts/civilization-ladder/06-epilogue/": [
+      {
+        "url": "/posts/civilization-ladder/05-daily-practice/",
+        "title": "文明的阶梯:每日必修与总纲",
+        "section": "posts",
+        "date": "2026-08-27",
+        "tags": [
+          "文明阶梯",
+          "每日必修",
+          "知行合一"
+        ]
+      },
+      {
+        "url": "/posts/civilization-ladder/01-feed-the-first-step/",
+        "title": "喂饱:文明的第一级阶梯",
+        "section": "posts",
+        "date": "2026-08-27",
+        "tags": [
+          "文明阶梯",
+          "喂养"
+        ]
+      },
+      {
+        "url": "/posts/civilization-ladder/00-intro/",
+        "title": "我们为什么要爬一座看不见的阶梯",
+        "section": "posts",
+        "date": "2026-08-27",
+        "tags": [
+          "文明阶梯",
+          "序言"
+        ]
+      },
+      {
+        "url": "/posts/civilization-ladder/04-lighthouse/",
+        "title": "灯塔:我们唯一能做的事",
+        "section": "posts",
+        "date": "2026-08-27",
+        "tags": [
+          "文明阶梯",
+          "灯塔",
+          "传灯"
+        ]
+      }
+    ],
+    "/posts/civilization-ladder/03-happiness-is-upgrade/": [
+      {
+        "url": "/posts/systems-thinking/2026-06-27-finale-inner-ruler/",
+        "title": "那把只属于你的内在尺子",
+        "section": "posts",
+        "date": "2026-06-27",
+        "tags": [
+          "内在尺度",
+          "维特根斯坦",
+          "王阳明"
+        ]
+      },
+      {
+        "url": "/posts/systems-thinking/2026-06-21-ch1-transcending-instinct/",
+        "title": "不断脱离本能绑架",
+        "section": "posts",
+        "date": "2026-06-21",
+        "tags": [
+          "幸福",
+          "本能",
+          "超越"
+        ]
+      },
+      {
+        "url": "/posts/systems-thinking/2026-06-20-intro-thought-expression/",
+        "title": "思想需要被说出来",
+        "section": "posts",
+        "date": "2026-06-20",
+        "tags": [
+          "幸福",
+          "思想",
+          "哲学"
+        ]
+      },
+      {
+        "url": "/posts/systems-thinking/2026-06-13-intro-literary-happiness/",
+        "title": "阅读指南：为什么文学比心理学更懂人心",
+        "section": "posts",
+        "date": "2026-06-13",
+        "tags": [
+          "文学",
+          "心灵圆满",
+          "幸福"
+        ]
+      }
+    ],
+    "/posts/learning/trigonometry-learning-guide/": [
+      {
+        "url": "/posts/systems-thinking/inner-civilization-cognition/",
+        "title": "内在文明与认知工程",
+        "section": "posts",
+        "date": "2026-06-12",
+        "tags": [
+          "内在文明",
+          "认知工程",
+          "专注力"
+        ]
+      },
+      {
+        "url": "/posts/systems-thinking/outward-and-inward/",
+        "title": "人生的向外与向内",
+        "section": "posts",
+        "date": "2026-06-12",
+        "tags": [
+          "人生方向",
+          "社交",
+          "内在世界"
         ]
       },
       {
