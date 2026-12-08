@@ -17,6 +17,8 @@
 .stats-actions,.stats-range { display:flex; justify-content:space-between; align-items:center; gap:.5rem; flex-wrap:wrap; }
 .stats-range { color:var(--muted); margin:.8rem 0; font-size:.84rem; }
 .stats-cards { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.7rem; margin:0 0 .8rem; }
+.stats-public { margin:1.25rem 0; }
+.stats-admin > summary { cursor:pointer; padding:.7rem 0; }
 .stats-card dt { font-size:.87rem; color:var(--muted); }
 .stats-card dd { margin:0; font-size:1.65rem; font-weight:650; font-variant-numeric:tabular-nums; }
 .stats-plot { display:grid; grid-template-columns:repeat(var(--days),minmax(0,1fr)); gap:clamp(2px,.6vw,6px); align-items:end; height:7rem; margin-top:1.3rem; border-bottom:1px solid var(--line); }
@@ -38,6 +40,21 @@
 </style>
 <div class="wc-stats">
   <h1>访问统计</h1>
+  <section class="stats-public" aria-labelledby="stats-public-title">
+    <h2 id="stats-public-title">公开汇总</h2>
+    <p class="stats-meta">近 30 个自然日，含今天（北京时间）。此处不显示访问路径或来源。</p>
+    <dl class="stats-cards">
+      <div class="stats-card"><dt>近 30 天页面浏览</dt><dd id="pv-public-total">—</dd></div>
+      <div class="stats-card"><dt>今日页面浏览</dt><dd id="pv-public-today">—</dd></div>
+      <div class="stats-card"><dt>音频播放次数</dt><dd id="pv-public-audio">—</dd></div>
+      <div class="stats-card"><dt>进入内心修炼次数</dt><dd id="pv-public-inner">—</dd></div>
+    </dl>
+    <p class="stats-meta" id="pv-public-status" role="status">正在加载汇总…</p>
+    <button id="pv-public-retry" type="button" hidden>重试</button>
+    <noscript><p><a href="https://api.worldcorner.xyz/community/api/pv/public-summary?days=30">直接查看公开汇总数据</a></p></noscript>
+  </section>
+  <details class="stats-admin stats-box">
+    <summary>后台明细（需口令）</summary>
   <form id="stats-auth">
     <label for="stats-token">查看口令</label>
     <input id="stats-token" type="password" autocomplete="off" required>
@@ -54,6 +71,8 @@
     </div>
     <div id="stats-results"></div>
   </section>
+  </details>
 </div>
+<script src="{{ "js/stats-public-summary.js" | relURL }}" defer></script>
 <script src="{{ "js/stats-dashboard.js" | relURL }}" defer></script>
 {{ end }}
