@@ -1749,9 +1749,10 @@
     var speechBar = $('lesson-speech-bar');
     if (speechBar && global.MathSandboxAnim && typeof global.MathSandboxAnim.bindLessonSpeech === 'function') {
       var sentences = [les.intro, les.formulaHtml].concat(les.exampleSteps || []).concat([les.tip]);
+      var matchedAnim = global.MathSandboxAnim.matchForContext({ unit: unit, level: level });
       global.MathSandboxAnim.bindLessonSpeech(speechBar, sentences, function () {
         return Storage.get().settings.lessonVoice !== false;
-      });
+      }, matchedAnim);
     }
   }
 
