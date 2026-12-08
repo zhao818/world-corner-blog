@@ -512,22 +512,28 @@ document.addEventListener('click', function (e) {
   (function () {
     var btn = document.getElementById('share-article-btn');
     var tip = document.getElementById('share-article-tip');
+    var label = document.getElementById('share-article-label');
     if (!btn) return;
+    function articleTitle() {
+      var h1 = document.querySelector('h1.post-title');
+      if (h1 && h1.textContent.trim()) return h1.textContent.trim();
+      return document.title.replace(/\s*\|\s*世界一隅\s*$/, '').trim() || document.title;
+    }
     btn.addEventListener('click', function () {
       var url = window.location.href;
-      var title = document.title;
-      var label = document.getElementById('share-article-label');
+      var title = articleTitle();
+      var text = title + '\n' + url;
       function copied() {
-        if (label) { label.textContent = '链接已复制 ✓'; setTimeout(function () { label.textContent = '分享这篇文章'; }, 2500); }
-        if (tip) tip.textContent = '链接已复制，去粘贴分享吧';
+        if (label) { label.textContent = '已复制标题和链接 ✓'; setTimeout(function () { label.textContent = '分享这篇文章'; }, 2500); }
+        if (tip) tip.textContent = '已复制标题和链接，去粘贴分享吧';
       }
       if (navigator.share) {
-        navigator.share({ title: title, url: url }).catch(function () {});
+        navigator.share({ title: title, text: title, url: url }).catch(function () {});
       } else if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(url).then(copied, function () { if (tip) tip.textContent = '复制失败，长按地址栏复制链接'; });
+        navigator.clipboard.writeText(text).then(copied, function () { if (tip) tip.textContent = '复制失败，长按地址栏复制链接'; });
       } else {
         var ta = document.createElement('textarea');
-        ta.value = url; document.body.appendChild(ta); ta.select();
+        ta.value = text; document.body.appendChild(ta); ta.select();
         try { document.execCommand('copy'); copied(); } catch (e) { if (tip) tip.textContent = '复制失败，长按地址栏复制链接'; }
         document.body.removeChild(ta);
       }
