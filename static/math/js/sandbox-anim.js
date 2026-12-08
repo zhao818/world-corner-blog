@@ -173,9 +173,56 @@
     onTick: null,
     onDone: null
   };
+  var sharedAudio = null;
+  var audioUnlocked = false;
+
+  function ensureAudioEl() {
+    if (typeof Audio === 'undefined') return null;
+    if (!sharedAudio) {
+      sharedAudio = new Audio();
+      sharedAudio.preload = 'auto';
+    }
+    return sharedAudio;
+  }
+
+  function unlockAudio() {
+    if (global.MathSound && typeof global.MathSound.unlock === 'function') {
+      global.MathSound.unlock();
+    }
+    if (audioUnlocked) return;
+    var a = ensureAudioEl();
+    if (!a) return;
+    audioUnlocked = true;
+    try {
+      a.muted = true;
+      a.src = 'audio/sandbox/number-line_0.mp3';
+      var p = a.play();
+      if (p && typeof p.then === 'function') {
+        p.then(function () {
+          a.pause();
+          a.currentTime = 0;
+          a.muted = false;
+        }).catch(function () {
+          a.muted = false;
+        });
+      } else {
+        a.muted = false;
+      }
+    } catch (_) {}
+  }
 
   function hasSpeechApi() {
     return typeof global !== 'undefined' && global.speechSynthesis && typeof global.SpeechSynthesisUtterance === 'function';
+  }
+
+  function hasChineseSpeechVoice() {
+    if (!hasSpeechApi()) return false;
+    try {
+      var voices = global.speechSynthesis.getVoices ? global.speechSynthesis.getVoices() : [];
+      return voices.some(function (v) { return /zh|cmn/i.test(v.lang || ''); });
+    } catch (_) {
+      return false;
+    }
   }
 
   function stopSpeech() {
@@ -185,8 +232,49 @@
     }
     speechState.active = false;
     speechState.paused = false;
+    if (sharedAudio) {
+      try {
+        sharedAudio.onended = null;
+        sharedAudio.onerror = null;
+        sharedAudio.pause();
+      } catch (_) {}
+    }
     if (hasSpeechApi()) {
       try { global.speechSynthesis.cancel(); } catch (_) {}
+    }
+  }
+
+  function playMp3(url, rate, onEnd, onFail) {
+    var a = ensureAudioEl();
+    if (!a) { if (onFail) onFail(); return; }
+    try {
+      a.onended = null;
+      a.onerror = null;
+      a.pause();
+      a.muted = false;
+      a.src = url;
+      a.playbackRate = clamp(rate || 1, 0.5, 2);
+      var done = false;
+      a.onended = function () {
+        if (done) return;
+        done = true;
+        if (onEnd) onEnd();
+      };
+      a.onerror = function () {
+        if (done) return;
+        done = true;
+        if (onFail) onFail();
+      };
+      var p = a.play();
+      if (p && typeof p.catch === 'function') {
+        p.catch(function () {
+          if (done) return;
+          done = true;
+          if (onFail) onFail();
+        });
+      }
+    } catch (_) {
+      if (onFail) onFail();
     }
   }
 
@@ -196,7 +284,7 @@
       speechState.timer = 0;
     }
     var ms = clamp(Math.round((text.length * 190 + 900) / Math.max(0.5, rate)), 1400, 9000);
-    if (hasSpeechApi()) {
+    if (hasChineseSpeechVoice()) {
       try {
         global.speechSynthesis.cancel();
         var u = new global.SpeechSynthesisUtterance(text);
@@ -222,12 +310,14 @@
     }, ms);
   }
 
-  function bindLessonSpeech(containerEl, sentences, enabledGetter) {
+  function bindLessonSpeech(containerEl, sentences, enabledGetter, fallbackAnimId) {
     stopSpeech();
     if (!containerEl) return { stop: stopSpeech };
     var clean = (sentences || []).map(function (s) {
       return String(s || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
     }).filter(Boolean);
+    var animId = fallbackAnimId || 'number-line';
+    var tracks = SUBTITLE_TRACKS[animId] || SUBTITLE_TRACKS['number-line'];
     if (!clean.length) {
       containerEl.hidden = true;
       return { stop: stopSpeech };
@@ -273,13 +363,14 @@
         updateUi();
         return;
       }
+      unlockAudio();
       speechState.idx = clamp(index, 0, clean.length - 1);
       speechState.active = true;
       speechState.paused = false;
       updateUi();
       var currentToken = {};
       speechState._token = currentToken;
-      speakText(clean[speechState.idx], speechState.rate, function () {
+      var advance = function () {
         if (speechState._token !== currentToken || !speechState.active || speechState.paused) return;
         if (speechState.idx + 1 < clean.length) {
           playFrom(speechState.idx + 1);
@@ -288,7 +379,15 @@
           speechState.paused = false;
           updateUi();
         }
-      });
+      };
+      if (hasChineseSpeechVoice()) {
+        speakText(clean[speechState.idx], speechState.rate, advance);
+      } else {
+        var mp3Url = 'audio/sandbox/' + animId + '_' + (speechState.idx % tracks.length) + '.mp3';
+        playMp3(mp3Url, speechState.rate, advance, function () {
+          speakText(clean[speechState.idx], speechState.rate, advance);
+        });
+      }
     }
 
     containerEl.onclick = function (e) {
@@ -990,7 +1089,7 @@
     playing: true,
     progress: 0,
     speed: 1,
-    voice: false,
+    voice: true,
     rafId: 0,
     lastTs: 0,
     renderer: null,
@@ -1022,7 +1121,7 @@
           '<button type="button" class="sa-tbtn" id="btn-sa-replay">↺ 重播</button>' +
           '<input type="range" class="sa-scrubber" id="sa-scrubber" min="0" max="1000" value="0" aria-label="动画进度条">' +
           '<button type="button" class="sa-tbtn" id="btn-sa-speed">1×</button>' +
-          '<button type="button" class="sa-tbtn" id="btn-sa-voice" aria-pressed="false">🔇 字幕</button>' +
+          '<button type="button" class="sa-tbtn" id="btn-sa-voice" aria-pressed="true">🔊 语音</button>' + +
         '</div>' +
         '<div class="sa-params" id="sa-params"></div>' +
       '</div>';
@@ -1033,25 +1132,35 @@
     });
     document.getElementById('btn-sa-close').addEventListener('click', close);
     document.getElementById('btn-sa-play').addEventListener('click', function () {
+      unlockAudio();
       playerState.playing = !playerState.playing;
       if (playerState.playing && playerState.progress >= 1) playerState.progress = 0;
+      if (!playerState.playing) stopSpeech();
+      else playerState.lastTrackIdx = -1;
       syncTransport();
-      if (playerState.playing) startLoop();
+      if (playerState.playing) {
+        updateSubtitle();
+        startLoop();
+      }
     });
     document.getElementById('btn-sa-replay').addEventListener('click', function () {
+      unlockAudio();
       playerState.progress = 0;
       playerState.playing = true;
       playerState.lastTrackIdx = -1;
       syncTransport();
+      updateSubtitle();
       drawCurrentFrame();
       startLoop();
     });
     document.getElementById('btn-sa-speed').addEventListener('click', function () {
       var idx = (SPEEDS.indexOf(playerState.speed) + 1) % SPEEDS.length;
       playerState.speed = SPEEDS[idx];
+      if (sharedAudio) sharedAudio.playbackRate = playerState.speed;
       syncTransport();
     });
     document.getElementById('btn-sa-voice').addEventListener('click', function () {
+      unlockAudio();
       playerState.voice = !playerState.voice;
       if (!playerState.voice) stopSpeech();
       else playerState.lastTrackIdx = -1;
@@ -1092,7 +1201,10 @@
     subEl.textContent = tracks[activeIdx][2];
     if (playerState.voice && playerState.playing && activeIdx !== playerState.lastTrackIdx) {
       playerState.lastTrackIdx = activeIdx;
-      speakText(tracks[activeIdx][2], playerState.speed);
+      var mp3Url = 'audio/sandbox/' + playerState.animId + '_' + activeIdx + '.mp3';
+      playMp3(mp3Url, playerState.speed, null, function () {
+        speakText(tracks[activeIdx][2], playerState.speed);
+      });
     }
   }
 
@@ -1168,6 +1280,7 @@
   }
 
   function open(animId, context) {
+    unlockAudio();
     ensureModal();
     var targetId = animId || matchForContext(context);
     modalEl.hidden = false;
