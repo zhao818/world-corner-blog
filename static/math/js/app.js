@@ -9,6 +9,7 @@
   var session = null; // 当前闯关或错题特训状态
   var map3dCtrl = null;
   var selected3dLevel = null;
+  var justClearedLevelId = null;
 
   /* ====== 原创 SVG 吉祥物（小狐数：4种表情状态） ====== */
   function mascotSvg(mood) {
@@ -322,6 +323,10 @@
       '</div>' +
       '<span class="daily-strip-prog">' + xpToday + ' / ' + dailyTarget + ' 点经验</span>';
 
+    if (global.MathSandboxAnim && typeof global.MathSandboxAnim.renderGallery === 'function') {
+      global.MathSandboxAnim.renderGallery($('sandbox-anim-rail'), { unit: nextUnit, level: nextLevel });
+    }
+
     // 更新 3D 境域快捷飞跃按钮文案（5 境全覆盖，随皮肤切换）
     var hudZones = $('map3d-zones-hud');
     if (hudZones) {
@@ -329,7 +334,10 @@
         ascend: ['🌊 苦海', '❄️ 寒渊', '⛰️ 泰山', '☁️ 仙桥', '🏯 仙宫'],
         galaxy: ['🪐 启明', '☄️ 零度', '✨ 银河', '🌠 几何', '💫 函数']
       };
-      hudZones.innerHTML = courseUnits.map(function (u, i) {
+      var allBtn = courseUnits.length > 1
+        ? '<button type="button" class="hud-chip" data-open-layers="1">📚 全部单元</button>'
+        : '';
+      hudZones.innerHTML = allBtn + courseUnits.map(function (u, i) {
         var legacy = courseId === 'core' ? LEGACY_HUD[skin.id][i] : '';
         var realm = (u.realm && u.realm[skin.id]) || u.title;
         // 没有专属境域名时，用标题里“与/、”之前的短语作短标签；仍太长就取“……的”后面的中心词
@@ -339,9 +347,16 @@
         return '<button type="button" class="hud-chip" data-fly-unit="' + u.id + '">' +
           (legacy || ((u.icon || '📍') + ' ' + short)) + '</button>';
       }).join('');
-      hudZones.querySelectorAll('.hud-chip').forEach(function (b) {
+      hudZones.querySelectorAll('[data-open-layers]').forEach(function (b) {
         b.addEventListener('click', function () {
           Sound.tap();
+          toggleLayerSheet({ units: courseUnits });
+        });
+      });
+      hudZones.querySelectorAll('[data-fly-unit]').forEach(function (b) {
+        b.addEventListener('click', function () {
+          Sound.tap();
+          closeLayerSheet();
           if (map3dCtrl && map3dCtrl.focusUnit) {
             map3dCtrl.focusUnit(b.getAttribute('data-fly-unit'));
           }
@@ -515,6 +530,40 @@
   }
 
   /* ====== V3: 3D 地图挂载、联动与选中关卡浮卡 ====== */
+  function closeLayerSheet() {
+    var sheet = $('map3d-layer-sheet');
+    if (sheet) sheet.hidden = true;
+  }
+
+  function toggleLayerSheet(meta) {
+    var sheet = $('map3d-layer-sheet');
+    var list = $('map3d-layer-list');
+    if (!sheet || !list) return;
+    if (!sheet.hidden) {
+      sheet.hidden = true;
+      return;
+    }
+    var units = (meta && meta.units) || [];
+    var st = Storage.get();
+    var currentIdx = meta && typeof meta.currentIndex === 'number' ? meta.currentIndex : -1;
+    list.innerHTML = units.map(function (u, idx) {
+      var done = (u.levels || []).filter(function (l) { return !!st.completed[l.id]; }).length;
+      var total = (u.levels || []).length;
+      return '<button type="button" class="map3d-layer-item' + (idx === currentIdx ? ' is-current' : '') + '" data-layer-unit="' + escapeHtml(u.id) + '">' +
+        '<span>第 ' + (idx + 1) + ' 层 · ' + escapeHtml(u.title) + '</span>' +
+        '<span class="map3d-layer-meta">' + done + '/' + total + ' 关</span>' +
+      '</button>';
+    }).join('');
+    list.querySelectorAll('[data-layer-unit]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        Sound.tap();
+        closeLayerSheet();
+        if (map3dCtrl && map3dCtrl.focusUnit) map3dCtrl.focusUnit(btn.getAttribute('data-layer-unit'));
+      });
+    });
+    sheet.hidden = false;
+  }
+
   function hide3dPop() {
     selected3dLevel = null;
     var pop = $('map3d-pop');
@@ -538,6 +587,10 @@
       btn.className = 'btn-3d btn-green full-btn';
       btn.textContent = (meta && meta.cleared) ? '重刷冲满分 →' : '进入本关闯关 →';
     }
+    var animBtn = $('btn-pop3d-anim');
+    if (animBtn) {
+      animBtn.hidden = !global.MathSandboxAnim;
+    }
     $('map3d-hint').hidden = true;
     $('map3d-pop').hidden = false;
   }
@@ -553,7 +606,13 @@
         skin: skinId,
         onSelectLevel: function (level, meta) {
           Sound.tap();
+          closeLayerSheet();
           show3dLevelPop(level, meta);
+        },
+        onToggleLayerMenu: function (meta) {
+          Sound.tap();
+          hide3dPop();
+          toggleLayerSheet(meta);
         }
       });
     } else {
@@ -606,12 +665,15 @@
       var pos = idx + 1;
       var topCls = pos <= 3 ? (' top-' + pos) : '';
       var meCls = entry.isMe ? ' is-me' : '';
+      var nameHtml = entry.isMe
+        ? '我 <span class="league-me-tag">当前挑战者</span>'
+        : escapeHtml(entry.name);
       listHtml +=
         '<div class="league-row' + topCls + meCls + '">' +
           '<div class="league-pos">' + (pos <= 3 ? medals[pos - 1] : pos) + '</div>' +
           '<div class="league-avatar">' + entry.avatar + '</div>' +
           '<div class="league-user">' +
-            '<div class="league-name">' + escapeHtml(entry.name) + '</div>' +
+            '<div class="league-name">' + nameHtml + '</div>' +
             '<div class="league-sub">' + escapeHtml(entry.tag) + ' · 🔥 ' + entry.streak + ' 天</div>' +
           '</div>' +
           '<div class="league-xp">⚡ ' + entry.xp + ' 点经验</div>' +
@@ -763,9 +825,11 @@
         mHtml +=
           '<div class="mistake-item">' +
             '<div class="mistake-head">' +
-              '<span class="mistake-skill">' + escapeHtml(m.levelTitle || m.skillId) + '</span>' +
-              '<span class="pill-tag">已巩固 ' + Storage.reviewProgress(m.skillId) + '/2</span>' +
-              dueTag +
+              '<div class="mistake-head-meta">' +
+                '<span class="mistake-skill">' + escapeHtml(m.levelTitle || m.skillId) + '</span>' +
+                '<span class="pill-tag">已巩固 ' + Storage.reviewProgress(m.skillId) + '/2</span>' +
+                dueTag +
+              '</div>' +
               '<button type="button" class="text-btn" data-remove-mistake="' + index + '" aria-label="移出错题：' +
                 escapeHtml(m.levelTitle || m.skillId) + '">移出</button>' +
             '</div>' +
@@ -1116,6 +1180,7 @@
     renderProfileProgress(st);
     $('toggle-sound').checked = !!st.settings.sound;
     if ($('toggle-voiceover')) $('toggle-voiceover').checked = st.settings.voiceOver !== false;
+    if ($('toggle-lesson-voice')) $('toggle-lesson-voice').checked = st.settings.lessonVoice !== false;
     $('toggle-unlimited-hearts').checked = !!st.settings.unlimitedHearts;
     $('toggle-skip-lesson').checked = !!st.settings.skipLessonOnReplay;
 
@@ -1631,13 +1696,37 @@
     beginQuizPhase();
   }
 
+  function mountPrismInside(container) {
+    if (!container || !global.MathSandboxAnim || typeof global.MathSandboxAnim.mountPrismWidget !== 'function') return;
+    var marker = container.querySelector('[data-prism-sides]');
+    if (marker) {
+      global.MathSandboxAnim.mountPrismWidget(container, Number(marker.getAttribute('data-prism-sides')));
+    }
+  }
+
   function renderLessonCard(level, unit) {
     var les = level.lesson;
+    var qCount = session && session.totalGoal ? session.totalGoal : 4;
     $('btn-start-quiz').textContent = session && session.mode === 'personal' ? '明白了，开始练习' : '明白了，开始闯关！';
     $('lesson-kicker').textContent = (unit ? unit.title + ' · ' : '') + '第 ' + level.index + ' 关' + (level.isBoss ? ' · 🏆 BOSS 试炼' : '');
     $('lesson-title').textContent = level.icon + ' ' + level.title;
+    var ov = $('lesson-overview-bar');
+    if (ov) {
+      ov.textContent = '📌 本关学什么：' + (level.title || '核心概念') + ' · 共 ' + qCount + ' 题 · 看完下方原理即可开始闯关';
+    }
     $('lesson-mascot').innerHTML = mascotSvg('happy');
     $('lesson-intro').innerHTML = les.intro;
+    var visEl = $('lesson-visual');
+    if (visEl) {
+      if (les.visualHtml) {
+        visEl.innerHTML = les.visualHtml;
+        visEl.hidden = false;
+        mountPrismInside(visEl);
+      } else {
+        visEl.innerHTML = '';
+        visEl.hidden = true;
+      }
+    }
     $('lesson-formula').innerHTML = les.formulaHtml;
     $('lesson-example').innerHTML =
       '<div class="ex-head">✏️ ' + escapeHtml(les.exampleTitle || '看一个例子') + '</div>' +
@@ -1648,9 +1737,28 @@
     ['lesson-intro', 'lesson-formula', 'lesson-example', 'lesson-tip'].forEach(function (id) {
       global.MathEngine.typesetFractions($(id));
     });
+    var animBtn = $('btn-lesson-anim');
+    if (animBtn && global.MathSandboxAnim) {
+      var matchedId = global.MathSandboxAnim.matchForContext({ unit: unit, level: level });
+      animBtn.hidden = false;
+      animBtn.onclick = function () {
+        Sound.tap();
+        global.MathSandboxAnim.open(matchedId, { unit: unit, level: level });
+      };
+    }
+    var speechBar = $('lesson-speech-bar');
+    if (speechBar && global.MathSandboxAnim && typeof global.MathSandboxAnim.bindLessonSpeech === 'function') {
+      var sentences = [les.intro, les.formulaHtml].concat(les.exampleSteps || []).concat([les.tip]);
+      global.MathSandboxAnim.bindLessonSpeech(speechBar, sentences, function () {
+        return Storage.get().settings.lessonVoice !== false;
+      });
+    }
   }
 
   function beginQuizPhase() {
+    if (global.MathSandboxAnim && typeof global.MathSandboxAnim.stopSpeech === 'function') {
+      global.MathSandboxAnim.stopSpeech();
+    }
     showPlayStage('stage-quiz');
     nextQuestion();
   }
@@ -1694,6 +1802,7 @@
     if (q.visualHtml) {
       vis.innerHTML = q.visualHtml;
       vis.hidden = false;
+      mountPrismInside(vis);
     } else {
       vis.innerHTML = '';
       vis.hidden = true;
@@ -2320,6 +2429,7 @@
         !!session.level.isBoss,
         session.unit ? session.unit.badgeId : null
       );
+      justClearedLevelId = session.level.id;
       trackMathEvent('lesson_complete', { levelId: session.level.id, title: session.level.title, acc: acc });
       $('complete-title').textContent = acc === 100 ? '👑 满分通关！' : '🎉 关卡完成！';
       $('complete-sub').textContent = '「' + session.level.title + '」已掌握，继续向更高境界飞升！';
@@ -2401,12 +2511,35 @@
 
   function closePlayOverlay() {
     if (global.MathScratchpad) global.MathScratchpad.reset();
-    if (session && !session.finished && session.reviewMasteryChanged) pushMathToCloud(true);
+    if (global.MathSandboxAnim && typeof global.MathSandboxAnim.stopSpeech === 'function') {
+      global.MathSandboxAnim.stopSpeech();
+    }
+    var exitToast = '';
+    var celebrateId = null;
+    if (session && !session.finished) {
+      if (session.reviewMasteryChanged) pushMathToCloud(true);
+      if (session.mode === 'level' || session.mode === 'review') {
+        exitToast = session.correctCount > 0
+          ? ('本次已答对 ' + session.correctCount + ' / ' + session.totalGoal + ' 题，通关后统一结算经验与今日目标')
+          : '已返回地图，随时可继续闯关';
+      }
+    } else if (session && session.finished && session.mode === 'level' && justClearedLevelId) {
+      celebrateId = justClearedLevelId;
+      justClearedLevelId = null;
+    }
     $('play-overlay').hidden = true;
     $('play-overlay').classList.remove('study-focus');
     session = null;
     syncTopbar();
     switchTab(activeTab);
+    if (celebrateId && activeTab === 'map' && map3dCtrl && typeof map3dCtrl.celebrateLevel === 'function') {
+      setTimeout(function () {
+        if (map3dCtrl) map3dCtrl.celebrateLevel(celebrateId);
+        showToast('✨ 岛屿灯塔已点亮！你的闯关改变了数学世界');
+      }, 220);
+    } else if (exitToast) {
+      showToast(exitToast);
+    }
   }
 
   var partyLoaderPromise = null;
@@ -2493,7 +2626,10 @@
         var nextView = btn.getAttribute('data-view');
         Sound.tap();
         hide3dPop();
+        closeLayerSheet();
         $('map3d-shell').classList.remove('fullscreen');
+        document.body.classList.remove('map3d-fullscreen-open');
+        $('btn-3d-expand').textContent = '⛶';
         Storage.setSetting('mapView', nextView);
         renderMapTab();
       });
@@ -2501,6 +2637,7 @@
 
     $('btn-3d-focus').addEventListener('click', function () {
       Sound.tap();
+      closeLayerSheet();
       if (map3dCtrl) map3dCtrl.focusCurrent();
     });
     $('btn-3d-zoom-in').addEventListener('click', function () {
@@ -2514,27 +2651,56 @@
     $('btn-3d-reset').addEventListener('click', function () {
       Sound.tap();
       hide3dPop();
+      closeLayerSheet();
       if (map3dCtrl) map3dCtrl.resetCamera();
     });
     $('btn-3d-expand').addEventListener('click', function () {
       Sound.tap();
       var shell = $('map3d-shell');
       shell.classList.toggle('fullscreen');
-      $('btn-3d-expand').textContent = shell.classList.contains('fullscreen') ? '✕' : '⛶';
+      var isFs = shell.classList.contains('fullscreen');
+      document.body.classList.toggle('map3d-fullscreen-open', isFs);
+      $('btn-3d-expand').textContent = isFs ? '✕' : '⛶';
       if (map3dCtrl) {
         requestAnimationFrame(function () { map3dCtrl.resize(); });
       }
     });
+    if ($('btn-layer-sheet-close')) {
+      $('btn-layer-sheet-close').addEventListener('click', function () {
+        Sound.tap();
+        closeLayerSheet();
+      });
+    }
     $('btn-pop3d-close').addEventListener('click', function () {
       Sound.tap();
       hide3dPop();
     });
+    if ($('btn-pop3d-anim')) {
+      $('btn-pop3d-anim').addEventListener('click', function () {
+        Sound.tap();
+        if (!global.MathSandboxAnim || !selected3dLevel) return;
+        var ctx = { unit: selected3dLevel.meta && selected3dLevel.meta.unit, level: selected3dLevel.level };
+        var id = global.MathSandboxAnim.matchForContext(ctx);
+        global.MathSandboxAnim.open(id, ctx);
+      });
+    }
+    if ($('btn-open-all-anims')) {
+      $('btn-open-all-anims').addEventListener('click', function () {
+        Sound.tap();
+        if (!global.MathSandboxAnim) return;
+        var nextLvl = getNextPlayableLevel();
+        var unit = nextLvl && global.MathCurriculum ? global.MathCurriculum.getUnitByLevelId(nextLvl.id) : null;
+        global.MathSandboxAnim.open(null, { unit: unit, level: nextLvl });
+      });
+    }
     $('btn-pop3d-play').addEventListener('click', function () {
       if (!selected3dLevel) return;
       var lvlId = selected3dLevel.level.id;
       Sound.tap();
       hide3dPop();
+      closeLayerSheet();
       $('map3d-shell').classList.remove('fullscreen');
+      document.body.classList.remove('map3d-fullscreen-open');
       $('btn-3d-expand').textContent = '⛶';
       startLevel(lvlId);
     });
@@ -2735,6 +2901,12 @@
       $('toggle-voiceover').addEventListener('change', function (e) {
         Storage.setSetting('voiceOver', e.target.checked);
         if (global.MathPartyVO) global.MathPartyVO.setEnabled(e.target.checked);
+      });
+    }
+    if ($('toggle-lesson-voice')) {
+      $('toggle-lesson-voice').addEventListener('change', function (e) {
+        Storage.setSetting('lessonVoice', e.target.checked);
+        if (!e.target.checked && global.MathSandboxAnim) global.MathSandboxAnim.stopSpeech();
       });
     }
 

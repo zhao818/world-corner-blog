@@ -43,6 +43,7 @@
       settings: {
         sound: true,
         voiceOver: true,
+        lessonVoice: true,
         screenShake: true,
         unlimitedHearts: false,
         skipLessonOnReplay: false,

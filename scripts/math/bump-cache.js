@@ -18,10 +18,16 @@ function shortHash(relPath) {
 
 const tracked = [
   'styles.css',
+  'party.css',
   'js/storage.js',
+  'js/content-core.js',
+  'js/content-index.js',
   'js/map3d.js',
+  'js/map2d.js',
   'js/scratchpad.js',
   'js/placement.js',
+  'js/sandbox-anim.js',
+  'js/tutor.js',
   'js/app.js'
 ];
 
