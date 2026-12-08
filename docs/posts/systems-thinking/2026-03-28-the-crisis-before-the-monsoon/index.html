@@ -554,6 +554,35 @@ $$v_{120} = \frac{13600}{120} = 113.3 ; \text{米/天}$$</p>
   </div>
 
   <footer class="post-footer">
+  <div class="post-share" style="margin: 28px 0 8px; text-align: center;">
+    <button type="button" id="share-article-btn" style="display: inline-flex; align-items: center; gap: 8px; padding: 10px 22px; border: none; border-radius: 999px; background: #285640; color: #fff; font-size: 15px; font-weight: 600; cursor: pointer;">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+      分享这篇文章
+    </button>
+    <div id="share-article-tip" role="status" style="margin-top: 8px; font-size: 13px; color: var(--secondary, #888); min-height: 1em;"></div>
+  </div>
+  <script>
+  (function () {
+    var btn = document.getElementById('share-article-btn');
+    var tip = document.getElementById('share-article-tip');
+    if (!btn) return;
+    btn.addEventListener('click', function () {
+      var url = window.location.href;
+      var title = document.title;
+      function copied() { if (tip) tip.textContent = '链接已复制，去粘贴分享吧'; }
+      if (navigator.share) {
+        navigator.share({ title: title, url: url }).catch(function () {});
+      } else if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(copied, function () { if (tip) tip.textContent = '复制失败，长按地址栏复制链接'; });
+      } else {
+        var ta = document.createElement('textarea');
+        ta.value = url; document.body.appendChild(ta); ta.select();
+        try { document.execCommand('copy'); copied(); } catch (e) { if (tip) tip.textContent = '复制失败，长按地址栏复制链接'; }
+        document.body.removeChild(ta);
+      }
+    });
+  })();
+  </script>
     <ul class="post-tags">
       <li><a href="https://worldcorner.xyz/tags/%E7%B3%BB%E7%BB%9F%E5%B7%A5%E7%A8%8B/">系统工程</a></li>
       <li><a href="https://worldcorner.xyz/tags/%E9%A1%B9%E7%9B%AE%E7%AE%A1%E7%90%86/">项目管理</a></li>
