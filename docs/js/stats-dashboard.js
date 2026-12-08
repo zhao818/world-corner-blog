@@ -93,8 +93,10 @@
     const grid = element('div', 'stats-grid');
     const devices = { mobile: '手机', desktop: '桌面', tablet: '平板' };
     const languages = { zh: '中文', en: '英文' };
+    const topArticles = data.top_paths.filter(row => row.path.startsWith('/posts/') || row.path.startsWith('/en/posts/'));
     grid.append(
       section('热门页面', table(['页面', '浏览', '会话'], data.top_paths.map(row => [row.path, number(row.pv), number(row.uv)]))),
+      section('热门文章', table(['文章', '浏览', '会话'], topArticles.map(row => [row.path, number(row.pv), number(row.uv)]))),
       section('访问来源', table(['渠道', '来源域名', '浏览'], data.by_source.map(row => [row.src || (row.ref_host ? '未标记' : '直接访问'), row.ref_host || '—', number(row.hits)]))),
       section('设备', table(['设备', '浏览'], data.by_device.map(row => [devices[row.device] || '未知', number(row.cnt)]))),
       section('语言', table(['语言', '浏览'], data.by_language.map(row => [languages[row.lang] || row.lang || '未知', number(row.cnt)])))
