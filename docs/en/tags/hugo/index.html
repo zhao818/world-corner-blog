@@ -28,6 +28,34 @@
         }
 
     </style>
+    <style>
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --theme: rgb(29, 30, 32);
+                --entry: rgb(46, 46, 51);
+                --primary: rgb(218, 218, 219);
+                --secondary: rgb(155, 156, 157);
+                --tertiary: rgb(65, 66, 68);
+                --content: rgb(196, 196, 197);
+                --hljs-bg: rgb(46, 46, 51);
+                --code-bg: rgb(55, 56, 62);
+                --border: rgb(51, 51, 51);
+            }
+
+            .list {
+                background: var(--theme);
+            }
+
+            .list:not(.dark)::-webkit-scrollbar-track {
+                background: 0 0;
+            }
+
+            .list:not(.dark)::-webkit-scrollbar-thumb {
+                border-color: var(--theme);
+            }
+        }
+
+    </style>
 </noscript><meta name="baidu-site-verification" content="codeva-NYTSXhST0l" /><link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
 <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png"><meta property="og:image" content="https://worldcorner.xyz/images/og-cover.jpg" />
 <meta property="og:image:width" content="1200" />
@@ -67,9 +95,19 @@
 </head>
 <body class="list" id="top">
 <script>
-    if (localStorage.getItem("pref-theme") === "dark") {
-        document.body.classList.add('dark');
-    }
+    (() => {
+        const media = window.matchMedia('(prefers-color-scheme: dark)');
+        const syncTheme = () => {
+            let choice;
+            try { choice = localStorage.getItem('pref-theme'); } catch {}
+            document.body.classList.toggle('dark', choice === 'dark' || (choice !== 'light' && media.matches));
+        };
+        syncTheme();
+        if (media.addEventListener) media.addEventListener('change', syncTheme);
+        else if (media.addListener) media.addListener(syncTheme);
+        window.addEventListener('storage', e => { if (e.key === 'pref-theme' || e.key === null) syncTheme(); });
+        window.addEventListener('pageshow', syncTheme);
+    })();
 
 </script>
 
