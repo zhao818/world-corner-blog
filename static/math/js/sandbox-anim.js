@@ -310,14 +310,12 @@
     }, ms);
   }
 
-  function bindLessonSpeech(containerEl, sentences, enabledGetter, fallbackAnimId) {
+  function bindLessonSpeech(containerEl, sentences, enabledGetter) {
     stopSpeech();
     if (!containerEl) return { stop: stopSpeech };
     var clean = (sentences || []).map(function (s) {
       return String(s || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
     }).filter(Boolean);
-    var animId = fallbackAnimId || 'number-line';
-    var tracks = SUBTITLE_TRACKS[animId] || SUBTITLE_TRACKS['number-line'];
     if (!clean.length) {
       containerEl.hidden = true;
       return { stop: stopSpeech };
@@ -350,7 +348,11 @@
         subEl.classList.toggle('is-speaking', speechState.active && !speechState.paused);
       }
       if (playBtn) {
-        playBtn.textContent = (speechState.active && !speechState.paused) ? '⏸ 暂停朗读' : '🔊 朗读微课';
+        var hasVoice = hasChineseSpeechVoice();
+        var playing = speechState.active && !speechState.paused;
+        playBtn.textContent = playing ? (hasVoice ? '⏸ 暂停朗读' : '⏸ 暂停字幕')
+          : (hasVoice ? '🔊 朗读微课' : '▶ 播放字幕');
+        playBtn.title = hasVoice ? '' : '设备暂无中文语音，只播放本课字幕。';
       }
       if (rateBtn) rateBtn.textContent = speechState.rate + '×';
     }
@@ -363,7 +365,6 @@
         updateUi();
         return;
       }
-      unlockAudio();
       speechState.idx = clamp(index, 0, clean.length - 1);
       speechState.active = true;
       speechState.paused = false;
@@ -380,14 +381,9 @@
           updateUi();
         }
       };
-      if (hasChineseSpeechVoice()) {
-        speakText(clean[speechState.idx], speechState.rate, advance);
-      } else {
-        var mp3Url = 'audio/sandbox/' + animId + '_' + (speechState.idx % tracks.length) + '.mp3';
-        playMp3(mp3Url, speechState.rate, advance, function () {
-          speakText(clean[speechState.idx], speechState.rate, advance);
-        });
-      }
+      // Only ever speak the exact sentence shown as this lesson's subtitle.
+      // speakText advances the subtitle by timer when no Chinese voice is available.
+      speakText(clean[speechState.idx], speechState.rate, advance);
     }
 
     containerEl.onclick = function (e) {
