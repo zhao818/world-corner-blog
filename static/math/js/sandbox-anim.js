@@ -310,7 +310,12 @@
     }, ms);
   }
 
-  function bindLessonSpeech(containerEl, sentences, enabledGetter) {
+  /* 已录制微课 MP3 的关卡：键为关卡 id，值为字幕句数。播放器优先放 MP3，缺失时回退到设备语音/静音字幕。 */
+  var LESSON_AUDIO = {
+    'g7_u2_l1': 6
+  };
+
+  function bindLessonSpeech(containerEl, sentences, enabledGetter, lessonId) {
     stopSpeech();
     if (!containerEl) return { stop: stopSpeech };
     var clean = (sentences || []).map(function (s) {
@@ -321,6 +326,7 @@
       return { stop: stopSpeech };
     }
     containerEl.hidden = false;
+    var lessonAudioKey = (lessonId && LESSON_AUDIO[lessonId]) ? lessonId : null;
     speechState.sentences = clean;
     speechState.idx = 0;
     speechState.paused = false;
@@ -348,7 +354,7 @@
         subEl.classList.toggle('is-speaking', speechState.active && !speechState.paused);
       }
       if (playBtn) {
-        var hasVoice = hasChineseSpeechVoice();
+        var hasVoice = hasChineseSpeechVoice() || !!lessonAudioKey;
         var playing = speechState.active && !speechState.paused;
         playBtn.textContent = playing ? (hasVoice ? '⏸ 暂停朗读' : '⏸ 暂停字幕')
           : (hasVoice ? '🔊 朗读微课' : '▶ 播放字幕');
@@ -382,8 +388,15 @@
         }
       };
       // Only ever speak the exact sentence shown as this lesson's subtitle.
+      // Prefer the pre-recorded lesson MP3; fall back to device TTS.
       // speakText advances the subtitle by timer when no Chinese voice is available.
-      speakText(clean[speechState.idx], speechState.rate, advance);
+      if (lessonAudioKey) {
+        playMp3('audio/lesson/' + lessonAudioKey + '_' + speechState.idx + '.mp3', speechState.rate, advance, function () {
+          speakText(clean[speechState.idx], speechState.rate, advance);
+        });
+      } else {
+        speakText(clean[speechState.idx], speechState.rate, advance);
+      }
     }
 
     containerEl.onclick = function (e) {
