@@ -1770,7 +1770,7 @@
       var sentences = [les.intro, les.formulaHtml].concat(les.exampleSteps || []).concat([les.tip]);
       global.MathSandboxAnim.bindLessonSpeech(speechBar, sentences, function () {
         return Storage.get().settings.lessonVoice !== false;
-      });
+      }, level && level.id);
     }
   }
 
