@@ -4826,13 +4826,13 @@
     },
     {
       "source": "/posts/era-observation/2026-09-02-trust-origin/",
-      "target": "/posts/era-observation/2026-08-31-trust-crisis-group-side/",
+      "target": "/posts/systems-thinking/2026-06-20-intro-thought-expression/",
       "type": "link",
       "weight": 2.0
     },
     {
       "source": "/posts/era-observation/2026-09-02-trust-origin/",
-      "target": "/posts/systems-thinking/2026-06-20-intro-thought-expression/",
+      "target": "/posts/era-observation/2026-08-31-trust-crisis-group-side/",
       "type": "link",
       "weight": 2.0
     },
@@ -4886,13 +4886,13 @@
     },
     {
       "source": "/posts/era-observation/2026-09-07-pseudo-demand/",
-      "target": "/posts/era-observation/2026-09-03-trust-ethics-addendum/",
+      "target": "/posts/era-observation/2026-09-02-trust-origin/",
       "type": "link",
       "weight": 2.0
     },
     {
       "source": "/posts/era-observation/2026-09-07-pseudo-demand/",
-      "target": "/posts/era-observation/2026-09-02-trust-origin/",
+      "target": "/posts/era-observation/2026-09-03-trust-ethics-addendum/",
       "type": "link",
       "weight": 2.0
     },
@@ -4934,13 +4934,13 @@
     },
     {
       "source": "/en/posts/era-observation/2026-09-03-trust-ethics-addendum/",
-      "target": "/posts/era-observation/2026-09-02-trust-origin/",
+      "target": "/posts/era-observation/2026-09-02-trust-ethics/",
       "type": "link",
       "weight": 2.0
     },
     {
       "source": "/en/posts/era-observation/2026-09-03-trust-ethics-addendum/",
-      "target": "/posts/era-observation/2026-09-02-trust-ethics/",
+      "target": "/posts/era-observation/2026-09-02-trust-origin/",
       "type": "link",
       "weight": 2.0
     },
@@ -4982,13 +4982,13 @@
     },
     {
       "source": "/posts/era-observation/2026-12-08-how-to-save-science/",
-      "target": "/posts/era-observation/2026-12-08-is-it-the-phones/",
+      "target": "/posts/learning/2026-05-01-learning-as-kernel-reconstruction/",
       "type": "link",
       "weight": 2.0
     },
     {
       "source": "/posts/era-observation/2026-12-08-how-to-save-science/",
-      "target": "/posts/learning/2026-05-01-learning-as-kernel-reconstruction/",
+      "target": "/posts/era-observation/2026-12-08-is-it-the-phones/",
       "type": "link",
       "weight": 2.0
     },
@@ -5030,13 +5030,13 @@
     },
     {
       "source": "/posts/era-observation/2026-09-03-trust-ethics-addendum/",
-      "target": "/posts/era-observation/2026-09-02-trust-ethics/",
+      "target": "/posts/era-observation/2026-09-02-trust-origin/",
       "type": "link",
       "weight": 2.0
     },
     {
       "source": "/posts/era-observation/2026-09-03-trust-ethics-addendum/",
-      "target": "/posts/era-observation/2026-09-02-trust-origin/",
+      "target": "/posts/era-observation/2026-09-02-trust-ethics/",
       "type": "link",
       "weight": 2.0
     },
@@ -5102,13 +5102,13 @@
     },
     {
       "source": "/en/posts/era-observation/2026-09-07-pseudo-demand/",
-      "target": "/posts/era-observation/2026-09-03-trust-ethics-addendum/",
+      "target": "/posts/era-observation/2026-09-02-trust-origin/",
       "type": "link",
       "weight": 2.0
     },
     {
       "source": "/en/posts/era-observation/2026-09-07-pseudo-demand/",
-      "target": "/posts/era-observation/2026-09-02-trust-origin/",
+      "target": "/posts/era-observation/2026-09-03-trust-ethics-addendum/",
       "type": "link",
       "weight": 2.0
     },
@@ -5150,6 +5150,12 @@
     },
     {
       "source": "/posts/era-observation/2026-09-02-trust-ethics/",
+      "target": "/posts/era-observation/2026-09-03-trust-ethics-addendum/",
+      "type": "link",
+      "weight": 2.0
+    },
+    {
+      "source": "/posts/era-observation/2026-09-02-trust-ethics/",
       "target": "/posts/era-observation/2026-09-02-trust-origin/",
       "type": "link",
       "weight": 2.0
@@ -5157,12 +5163,6 @@
     {
       "source": "/posts/era-observation/2026-09-02-trust-ethics/",
       "target": "/posts/era-observation/2026-08-31-trust-crisis-group-side/",
-      "type": "link",
-      "weight": 2.0
-    },
-    {
-      "source": "/posts/era-observation/2026-09-02-trust-ethics/",
-      "target": "/posts/era-observation/2026-09-03-trust-ethics-addendum/",
       "type": "link",
       "weight": 2.0
     },
@@ -5204,13 +5204,13 @@
     },
     {
       "source": "/downloads/",
-      "target": "/downloads/android-drop/",
+      "target": "/downloads/apps/",
       "type": "link",
       "weight": 2.0
     },
     {
       "source": "/downloads/",
-      "target": "/downloads/apps/",
+      "target": "/downloads/android-drop/",
       "type": "link",
       "weight": 2.0
     },
@@ -5432,7 +5432,7 @@
         "sourceTitle": "伦理不是道德说教,是信任的水源:信任·伦理篇",
         "sourceSection": "时代观察",
         "sourceDate": "2026-09-02",
-        "excerpt": "…人为什么会为“善”激烈争吵？处于真空期里的普通人该怎么行动？  \n 👉 阅读体系终章：《伦理篇·补遗——伦理总在迟到，社会总在重造它》→…",
+        "excerpt": "…善”激烈争吵？处于真空期里的普通人该怎么行动？  \n 👉 阅读体系终章：《伦理篇·补遗——伦理总在迟到，社会总在重造它》→…",
         "type": "link"
       }
     ],
@@ -5542,16 +5542,6 @@
         "type": "link"
       }
     ],
-    "/downloads/android-drop/": [
-      {
-        "sourceUrl": "/downloads/",
-        "sourceTitle": "软件下载",
-        "sourceSection": "软件下载",
-        "sourceDate": "",
-        "excerpt": "…版）](/downloads/litecad/) · 本地看图、量测和编辑\n\n安卓拖拽传文件（Windows 版） · 从电脑发送文件到安卓手机\n\n[下载天正建筑 9.0（ZIP，…",
-        "type": "link"
-      }
-    ],
     "/downloads/apps/": [
       {
         "sourceUrl": "/downloads/",
@@ -5559,6 +5549,16 @@
         "sourceSection": "软件下载",
         "sourceDate": "",
         "excerpt": "安卓应用下载 · 世界一隅、工程填报、电熔焊机\n\n[轻图 CAD（DXF 网页版与 Windo…",
+        "type": "link"
+      }
+    ],
+    "/downloads/android-drop/": [
+      {
+        "sourceUrl": "/downloads/",
+        "sourceTitle": "软件下载",
+        "sourceSection": "软件下载",
+        "sourceDate": "",
+        "excerpt": "…版）](/downloads/litecad/) · 本地看图、量测和编辑\n\n安卓拖拽传文件（Windows 版） · 从电脑发送文件到安卓手机\n\n[下载天正建筑 9.0（ZIP，…",
         "type": "link"
       }
     ],
