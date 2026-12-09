@@ -1567,6 +1567,10 @@
     if (!session) return;
     var total = Math.max(1, session.totalGoal);
     var done = Math.min(total, session.correctCount);
+    if (session.mode === 'review') {
+      total = Math.max(1, session.reviewSkillCount);
+      done = session.resolvedSkills.length;
+    }
     $('play-progress-fill').style.width = Math.round((done / total) * 100) + '%';
   }
 
@@ -1635,6 +1639,21 @@
     return q;
   }
 
+  function queueReviewFollowUp(q) {
+    var skill = q._reviewSkill || q.skillId;
+    if (session.queue.some(function (pending) {
+      return (pending._reviewSkill || pending.skillId) === skill;
+    })) return;
+    var next = makeReviewVariant(skill);
+    var Study = global.MathStudyMembership;
+    // If the question bank cannot supply a new variant, preserve progress without a loop.
+    if (Study && Storage.reviewFingerprints(skill).indexOf(Study.fingerprint(next)) !== -1) return;
+    next._reviewSkill = skill;
+    next._reviewLevelTitle = q._reviewLevelTitle;
+    next._isRetry = true;
+    session.queue.push(next);
+    session.totalGoal += 1;
+  }
   function startReviewSession() {
     var E = global.MathEngine;
     var st = Storage.get();
@@ -1687,8 +1706,8 @@
       userAnswer: null,
       checked: false,
       resolvedSkills: [],
-      masteryFollowUps: Object.create(null),
-      retrySkillsQueued: {}
+      reviewSkillCount: picked.length,
+      reviewAnswered: 0
     };
 
     $('play-overlay').hidden = false;
@@ -2240,7 +2259,7 @@
     var q = session.currentQ;
     var res = global.MathEngine.checkAnswer(q, session.userAnswer);
     session.checked = true;
-
+    if (session.mode === 'review') session.reviewAnswered += 1;
     var independent = !q._isRetry && !session.questionAssisted;
     if (!session.beforeStudyOutfit && !session.answeredFirstPass) session.beforeStudyOutfit = unlockedOutfit();
     var award = Storage.recordStudyAnswer(q,res.correct,independent);
@@ -2271,23 +2290,16 @@
         mastery = Storage.recordReviewCorrect(skill, global.MathStudyMembership.fingerprint(q));
         if (mastery && mastery.fresh) {
           session.reviewMasteryChanged = true;
-          if (session.mode === 'review') {
-            if (mastery.cleared) session.resolvedSkills.push(skill);
-            else if (!session.masteryFollowUps[skill]) {
-              session.masteryFollowUps[skill] = true;
-              var nextMastery = makeReviewVariant(skill);
-              if (Storage.reviewFingerprints(skill).indexOf(global.MathStudyMembership.fingerprint(nextMastery)) === -1) {
-                nextMastery._reviewSkill = skill;
-                nextMastery._reviewLevelTitle = q._reviewLevelTitle;
-                nextMastery._isRetry = true;
-                session.queue.push(nextMastery);
-                session.totalGoal += 1;
-              }
-            }
-          }
+          if (session.mode === 'review' && mastery.cleared) session.resolvedSkills.push(skill);
         }
       }
 
+      if (session.mode === 'review' && ((mastery && !mastery.cleared) ||
+          (session.questionAssisted && global.MathStudyMembership && Storage.get().mistakes.some(function (m) {
+            return m.skillId === (q._reviewSkill || q.skillId);
+          })))) {
+        queueReviewFollowUp(q);
+      }
       var praises = ['太棒了！', '漂亮，完全正确！', '思路很清晰！', '干得漂亮！'];
       drawer.className = 'feedback-drawer is-correct';
       $('feedback-ico').textContent = '✓';
@@ -2297,6 +2309,11 @@
       $('feedback-detail').innerHTML = res.feedbackHtml || q.explanationHtml || '';
       global.MathEngine.typesetFractions($('feedback-detail'));
       if ($('btn-feedback-tutor')) $('btn-feedback-tutor').hidden = true;
+      if (session.mode === 'review' && session.questionAssisted) {
+        var assisted = document.createElement('p');
+        assisted.textContent = '这道题使用了提示，不计入独立巩固。继续试一道同类型题。';
+        $('feedback-detail').append(assisted);
+      }
       if (mastery) {
         var progress = document.createElement('p');
         progress.textContent = mastery.cleared ? '已独立答对两道不同的题，自动移出错题本。' :
@@ -2304,7 +2321,9 @@
         $('feedback-detail').append(progress);
       }
       nextBtn.className = 'btn-3d btn-green full-btn';
-      nextBtn.textContent = session.queue.length === 0 ? '查看通关结算 →' : '继续';
+      nextBtn.textContent = session.queue.length ? '继续' :
+        (session.mode === 'review' && session.resolvedSkills.length < session.reviewSkillCount
+          ? '查看练习进度 →' : '查看通关结算 →');
     } else {
       session.combo = 0;
       if (!q._isRetry) {
@@ -2324,7 +2343,9 @@
       );
 
       // 像多邻国一样：本关末尾自动追加一道“同知识点换新数”的重练题！
-      if (session.personalKind !== 'challenge' && session.personalKind !== 'diagnostic' && !session.retrySkillsQueued[q.skillId]) {
+      if (session.mode === 'review') {
+        queueReviewFollowUp(q);
+      } else if (session.personalKind !== 'challenge' && session.personalKind !== 'diagnostic' && !session.retrySkillsQueued[q.skillId]) {
         session.retrySkillsQueued[q.skillId] = true;
         var retryQ = global.MathEngine.generateSkillQuestion(q.skillId);
         retryQ._isRetry = true;
@@ -2403,7 +2424,13 @@
     var acc = session.answeredFirstPass > 0
       ? Math.round(((session.answeredFirstPass - session.firstPassErrors) / session.answeredFirstPass) * 100)
       : 100;
+    if (session.mode === 'review' && session.reviewAnswered) {
+      acc = Math.round(100 * session.correctCount / session.reviewAnswered);
+    }
     acc = Math.max(0, Math.min(100, acc));
+    var reviewPending = session.mode === 'review'
+      ? session.reviewSkillCount - session.resolvedSkills.length : 0;
+    $('btn-complete-done').textContent = session.mode === 'review' ? '返回错题本' : '返回闯关地图';
 
     var result;
     var priorOutfit = session.beforeStudyOutfit || unlockedOutfit();
@@ -2418,11 +2445,11 @@
       $('complete-sub').textContent = isChallenge ? (passed ? '本次全对且未使用提示，可到我的装扮查看新称号。' : '独立全对才会获得称号，准备好再来。') :
         diagnostic ? '路线已根据答题结果调整，下次先练容易卡住的地方。' : '回到专属路线查看下一步，或调整学习重点。';
     } else if (session.mode === 'review') {
-      result = Storage.completeReviewSession(acc);
-      $('complete-title').textContent = '错题特训完成！';
-      $('complete-sub').textContent = session.resolvedSkills.length ?
-        '已巩固 ' + session.resolvedSkills.length + ' 个知识点，自动移出了错题本。' :
-        '没有移除题目。每个知识点的巩固进度会保留，下次接着练。';
+      result = reviewPending ? { xpEarned:0, xpNote:'', unlockedBadges:[] } : Storage.completeReviewSession(acc);
+      $('complete-title').textContent = reviewPending ? '还有错题待巩固' : '错题特训完成！';
+      $('complete-sub').textContent = reviewPending
+        ? '已巩固 ' + session.resolvedSkills.length + ' 个知识点，另有 ' + reviewPending + ' 个留在错题本。'
+        : '已巩固 ' + session.resolvedSkills.length + ' 个知识点，自动移出了错题本。';
     } else {
       result = Storage.completeLevel(
         session.level.id,
@@ -2450,7 +2477,7 @@
       rankUpEl.hidden = true;
     }
 
-    $('complete-mascot').innerHTML = mascotSvg('celebrate');
+    $('complete-mascot').innerHTML = mascotSvg(reviewPending ? 'encourage' : 'celebrate');
     $('comp-xp').textContent = session.mode === 'personal' ? '专属学习' : '+' + result.xpEarned + ' 点经验';
     var points = $('complete-study-points');
     points.hidden = !session.studyPoints && !session.studyUnlocked;
@@ -2475,7 +2502,7 @@
     // A badge and a skin can unlock together; play only the highest milestone.
     var cue = fresh.some(function (item) { return item.slot === 'skin'; }) ? 'skin'
       : (fresh.length ? 'badge' : 'clear');
-    Sound.campaignComplete(cue);
+    if (!reviewPending) Sound.campaignComplete(cue);
     var badgeBox = $('complete-badge-unlock');
     var other = (result.unlockedBadges || []).filter(function (id) {
       return !fresh.some(function (item) { return item.slot === 'badge' && item.id === id; });
@@ -2491,7 +2518,7 @@
       badgeBox.hidden = true;
     }
 
-    spawnConfetti();
+    if (!reviewPending) spawnConfetti();
     showPlayStage('stage-complete');
     syncTopbar();
   }
@@ -2519,7 +2546,9 @@
     var celebrateId = null;
     if (session && !session.finished) {
       if (session.reviewMasteryChanged) pushMathToCloud(true);
-      if (session.mode === 'level' || session.mode === 'review') {
+      if (session.mode === 'review') {
+        exitToast = '已保留巩固进度，没巩固的题可回错题本继续。';
+      } else if (session.mode === 'level') {
         exitToast = session.correctCount > 0
           ? ('本次已答对 ' + session.correctCount + ' / ' + session.totalGoal + ' 题，通关后统一结算经验与今日目标')
           : '已返回地图，随时可继续闯关';
