@@ -77,6 +77,15 @@
       durationSec: 35,
       concept: '改变直角边 a、b 长度，随时间轴观看两个小正方形面积如何拼合进斜边正方形。',
       interactiveHint: '可调直角边 a、b 长度'
+    },
+    {
+      id: 'polynomial-terms',
+      title: '整式认项与代值',
+      tag: '整式 · 系数与代值',
+      icon: '🧮',
+      durationSec: 30,
+      concept: '点一项看它的系数与次数，拖动 x 的取值，一步步看代值怎么算。',
+      interactiveHint: '可点选单项 / 拖 x 代值'
     }
   ];
 
@@ -123,6 +132,12 @@
       [0.00, 0.30, '在直角三角形中，两条直角边为 a 和 b，斜边为 c。'],
       [0.30, 0.65, '以三条边向外作正方形，小正方形面积分别为 a² 和 b²。'],
       [0.65, 1.00, '把 a² 与 b² 的图形重新拼接，恰好严丝合缝填满斜边上的大正方形 c²！']
+    ],
+    'polynomial-terms': [
+      [0.00, 0.25, '一个整式由几个单项式相加组成，每一个单项式叫作这个整式的一项。'],
+      [0.25, 0.50, '系数就是某一项前面的数字因数，包括前面的符号，不含字母。'],
+      [0.50, 0.75, '单项式的次数是它所有字母的指数之和，常数项的次数是 0。'],
+      [0.75, 1.00, '代值就是把 x 的具体数值代入整式，一步一步算出结果。']
     ]
   };
 
@@ -153,13 +168,14 @@
 
     if (/科学记数|记数法|近似|四舍五入/.test(text)) return 'sci-notation';
     if (/棱柱|棱锥|立体|点线面|射线|线段|认识图形元素|展开/.test(text)) return 'prism-3d';
-    if (/角|余角|补角|平行|垂直|相交|对顶/.test(text)) return 'angle-split';
+    if (/余角|补角|平行|垂直|相交|对顶角|角的度量/.test(text)) return 'angle-split';
     if (/方程|天平|移项|等式/.test(text)) return 'balance-scale';
-    if (/勾股|直角三角|hgeo|trig|三角/.test(text)) return 'pythagoras';
-    if (/坐标|函数|斜率|截距|一次|二次|alg1|alg2/.test(text)) return 'coord-linear';
-    if (/比|分数|百分|比例|u1_ratios/.test(text)) return 'fraction-ratio';
+    if (/勾股|直角三角/.test(text)) return 'pythagoras';
+    if (/整式|单项式|多项式|系数|合并同类项|同类项|代值|g7_u2/.test(text)) return 'polynomial-terms';
+    if (/一次函数|二次函数|坐标|函数|斜率|截距|alg1|alg2/.test(text)) return 'coord-linear';
+    if (/分数|百分|比例|比值/.test(text)) return 'fraction-ratio';
     if (/有理数|负数|数轴|相反数|绝对值|u2_negatives|g7_u1/.test(text)) return 'number-line';
-    return 'number-line';
+    return null;
   }
 
   /* ====== 语音朗读与字幕控制器（全局单实例，保证页面切换不残留） ====== */
@@ -1993,6 +2009,153 @@
       };
     }
 
+    if (animId === 'polynomial-terms') {
+      // 整式 −7x² + 5x − 3：点选单项看系数/次数，拖 x 看代值
+      var POLY_TERMS = [
+        { box: '−7x²', name: '−7x²', coef: -7, deg: 2, info: '−7x² 的系数是 −7，次数是 2' },
+        { box: '+ 5x', name: '5x', coef: 5, deg: 1, info: '5x 的系数是 5，次数是 1' },
+        { box: '− 3', name: '−3', coef: -3, deg: 0, info: '−3 是常数项，系数是 −3，次数是 0' }
+      ];
+      function polyMinus(n) { return String(n).replace('-', '−'); }
+      function polyJoin(vals) {
+        var out = polyMinus(vals[0]);
+        for (var i = 1; i < vals.length; i++) {
+          out += vals[i] < 0 ? ' − ' + Math.abs(vals[i]) : ' + ' + vals[i];
+        }
+        return out;
+      }
+      function polyRoundRect(c, x, y, w, h, r) {
+        c.beginPath();
+        c.moveTo(x + r, y);
+        c.lineTo(x + w - r, y);
+        c.quadraticCurveTo(x + w, y, x + w, y + r);
+        c.lineTo(x + w, y + h - r);
+        c.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+        c.lineTo(x + r, y + h);
+        c.quadraticCurveTo(x, y + h, x, y + h - r);
+        c.lineTo(x, y + r);
+        c.quadraticCurveTo(x, y, x + r, y);
+        c.closePath();
+      }
+      return {
+        state: { selected: 0, x: 2 },
+        buildControls: function (box, onChange) {
+          var self = this;
+          box.innerHTML =
+            '<div class="sa-toggle-row">' +
+              '<button type="button" class="sa-chip active" data-term="0">−7x²</button>' +
+              '<button type="button" class="sa-chip" data-term="1">+ 5x</button>' +
+              '<button type="button" class="sa-chip" data-term="2">− 3</button>' +
+            '</div>' +
+            '<label>x 的取值: <strong data-val="x">2</strong><input type="range" data-param="x" min="-3" max="3" step="1" value="2"></label>';
+          box.oninput = function (e) {
+            var k = e.target.getAttribute('data-param');
+            if (!k) return;
+            self.state[k] = Number(e.target.value);
+            box.querySelector('[data-val="x"]').textContent = String(self.state.x);
+            onChange();
+          };
+          box.onclick = function (e) {
+            var btn = e.target.closest('[data-term]');
+            if (!btn) return;
+            self.state.selected = Number(btn.getAttribute('data-term'));
+            box.querySelectorAll('[data-term]').forEach(function (b) { b.classList.toggle('active', b === btn); });
+            onChange();
+          };
+          // 画布点选：点某一项就选中它；守卫保证切到别的动画后旧处理器不生效
+          var canvas = document.getElementById('sa-canvas');
+          if (canvas) {
+            canvas.onclick = function (e) {
+              if (playerState.renderer !== self) return;
+              var boxes = self._termBoxes;
+              if (!boxes) return;
+              var r = canvas.getBoundingClientRect();
+              var px = e.clientX - r.left, py = e.clientY - r.top;
+              for (var i = 0; i < boxes.length; i++) {
+                var b = boxes[i];
+                if (px >= b.x0 && px <= b.x1 && py >= b.y0 && py <= b.y1) {
+                  self.state.selected = i;
+                  box.querySelectorAll('[data-term]').forEach(function (el) {
+                    el.classList.toggle('active', Number(el.getAttribute('data-term')) === i);
+                  });
+                  onChange();
+                  return;
+                }
+              }
+            };
+          }
+        },
+        draw: function (ctx, w, h, p) {
+          var s = this.state;
+          ctx.fillStyle = '#f8fafc';
+          ctx.fillRect(0, 0, w, h);
+          var termFont = clamp(w * 0.055, 22, 34);
+          var infoFont = clamp(w * 0.04, 15, 22);
+          var evalFont = clamp(w * 0.036, 14, 20);
+          var termY = h * 0.22, infoY = h * 0.46, evalTitleY = h * 0.64, eval1Y = h * 0.79, eval2Y = h * 0.93;
+          // 阶段底色：0 认项 / 1 系数 / 2 次数 / 3 代值
+          var seg = p < 0.25 ? 0 : p < 0.5 ? 1 : p < 0.75 ? 2 : 3;
+          ctx.fillStyle = 'rgba(254, 243, 199, 0.85)';
+          if (seg === 0) ctx.fillRect(10, termY - termFont * 0.75, w - 20, termFont * 1.5);
+          else if (seg === 3) ctx.fillRect(10, evalTitleY - evalFont, w - 20, (eval2Y - evalTitleY) + evalFont * 1.1);
+          else ctx.fillRect(10, infoY - infoFont * 0.75, w - 20, infoFont * 1.5);
+          // 三项方块（居中排布）
+          ctx.font = '900 ' + termFont + 'px system-ui, sans-serif';
+          ctx.textAlign = 'left';
+          ctx.textBaseline = 'middle';
+          var gap = 14, widths = [], total = 0, i;
+          for (i = 0; i < POLY_TERMS.length; i++) {
+            var tw = ctx.measureText(POLY_TERMS[i].box).width + 28;
+            widths.push(tw);
+            total += tw;
+          }
+          total += gap * (POLY_TERMS.length - 1);
+          var cx = (w - total) / 2, boxes = [];
+          for (i = 0; i < POLY_TERMS.length; i++) {
+            var bx = cx, by = termY - termFont * 0.75, bw = widths[i], bh = termFont * 1.5;
+            polyRoundRect(ctx, bx, by, bw, bh, 10);
+            if (i === s.selected) {
+              ctx.fillStyle = '#16a34a';
+              ctx.fill();
+              ctx.fillStyle = '#ffffff';
+            } else {
+              ctx.fillStyle = '#e2e8f0';
+              ctx.fill();
+              ctx.fillStyle = '#0f172a';
+            }
+            ctx.fillText(POLY_TERMS[i].box, bx + 14, termY);
+            boxes.push({ x0: bx, x1: bx + bw, y0: by, y1: by + bh });
+            cx += bw + gap;
+          }
+          this._termBoxes = boxes;
+          // 选中项的系数与次数
+          ctx.fillStyle = '#0f172a';
+          ctx.font = '800 ' + infoFont + 'px system-ui, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText(POLY_TERMS[s.selected].info, w / 2, infoY);
+          // 代值：x 取值时一步步算
+          var x = s.x, x2 = x * x, t1 = -7 * x2, t2 = 5 * x, res = t1 + t2 - 3;
+          var px = x < 0 ? '(−' + Math.abs(x) + ')' : String(x);
+          var line1 = '−7×' + px + '² + 5×' + px + ' − 3';
+          var line2 = '= −7×' + x2 + (t2 < 0 ? ' − ' + Math.abs(t2) : ' + ' + t2) + ' − 3 = ' + polyJoin([t1, t2, -3]) + ' = ' + polyMinus(res);
+          ctx.fillStyle = '#334155';
+          ctx.font = '700 ' + evalFont + 'px system-ui, sans-serif';
+          ctx.fillText('x = ' + polyMinus(x) + ' 时，把 x 代进去：', w / 2, evalTitleY);
+          // 窄屏时缩小字号，保证两行都放得下
+          var f1 = evalFont;
+          ctx.font = '700 ' + f1 + 'px system-ui, sans-serif';
+          while (f1 > 11 && ctx.measureText(line1).width > w - 24) { f1 -= 1; ctx.font = '700 ' + f1 + 'px system-ui, sans-serif'; }
+          ctx.fillStyle = '#0f172a';
+          ctx.fillText(line1, w / 2, eval1Y);
+          var f2 = evalFont;
+          ctx.font = '700 ' + f2 + 'px system-ui, sans-serif';
+          while (f2 > 11 && ctx.measureText(line2).width > w - 24) { f2 -= 1; ctx.font = '700 ' + f2 + 'px system-ui, sans-serif'; }
+          ctx.fillStyle = '#166534';
+          ctx.fillText(line2, w / 2, eval2Y);
+        }
+      };
+    }
+
     // pythagoras
     return {
       state: { a: 3, b: 4 },
@@ -2083,7 +2246,7 @@
           '<button type="button" class="sa-tbtn" id="btn-sa-replay">↺ 重播</button>' +
           '<input type="range" class="sa-scrubber" id="sa-scrubber" min="0" max="1000" value="0" aria-label="动画进度条">' +
           '<button type="button" class="sa-tbtn" id="btn-sa-speed">1×</button>' +
-          '<button type="button" class="sa-tbtn" id="btn-sa-voice" aria-pressed="true">🔊 语音</button>' + +
+          '<button type="button" class="sa-tbtn" id="btn-sa-voice" aria-pressed="true">🔊 语音</button>' +
         '</div>' +
         '<div class="sa-params" id="sa-params"></div>' +
       '</div>';
@@ -2245,6 +2408,7 @@
     unlockAudio();
     ensureModal();
     var targetId = animId || matchForContext(context);
+    if (!targetId) return;
     modalEl.hidden = false;
     loadAnim(targetId);
   }
