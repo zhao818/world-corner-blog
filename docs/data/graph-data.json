@@ -4244,13 +4244,13 @@
     },
     {
       "source": "/posts/tooling/ai-audit-ai/",
-      "target": "/posts/systems-thinking/ai-no-means-yes/",
+      "target": "/posts/tooling/construction-documents-rebirth/",
       "type": "link",
       "weight": 2.0
     },
     {
       "source": "/posts/tooling/ai-audit-ai/",
-      "target": "/posts/tooling/construction-documents-rebirth/",
+      "target": "/posts/systems-thinking/ai-no-means-yes/",
       "type": "link",
       "weight": 2.0
     },
@@ -4496,6 +4496,12 @@
     },
     {
       "source": "/posts/learning/trigonometry-learning-guide/",
+      "target": "/posts/learning/2026-05-01-learning-as-kernel-reconstruction/",
+      "type": "link",
+      "weight": 2.0
+    },
+    {
+      "source": "/posts/learning/trigonometry-learning-guide/",
       "target": "/posts/systems-thinking/outward-and-inward/",
       "type": "link",
       "weight": 2.0
@@ -4503,12 +4509,6 @@
     {
       "source": "/posts/learning/trigonometry-learning-guide/",
       "target": "/posts/learning/economic-thinking/",
-      "type": "link",
-      "weight": 2.0
-    },
-    {
-      "source": "/posts/learning/trigonometry-learning-guide/",
-      "target": "/posts/learning/2026-05-01-learning-as-kernel-reconstruction/",
       "type": "link",
       "weight": 2.0
     },
@@ -4682,6 +4682,12 @@
     },
     {
       "source": "/posts/era-observation/2026-12-08-is-it-the-phones/",
+      "target": "/posts/era-observation/2026-12-08-how-to-save-science/",
+      "type": "link",
+      "weight": 2.0
+    },
+    {
+      "source": "/posts/era-observation/2026-12-08-is-it-the-phones/",
       "target": "/posts/systems-thinking/outward-and-inward/",
       "type": "link",
       "weight": 2.0
@@ -4689,12 +4695,6 @@
     {
       "source": "/posts/era-observation/2026-12-08-is-it-the-phones/",
       "target": "/posts/era-observation/2026-12-08-singapore-strategies/",
-      "type": "link",
-      "weight": 2.0
-    },
-    {
-      "source": "/posts/era-observation/2026-12-08-is-it-the-phones/",
-      "target": "/posts/era-observation/2026-12-08-how-to-save-science/",
       "type": "link",
       "weight": 2.0
     },
@@ -4736,13 +4736,13 @@
     },
     {
       "source": "/en/posts/era-observation/2026-09-02-trust-ethics/",
-      "target": "/posts/era-observation/2026-09-03-trust-ethics-addendum/",
+      "target": "/posts/era-observation/2026-08-31-trust-crisis-group-side/",
       "type": "link",
       "weight": 2.0
     },
     {
       "source": "/en/posts/era-observation/2026-09-02-trust-ethics/",
-      "target": "/posts/era-observation/2026-08-31-trust-crisis-group-side/",
+      "target": "/posts/era-observation/2026-09-03-trust-ethics-addendum/",
       "type": "link",
       "weight": 2.0
     },
@@ -4820,7 +4820,7 @@
     },
     {
       "source": "/posts/era-observation/2026-09-02-trust-origin/",
-      "target": "/posts/era-observation/2026-09-02-trust-ethics/",
+      "target": "/posts/era-observation/2026-08-31-trust-crisis-group-side/",
       "type": "link",
       "weight": 2.0
     },
@@ -4832,7 +4832,7 @@
     },
     {
       "source": "/posts/era-observation/2026-09-02-trust-origin/",
-      "target": "/posts/era-observation/2026-08-31-trust-crisis-group-side/",
+      "target": "/posts/era-observation/2026-09-02-trust-ethics/",
       "type": "link",
       "weight": 2.0
     },
@@ -4934,12 +4934,6 @@
     },
     {
       "source": "/en/posts/era-observation/2026-09-03-trust-ethics-addendum/",
-      "target": "/posts/era-observation/2026-09-02-trust-origin/",
-      "type": "link",
-      "weight": 2.0
-    },
-    {
-      "source": "/en/posts/era-observation/2026-09-03-trust-ethics-addendum/",
       "target": "/posts/era-observation/2026-09-02-trust-ethics/",
       "type": "link",
       "weight": 2.0
@@ -4947,6 +4941,12 @@
     {
       "source": "/en/posts/era-observation/2026-09-03-trust-ethics-addendum/",
       "target": "/posts/era-observation/2026-08-31-trust-crisis-group-side/",
+      "type": "link",
+      "weight": 2.0
+    },
+    {
+      "source": "/en/posts/era-observation/2026-09-03-trust-ethics-addendum/",
+      "target": "/posts/era-observation/2026-09-02-trust-origin/",
       "type": "link",
       "weight": 2.0
     },
@@ -4982,12 +4982,6 @@
     },
     {
       "source": "/posts/era-observation/2026-12-08-how-to-save-science/",
-      "target": "/posts/era-observation/2026-12-08-singapore-strategies/",
-      "type": "link",
-      "weight": 2.0
-    },
-    {
-      "source": "/posts/era-observation/2026-12-08-how-to-save-science/",
       "target": "/posts/learning/2026-05-01-learning-as-kernel-reconstruction/",
       "type": "link",
       "weight": 2.0
@@ -4995,6 +4989,12 @@
     {
       "source": "/posts/era-observation/2026-12-08-how-to-save-science/",
       "target": "/posts/era-observation/2026-12-08-is-it-the-phones/",
+      "type": "link",
+      "weight": 2.0
+    },
+    {
+      "source": "/posts/era-observation/2026-12-08-how-to-save-science/",
+      "target": "/posts/era-observation/2026-12-08-singapore-strategies/",
       "type": "link",
       "weight": 2.0
     },
@@ -5036,13 +5036,13 @@
     },
     {
       "source": "/posts/era-observation/2026-09-03-trust-ethics-addendum/",
-      "target": "/posts/era-observation/2026-09-02-trust-origin/",
+      "target": "/posts/era-observation/2026-09-02-trust-ethics/",
       "type": "link",
       "weight": 2.0
     },
     {
       "source": "/posts/era-observation/2026-09-03-trust-ethics-addendum/",
-      "target": "/posts/era-observation/2026-09-02-trust-ethics/",
+      "target": "/posts/era-observation/2026-09-02-trust-origin/",
       "type": "link",
       "weight": 2.0
     },
@@ -5102,13 +5102,13 @@
     },
     {
       "source": "/en/posts/era-observation/2026-09-07-pseudo-demand/",
-      "target": "/posts/era-observation/2026-09-02-trust-origin/",
+      "target": "/posts/era-observation/2026-09-03-trust-ethics-addendum/",
       "type": "link",
       "weight": 2.0
     },
     {
       "source": "/en/posts/era-observation/2026-09-07-pseudo-demand/",
-      "target": "/posts/era-observation/2026-09-03-trust-ethics-addendum/",
+      "target": "/posts/era-observation/2026-09-02-trust-origin/",
       "type": "link",
       "weight": 2.0
     },
@@ -5232,16 +5232,6 @@
         "type": "link"
       }
     ],
-    "/posts/systems-thinking/ai-no-means-yes/": [
-      {
-        "sourceUrl": "/posts/tooling/ai-audit-ai/",
-        "sourceTitle": "AI审AI",
-        "sourceSection": "效率工具",
-        "sourceDate": "2026-06-10",
-        "excerpt": "…道关，才是对数据负责。格式零错误，金额全对上，前三道关跑完，全绿入库。\n\n这跟《AI说不行的时候》讨论的是同一个底层逻辑——AI的能…",
-        "type": "link"
-      }
-    ],
     "/posts/tooling/construction-documents-rebirth/": [
       {
         "sourceUrl": "/posts/tooling/ai-audit-ai/",
@@ -5252,6 +5242,16 @@
         "type": "link"
       }
     ],
+    "/posts/systems-thinking/ai-no-means-yes/": [
+      {
+        "sourceUrl": "/posts/tooling/ai-audit-ai/",
+        "sourceTitle": "AI审AI",
+        "sourceSection": "效率工具",
+        "sourceDate": "2026-06-10",
+        "excerpt": "…道关，才是对数据负责。格式零错误，金额全对上，前三道关跑完，全绿入库。\n\n这跟《AI说不行的时候》讨论的是同一个底层逻辑——AI的能…",
+        "type": "link"
+      }
+    ],
     "/posts/systems-thinking/inner-civilization-cognition/": [
       {
         "sourceUrl": "/posts/tooling/tool-sovereignty-occams-razor/",
@@ -5259,6 +5259,24 @@
         "sourceSection": "效率工具",
         "sourceDate": "2026-05-18",
         "excerpt": "…术问题。这是一个系统性问题。\n\n二、深潜：被“标准化”驯服的创作者\n\n从“内在文明”框架来看…",
+        "type": "link"
+      }
+    ],
+    "/posts/learning/2026-05-01-learning-as-kernel-reconstruction/": [
+      {
+        "sourceUrl": "/posts/learning/trigonometry-learning-guide/",
+        "sourceTitle": "圆上的指针：为什么你不需要记住三角函数，却能用它解决一切",
+        "sourceSection": "认知成长",
+        "sourceDate": "2026-05-03",
+        "excerpt": "…公式只是这个模型的速记，模型本身才是随身带的工具。\n\n相关阅读\n\n- [《学习的本质，是为内心「重新索引」》](/posts/learning/2026-05-01-learning-as-kernel-reconstructi…",
+        "type": "link"
+      },
+      {
+        "sourceUrl": "/posts/era-observation/2026-12-08-how-to-save-science/",
+        "sourceTitle": "科学不只是赚钱的工具，更是民主的前提——读 Boston Review《How to Save Science》",
+        "sourceSection": "时代观察",
+        "sourceDate": "2026-12-08",
+        "excerpt": "…-is-it-the-phones/)——当\"保护\"变成监控，代价由谁付\n- [《学习的本质，是为内心「重新索引」》](/posts/learning/2026-05-01-learning-as-kernel-reconstructi…",
         "type": "link"
       }
     ],
@@ -5287,24 +5305,6 @@
         "sourceSection": "认知成长",
         "sourceDate": "2026-05-03",
         "excerpt": "…-learning-as-kernel-reconstruction/)\n- 《经济学思维》\n- [《人生的向外与向内》](/posts/…",
-        "type": "link"
-      }
-    ],
-    "/posts/learning/2026-05-01-learning-as-kernel-reconstruction/": [
-      {
-        "sourceUrl": "/posts/learning/trigonometry-learning-guide/",
-        "sourceTitle": "圆上的指针：为什么你不需要记住三角函数，却能用它解决一切",
-        "sourceSection": "认知成长",
-        "sourceDate": "2026-05-03",
-        "excerpt": "…公式只是这个模型的速记，模型本身才是随身带的工具。\n\n相关阅读\n\n- [《学习的本质，是为内心「重新索引」》](/posts/learning/2026-05-01-learning-as-kernel-reconstructi…",
-        "type": "link"
-      },
-      {
-        "sourceUrl": "/posts/era-observation/2026-12-08-how-to-save-science/",
-        "sourceTitle": "科学不只是赚钱的工具，更是民主的前提——读 Boston Review《How to Save Science》",
-        "sourceSection": "时代观察",
-        "sourceDate": "2026-12-08",
-        "excerpt": "…-is-it-the-phones/)——当\"保护\"变成监控，代价由谁付\n- [《学习的本质，是为内心「重新索引」》](/posts/learning/2026-05-01-learning-as-kernel-reconstructi…",
         "type": "link"
       }
     ],
@@ -5366,24 +5366,6 @@
         "type": "link"
       }
     ],
-    "/posts/era-observation/2026-12-08-singapore-strategies/": [
-      {
-        "sourceUrl": "/posts/era-observation/2026-12-08-is-it-the-phones/",
-        "sourceTitle": "真的是手机造成的吗？——读 Boston Review《Is It the Phones?》",
-        "sourceSection": "时代观察",
-        "sourceDate": "2026-12-08",
-        "excerpt": "…king/outward-and-inward/)——注意力向外还是向内\n- 《新加坡的两种安全战略》——…",
-        "type": "link"
-      },
-      {
-        "sourceUrl": "/posts/era-observation/2026-12-08-how-to-save-science/",
-        "sourceTitle": "科学不只是赚钱的工具，更是民主的前提——读 Boston Review《How to Save Science》",
-        "sourceSection": "时代观察",
-        "sourceDate": "2026-12-08",
-        "excerpt": "…谁受益——成果最后是谁的？专利归谁，钱归谁？\n\n相关阅读\n\n- 《新加坡的两种安全战略》——…",
-        "type": "link"
-      }
-    ],
     "/posts/era-observation/2026-12-08-how-to-save-science/": [
       {
         "sourceUrl": "/posts/era-observation/2026-12-08-is-it-the-phones/",
@@ -5402,37 +5384,21 @@
         "type": "link"
       }
     ],
-    "/posts/era-observation/2026-09-03-trust-ethics-addendum/": [
+    "/posts/era-observation/2026-12-08-singapore-strategies/": [
       {
-        "sourceUrl": "/en/posts/era-observation/2026-09-02-trust-ethics/",
-        "sourceTitle": "Ethics Is Not Moral Preaching; It Is Trust's Water Supply: Trust · On Ethics",
+        "sourceUrl": "/posts/era-observation/2026-12-08-is-it-the-phones/",
+        "sourceTitle": "真的是手机造成的吗？——读 Boston Review《Is It the Phones?》",
         "sourceSection": "时代观察",
-        "sourceDate": "2026-09-02",
-        "excerpt": "…le inside the vacuum period act?\n 👉 Read the system's final chapter: On Ethics · Addendum — Ethics Is Always Late, and Society Keeps Rebuilding It →…",
+        "sourceDate": "2026-12-08",
+        "excerpt": "…king/outward-and-inward/)——注意力向外还是向内\n- 《新加坡的两种安全战略》——…",
         "type": "link"
       },
       {
-        "sourceUrl": "/posts/era-observation/2026-09-07-pseudo-demand/",
-        "sourceTitle": "伪需求：被替你量产好的“想要”",
+        "sourceUrl": "/posts/era-observation/2026-12-08-how-to-save-science/",
+        "sourceTitle": "科学不只是赚钱的工具，更是民主的前提——读 Boston Review《How to Save Science》",
         "sourceSection": "时代观察",
-        "sourceDate": "2026-09-07",
-        "excerpt": "…”换成“你应该”，灌装工艺一模一样，判别器还是同一把。\n\n那一层我们专门拆过：伦理篇补遗《伦理总在迟到，社会总在重造它》。…",
-        "type": "link"
-      },
-      {
-        "sourceUrl": "/en/posts/era-observation/2026-09-07-pseudo-demand/",
-        "sourceTitle": "Pseudo-Demand: The “Want” That Was Mass-Produced for You",
-        "sourceSection": "时代观察",
-        "sourceDate": "2026-09-07",
-        "excerpt": "…We dissected that layer separately in \"Ethics Always Arrives Late, and Society Keeps Rebuilding It\"…",
-        "type": "link"
-      },
-      {
-        "sourceUrl": "/posts/era-observation/2026-09-02-trust-ethics/",
-        "sourceTitle": "伦理不是道德说教,是信任的水源:信任·伦理篇",
-        "sourceSection": "时代观察",
-        "sourceDate": "2026-09-02",
-        "excerpt": "…人为什么会为“善”激烈争吵？处于真空期里的普通人该怎么行动？  \n 👉 阅读体系终章：《伦理篇·补遗——伦理总在迟到，社会总在重造它》→…",
+        "sourceDate": "2026-12-08",
+        "excerpt": "…谁受益——成果最后是谁的？专利归谁，钱归谁？\n\n相关阅读\n\n- 《新加坡的两种安全战略》——…",
         "type": "link"
       }
     ],
@@ -5478,6 +5444,40 @@
         "type": "link"
       }
     ],
+    "/posts/era-observation/2026-09-03-trust-ethics-addendum/": [
+      {
+        "sourceUrl": "/en/posts/era-observation/2026-09-02-trust-ethics/",
+        "sourceTitle": "Ethics Is Not Moral Preaching; It Is Trust's Water Supply: Trust · On Ethics",
+        "sourceSection": "时代观察",
+        "sourceDate": "2026-09-02",
+        "excerpt": "…le inside the vacuum period act?\n 👉 Read the system's final chapter: On Ethics · Addendum — Ethics Is Always Late, and Society Keeps Rebuilding It →…",
+        "type": "link"
+      },
+      {
+        "sourceUrl": "/posts/era-observation/2026-09-07-pseudo-demand/",
+        "sourceTitle": "伪需求：被替你量产好的“想要”",
+        "sourceSection": "时代观察",
+        "sourceDate": "2026-09-07",
+        "excerpt": "…”换成“你应该”，灌装工艺一模一样，判别器还是同一把。\n\n那一层我们专门拆过：伦理篇补遗《伦理总在迟到，社会总在重造它》。…",
+        "type": "link"
+      },
+      {
+        "sourceUrl": "/en/posts/era-observation/2026-09-07-pseudo-demand/",
+        "sourceTitle": "Pseudo-Demand: The “Want” That Was Mass-Produced for You",
+        "sourceSection": "时代观察",
+        "sourceDate": "2026-09-07",
+        "excerpt": "…We dissected that layer separately in \"Ethics Always Arrives Late, and Society Keeps Rebuilding It\"…",
+        "type": "link"
+      },
+      {
+        "sourceUrl": "/posts/era-observation/2026-09-02-trust-ethics/",
+        "sourceTitle": "伦理不是道德说教,是信任的水源:信任·伦理篇",
+        "sourceSection": "时代观察",
+        "sourceDate": "2026-09-02",
+        "excerpt": "…善”激烈争吵？处于真空期里的普通人该怎么行动？  \n 👉 阅读体系终章：《伦理篇·补遗——伦理总在迟到，社会总在重造它》→…",
+        "type": "link"
+      }
+    ],
     "/posts/era-observation/2026-12-08-is-it-the-phones/": [
       {
         "sourceUrl": "/posts/era-observation/2026-12-08-singapore-strategies/",
@@ -5493,6 +5493,16 @@
         "sourceSection": "时代观察",
         "sourceDate": "2026-12-08",
         "excerpt": "…re-strategies/)——技术能实现的目标，值不值得社会付出代价\n- 《真的是手机造成的吗？》——当\"保护…",
+        "type": "link"
+      }
+    ],
+    "/posts/systems-thinking/2026-06-20-intro-thought-expression/": [
+      {
+        "sourceUrl": "/posts/era-observation/2026-09-02-trust-origin/",
+        "sourceTitle": "信任不是道德,是生存底盘:信任本源论",
+        "sourceSection": "时代观察",
+        "sourceDate": "2026-09-02",
+        "excerpt": "…在整整一代人的身体里,烙下同一道纹路。\n\n这套\"模型/灌入/刷漆\"的语言,和你[《幸福的内在》](/posts/systems-thinking/2026-06-20-intro-thought-expressio…",
         "type": "link"
       }
     ],
@@ -5519,16 +5529,6 @@
         "sourceSection": "时代观察",
         "sourceDate": "2026-09-03",
         "excerpt": "信任系列 · 上游篇补遗（体系终章）。  \n 定位：独立于已上架的《伦理不是道德说教，是信任的水源：信任·伦理篇》。正稿把那台“生产说…",
-        "type": "link"
-      }
-    ],
-    "/posts/systems-thinking/2026-06-20-intro-thought-expression/": [
-      {
-        "sourceUrl": "/posts/era-observation/2026-09-02-trust-origin/",
-        "sourceTitle": "信任不是道德,是生存底盘:信任本源论",
-        "sourceSection": "时代观察",
-        "sourceDate": "2026-09-02",
-        "excerpt": "…在整整一代人的身体里,烙下同一道纹路。\n\n这套\"模型/灌入/刷漆\"的语言,和你[《幸福的内在》](/posts/systems-thinking/2026-06-20-intro-thought-expressio…",
         "type": "link"
       }
     ],
