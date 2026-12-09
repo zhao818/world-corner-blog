@@ -4244,13 +4244,13 @@
     },
     {
       "source": "/posts/tooling/ai-audit-ai/",
-      "target": "/posts/tooling/construction-documents-rebirth/",
+      "target": "/posts/systems-thinking/ai-no-means-yes/",
       "type": "link",
       "weight": 2.0
     },
     {
       "source": "/posts/tooling/ai-audit-ai/",
-      "target": "/posts/systems-thinking/ai-no-means-yes/",
+      "target": "/posts/tooling/construction-documents-rebirth/",
       "type": "link",
       "weight": 2.0
     },
@@ -4496,13 +4496,13 @@
     },
     {
       "source": "/posts/learning/trigonometry-learning-guide/",
-      "target": "/posts/systems-thinking/outward-and-inward/",
+      "target": "/posts/learning/economic-thinking/",
       "type": "link",
       "weight": 2.0
     },
     {
       "source": "/posts/learning/trigonometry-learning-guide/",
-      "target": "/posts/learning/economic-thinking/",
+      "target": "/posts/systems-thinking/outward-and-inward/",
       "type": "link",
       "weight": 2.0
     },
@@ -4682,13 +4682,13 @@
     },
     {
       "source": "/posts/era-observation/2026-12-08-is-it-the-phones/",
-      "target": "/posts/era-observation/2026-12-08-how-to-save-science/",
+      "target": "/posts/systems-thinking/outward-and-inward/",
       "type": "link",
       "weight": 2.0
     },
     {
       "source": "/posts/era-observation/2026-12-08-is-it-the-phones/",
-      "target": "/posts/systems-thinking/outward-and-inward/",
+      "target": "/posts/era-observation/2026-12-08-how-to-save-science/",
       "type": "link",
       "weight": 2.0
     },
@@ -4730,13 +4730,13 @@
     },
     {
       "source": "/en/posts/era-observation/2026-09-02-trust-ethics/",
-      "target": "/posts/era-observation/2026-09-03-trust-ethics-addendum/",
+      "target": "/posts/era-observation/2026-09-02-trust-origin/",
       "type": "link",
       "weight": 2.0
     },
     {
       "source": "/en/posts/era-observation/2026-09-02-trust-ethics/",
-      "target": "/posts/era-observation/2026-09-02-trust-origin/",
+      "target": "/posts/era-observation/2026-09-03-trust-ethics-addendum/",
       "type": "link",
       "weight": 2.0
     },
@@ -4826,13 +4826,13 @@
     },
     {
       "source": "/posts/era-observation/2026-09-02-trust-origin/",
-      "target": "/posts/systems-thinking/2026-06-20-intro-thought-expression/",
+      "target": "/posts/era-observation/2026-08-31-trust-crisis-group-side/",
       "type": "link",
       "weight": 2.0
     },
     {
       "source": "/posts/era-observation/2026-09-02-trust-origin/",
-      "target": "/posts/era-observation/2026-08-31-trust-crisis-group-side/",
+      "target": "/posts/systems-thinking/2026-06-20-intro-thought-expression/",
       "type": "link",
       "weight": 2.0
     },
@@ -4886,13 +4886,13 @@
     },
     {
       "source": "/posts/era-observation/2026-09-07-pseudo-demand/",
-      "target": "/posts/era-observation/2026-09-02-trust-origin/",
+      "target": "/posts/era-observation/2026-09-03-trust-ethics-addendum/",
       "type": "link",
       "weight": 2.0
     },
     {
       "source": "/posts/era-observation/2026-09-07-pseudo-demand/",
-      "target": "/posts/era-observation/2026-09-03-trust-ethics-addendum/",
+      "target": "/posts/era-observation/2026-09-02-trust-origin/",
       "type": "link",
       "weight": 2.0
     },
@@ -5030,13 +5030,13 @@
     },
     {
       "source": "/posts/era-observation/2026-09-03-trust-ethics-addendum/",
-      "target": "/posts/era-observation/2026-09-02-trust-origin/",
+      "target": "/posts/era-observation/2026-09-02-trust-ethics/",
       "type": "link",
       "weight": 2.0
     },
     {
       "source": "/posts/era-observation/2026-09-03-trust-ethics-addendum/",
-      "target": "/posts/era-observation/2026-09-02-trust-ethics/",
+      "target": "/posts/era-observation/2026-09-02-trust-origin/",
       "type": "link",
       "weight": 2.0
     },
@@ -5150,12 +5150,6 @@
     },
     {
       "source": "/posts/era-observation/2026-09-02-trust-ethics/",
-      "target": "/posts/era-observation/2026-09-03-trust-ethics-addendum/",
-      "type": "link",
-      "weight": 2.0
-    },
-    {
-      "source": "/posts/era-observation/2026-09-02-trust-ethics/",
       "target": "/posts/era-observation/2026-09-02-trust-origin/",
       "type": "link",
       "weight": 2.0
@@ -5163,6 +5157,12 @@
     {
       "source": "/posts/era-observation/2026-09-02-trust-ethics/",
       "target": "/posts/era-observation/2026-08-31-trust-crisis-group-side/",
+      "type": "link",
+      "weight": 2.0
+    },
+    {
+      "source": "/posts/era-observation/2026-09-02-trust-ethics/",
+      "target": "/posts/era-observation/2026-09-03-trust-ethics-addendum/",
       "type": "link",
       "weight": 2.0
     },
@@ -5204,7 +5204,7 @@
     },
     {
       "source": "/downloads/",
-      "target": "/downloads/litecad/",
+      "target": "/downloads/android-drop/",
       "type": "link",
       "weight": 2.0
     },
@@ -5216,7 +5216,7 @@
     },
     {
       "source": "/downloads/",
-      "target": "/downloads/android-drop/",
+      "target": "/downloads/litecad/",
       "type": "link",
       "weight": 2.0
     }
@@ -5232,16 +5232,6 @@
         "type": "link"
       }
     ],
-    "/posts/tooling/construction-documents-rebirth/": [
-      {
-        "sourceUrl": "/posts/tooling/ai-audit-ai/",
-        "sourceTitle": "AI审AI",
-        "sourceSection": "效率工具",
-        "sourceDate": "2026-06-10",
-        "excerpt": "…I：设计中的第四道关，多Agent协作做业务逻辑终审，当天未跑。同一套四件套在《施工组织设计的重生》里也用过，那次 Cre…",
-        "type": "link"
-      }
-    ],
     "/posts/systems-thinking/ai-no-means-yes/": [
       {
         "sourceUrl": "/posts/tooling/ai-audit-ai/",
@@ -5252,6 +5242,16 @@
         "type": "link"
       }
     ],
+    "/posts/tooling/construction-documents-rebirth/": [
+      {
+        "sourceUrl": "/posts/tooling/ai-audit-ai/",
+        "sourceTitle": "AI审AI",
+        "sourceSection": "效率工具",
+        "sourceDate": "2026-06-10",
+        "excerpt": "…I：设计中的第四道关，多Agent协作做业务逻辑终审，当天未跑。同一套四件套在《施工组织设计的重生》里也用过，那次 Cre…",
+        "type": "link"
+      }
+    ],
     "/posts/systems-thinking/inner-civilization-cognition/": [
       {
         "sourceUrl": "/posts/tooling/tool-sovereignty-occams-razor/",
@@ -5259,6 +5259,16 @@
         "sourceSection": "效率工具",
         "sourceDate": "2026-05-18",
         "excerpt": "…术问题。这是一个系统性问题。\n\n二、深潜：被“标准化”驯服的创作者\n\n从“内在文明”框架来看…",
+        "type": "link"
+      }
+    ],
+    "/posts/learning/economic-thinking/": [
+      {
+        "sourceUrl": "/posts/learning/trigonometry-learning-guide/",
+        "sourceTitle": "圆上的指针：为什么你不需要记住三角函数，却能用它解决一切",
+        "sourceSection": "认知成长",
+        "sourceDate": "2026-05-03",
+        "excerpt": "…-learning-as-kernel-reconstruction/)\n- 《经济学思维》\n- [《人生的向外与向内》](/posts/…",
         "type": "link"
       }
     ],
@@ -5277,16 +5287,6 @@
         "sourceSection": "时代观察",
         "sourceDate": "2026-12-08",
         "excerpt": "…题。\n\n别忘了，禁令本身也有代价：算上代价，再决定。\n\n相关阅读\n\n- 《人生的向外与向内》——注意力向外还是向内\n-…",
-        "type": "link"
-      }
-    ],
-    "/posts/learning/economic-thinking/": [
-      {
-        "sourceUrl": "/posts/learning/trigonometry-learning-guide/",
-        "sourceTitle": "圆上的指针：为什么你不需要记住三角函数，却能用它解决一切",
-        "sourceSection": "认知成长",
-        "sourceDate": "2026-05-03",
-        "excerpt": "…-learning-as-kernel-reconstruction/)\n- 《经济学思维》\n- [《人生的向外与向内》](/posts/…",
         "type": "link"
       }
     ],
@@ -5408,7 +5408,7 @@
         "sourceTitle": "Ethics Is Not Moral Preaching; It Is Trust's Water Supply: Trust · On Ethics",
         "sourceSection": "时代观察",
         "sourceDate": "2026-09-02",
-        "excerpt": "…👉 [Read the system's final chapter: On Ethics · Addendum — Ethics Is Always Late, and Society Keeps Rebuilding It →](/posts/era-observation/2026-09-03-trust-ethics-addendum/…",
+        "excerpt": "…le inside the vacuum period act?\n 👉 Read the system's final chapter: On Ethics · Addendum — Ethics Is Always Late, and Society Keeps Rebuilding It →…",
         "type": "link"
       },
       {
@@ -5432,7 +5432,7 @@
         "sourceTitle": "伦理不是道德说教,是信任的水源:信任·伦理篇",
         "sourceSection": "时代观察",
         "sourceDate": "2026-09-02",
-        "excerpt": "…善”激烈争吵？处于真空期里的普通人该怎么行动？  \n 👉 阅读体系终章：《伦理篇·补遗——伦理总在迟到，社会总在重造它》→…",
+        "excerpt": "…人为什么会为“善”激烈争吵？处于真空期里的普通人该怎么行动？  \n 👉 阅读体系终章：《伦理篇·补遗——伦理总在迟到，社会总在重造它》→…",
         "type": "link"
       }
     ],
@@ -5542,13 +5542,13 @@
         "type": "link"
       }
     ],
-    "/downloads/litecad/": [
+    "/downloads/android-drop/": [
       {
         "sourceUrl": "/downloads/",
         "sourceTitle": "软件下载",
         "sourceSection": "软件下载",
         "sourceDate": "",
-        "excerpt": "…载](/downloads/apps/) · 世界一隅、工程填报、电熔焊机\n\n轻图 CAD（DXF 网页版与 Windows 安装版） · 本地看图、量测和编辑\n\n[安卓拖拽传文件（Windows 版）](/d…",
+        "excerpt": "…版）](/downloads/litecad/) · 本地看图、量测和编辑\n\n安卓拖拽传文件（Windows 版） · 从电脑发送文件到安卓手机\n\n[下载天正建筑 9.0（ZIP，…",
         "type": "link"
       }
     ],
@@ -5562,13 +5562,13 @@
         "type": "link"
       }
     ],
-    "/downloads/android-drop/": [
+    "/downloads/litecad/": [
       {
         "sourceUrl": "/downloads/",
         "sourceTitle": "软件下载",
         "sourceSection": "软件下载",
         "sourceDate": "",
-        "excerpt": "…版）](/downloads/litecad/) · 本地看图、量测和编辑\n\n安卓拖拽传文件（Windows 版） · 从电脑发送文件到安卓手机\n\n[下载天正建筑 9.0（ZIP，…",
+        "excerpt": "…载](/downloads/apps/) · 世界一隅、工程填报、电熔焊机\n\n轻图 CAD（DXF 网页版与 Windows 安装版） · 本地看图、量测和编辑\n\n[安卓拖拽传文件（Windows 版）](/d…",
         "type": "link"
       }
     ]

@@ -589,7 +589,8 @@
     }
     var animBtn = $('btn-pop3d-anim');
     if (animBtn) {
-      animBtn.hidden = !global.MathSandboxAnim;
+      animBtn.hidden = !global.MathSandboxAnim ||
+        !global.MathSandboxAnim.matchForContext({ unit: unit, level: level });
     }
     $('map3d-hint').hidden = true;
     $('map3d-pop').hidden = false;
@@ -1759,11 +1760,17 @@
     var animBtn = $('btn-lesson-anim');
     if (animBtn && global.MathSandboxAnim) {
       var matchedId = global.MathSandboxAnim.matchForContext({ unit: unit, level: level });
-      animBtn.hidden = false;
-      animBtn.onclick = function () {
-        Sound.tap();
-        global.MathSandboxAnim.open(matchedId, { unit: unit, level: level });
-      };
+      if (!matchedId) {
+        // 本关没有真正匹配的沙盘动画：藏起按钮，不把人带到无关的动画
+        animBtn.hidden = true;
+        animBtn.onclick = null;
+      } else {
+        animBtn.hidden = false;
+        animBtn.onclick = function () {
+          Sound.tap();
+          global.MathSandboxAnim.open(matchedId, { unit: unit, level: level });
+        };
+      }
     }
     var speechBar = $('lesson-speech-bar');
     if (speechBar && global.MathSandboxAnim && typeof global.MathSandboxAnim.bindLessonSpeech === 'function') {
@@ -2719,7 +2726,10 @@
         if (!global.MathSandboxAnim) return;
         var nextLvl = getNextPlayableLevel();
         var unit = nextLvl && global.MathCurriculum ? global.MathCurriculum.getUnitByLevelId(nextLvl.id) : null;
-        global.MathSandboxAnim.open(null, { unit: unit, level: nextLvl });
+        // “全部动画”是浏览入口：无匹配时默认打开第一个动画（只作初始选中页，不是按本关推荐）
+        var firstId = global.MathSandboxAnim.list()[0].id;
+        var id = global.MathSandboxAnim.matchForContext({ unit: unit, level: nextLvl }) || firstId;
+        global.MathSandboxAnim.open(id, { unit: unit, level: nextLvl });
       });
     }
     $('btn-pop3d-play').addEventListener('click', function () {
