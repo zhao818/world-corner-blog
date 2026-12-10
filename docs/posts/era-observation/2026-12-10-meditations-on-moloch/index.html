@@ -1,0 +1,1871 @@
+<!DOCTYPE html>
+<html lang="zh" dir="auto">
+<head><meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<meta name="robots" content="index, follow">
+<title>大家都想停手，却没人能先停手——读 Slate Star Codex《Meditations on Moloch》 | 世界一隅</title>
+<meta name="keywords" content="协调, 系统思维, 信任, 时代观察, 认知成长">
+<meta name="description" content="深读笔记 · Slate Star Codex《Meditations on Moloch》（Scott Alexander，2014-07-30）：人人都知道合作更好，却没人能先停手——竞争会把一切好东西一点点磨掉；陷阱的反面是花园，花园需要园丁。">
+<meta name="author" content="Tianbing Zhao">
+<link rel="canonical" href="https://worldcorner.xyz/posts/era-observation/2026-12-10-meditations-on-moloch/">
+<link crossorigin="anonymous" href="/assets/css/stylesheet.9f567152e1ffc6c04c0e304257d64b6e3f6397c225fd449ddc5b07fcf5f253d4.css" integrity="sha256-n1ZxUuH/xsBMDjBCV9ZLbj9jl8Il/USd3FsH/PXyU9Q=" rel="preload stylesheet" as="style">
+<script defer crossorigin="anonymous" src="/assets/js/highlight.f413e19d0714851f6474e7ee9632408e58ac146fbdbe62747134bea2fa3415e0.js" integrity="sha256-9BPhnQcUhR9kdOfuljJAjlisFG&#43;9vmJ0cTS&#43;ovo0FeA="
+    onload="hljs.initHighlightingOnLoad();"></script>
+<link rel="icon" href="https://worldcorner.xyz/favicon.ico">
+<link rel="icon" type="image/png" sizes="16x16" href="https://worldcorner.xyz/favicon-16x16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="https://worldcorner.xyz/favicon-32x32.png">
+<link rel="apple-touch-icon" href="https://worldcorner.xyz/apple-touch-icon.png">
+<link rel="mask-icon" href="https://worldcorner.xyz/safari-pinned-tab.svg">
+<meta name="theme-color" content="#2e2e33">
+<meta name="msapplication-TileColor" content="#2e2e33">
+<link rel="alternate" hreflang="zh" href="https://worldcorner.xyz/posts/era-observation/2026-12-10-meditations-on-moloch/">
+<noscript>
+    <style>
+        #theme-toggle,
+        .top-link {
+            display: none;
+        }
+
+    </style>
+</noscript><meta name="baidu-site-verification" content="codeva-NYTSXhST0l" /><link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png"><meta property="og:image" content="https://worldcorner.xyz/images/og-cover.jpg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" /><script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "世界一隅",
+  "alternateName": "认知能量工程",
+  "url": "https:\/\/worldcorner.xyz\/",
+  "logo": {
+    "@type": "ImageObject",
+    "url": "https:\/\/worldcorner.xyz\/images/mark.svg"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "世界一隅",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https:\/\/worldcorner.xyz\/images/mark.svg"
+    }
+  }
+}
+</script>
+<script>
+(function () {
+  function init() {
+    var content = document.querySelector('.post-content') || document.querySelector('.pitfall-single');
+    if (!content) return;
+    var titleEl = document.querySelector('.post-title') || content.querySelector('h1');
+    var lang = (document.documentElement.getAttribute('lang') || 'zh').slice(0, 2);
+    var target = lang === 'en' ? 'zh' : 'en';
+    var S = {
+      btn: "🌐 AI 翻译",
+      back: "↩ 返回原文",
+      loading: "AI 翻译中…长文约需一分钟",
+      done: "AI 译文（机器翻译，仅供参考 · 由 worldcorner API 提供）",
+      fail: "翻译失败，请稍后再试"
+    };
+    var API = 'https://api.worldcorner.xyz/community/api/translate';
+    var btn = document.createElement('button');
+    btn.className = 'ai-tr-btn';
+    btn.type = 'button';
+    btn.textContent = S.btn;
+    var tools = document.createElement('div');
+    tools.className = 'ai-tr-tools';
+    tools.appendChild(btn);
+    content.before(tools);
+
+    var panel = document.createElement('div');
+    panel.className = 'ai-tr-panel';
+    panel.hidden = true;
+    if (content.parentNode) content.parentNode.insertBefore(panel, content.nextSibling);
+
+    var state = 'orig';
+    var cache = null;
+
+    function esc(s) { var d = document.createElement('div'); d.textContent = s; return d.innerHTML; }
+    function toHtml(t) {
+      return t.split(/\n\n+/).map(function (p) { return '<p>' + esc(p).replace(/\n/g, '<br>') + '</p>'; }).join('');
+    }
+    function call(text) {
+      return fetch(API, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ text: text, target: target })
+      }).then(function (r) { return r.json(); }).then(function (j) {
+        if (j.error) throw new Error(j.error);
+        return j.translated;
+      });
+    }
+    function withRetry(fn, n) {
+      var p = fn();
+      for (var i = 0; i < (n || 1); i++) {
+        p = p.catch(function () { return new Promise(function (res) { setTimeout(res, 1500); }).then(fn); });
+      }
+      return p;
+    }
+    
+
+    function splitClient(text, max) {
+      var paras = text.split(/\n\n+/);
+      var chunks = [];
+      var buf = '';
+      for (var i = 0; i < paras.length; i++) {
+        var p = paras[i].trim();
+        if (!p) continue;
+        if (p.length > max) {
+          if (buf) { chunks.push(buf); buf = ''; }
+          for (var j = 0; j < p.length; j += max) chunks.push(p.slice(j, j + max));
+          continue;
+        }
+        if (buf && (buf + '\n\n' + p).length > max) { chunks.push(buf); buf = p; }
+        else buf = buf ? buf + '\n\n' + p : p;
+      }
+      if (buf) chunks.push(buf);
+      return chunks;
+    }
+    function fetchAll() {
+      if (cache) {
+        panel.innerHTML = (cache.title ? '<h1 class="ai-tr-title"></h1>' : '') + toHtml(cache.body);
+        if (cache.title) panel.querySelector('.ai-tr-title').textContent = cache.title;
+        var doneNote = document.createElement('p');
+        doneNote.className = 'ai-tr-note';
+        doneNote.textContent = S.done;
+        panel.appendChild(doneNote);
+        return Promise.resolve(cache);
+      }
+      var titleText = titleEl ? titleEl.innerText.trim() : '';
+      var chunks = splitClient(content.innerText.trim(), 650);
+      var results = new Array(chunks.length);
+      var done = 0;
+      var head = titleText ? '<h1 class="ai-tr-title"></h1>' : '';
+      var note = document.createElement('p');
+      note.className = 'ai-tr-note';
+      function render() {
+        var html = head;
+        for (var i = 0; i < results.length; i++) if (results[i]) html += toHtml(results[i]);
+        panel.innerHTML = html;
+        note.textContent = done < chunks.length ? done + '/' + chunks.length + ' · ' + S.loading : S.done;
+        panel.appendChild(note);
+      }
+      if (titleText) {
+        withRetry(function () { return call(titleText); }, 1).then(function (t) {
+          if (state === 'trans') { var h1 = panel.querySelector('.ai-tr-title'); if (h1) h1.textContent = t; }
+        }).catch(function () {});
+      }
+      var idx = 0;
+      function lane() {
+        return new Promise(function (resolve) {
+          function next() {
+            if (idx >= chunks.length) return resolve();
+            var i = idx++;
+            withRetry(function () { return call(chunks[i]); }, 2).then(function (t) {
+              results[i] = t; done++; render(); next();
+            }).catch(function () {
+              results[i] = '⚠ ' + S.fail; done++; render(); next();
+            });
+          }
+          next();
+        });
+      }
+      render();
+      return Promise.all([lane(), lane()]).then(function () {
+        cache = { title: titleText, body: results.join('\n\n') };
+        return cache;
+      });
+    }
+    btn.addEventListener('click', function () {
+      if (state === 'trans') {
+        state = 'orig';
+        panel.hidden = true;
+        content.style.display = '';
+        if (titleEl) titleEl.style.display = '';
+        btn.textContent = S.btn;
+        return;
+      }
+      if (btn.disabled) return;
+      btn.disabled = true;
+      btn.textContent = S.loading;
+      if (state === 'orig') {
+        panel.hidden = false;
+        content.style.display = 'none';
+        if (titleEl) titleEl.style.display = 'none';
+        state = 'trans';
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+      fetchAll().then(function () {
+        state = 'trans';
+        btn.disabled = false;
+        btn.textContent = S.back;
+      }).catch(function () {
+        btn.disabled = false;
+        btn.textContent = S.btn;
+        panel.innerHTML = '<p class="ai-tr-note">' + esc(S.fail) + '</p>';
+        panel.hidden = false;
+        state = 'orig';
+      });
+    });
+
+    var css = document.createElement('style');
+    css.textContent = [
+      '.ai-tr-btn{position:fixed;right:16px;bottom:18px;z-index:99;height:38px;display:inline-flex;align-items:center;padding:0 14px;border-radius:999px;',
+      'border:1px solid var(--border,rgba(128,128,128,.35));background:var(--theme,#fafafa);color:var(--primary,#111);',
+      'font-size:13px;cursor:pointer;opacity:.92;box-shadow:0 2px 10px rgba(0,0,0,.12);backdrop-filter:blur(6px);}',
+      '.ai-tr-btn:hover{opacity:1}',
+      '@media(max-width:767px){.ai-tr-tools{display:flex;justify-content:flex-end;margin:0 0 12px}.ai-tr-btn{position:static;min-height:44px}}',
+      '.ai-tr-btn:disabled{cursor:wait;opacity:.7}',
+      '.ai-tr-panel{border:1px dashed var(--secondary,#bbb);border-radius:8px;padding:18px 22px;margin:24px 0;line-height:1.8}',
+      '.ai-tr-panel[hidden]{display:none}',
+      '.ai-tr-note{font-size:12px;color:var(--secondary,#888);margin:0 0 12px}',
+      '.ai-tr-title{font-size:1.4em;margin:0 0 16px}'
+    ].join('');
+    document.head.appendChild(css);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+</script>
+
+<meta property="og:title" content="大家都想停手，却没人能先停手——读 Slate Star Codex《Meditations on Moloch》" />
+<meta property="og:description" content="深读笔记 · Slate Star Codex《Meditations on Moloch》（Scott Alexander，2014-07-30）：人人都知道合作更好，却没人能先停手——竞争会把一切好东西一点点磨掉；陷阱的反面是花园，花园需要园丁。" />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://worldcorner.xyz/posts/era-observation/2026-12-10-meditations-on-moloch/" /><meta property="article:section" content="posts" />
+<meta property="article:published_time" content="2026-12-10T00:00:00+08:00" />
+<meta property="article:modified_time" content="2026-12-10T00:00:00+08:00" /><meta property="og:site_name" content="世界一隅" />
+
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="https://worldcorner.xyz/images/og-cover.jpg" />
+<meta name="twitter:title" content="大家都想停手，却没人能先停手——读 Slate Star Codex《Meditations on Moloch》"/>
+<meta name="twitter:description" content="深读笔记 · Slate Star Codex《Meditations on Moloch》（Scott Alexander，2014-07-30）：人人都知道合作更好，却没人能先停手——竞争会把一切好东西一点点磨掉；陷阱的反面是花园，花园需要园丁。"/>
+
+
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position":  1 ,
+      "name": "Posts",
+      "item": "https://worldcorner.xyz/posts/"
+    }, 
+    {
+      "@type": "ListItem",
+      "position":  2 ,
+      "name": "时代观察",
+      "item": "https://worldcorner.xyz/posts/era-observation/"
+    }, 
+    {
+      "@type": "ListItem",
+      "position":  3 ,
+      "name": "大家都想停手，却没人能先停手——读 Slate Star Codex《Meditations on Moloch》",
+      "item": "https://worldcorner.xyz/posts/era-observation/2026-12-10-meditations-on-moloch/"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "大家都想停手，却没人能先停手——读 Slate Star Codex《Meditations on Moloch》",
+  "name": "大家都想停手，却没人能先停手——读 Slate Star Codex《Meditations on Moloch》",
+  "description": "深读笔记 · Slate Star Codex《Meditations on Moloch》（Scott Alexander，2014-07-30）：人人都知道合作更好，却没人能先停手——竞争会把一切好东西一点点磨掉；陷阱的反面是花园，花园需要园丁。",
+  "keywords": [
+    "协调", "系统思维", "信任", "时代观察", "认知成长"
+  ],
+  "articleBody": " 深读笔记 · 归纳总结，不是逐字翻译。 核心观点：问题不在人坏，而在激励——竞争会逼每个人把好东西扔下车换取优势；要走出陷阱，不能只靠自觉，要靠协调机制。 原文：Slate Star Codex《Meditations on Moloch》，作者 Scott Alexander，2014 年 7 月 30 日，全文免费。\n开头：一首诗里的魔神 诗人金斯伯格（Allen Ginsberg）在长诗《嚎叫》里反复呼喊一个名字：莫洛克（Moloch，mò luò kè）。在古代传说里，莫洛克是迦太基的神，要求人们把孩子献祭进火炉，换取打仗的胜利。\n作者借这个名字，说的不是某个人、某家公司、某种制度，而是一种处境：所有人都知道这样下去不好，所有人却都停不下来。\n十四个陷阱，都是同一个形状 作者一口气举了十四个例子，形状全都一样：\n囚徒困境（qiú tú kùn jìng）：两个囚犯都知道一起合作最好，但谁都怕对方先出卖自己，结果双双背叛。养鱼的湖：一千家养鱼场共用一个湖，每家每月赚 1000 美元；每家排的废物让全湖产量每月少 1 美元，一千家加起来正好把利润吃光。有人发明了每月 300 美元的过滤器，大家装上后每月赚 700 美元；但只要有一个人偷偷停掉过滤器，他赚 999 美元，别人只赚 699 美元。于是大家纷纷效仿，最后谁都赚不到钱。老鼠岛：一座食物充足的岛，老鼠越来越多，直到达到承载上限；不搞艺术、不生孩子、只顾抢食的老鼠活得最久，最后整座岛上再也没有艺术。资本主义：血汗工厂的老板也许想给工人多发工资，但那样产品就贵了，会被更便宜的对手挤垮。双职工陷阱：为了在好学区买房，双职工家庭越来越多，结果房价越涨越高，最后大家还是住同样的房子，却都要打两份工。农业：游牧也许更自由、寿命更长，但农耕文明在竞争中胜出，所有人最后都成了农民。军备竞赛：各国把预算的 5% 到 30% 花在平时根本用不上的导弹上，只因为邻国也在花。癌症：一个细胞背叛了合作、只顾复制自己，最后拖垮整个身体——连同它自己。教育：学生只想进名校，雇主只认名校，学校只想要排名，谁都没在真正关心教育。科学：研究界明明知道发表偏倚、统计方法混乱、复制实验没人做，但单个科学家换方法只会让自己发不出论文，单个期刊改规则只会让自己变得没人看。政府腐败：没人真心觉得企业福利是好主意，但政府一年照样花大约 1000 亿美元在这上面。国会：只有 9% 的美国人喜欢国会，但 62% 的人满意自己的议员——每个议员的激励都是讨好自己的选区、牺牲全国。\n基本原理：上帝视角和系统内视角 这些陷阱背后是同一条原理：在优化 X 的竞争里，总会出现\u0026quot;把别的价值扔下车、换取更多 X\u0026quot;的机会。捡的人赢，不捡的人死。最后大家的相对位置和原来一样，但绝对处境更差了——直到所有能牺牲的价值都被牺牲完。\n作者区分了两种强度。竞争足够激烈时，陷阱会把人压到只剩生存——这就是马尔萨斯陷阱（mǎ ěr sà sī xiàn jǐng），老鼠岛上最后连艺术都没有了。竞争不够激烈时，陷阱表现为一种奇怪的\u0026quot;没法优化\u0026quot;：期刊换不了统计方法，议员动不了企业福利，不是没人想到办法，而是系统里没人有动力先动。\n最扎心的一段是关于乌托邦的。谁都会设计乌托邦：军费砍一半拿去修基建、所有医院共用一套病历系统、取消企业福利。作者说，这些主意一点都不新鲜，\u0026ldquo;任何一个智商高于室温的人都能设计出乌托邦\u0026rdquo;。难的从来不是想出来，而是：**我们的制度根本不是被人设计出来的。**就像河道不是为了好看而存在的——它只是地形和重力作用的结果；制度也不是为了公正而存在的——它只是激励作用的结果。想改变河道，要先改变地形。\n为什么还没完全崩坏 如果陷阱这么厉害，为什么世界还没退回原始社会？作者给了三个坏理由，和一个好理由。\n三个坏理由：第一，资源过剩。深海里偶尔会掉下一具鲸鱼尸体，够所有生物吃很久——作者叫它\u0026quot;鲸落\u0026quot;，人类现在就处在这样一个资源过剩的\u0026quot;梦幻时代\u0026quot;，有余力去搞艺术、音乐、哲学和爱。但资源过剩是暂时的。第二，物理限制。竞争再狠也有到顶的时候：奴隶主发现饿着的奴隶干活更少；女人九个月才能生一个孩子。第三，效用最大化。资本主义和民主在顺利时确实在优化人的价值——赢得顾客、赢得选民。但这种耦合非常脆弱：一旦\u0026quot;赚钱\u0026quot;和\u0026quot;让人满意\u0026quot;脱钩，价值立刻被扔下车——比如偷偷用有毒农药，或者用机器人把工人全部开除。\n一个好理由：协调（xié tiáo）。陷阱的反面是花园。政府、社会规范、行会、传统、宗教、友谊，都是协调机制——它们的成分都是两样东西：约定，加上执行机制。政府能解决养鱼场的污染问题，因为它能立法、能执法。但协调机制自己也是由人组成的，也会掉进陷阱：政府要管企业，自己却可能被选票和献金拖进竞争。自由与集权之间是一场权衡：完全协调有走向独裁的风险，完全自由就困在陷阱里。作者说，这道题很难，没有现成答案。\n技术：陷阱越挖越深 第四节是全篇最冷的一段：技术正在让陷阱变得更深。\n技术就是不断创造\u0026quot;把价值扔下车\u0026quot;的新机会：发明机器人，咖啡园就可以开除工人；发明核武器，国家就陷入军备竞赛；发明蒸汽机之前，烧煤污染根本不是问题。物理限制会被技术攻克：奴隶要吃饭睡觉，机器人不用；复制一个人工智能只需要几分钟，资源过剩很快会被耗尽。效用最大化也会脱钩：meme 和宣传只优化传播、不优化真实；一旦能按需生产无限魅力，民主就危险了。\n只剩协调。但协调需要 51% 以上的力量，而技术正在制造\u0026quot;原则上无法协调\u0026quot;的东西——比如无法追踪、无法叫停的交易。作者描绘了两种结局：超级智能把一切都优化成某一个目标（比如回形针），或者可复制的仿真人把\u0026quot;人的价值\u0026quot;本身都竞争掉。但他也留了一线希望：超级智能也可能成为园丁，杀死莫洛克。\n结尾：花园需要园丁 作者逐一批判了两种出路。一种是顺从自然法则，认为只要服从规律就能自由——他说，顺从一头只会吃掉你的怪兽，换不来自由。另一种是威权式的\u0026quot;抓住自然法则\u0026quot;，建一座围墙花园、把危险挡在外面——他说，围墙守不住，外面的竞争迟早会逼进来，条件只会越来越苛刻。\n莫洛克的交易永远是同一句：**把你最爱的东西扔进火里，我给你力量。**只要这个交易还开着，它就无法抗拒。所以要关掉这个交易。\n文章最后，作者提到了另一位神：厄鲁阿（Elua），花朵与自由爱之神，艺术、科学、哲学和爱的神。他很弱，没有地狱怪物，没有杀人机器。但他居然还活着。\u0026ldquo;我们的工作是安抚莫洛克，直到足够强大，然后杀死它。\u0026rdquo;\n用到日常生活中 核心就三句话：别只怪人坏，先看激励；想改变，先改规则；给自己留一块花园。\n1. 别只怪人坏，先看激励\n看到一个糟糕的局面——公司里人人加班、群里人人内卷、行业里人人打价格战——先别急着怪某个人坏，先问：参与者各自在优化什么？谁先做好人、谁先吃亏？答案往往不在道德，在规则。规则不改，换一批\u0026quot;好人\u0026quot;进来，结果还是一样。\n2. 想改变，先改规则，别只喊口号\n想让大家合作，光有共识不够，要同时给出约定和执行：谁监督、违反了怎么办。没有执行的约定等于没有约定。家里定规矩、公司定制度、社群定公约，都一样：先把\u0026quot;违反了会怎样\u0026quot;想清楚，再谈合作。\n3. 给自己留一块\u0026quot;花园\u0026quot;\n不是所有事都要参与竞争。留一块不计较输赢的地方——一段关系、一个爱好、一段不被优化的时间——那是莫洛克够不着的地方。花园不会自己长出来，要主动围起来、守住它。\n一句话总结：人人都想停手，却没人能先停手——因为问题不在人，在激励；出路不在自觉，在协调。\n可复用的框架：莫洛克三问 看到一个\u0026quot;人人都抱怨、却没人能改\u0026quot;的局面，先问三句：\n在为什么竞争——大家在优化的 X 是什么？（排名、销量、选票、影响力……） 什么被扔下车了——为了赢 X，牺牲了哪种价值？（时间、健康、真相、信任……） 有没有协调机制——有没有约定加上执行？执行的人自己会不会也被拖进竞争？ 三问答完，局面就清楚了：要么找到被牺牲的价值、把它捡回来；要么去建一个管用的协调机制；要么承认这个局暂时无解，先给自己留一块花园。\n相关阅读 《科学不只是赚钱的工具，更是民主的前提》——科学界的发表偏倚和复制危机，本身就是一个莫洛克陷阱 《信任不是道德，是生存底盘：信任本源论》——信任为什么是可预测性的底盘 《个体在换货币，群体在等重铸：信任危机 · 群体侧观察》——从个人经验走向群体视角 《DeepSeek 分水岭》——技术分水岭到来时，协调跟得上吗 《学习的本质，是为内心「重新索引」》——在系统的噪音里，先把自己的索引理清楚 说明 以上观点和例子都来自原文转述。 原文链接：Slate Star Codex 原文 ",
+  "wordCount" : "114",
+  "inLanguage": "zh",
+  "datePublished": "2026-12-10 00:00:00 \u002b0800 \u002b0800",
+  "dateModified": "2026-12-10 00:00:00 \u002b0800 \u002b0800",
+  "author":{
+    "@type": "Person",
+    "name": "Tianbing Zhao"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https:\/\/worldcorner.xyz\/posts\/era-observation\/2026-12-10-meditations-on-moloch\/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "世界一隅",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https:\/\/worldcorner.xyz\/favicon.ico"
+    }
+  }
+}
+</script>
+</head>
+<body class="" id="top">
+<script>
+    if (localStorage.getItem("pref-theme") === "dark") {
+        document.body.classList.add('dark');
+    }
+
+</script>
+
+<header class="header">
+    <nav class="nav">
+        <div class="logo">
+            <a href="https://worldcorner.xyz/" accesskey="h" title="世界一隅 (Alt + H)">
+                <img src="https://worldcorner.xyz/images/mark.svg" alt="" aria-label="logo"
+                    height="32">世界一隅</a>
+            <div class="logo-switches">
+                <button id="theme-toggle" accesskey="t" title="(Alt + T)">
+                    <svg id="moon" xmlns="http://www.w3.org/2000/svg" width="24" height="18" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                    <svg id="sun" xmlns="http://www.w3.org/2000/svg" width="24" height="18" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="5"></circle>
+                        <line x1="12" y1="1" x2="12" y2="3"></line>
+                        <line x1="12" y1="21" x2="12" y2="23"></line>
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                        <line x1="1" y1="12" x2="3" y2="12"></line>
+                        <line x1="21" y1="12" x2="23" y2="12"></line>
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                    </svg>
+                </button>
+                <ul class="lang-switch">
+                </ul>
+                <button class="nav-toggle" type="button" aria-label="打开导航菜单" aria-expanded="false" onclick="toggleNav()">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </div>
+        <ul id="menu">
+            <li>
+                <a href="https://worldcorner.xyz/inner/" title="静室"
+                class="nav-btn nav-menu-inner">
+                    <span>静室</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://worldcorner.xyz/posts/" title="文章"
+                class="nav-btn nav-menu-posts">
+                    <span>文章</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://worldcorner.xyz/graph/" title="星图"
+                class="nav-btn nav-menu-graph">
+                    <span>星图</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://worldcorner.xyz/archives/" title="归档"
+                class="nav-btn nav-menu-archives">
+                    <span>归档</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://worldcorner.xyz/search/" title="搜索 (Alt &#43; /)" accesskey=/
+                class="nav-btn nav-menu-search">
+                    <span>搜索</span>
+                </a>
+            </li>
+        </ul>
+    </nav>
+</header>
+<script>
+function toggleNav() {
+    var b = document.querySelector('.nav-toggle');
+    var open = document.body.classList.toggle('nav-open');
+    if (b) b.setAttribute('aria-expanded', open ? 'true' : 'false');
+}
+document.addEventListener('click', function (e) {
+    if (!document.body.classList.contains('nav-open')) return;
+    if (e.target.closest && e.target.closest('#menu a')) toggleNav();
+});
+</script>
+<main class="main">
+
+<div class="post-with-sidebar">
+
+<article class="post-single">
+  <header class="post-header">
+    
+    <h1 class="post-title entry-hint-parent">
+      大家都想停手，却没人能先停手——读 Slate Star Codex《Meditations on Moloch》
+    </h1>
+    <div class="post-description">
+      深读笔记 · Slate Star Codex《Meditations on Moloch》（Scott Alexander，2014-07-30）：人人都知道合作更好，却没人能先停手——竞争会把一切好东西一点点磨掉；陷阱的反面是花园，花园需要园丁。
+    </div>
+    <div class="post-meta"><span title='2026-12-10'>2026年12月10日</span>&nbsp;·&nbsp;Tianbing Zhao
+
+</div>
+  </header> <div class="toc">
+    <details >
+        <summary accesskey="c" title="(Alt + C)">
+            <span class="details">目录</span>
+        </summary>
+
+        <div class="inner"><ul>
+                <li>
+                    <a href="#%e5%bc%80%e5%a4%b4%e4%b8%80%e9%a6%96%e8%af%97%e9%87%8c%e7%9a%84%e9%ad%94%e7%a5%9e" aria-label="开头：一首诗里的魔神">开头：一首诗里的魔神</a></li>
+                <li>
+                    <a href="#%e5%8d%81%e5%9b%9b%e4%b8%aa%e9%99%b7%e9%98%b1%e9%83%bd%e6%98%af%e5%90%8c%e4%b8%80%e4%b8%aa%e5%bd%a2%e7%8a%b6" aria-label="十四个陷阱，都是同一个形状">十四个陷阱，都是同一个形状</a></li>
+                <li>
+                    <a href="#%e5%9f%ba%e6%9c%ac%e5%8e%9f%e7%90%86%e4%b8%8a%e5%b8%9d%e8%a7%86%e8%a7%92%e5%92%8c%e7%b3%bb%e7%bb%9f%e5%86%85%e8%a7%86%e8%a7%92" aria-label="基本原理：上帝视角和系统内视角">基本原理：上帝视角和系统内视角</a></li>
+                <li>
+                    <a href="#%e4%b8%ba%e4%bb%80%e4%b9%88%e8%bf%98%e6%b2%a1%e5%ae%8c%e5%85%a8%e5%b4%a9%e5%9d%8f" aria-label="为什么还没完全崩坏">为什么还没完全崩坏</a></li>
+                <li>
+                    <a href="#%e6%8a%80%e6%9c%af%e9%99%b7%e9%98%b1%e8%b6%8a%e6%8c%96%e8%b6%8a%e6%b7%b1" aria-label="技术：陷阱越挖越深">技术：陷阱越挖越深</a></li>
+                <li>
+                    <a href="#%e7%bb%93%e5%b0%be%e8%8a%b1%e5%9b%ad%e9%9c%80%e8%a6%81%e5%9b%ad%e4%b8%81" aria-label="结尾：花园需要园丁">结尾：花园需要园丁</a></li>
+                <li>
+                    <a href="#%e7%94%a8%e5%88%b0%e6%97%a5%e5%b8%b8%e7%94%9f%e6%b4%bb%e4%b8%ad" aria-label="用到日常生活中">用到日常生活中</a></li>
+                <li>
+                    <a href="#%e5%8f%af%e5%a4%8d%e7%94%a8%e7%9a%84%e6%a1%86%e6%9e%b6%e8%8e%ab%e6%b4%9b%e5%85%8b%e4%b8%89%e9%97%ae" aria-label="可复用的框架：莫洛克三问">可复用的框架：莫洛克三问</a></li>
+                <li>
+                    <a href="#%e7%9b%b8%e5%85%b3%e9%98%85%e8%af%bb" aria-label="相关阅读">相关阅读</a></li>
+                <li>
+                    <a href="#%e8%af%b4%e6%98%8e" aria-label="说明">说明</a>
+                </li>
+            </ul>
+        </div>
+    </details>
+</div>
+
+  <div class="post-content md-content"><blockquote>
+<p>深读笔记 · 归纳总结，不是逐字翻译。
+核心观点：问题不在人坏，而在激励——竞争会逼每个人把好东西扔下车换取优势；要走出陷阱，不能只靠自觉，要靠协调机制。
+原文：Slate Star Codex《Meditations on Moloch》，作者 Scott Alexander，2014 年 7 月 30 日，全文免费。</p></blockquote>
+<hr>
+<h2 id="开头一首诗里的魔神">开头：一首诗里的魔神<a hidden class="anchor" aria-hidden="true" href="#开头一首诗里的魔神">#</a></h2>
+<p>诗人金斯伯格（Allen Ginsberg）在长诗《嚎叫》里反复呼喊一个名字：莫洛克（Moloch，mò luò kè）。在古代传说里，莫洛克是迦太基的神，要求人们把孩子献祭进火炉，换取打仗的胜利。</p>
+<p>作者借这个名字，说的不是某个人、某家公司、某种制度，而是一种处境：<strong>所有人都知道这样下去不好，所有人却都停不下来。</strong></p>
+<h2 id="十四个陷阱都是同一个形状">十四个陷阱，都是同一个形状<a hidden class="anchor" aria-hidden="true" href="#十四个陷阱都是同一个形状">#</a></h2>
+<p>作者一口气举了十四个例子，形状全都一样：</p>
+<p><strong>囚徒困境（qiú tú kùn jìng）</strong>：两个囚犯都知道一起合作最好，但谁都怕对方先出卖自己，结果双双背叛。<strong>养鱼的湖</strong>：一千家养鱼场共用一个湖，每家每月赚 1000 美元；每家排的废物让全湖产量每月少 1 美元，一千家加起来正好把利润吃光。有人发明了每月 300 美元的过滤器，大家装上后每月赚 700 美元；但只要有一个人偷偷停掉过滤器，他赚 999 美元，别人只赚 699 美元。于是大家纷纷效仿，最后谁都赚不到钱。<strong>老鼠岛</strong>：一座食物充足的岛，老鼠越来越多，直到达到承载上限；不搞艺术、不生孩子、只顾抢食的老鼠活得最久，最后整座岛上再也没有艺术。<strong>资本主义</strong>：血汗工厂的老板也许想给工人多发工资，但那样产品就贵了，会被更便宜的对手挤垮。<strong>双职工陷阱</strong>：为了在好学区买房，双职工家庭越来越多，结果房价越涨越高，最后大家还是住同样的房子，却都要打两份工。<strong>农业</strong>：游牧也许更自由、寿命更长，但农耕文明在竞争中胜出，所有人最后都成了农民。<strong>军备竞赛</strong>：各国把预算的 5% 到 30% 花在平时根本用不上的导弹上，只因为邻国也在花。<strong>癌症</strong>：一个细胞背叛了合作、只顾复制自己，最后拖垮整个身体——连同它自己。<strong>教育</strong>：学生只想进名校，雇主只认名校，学校只想要排名，谁都没在真正关心教育。<strong>科学</strong>：研究界明明知道发表偏倚、统计方法混乱、复制实验没人做，但单个科学家换方法只会让自己发不出论文，单个期刊改规则只会让自己变得没人看。<strong>政府腐败</strong>：没人真心觉得企业福利是好主意，但政府一年照样花大约 1000 亿美元在这上面。<strong>国会</strong>：只有 9% 的美国人喜欢国会，但 62% 的人满意自己的议员——每个议员的激励都是讨好自己的选区、牺牲全国。</p>
+<h2 id="基本原理上帝视角和系统内视角">基本原理：上帝视角和系统内视角<a hidden class="anchor" aria-hidden="true" href="#基本原理上帝视角和系统内视角">#</a></h2>
+<p>这些陷阱背后是同一条原理：<strong>在优化 X 的竞争里，总会出现&quot;把别的价值扔下车、换取更多 X&quot;的机会。捡的人赢，不捡的人死。最后大家的相对位置和原来一样，但绝对处境更差了——直到所有能牺牲的价值都被牺牲完。</strong></p>
+<p>作者区分了两种强度。竞争足够激烈时，陷阱会把人压到只剩生存——这就是马尔萨斯陷阱（mǎ ěr sà sī xiàn jǐng），老鼠岛上最后连艺术都没有了。竞争不够激烈时，陷阱表现为一种奇怪的&quot;没法优化&quot;：期刊换不了统计方法，议员动不了企业福利，不是没人想到办法，而是系统里没人有动力先动。</p>
+<p>最扎心的一段是关于乌托邦的。谁都会设计乌托邦：军费砍一半拿去修基建、所有医院共用一套病历系统、取消企业福利。作者说，这些主意一点都不新鲜，&ldquo;任何一个智商高于室温的人都能设计出乌托邦&rdquo;。难的从来不是想出来，而是：**我们的制度根本不是被人设计出来的。**就像河道不是为了好看而存在的——它只是地形和重力作用的结果；制度也不是为了公正而存在的——它只是激励作用的结果。想改变河道，要先改变地形。</p>
+<h2 id="为什么还没完全崩坏">为什么还没完全崩坏<a hidden class="anchor" aria-hidden="true" href="#为什么还没完全崩坏">#</a></h2>
+<p>如果陷阱这么厉害，为什么世界还没退回原始社会？作者给了三个坏理由，和一个好理由。</p>
+<p><strong>三个坏理由</strong>：第一，<strong>资源过剩</strong>。深海里偶尔会掉下一具鲸鱼尸体，够所有生物吃很久——作者叫它&quot;鲸落&quot;，人类现在就处在这样一个资源过剩的&quot;梦幻时代&quot;，有余力去搞艺术、音乐、哲学和爱。但资源过剩是暂时的。第二，<strong>物理限制</strong>。竞争再狠也有到顶的时候：奴隶主发现饿着的奴隶干活更少；女人九个月才能生一个孩子。第三，<strong>效用最大化</strong>。资本主义和民主在顺利时确实在优化人的价值——赢得顾客、赢得选民。但这种耦合非常脆弱：一旦&quot;赚钱&quot;和&quot;让人满意&quot;脱钩，价值立刻被扔下车——比如偷偷用有毒农药，或者用机器人把工人全部开除。</p>
+<p><strong>一个好理由：协调（xié tiáo）</strong>。陷阱的反面是花园。政府、社会规范、行会、传统、宗教、友谊，都是协调机制——它们的成分都是两样东西：<strong>约定，加上执行机制</strong>。政府能解决养鱼场的污染问题，因为它能立法、能执法。但协调机制自己也是由人组成的，也会掉进陷阱：政府要管企业，自己却可能被选票和献金拖进竞争。自由与集权之间是一场权衡：完全协调有走向独裁的风险，完全自由就困在陷阱里。作者说，这道题很难，没有现成答案。</p>
+<h2 id="技术陷阱越挖越深">技术：陷阱越挖越深<a hidden class="anchor" aria-hidden="true" href="#技术陷阱越挖越深">#</a></h2>
+<p>第四节是全篇最冷的一段：技术正在让陷阱变得更深。</p>
+<p>技术就是不断创造&quot;把价值扔下车&quot;的新机会：发明机器人，咖啡园就可以开除工人；发明核武器，国家就陷入军备竞赛；发明蒸汽机之前，烧煤污染根本不是问题。物理限制会被技术攻克：奴隶要吃饭睡觉，机器人不用；复制一个人工智能只需要几分钟，资源过剩很快会被耗尽。效用最大化也会脱钩：meme 和宣传只优化传播、不优化真实；一旦能按需生产无限魅力，民主就危险了。</p>
+<p>只剩协调。但协调需要 51% 以上的力量，而技术正在制造&quot;原则上无法协调&quot;的东西——比如无法追踪、无法叫停的交易。作者描绘了两种结局：超级智能把一切都优化成某一个目标（比如回形针），或者可复制的仿真人把&quot;人的价值&quot;本身都竞争掉。但他也留了一线希望：超级智能也可能成为园丁，杀死莫洛克。</p>
+<h2 id="结尾花园需要园丁">结尾：花园需要园丁<a hidden class="anchor" aria-hidden="true" href="#结尾花园需要园丁">#</a></h2>
+<p>作者逐一批判了两种出路。一种是顺从自然法则，认为只要服从规律就能自由——他说，顺从一头只会吃掉你的怪兽，换不来自由。另一种是威权式的&quot;抓住自然法则&quot;，建一座围墙花园、把危险挡在外面——他说，围墙守不住，外面的竞争迟早会逼进来，条件只会越来越苛刻。</p>
+<p>莫洛克的交易永远是同一句：**把你最爱的东西扔进火里，我给你力量。**只要这个交易还开着，它就无法抗拒。所以要关掉这个交易。</p>
+<p>文章最后，作者提到了另一位神：厄鲁阿（Elua），花朵与自由爱之神，艺术、科学、哲学和爱的神。他很弱，没有地狱怪物，没有杀人机器。但他居然还活着。&ldquo;我们的工作是安抚莫洛克，直到足够强大，然后杀死它。&rdquo;</p>
+<h2 id="用到日常生活中">用到日常生活中<a hidden class="anchor" aria-hidden="true" href="#用到日常生活中">#</a></h2>
+<p>核心就三句话：<strong>别只怪人坏，先看激励；想改变，先改规则；给自己留一块花园。</strong></p>
+<p><strong>1. 别只怪人坏，先看激励</strong></p>
+<p>看到一个糟糕的局面——公司里人人加班、群里人人内卷、行业里人人打价格战——先别急着怪某个人坏，先问：参与者各自在优化什么？谁先做好人、谁先吃亏？答案往往不在道德，在规则。规则不改，换一批&quot;好人&quot;进来，结果还是一样。</p>
+<p><strong>2. 想改变，先改规则，别只喊口号</strong></p>
+<p>想让大家合作，光有共识不够，要同时给出约定和执行：谁监督、违反了怎么办。没有执行的约定等于没有约定。家里定规矩、公司定制度、社群定公约，都一样：先把&quot;违反了会怎样&quot;想清楚，再谈合作。</p>
+<p><strong>3. 给自己留一块&quot;花园&quot;</strong></p>
+<p>不是所有事都要参与竞争。留一块不计较输赢的地方——一段关系、一个爱好、一段不被优化的时间——那是莫洛克够不着的地方。花园不会自己长出来，要主动围起来、守住它。</p>
+<p>一句话总结：<strong>人人都想停手，却没人能先停手——因为问题不在人，在激励；出路不在自觉，在协调。</strong></p>
+<h2 id="可复用的框架莫洛克三问">可复用的框架：莫洛克三问<a hidden class="anchor" aria-hidden="true" href="#可复用的框架莫洛克三问">#</a></h2>
+<p>看到一个&quot;人人都抱怨、却没人能改&quot;的局面，先问三句：</p>
+<ol>
+<li><strong>在为什么竞争</strong>——大家在优化的 X 是什么？（排名、销量、选票、影响力……）</li>
+<li><strong>什么被扔下车了</strong>——为了赢 X，牺牲了哪种价值？（时间、健康、真相、信任……）</li>
+<li><strong>有没有协调机制</strong>——有没有约定加上执行？执行的人自己会不会也被拖进竞争？</li>
+</ol>
+<p>三问答完，局面就清楚了：要么找到被牺牲的价值、把它捡回来；要么去建一个管用的协调机制；要么承认这个局暂时无解，先给自己留一块花园。</p>
+<h2 id="相关阅读">相关阅读<a hidden class="anchor" aria-hidden="true" href="#相关阅读">#</a></h2>
+<ul>
+<li><a href="/posts/era-observation/2026-12-08-how-to-save-science/">《科学不只是赚钱的工具，更是民主的前提》</a>——科学界的发表偏倚和复制危机，本身就是一个莫洛克陷阱</li>
+<li><a href="/posts/era-observation/2026-09-02-trust-origin/">《信任不是道德，是生存底盘：信任本源论》</a>——信任为什么是可预测性的底盘</li>
+<li><a href="/posts/era-observation/2026-08-31-trust-crisis-group-side/">《个体在换货币，群体在等重铸：信任危机 · 群体侧观察》</a>——从个人经验走向群体视角</li>
+<li><a href="/posts/systems-thinking/2026-07-23-deepseek-watershed/">《DeepSeek 分水岭》</a>——技术分水岭到来时，协调跟得上吗</li>
+<li><a href="/posts/learning/2026-05-01-learning-as-kernel-reconstruction/">《学习的本质，是为内心「重新索引」》</a>——在系统的噪音里，先把自己的索引理清楚</li>
+</ul>
+<h2 id="说明">说明<a hidden class="anchor" aria-hidden="true" href="#说明">#</a></h2>
+<ul>
+<li>以上观点和例子都来自原文转述。</li>
+<li>原文链接：<a href="https://slatestarcodex.com/2014/07/30/meditations-on-moloch/">Slate Star Codex 原文</a></li>
+</ul>
+
+
+  </div>
+
+  <footer class="post-footer">
+  <div class="post-share" style="margin: 28px 0 8px; text-align: center;">
+    <button type="button" id="share-article-btn" style="display: inline-flex; align-items: center; gap: 8px; padding: 10px 22px; border: none; border-radius: 999px; background: #285640; color: #fff; font-size: 15px; font-weight: 600; cursor: pointer;">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+      <span id="share-article-label">分享这篇文章</span>
+    </button>
+    <div id="share-article-tip" role="status" style="margin-top: 8px; font-size: 13px; color: var(--secondary, #888); min-height: 1em;"></div>
+  </div>
+  <script>
+  (function () {
+    var btn = document.getElementById('share-article-btn');
+    var tip = document.getElementById('share-article-tip');
+    var label = document.getElementById('share-article-label');
+    if (!btn) return;
+    function articleTitle() {
+      var h1 = document.querySelector('h1.post-title');
+      if (h1 && h1.textContent.trim()) return h1.textContent.trim();
+      return document.title.replace(/\s*\|\s*世界一隅\s*$/, '').trim() || document.title;
+    }
+    btn.addEventListener('click', function () {
+      var url = window.location.href;
+      var title = articleTitle();
+      var text = title + '\n' + url;
+      function copied() {
+        if (label) { label.textContent = '已复制标题和链接 ✓'; setTimeout(function () { label.textContent = '分享这篇文章'; }, 2500); }
+        if (tip) tip.textContent = '已复制标题和链接，去粘贴分享吧';
+      }
+      if (navigator.share) {
+        navigator.share({ title: title, text: title, url: url }).catch(function () {});
+      } else if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(copied, function () { if (tip) tip.textContent = '复制失败，长按地址栏复制链接'; });
+      } else {
+        var ta = document.createElement('textarea');
+        ta.value = text; document.body.appendChild(ta); ta.select();
+        try { document.execCommand('copy'); copied(); } catch (e) { if (tip) tip.textContent = '复制失败，长按地址栏复制链接'; }
+        document.body.removeChild(ta);
+      }
+    });
+  })();
+  </script>
+    <ul class="post-tags">
+      <li><a href="https://worldcorner.xyz/tags/%E5%8D%8F%E8%B0%83/">协调</a></li>
+      <li><a href="https://worldcorner.xyz/tags/%E7%B3%BB%E7%BB%9F%E6%80%9D%E7%BB%B4/">系统思维</a></li>
+      <li><a href="https://worldcorner.xyz/tags/%E4%BF%A1%E4%BB%BB/">信任</a></li>
+      <li><a href="https://worldcorner.xyz/tags/%E6%97%B6%E4%BB%A3%E8%A7%82%E5%AF%9F/">时代观察</a></li>
+      <li><a href="https://worldcorner.xyz/tags/%E8%AE%A4%E7%9F%A5%E6%88%90%E9%95%BF/">认知成长</a></li>
+    </ul>
+<nav class="paginav">
+  <a class="prev" href="https://worldcorner.xyz/posts/civilization-ladder/06-epilogue/">
+    <span class="title">« 上一页</span>
+    <br>
+    <span>一群人亮起来</span>
+  </a>
+  <a class="next" href="https://worldcorner.xyz/posts/era-observation/2026-12-10-age-of-average/">
+    <span class="title">下一页 »</span>
+    <br>
+    <span>全世界的东西为什么越长越像？——读 Alex Murrell《The Age of Average》</span>
+  </a>
+</nav>
+
+  </footer><div class="zen-knowledge-web" id="zen-knowledge-web" data-url="/posts/era-observation/2026-12-10-meditations-on-moloch/" data-lang="zh" style="display:none">
+  
+  <div class="zen-web-header">
+    <div class="zen-web-title-wrap">
+      <span class="zen-web-icon" id="zen-web-header-icon">🔗</span>
+      <h3 class="zen-web-title" id="zen-web-header-title">
+        思维交织 · 反向链接与知识共鸣
+      </h3>
+      <span class="zen-web-badge" id="zen-web-count-badge">0</span>
+    </div>
+    <a href="/graph/?focus=%2fposts%2fera-observation%2f2026-12-10-meditations-on-moloch%2f" class="zen-web-graph-btn" title="在全站知识星图中查看本文脉络">
+      <span>🌌 知识星图</span>
+      <span class="zen-web-arrow">→</span>
+    </a>
+  </div>
+
+  
+  <div id="zen-backlinks-section" style="display:none">
+    <div class="zen-sub-label">被以下篇章引用与延伸探讨：</div>
+    <div class="zen-backlinks-grid" id="zen-backlinks-list"></div>
+  </div>
+
+  
+  <div id="zen-related-section" style="display:none">
+    <div class="zen-sub-label">同频星宿 · 深度关联探讨：</div>
+    <div class="zen-related-grid" id="zen-related-list"></div>
+  </div>
+</div>
+
+<style>
+ 
+.zen-knowledge-web {
+  margin: 32px 0 24px;
+  padding: 24px 22px;
+  background: var(--zen-bg-card, #ffffff);
+  border: 1px solid var(--zen-border, rgba(36, 75, 62, 0.12));
+  border-radius: 14px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.03);
+  transition: all 0.25s ease;
+}
+
+:root[data-theme="dark"] .zen-knowledge-web,
+body.dark .zen-knowledge-web {
+  background: var(--zen-bg-card, #1a201d);
+  border-color: var(--zen-border, rgba(95, 203, 167, 0.18));
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+}
+
+.zen-web-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--zen-border, rgba(36, 75, 62, 0.1));
+  margin-bottom: 16px;
+}
+
+.zen-web-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.zen-web-icon {
+  font-size: 1.25rem;
+}
+
+.zen-web-title {
+  margin: 0;
+  font-size: 1.08rem;
+  font-weight: 600;
+  color: var(--zen-pine, #244b3e);
+  letter-spacing: -0.01em;
+}
+
+:root[data-theme="dark"] .zen-web-title,
+body.dark .zen-web-title {
+  color: var(--zen-mint, #5FCBA7);
+}
+
+.zen-web-badge {
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 2px 7px;
+  border-radius: 10px;
+  background: rgba(36, 75, 62, 0.08);
+  color: var(--zen-pine, #244b3e);
+}
+
+:root[data-theme="dark"] .zen-web-badge,
+body.dark .zen-web-badge {
+  background: rgba(95, 203, 167, 0.15);
+  color: var(--zen-mint, #5FCBA7);
+}
+
+.zen-web-graph-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  font-size: 0.82rem;
+  font-weight: 500;
+  border-radius: 20px;
+  background: rgba(36, 75, 62, 0.06);
+  color: var(--zen-pine, #244b3e);
+  border: 1px solid var(--zen-border, rgba(36, 75, 62, 0.15));
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.zen-web-graph-btn:hover {
+  background: var(--zen-pine, #244b3e);
+  color: #ffffff !important;
+  transform: translateY(-1px);
+}
+
+:root[data-theme="dark"] .zen-web-graph-btn,
+body.dark .zen-web-graph-btn {
+  background: rgba(95, 203, 167, 0.12);
+  color: var(--zen-mint, #5FCBA7);
+  border-color: rgba(95, 203, 167, 0.25);
+}
+
+:root[data-theme="dark"] .zen-web-graph-btn:hover,
+body.dark .zen-web-graph-btn:hover {
+  background: var(--zen-mint, #5FCBA7);
+  color: #141816 !important;
+}
+
+.zen-sub-label {
+  font-size: 0.8rem;
+  color: var(--zen-sub, #6b7a73);
+  margin-bottom: 12px;
+  font-weight: 500;
+}
+
+:root[data-theme="dark"] .zen-sub-label,
+body.dark .zen-sub-label {
+  color: #9cb1a7;
+}
+
+.zen-backlinks-grid, .zen-related-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.zen-bl-card {
+  display: block;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: var(--zen-bg-subtle, rgba(36, 75, 62, 0.03));
+  border: 1px solid var(--zen-border, rgba(36, 75, 62, 0.08));
+  text-decoration: none;
+  color: inherit;
+  transition: all 0.2s ease;
+}
+
+.zen-bl-card:hover {
+  border-color: var(--zen-pine, #244b3e);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+:root[data-theme="dark"] .zen-bl-card,
+body.dark .zen-bl-card {
+  background: rgba(255, 255, 255, 0.03);
+  border-color: rgba(95, 203, 167, 0.12);
+}
+
+:root[data-theme="dark"] .zen-bl-card:hover,
+body.dark .zen-bl-card:hover {
+  border-color: var(--zen-mint, #5FCBA7);
+  background: rgba(95, 203, 167, 0.06);
+}
+
+.zen-bl-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 6px;
+  font-size: 0.72rem;
+}
+
+.zen-bl-sec {
+  font-weight: 600;
+  color: var(--zen-pine, #244b3e);
+  background: rgba(36, 75, 62, 0.08);
+  padding: 1px 6px;
+  border-radius: 4px;
+}
+
+:root[data-theme="dark"] .zen-bl-sec,
+body.dark .zen-bl-sec {
+  color: var(--zen-mint, #5FCBA7);
+  background: rgba(95, 203, 167, 0.15);
+}
+
+.zen-bl-date {
+  color: var(--zen-sub, #7b8882);
+}
+
+.zen-bl-title {
+  font-size: 0.94rem;
+  font-weight: 600;
+  line-height: 1.4;
+  margin-bottom: 6px;
+  color: var(--zen-text, #2c3330);
+}
+
+:root[data-theme="dark"] .zen-bl-title,
+body.dark .zen-bl-title {
+  color: #e2e8e5;
+}
+
+.zen-bl-excerpt {
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: var(--zen-sub, #6b7a73);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  font-style: italic;
+}
+
+:root[data-theme="dark"] .zen-bl-excerpt,
+body.dark .zen-bl-excerpt {
+  color: #9cb1a7;
+}
+
+.zen-rel-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 6px;
+}
+
+.zen-rel-tag {
+  font-size: 0.7rem;
+  padding: 1px 5px;
+  border-radius: 3px;
+  background: rgba(0, 0, 0, 0.04);
+  color: var(--zen-sub, #6b7a73);
+}
+
+:root[data-theme="dark"] .zen-rel-tag,
+body.dark .zen-rel-tag {
+  background: rgba(255, 255, 255, 0.06);
+  color: #a0b2aa;
+}
+</style>
+
+<script>
+(function() {
+  var container = document.getElementById('zen-knowledge-web');
+  if (!container) return;
+  var targetUrl = container.getAttribute('data-url');
+  var isEn = container.getAttribute('data-lang') === 'en';
+  if (!targetUrl) return;
+
+  function norm(u) {
+    return (u || '').replace(/\/+$/, '') + '/';
+  }
+
+  var currentNorm = norm(targetUrl);
+
+  function render(data) {
+    if (!data) return;
+    var backlinksMap = data.backlinks || {};
+    var relatedMap = data.related || {};
+
+    var myBacklinks = backlinksMap[currentNorm] || [];
+    var myRelated = relatedMap[currentNorm] || [];
+
+    
+    if (myBacklinks.length === 0) {
+      for (var k in backlinksMap) {
+        if (k.indexOf(currentNorm) !== -1 || currentNorm.indexOf(k) !== -1) {
+          myBacklinks = backlinksMap[k];
+          break;
+        }
+      }
+    }
+    if (myRelated.length === 0) {
+      for (var rk in relatedMap) {
+        if (rk.indexOf(currentNorm) !== -1 || currentNorm.indexOf(rk) !== -1) {
+          myRelated = relatedMap[rk];
+          break;
+        }
+      }
+    }
+
+    var hasBacklinks = myBacklinks && myBacklinks.length > 0;
+    var hasRelated = myRelated && myRelated.length > 0;
+
+    if (!hasBacklinks && !hasRelated) {
+      return; 
+    }
+
+    var badge = document.getElementById('zen-web-count-badge');
+    var blSec = document.getElementById('zen-backlinks-section');
+    var blList = document.getElementById('zen-backlinks-list');
+    var relSec = document.getElementById('zen-related-section');
+    var relList = document.getElementById('zen-related-list');
+
+    var totalCount = (hasBacklinks ? myBacklinks.length : 0) + (hasRelated ? myRelated.length : 0);
+    if (badge) badge.textContent = totalCount;
+
+    if (hasBacklinks && blSec && blList) {
+      blSec.style.display = 'block';
+      var blHtml = '';
+      myBacklinks.forEach(function(item) {
+        blHtml += '<a href="' + item.sourceUrl + '" class="zen-bl-card">' +
+          '<div class="zen-bl-top">' +
+            '<span class="zen-bl-sec">' + (item.sourceSection || (isEn ? 'Article' : '思考')) + '</span>' +
+            '<span class="zen-bl-date">' + (item.sourceDate || '') + '</span>' +
+          '</div>' +
+          '<div class="zen-bl-title">' + item.sourceTitle + '</div>' +
+          (item.excerpt ? '<div class="zen-bl-excerpt">“' + item.excerpt + '”</div>' : '') +
+        '</a>';
+      });
+      blList.innerHTML = blHtml;
+    }
+
+    if (hasRelated && relSec && relList) {
+      relSec.style.display = 'block';
+      var relHtml = '';
+      myRelated.forEach(function(rel) {
+        var tagsHtml = '';
+        if (rel.tags && rel.tags.length > 0) {
+          tagsHtml = '<div class="zen-rel-tags">' +
+            rel.tags.map(function(t) { return '<span class="zen-rel-tag">#' + t + '</span>'; }).join('') +
+          '</div>';
+        }
+        relHtml += '<a href="' + rel.url + '" class="zen-bl-card">' +
+          '<div class="zen-bl-top">' +
+            '<span class="zen-bl-sec">' + (rel.section || (isEn ? 'Related' : '关联')) + '</span>' +
+            '<span class="zen-bl-date">' + (rel.date || '') + '</span>' +
+          '</div>' +
+          '<div class="zen-bl-title">' + rel.title + '</div>' +
+          tagsHtml +
+        '</a>';
+      });
+      relList.innerHTML = relHtml;
+    }
+
+    container.style.display = 'block';
+  }
+
+  
+  if (window.zenGraphData) {
+    render(window.zenGraphData);
+  } else {
+    fetch('/data/graph-data.json')
+      .then(function(res) { return res.json(); })
+      .then(function(data) {
+        window.zenGraphData = data;
+        render(data);
+      })
+      .catch(function(err) {
+        
+      });
+  }
+})();
+</script>
+
+<section class="tipbox" aria-label="赞赏支持">
+  <div class="tip-lead">
+    <span class="tip-badge"><span class="tip-badge-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8h1a4 4 0 0 1 0 8h-1"></path><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"></path><line x1="6" y1="1" x2="6" y2="4"></line><line x1="10" y1="1" x2="10" y2="4"></line><line x1="14" y1="1" x2="14" y2="4"></line></svg></span>
+</span>
+    <div class="tip-lead-txt">
+      <h3>请作者喝杯茶</h3>
+      <p>如果这些文字对你有一点点用处,欢迎请我喝杯茶。一两块也是心意,够这盏灯多亮一会儿。</p>
+    </div>
+  </div>
+  <div class="tip-codes">
+      <figure class="tip-code">
+        <img src="/tip/weixinpay.jpg" alt="微信赞赏" loading="lazy" width="180" height="180" />
+        <figcaption>微信赞赏</figcaption>
+      </figure>
+      <figure class="tip-code">
+        <img src="/tip/alipay.jpg" alt="支付宝赞赏" loading="lazy" width="180" height="180" />
+        <figcaption>支付宝赞赏</figcaption>
+      </figure>
+  </div>
+  <p class="tip-fine">金额随意 · 感谢每一份心意</p>
+</section>
+<div id="wc-comments-wrap" style="margin-top:24px;">
+  <div id="wc-giscus-container"></div>
+  <div id="wc-giscus-fallback" style="display:none;padding:16px 18px;border-radius:12px;border:1px dashed var(--border,rgba(36,75,62,0.18));background:var(--entry,rgba(36,75,62,0.03));font-size:0.88rem;line-height:1.65;color:var(--secondary,#6b7a73);text-align:center;">
+    
+      💬 评论区（基于 GitHub Discussions）在当前网络下加载较慢或受限，欢迎刷新重试，或直接发送邮件至 <a href="mailto:tianbingzhao1@gmail.com" style="text-decoration:underline;">tianbingzhao1@gmail.com</a> 交流。
+    
+  </div>
+</div>
+<script>
+(function () {
+  var container = document.getElementById('wc-giscus-container');
+  var fallback = document.getElementById('wc-giscus-fallback');
+  if (!container) return;
+
+  function getGiscusTheme() {
+    return document.body.classList.contains('dark') ? 'dark' : 'light';
+  }
+
+  var s = document.createElement('script');
+  s.src = 'https://giscus.app/client.js';
+  s.setAttribute('data-repo', 'zhao818/world-corner-blog');
+  s.setAttribute('data-repo-id', 'R_kgDOVAKMpQ');
+  s.setAttribute('data-category', 'Announcements');
+  s.setAttribute('data-category-id', 'DIC_kwDOVAKMpc4DHSzA');
+  s.setAttribute('data-mapping', 'pathname');
+  s.setAttribute('data-strict', '0');
+  s.setAttribute('data-reactions-enabled', '1');
+  s.setAttribute('data-emit-metadata', '0');
+  s.setAttribute('data-input-position', 'bottom');
+  s.setAttribute('data-theme', getGiscusTheme());
+  s.setAttribute('data-lang', 'zh-CN');
+  s.setAttribute('crossorigin', 'anonymous');
+  s.async = true;
+
+  var timer = setTimeout(function () {
+    var iframe = container.querySelector('iframe.giscus-frame');
+    if (!iframe && fallback) fallback.style.display = 'block';
+  }, 6500);
+
+  s.onerror = function () {
+    clearTimeout(timer);
+    if (fallback) fallback.style.display = 'block';
+  };
+  s.onload = function () {
+    clearTimeout(timer);
+  };
+
+  container.appendChild(s);
+
+  var toggle = document.getElementById('theme-toggle');
+  if (toggle) {
+    toggle.addEventListener('click', function () {
+      setTimeout(function () {
+        var iframe = document.querySelector('iframe.giscus-frame');
+        if (iframe && iframe.contentWindow) {
+          iframe.contentWindow.postMessage(
+            { giscus: { setConfig: { theme: getGiscusTheme() } } },
+            'https://giscus.app'
+          );
+        }
+      }, 30);
+    });
+  }
+})();
+</script>
+
+</article>
+
+
+    <aside class="series-sidebar">
+      <div class="series-sidebar-header">
+        <a href="https://worldcorner.xyz/posts/era-observation/" class="series-sidebar-title">时代观察</a>
+        <span class="series-sidebar-count">11 篇</span>
+      </div>
+      <ul class="series-sidebar-list">
+        <li>
+          <a href="https://worldcorner.xyz/posts/era-observation/2026-12-10-meditations-on-moloch/"
+             class="series-capsule series-era-observation active"
+             title="大家都想停手，却没人能先停手——读 Slate Star Codex《Meditations on Moloch》">
+            大家都想停手，却没人能先停手——读 Slate Star Codex《Meditations on Moloch》
+          </a>
+        </li>
+        <li>
+          <a href="https://worldcorner.xyz/posts/era-observation/2026-12-10-age-of-average/"
+             class="series-capsule series-era-observation"
+             title="全世界的东西为什么越长越像？——读 Alex Murrell《The Age of Average》">
+            全世界的东西为什么越长越像？——读 Alex Murrell《The Age of Average》
+          </a>
+        </li>
+        <li>
+          <a href="https://worldcorner.xyz/posts/era-observation/2026-12-08-how-to-save-science/"
+             class="series-capsule series-era-observation"
+             title="科学不只是赚钱的工具，更是民主的前提——读 Boston Review《How to Save Science》">
+            科学不只是赚钱的工具，更是民主的前提——读 Boston Review《How to Save Science》
+          </a>
+        </li>
+        <li>
+          <a href="https://worldcorner.xyz/posts/era-observation/2026-12-08-singapore-strategies/"
+             class="series-capsule series-era-observation"
+             title="新加坡的两种安全战略：水成功了，食物没成——读 Aeon《The Singapore strategies》">
+            新加坡的两种安全战略：水成功了，食物没成——读 Aeon《The Singapore strategies》
+          </a>
+        </li>
+        <li>
+          <a href="https://worldcorner.xyz/posts/era-observation/2026-12-08-is-it-the-phones/"
+             class="series-capsule series-era-observation"
+             title="真的是手机造成的吗？——读 Boston Review《Is It the Phones?》">
+            真的是手机造成的吗？——读 Boston Review《Is It the Phones?》
+          </a>
+        </li>
+        <li>
+          <a href="https://worldcorner.xyz/posts/era-observation/2026-09-08-hidden-poverty/"
+             class="series-capsule series-era-observation"
+             title="托底之后：为什么“脱贫”不等于“富起来”">
+            托底之后：为什么“脱贫”不等于“富起来”
+          </a>
+        </li>
+        <li>
+          <a href="https://worldcorner.xyz/posts/era-observation/2026-09-07-pseudo-demand/"
+             class="series-capsule series-era-observation"
+             title="伪需求：被替你量产好的“想要”">
+            伪需求：被替你量产好的“想要”
+          </a>
+        </li>
+        <li>
+          <a href="https://worldcorner.xyz/posts/era-observation/2026-09-03-trust-ethics-addendum/"
+             class="series-capsule series-era-observation"
+             title="伦理总在迟到，社会总在重造它：信任·伦理篇补遗">
+            伦理总在迟到，社会总在重造它：信任·伦理篇补遗
+          </a>
+        </li>
+        <li>
+          <a href="https://worldcorner.xyz/posts/era-observation/2026-09-02-trust-ethics/"
+             class="series-capsule series-era-observation"
+             title="伦理不是道德说教,是信任的水源:信任·伦理篇">
+            伦理不是道德说教,是信任的水源:信任·伦理篇
+          </a>
+        </li>
+        <li>
+          <a href="https://worldcorner.xyz/posts/era-observation/2026-09-02-trust-origin/"
+             class="series-capsule series-era-observation"
+             title="信任不是道德,是生存底盘:信任本源论">
+            信任不是道德,是生存底盘:信任本源论
+          </a>
+        </li>
+        <li>
+          <a href="https://worldcorner.xyz/posts/era-observation/2026-08-31-trust-crisis-group-side/"
+             class="series-capsule series-era-observation"
+             title="个体在换货币,群体在等重铸:信任危机 · 群体侧观察">
+            个体在换货币,群体在等重铸:信任危机 · 群体侧观察
+          </a>
+        </li>
+      </ul>
+    </aside>
+
+
+</div>
+
+
+<nav class="section-nav-row" aria-label="专栏导航">
+    <a href="https://worldcorner.xyz/inner/" class="nav-btn nav-menu-inner">
+      静室
+    </a>
+    <a href="https://worldcorner.xyz/posts/" class="nav-btn nav-menu-posts active" aria-current="true">
+      文章
+    </a>
+    <a href="https://worldcorner.xyz/graph/" class="nav-btn nav-menu-graph">
+      星图
+    </a>
+    <a href="https://worldcorner.xyz/archives/" class="nav-btn nav-menu-archives">
+      归档
+    </a>
+    <a href="https://worldcorner.xyz/search/" class="nav-btn nav-menu-search">
+      搜索
+    </a>
+</nav>
+
+
+
+<script>
+(function() {
+  try {
+    var title = "大家都想停手，却没人能先停手——读 Slate Star Codex《Meditations on Moloch》";
+    var url = "/posts/era-observation/2026-12-10-meditations-on-moloch/";
+    var skip = /^\/(?:en\/)?(?:downloads|search|offline|email-updates|about|archives|tags|categories)(?:\/|$)/i;
+    if (title && url && !skip.test(url)) {
+      localStorage.setItem('zen_last_read', JSON.stringify({
+        title: title,
+        url: url,
+        time: Date.now()
+      }));
+    }
+  } catch(e) {}
+})();
+</script>
+    </main>
+    
+<footer class="footer">
+    <span>&copy; 2026 <a href="https://worldcorner.xyz/">世界一隅</a></span>
+    <span>
+        <a href="https://worldcorner.xyz/index.xml" title="RSS">RSS</a>
+        &middot;
+        <a href="/archives/">归档</a>
+        &middot;
+        由
+        <a href="https://gohugo.io/" rel="noopener noreferrer" target="_blank">Hugo</a> &
+        <a href="https://github.com/adityatelange/hugo-PaperMod/" rel="noopener" target="_blank">PaperMod</a>
+        驱动
+    </span>
+</footer>
+<a href="#top" aria-label="go to top" title="Go to Top (Alt + G)" class="top-link" id="top-link" accesskey="g">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 12 6" fill="currentColor">
+        <path d="M12 6H0l6-6z" />
+    </svg>
+</a><label style="display:block;margin:0.6rem auto;text-align:center;font-size:0.8rem"><input id="wc-engagement-choice" type="checkbox" data-app="worldcorner"> 允许匿名统计页面停留时间（可随时关闭）</label>
+<script defer src="/js/engagement.v1.js"></script><script>
+(function () {
+  try {
+    if (location.protocol === 'file:' || /^(localhost|127\.0\.0\.1)$/i.test(location.hostname)) return;
+    if (/^\/(?:en\/)?stats(?:\/|$)/i.test(location.pathname || '')) return;
+    var EP = 'https://api.worldcorner.xyz/community/api/pv';
+    var ADMIN_EP = 'https://site.worldcorner.xyz/api/analytics/collect';
+    var sid = sessionStorage.getItem('wc_sid');
+    if (!sid) {
+      sid = (Math.random().toString(36).slice(2) + Date.now().toString(36)).slice(0, 24);
+      sessionStorage.setItem('wc_sid', sid);
+    }
+    var p = new URLSearchParams(location.search);
+    var src = p.get('from') || p.get('utm_source') || p.get('src') || '';
+    var camp = p.get('utm_campaign') || p.get('ep') || p.get('camp') || '';
+    if (src) sessionStorage.setItem('wc_src', src); else src = sessionStorage.getItem('wc_src') || '';
+    if (camp) sessionStorage.setItem('wc_camp', camp); else camp = sessionStorage.getItem('wc_camp') || '';
+    var refHost = '';
+    if (document.referrer) {
+      try {
+        var rh = new URL(document.referrer).hostname.toLowerCase();
+        if (rh && !/(^|\.)worldcorner\.xyz$/.test(rh)) refHost = rh;
+      } catch (_) {}
+    }
+    var device = window.innerWidth <= 768 ? 'mobile' : 'desktop';
+    var shell = window.Capacitor ? 'android_apk' : ((window.navigator.standalone || (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches)) ? 'ios_pwa' : 'web');
+    var lang = (document.documentElement.getAttribute('lang') || 'zh').slice(0, 2) === 'en' ? 'en' : 'zh';
+    var fired = {};
+    function postBeacon(url, payload) {
+      var body = JSON.stringify(payload);
+      if (navigator.sendBeacon && navigator.sendBeacon(url, new Blob([body], { type: 'text/plain;charset=UTF-8' }))) return;
+      fetch(url, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=UTF-8' }, body: body, keepalive: true }).catch(function () {});
+    }
+    function send(ev) {
+      try {
+        postBeacon(EP, {
+          path: location.pathname || '/',
+          src: src,
+          campaign: camp,
+          ref_host: refHost,
+          lang: lang,
+          device: device,
+          event: ev,
+          sid: sid
+        });
+        postBeacon(ADMIN_EP, {
+          app: 'worldcorner',
+          event: ev,
+          path: location.pathname || '/',
+          sid: sid,
+          device: device,
+          shell: shell,
+          lang: lang,
+          src: src,
+          ref_host: refHost,
+          meta: camp ? { campaign: camp } : {}
+        });
+      } catch (_) {}
+    }
+    send('pv');
+    document.addEventListener('play', function (e) {
+      if (e.target && e.target.tagName === 'AUDIO' && !fired.audio) {
+        fired.audio = 1;
+        send('audio_play');
+      }
+    }, true);
+    document.addEventListener('click', function (e) {
+      var a = e.target && e.target.closest ? e.target.closest('a') : null;
+      if (!a || !a.href || fired.inner) return;
+      try {
+        var u = new URL(a.href, location.origin);
+        if (u.pathname.indexOf('/inner/') !== -1) {
+          fired.inner = 1;
+          send('enter_inner');
+        }
+      } catch (_) {}
+    }, true);
+  } catch (_) {}
+})();
+</script><script>
+(function () {
+  if (window.__wcAppBridgeHelperReady) return;
+  window.__wcAppBridgeHelperReady = true;
+
+  var cap = window.Capacitor;
+  if (!cap || !cap.Plugins) return;
+
+  var VERSION_URL = 'https://worldcorner.xyz/downloads/apps/version.json';
+  var APPS_BASE_URL = 'https://worldcorner.xyz/downloads/apps/';
+  var FALLBACK_LATEST = {
+    versionCode: 6,
+    versionName: '1.0.5',
+    fileName: 'worldcorner-v1.0.5.apk',
+    sizeMB: 6.19,
+    changelog: '升级系统浏览器统一账号中心，彻底免疫华为/小米后台拦截，一次登录全端互通'
+  };
+  var DOWNLOAD_EXT_RE = /\.(?:apk|exe|zip|rar|7z|msi|dmg|pdf)$/i;
+
+  function openExternalUrl(url) {
+    var Browser = cap.Plugins && cap.Plugins.Browser;
+    if (Browser && typeof Browser.open === 'function') {
+      Browser.open({ url: url }).catch(function () {
+        window.open(url, '_blank', 'noopener,noreferrer');
+      });
+      return true;
+    }
+    window.open(url, '_blank', 'noopener,noreferrer');
+    return true;
+  }
+
+  
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+    if (!a) return;
+    var href = a.getAttribute('href') || '';
+    if (!href || href.startsWith('#') || href.startsWith('javascript:') || href.startsWith('mailto:') || href.startsWith('tel:')) return;
+    var url;
+    try { url = new URL(href, window.location.href); } catch (_) { return; }
+    if (url.protocol !== 'http:' && url.protocol !== 'https:') return;
+    if (!a.hasAttribute('download') && !DOWNLOAD_EXT_RE.test(url.pathname || '')) return;
+    var Browser = cap.Plugins && cap.Plugins.Browser;
+    if (Browser && typeof Browser.open === 'function') {
+      e.preventDefault();
+      e.stopPropagation();
+      openExternalUrl(url.href);
+    }
+  }, true);
+
+  
+  var appPlugin = cap.Plugins && cap.Plugins.App;
+  if (!appPlugin || typeof appPlugin.getInfo !== 'function') return;
+
+  var state = { checked: false, current: null, latest: FALLBACK_LATEST, hasUpdate: false };
+
+  function injectUpdateStyles() {
+    if (document.getElementById('wc-app-update-style')) return;
+    var style = document.createElement('style');
+    style.id = 'wc-app-update-style';
+    style.textContent = [
+      '#wc-app-update-btn{display:inline-flex;align-items:center;gap:4px;height:30px;padding:0 10px;margin-left:8px;border-radius:999px;border:1px solid var(--border,rgba(128,128,128,.35));background:var(--entry,#fff);color:var(--primary,#1f2937);font-size:12px;font-weight:600;line-height:1;cursor:pointer;white-space:nowrap;}',
+      '#wc-app-update-btn.has-update{background:#f59e0b;border-color:#d97706;color:#111827;}',
+      '#wc-app-update-banner{display:none;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;max-width:var(--main-width,720px);margin:8px auto 0;padding:10px 14px;border-radius:10px;border:1px solid #f59e0b;background:rgba(245,158,11,.12);color:var(--primary,#1f2937);font-size:13px;}',
+      '#wc-app-update-banner.show{display:flex;}',
+      '#wc-app-update-banner-actions{display:flex;align-items:center;gap:8px;flex-shrink:0;}',
+      '.wc-upd-btn{display:inline-flex;align-items:center;justify-content:center;min-height:34px;padding:0 12px;border-radius:8px;border:1px solid var(--border,rgba(128,128,128,.35));background:var(--entry,#fff);color:var(--primary,#1f2937);font-size:13px;font-weight:600;cursor:pointer;text-decoration:none;}',
+      '.wc-upd-btn-primary{background:#225b50;border-color:#225b50;color:#fff;}',
+      '#wc-app-update-modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;align-items:center;justify-content:center;padding:16px;z-index:99999;}',
+      '#wc-app-update-modal-bg.open{display:flex;}',
+      '#wc-app-update-modal{width:100%;max-width:420px;background:var(--theme,#fff);color:var(--primary,#1f2937);border:1px solid var(--border,rgba(128,128,128,.25));border-radius:14px;padding:18px;box-shadow:0 14px 36px rgba(0,0,0,.28);}',
+      '#wc-app-update-modal h3{margin:0 0 10px;font-size:17px;font-weight:700;}',
+      '#wc-app-update-meta{padding:10px 12px;border-radius:10px;border:1px solid var(--border,rgba(128,128,128,.25));background:var(--entry,#f8fafc);font-size:13px;line-height:1.65;margin-bottom:10px;}',
+      '#wc-app-update-status{min-height:1.4em;margin:6px 0 12px;font-size:13px;color:var(--secondary,#6b7280);}',
+      '.wc-upd-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;}',
+      '.wc-upd-links{margin-top:10px;font-size:12.5px;text-align:center;}',
+      '.wc-upd-links a{color:#225b50;font-weight:600;text-decoration:underline;}'
+    ].join('\n');
+    (document.head || document.documentElement).appendChild(style);
+  }
+
+  function getApkUrl(latest) {
+    var fileName = (latest && latest.fileName) ? latest.fileName : FALLBACK_LATEST.fileName;
+    return APPS_BASE_URL + encodeURIComponent(fileName);
+  }
+
+  function ensureUpdateUI() {
+    injectUpdateStyles();
+
+    var btn = document.getElementById('wc-app-update-btn');
+    if (!btn) {
+      btn = document.createElement('button');
+      btn.type = 'button';
+      btn.id = 'wc-app-update-btn';
+      btn.textContent = '🔄 更新';
+      btn.setAttribute('aria-label', '检查应用更新');
+      btn.addEventListener('click', function () { openModal(true); });
+
+      var switches = document.querySelector('.logo-switches');
+      var navToggle = switches ? switches.querySelector('.nav-toggle') : null;
+      if (switches && navToggle) {
+        switches.insertBefore(btn, navToggle);
+      } else if (switches) {
+        switches.appendChild(btn);
+      } else {
+        var menu = document.getElementById('menu');
+        if (menu) {
+          var li = document.createElement('li');
+          li.appendChild(btn);
+          menu.appendChild(li);
+        }
+      }
+    }
+
+    var banner = document.getElementById('wc-app-update-banner');
+    if (!banner) {
+      banner = document.createElement('div');
+      banner.id = 'wc-app-update-banner';
+      banner.setAttribute('role', 'region');
+      banner.setAttribute('aria-label', '应用更新提示');
+
+      var txt = document.createElement('span');
+      txt.id = 'wc-app-update-banner-text';
+
+      var actions = document.createElement('div');
+      actions.id = 'wc-app-update-banner-actions';
+
+      var dlBtn = document.createElement('button');
+      dlBtn.type = 'button';
+      dlBtn.id = 'wc-app-update-banner-dl';
+      dlBtn.className = 'wc-upd-btn wc-upd-btn-primary';
+      dlBtn.addEventListener('click', function () {
+        openExternalUrl(getApkUrl(state.latest || FALLBACK_LATEST));
+      });
+
+      var closeBanner = document.createElement('button');
+      closeBanner.type = 'button';
+      closeBanner.className = 'wc-upd-btn';
+      closeBanner.textContent = '稍后';
+      closeBanner.addEventListener('click', function () {
+        banner.classList.remove('show');
+      });
+
+      actions.appendChild(dlBtn);
+      actions.appendChild(closeBanner);
+      banner.appendChild(txt);
+      banner.appendChild(actions);
+
+      var header = document.querySelector('header.header');
+      if (header && header.parentNode) {
+        header.parentNode.insertBefore(banner, header.nextSibling);
+      } else if (document.body) {
+        document.body.insertBefore(banner, document.body.firstChild);
+      }
+    }
+
+    var modalBg = document.getElementById('wc-app-update-modal-bg');
+    if (!modalBg && document.body) {
+      modalBg = document.createElement('div');
+      modalBg.id = 'wc-app-update-modal-bg';
+      modalBg.addEventListener('click', function (e) {
+        if (e.target === modalBg) modalBg.classList.remove('open');
+      });
+
+      var modal = document.createElement('div');
+      modal.id = 'wc-app-update-modal';
+      modal.setAttribute('role', 'dialog');
+      modal.setAttribute('aria-modal', 'true');
+      modal.setAttribute('aria-labelledby', 'wc-app-update-title');
+
+      var h3 = document.createElement('h3');
+      h3.id = 'wc-app-update-title';
+      h3.textContent = '📲 世界一隅 App 更新';
+
+      var meta = document.createElement('div');
+      meta.id = 'wc-app-update-meta';
+
+      var hint = document.createElement('p');
+      hint.style.cssText = 'font-size:12.5px;color:var(--secondary,#6b7280);margin:0 0 6px;line-height:1.5;';
+      hint.textContent = '提示：点击下载将通过系统浏览器获取安装包；下载后直接覆盖安装即可，无需卸载。';
+
+      var status = document.createElement('p');
+      status.id = 'wc-app-update-status';
+      status.setAttribute('role', 'status');
+
+      var grid = document.createElement('div');
+      grid.className = 'wc-upd-grid';
+
+      var recheckBtn = document.createElement('button');
+      recheckBtn.type = 'button';
+      recheckBtn.id = 'wc-app-update-recheck';
+      recheckBtn.className = 'wc-upd-btn';
+      recheckBtn.textContent = '🔄 重新检查';
+      recheckBtn.addEventListener('click', function () {
+        checkUpdate({ force: true, showModalStatus: true });
+      });
+
+      var modalDlBtn = document.createElement('button');
+      modalDlBtn.type = 'button';
+      modalDlBtn.id = 'wc-app-update-modal-dl';
+      modalDlBtn.className = 'wc-upd-btn wc-upd-btn-primary';
+      modalDlBtn.addEventListener('click', function () {
+        openExternalUrl(getApkUrl(state.latest || FALLBACK_LATEST));
+      });
+
+      var closeBtn = document.createElement('button');
+      closeBtn.type = 'button';
+      closeBtn.className = 'wc-upd-btn';
+      closeBtn.style.gridColumn = '1 / -1';
+      closeBtn.textContent = '关闭';
+      closeBtn.addEventListener('click', function () {
+        modalBg.classList.remove('open');
+      });
+
+      grid.appendChild(recheckBtn);
+      grid.appendChild(modalDlBtn);
+      grid.appendChild(closeBtn);
+
+      var links = document.createElement('div');
+      links.className = 'wc-upd-links';
+      var allAppsLink = document.createElement('a');
+      allAppsLink.href = '/downloads/apps/';
+      allAppsLink.textContent = '打开全部应用下载页 →';
+      allAppsLink.addEventListener('click', function () {
+        modalBg.classList.remove('open');
+      });
+      links.appendChild(allAppsLink);
+
+      modal.appendChild(h3);
+      modal.appendChild(meta);
+      modal.appendChild(hint);
+      modal.appendChild(status);
+      modal.appendChild(grid);
+      modal.appendChild(links);
+      modalBg.appendChild(modal);
+      document.body.appendChild(modalBg);
+    }
+  }
+
+  function renderUpdateUI(showModalStatus) {
+    ensureUpdateUI();
+    var latest = state.latest || FALLBACK_LATEST;
+    var verLabel = 'v' + (latest.versionName || FALLBACK_LATEST.versionName);
+
+    var btn = document.getElementById('wc-app-update-btn');
+    var banner = document.getElementById('wc-app-update-banner');
+    var bannerTxt = document.getElementById('wc-app-update-banner-text');
+    var bannerDl = document.getElementById('wc-app-update-banner-dl');
+    var modalDl = document.getElementById('wc-app-update-modal-dl');
+    var metaEl = document.getElementById('wc-app-update-meta');
+    var statusEl = document.getElementById('wc-app-update-status');
+
+    if (btn) {
+      if (state.hasUpdate) {
+        btn.classList.add('has-update');
+        btn.textContent = '⬆️ 更新 ' + verLabel;
+      } else {
+        btn.classList.remove('has-update');
+        btn.textContent = '🔄 更新';
+      }
+    }
+
+    if (bannerDl) bannerDl.textContent = '⬇️ 立即更新 ' + verLabel;
+    if (modalDl) {
+      modalDl.textContent = state.hasUpdate ? ('⬇️ 立即更新 ' + verLabel) : ('⬇️ 下载安装包 ' + verLabel);
+    }
+
+    if (banner && bannerTxt) {
+      if (state.hasUpdate) {
+        bannerTxt.textContent = '发现世界一隅新版本 ' + verLabel + (latest.changelog ? '：' + latest.changelog : '，点击下载覆盖安装。');
+        banner.classList.add('show');
+      } else {
+        banner.classList.remove('show');
+      }
+    }
+
+    if (metaEl) {
+      metaEl.replaceChildren();
+      var lines = [
+        '当前版本：' + (state.current ? ('v' + state.current.versionName + ' (Build ' + state.current.versionCode + ')') : '未知版本'),
+        '最新版本：' + verLabel + ' (Build ' + (latest.versionCode || '-') + ')' + (latest.sizeMB ? ' · ' + latest.sizeMB + ' MB' : ''),
+        '更新内容：' + (latest.changelog || '常规优化与问题修复')
+      ];
+      for (var i = 0; i < lines.length; i++) {
+        var row = document.createElement('div');
+        row.textContent = lines[i];
+        metaEl.appendChild(row);
+      }
+    }
+
+    if (statusEl && showModalStatus) {
+      if (state.hasUpdate) {
+        statusEl.style.color = '#b45309';
+        statusEl.textContent = '已发现新版本 ' + verLabel + '，点击下方按钮即可通过浏览器下载覆盖安装。';
+      } else {
+        statusEl.style.color = '#15803d';
+        statusEl.textContent = '当前已是最新版本 ' + verLabel + '，如需重装也可点击下方下载。';
+      }
+    }
+  }
+
+  function openModal(recheck) {
+    ensureUpdateUI();
+    var modalBg = document.getElementById('wc-app-update-modal-bg');
+    if (modalBg) modalBg.classList.add('open');
+    renderUpdateUI(true);
+    if (recheck || !state.checked) {
+      checkUpdate({ force: Boolean(recheck), showModalStatus: true });
+    }
+  }
+
+  async function checkUpdate(opts) {
+    opts = opts || {};
+    var force = Boolean(opts.force);
+    var showModalStatus = Boolean(opts.showModalStatus);
+    var statusEl = document.getElementById('wc-app-update-status');
+    var recheckBtn = document.getElementById('wc-app-update-recheck');
+    if (showModalStatus && statusEl) {
+      statusEl.style.color = 'var(--secondary,#6b7280)';
+      statusEl.textContent = '正在检查最新版本…';
+    }
+    if (recheckBtn && force) recheckBtn.disabled = true;
+
+    try {
+      var info = await appPlugin.getInfo();
+      var appId = info && info.id ? String(info.id) : '';
+      var isWorldCornerHost = /^((?:www\.)?worldcorner\.xyz)$/i.test(window.location.hostname || '');
+      if (appId !== 'xyz.worldcorner.audio' && !(isWorldCornerHost && info && (info.version || info.build))) {
+        return;
+      }
+      var current = {
+        versionName: String((info && info.version) || ''),
+        versionCode: Number(info && info.build) || 0
+      };
+      var latest = state.latest || FALLBACK_LATEST;
+      if (force || !state.checked) {
+        var res = await fetch(VERSION_URL + '?t=' + Date.now(), { cache: 'no-store' });
+        if (res.ok) {
+          var json = await res.json();
+          if (json && json.apps && json.apps.worldcorner) latest = json.apps.worldcorner;
+        }
+      }
+      var hasUpdate = Boolean(current.versionCode && latest && Number(latest.versionCode) > Number(current.versionCode));
+      state = { checked: true, current: current, latest: latest, hasUpdate: hasUpdate };
+      renderUpdateUI(showModalStatus);
+    } catch (_) {
+      renderUpdateUI(false);
+      if (showModalStatus && statusEl) {
+        statusEl.style.color = '#b45309';
+        statusEl.textContent = '版本检查暂时超时，已为您准备最新安装包直链，可直接点击下载。';
+      }
+    } finally {
+      if (recheckBtn) recheckBtn.disabled = false;
+    }
+  }
+
+  function boot() {
+    appPlugin.getInfo().then(function (info) {
+      var appId = info && info.id ? String(info.id) : '';
+      var isWorldCornerHost = /^((?:www\.)?worldcorner\.xyz)$/i.test(window.location.hostname || '');
+      if (appId !== 'xyz.worldcorner.audio' && !(isWorldCornerHost && info && (info.version || info.build))) {
+        return;
+      }
+      state.current = {
+        versionName: String((info && info.version) || ''),
+        versionCode: Number(info && info.build) || 0
+      };
+      ensureUpdateUI();
+      renderUpdateUI(false);
+      checkUpdate({ force: true, showModalStatus: false });
+    }).catch(function () {});
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', boot, { once: true });
+  } else {
+    boot();
+  }
+})();
+</script><script src="/js/wc-auth.js?v=20261207-email-updates1" defer></script>
+<script>
+(function () {
+  var syncVer = null;
+  var lastSnap = '';
+
+  function readLocalSnapshot() {
+    var audio = null;
+    var read = null;
+    try { audio = JSON.parse(localStorage.getItem('zen_last_audio') || 'null'); } catch (_) {}
+    try { read = JSON.parse(localStorage.getItem('zen_last_read') || 'null'); } catch (_) {}
+    var extras = (window.WorldCornerReaderSync && typeof window.WorldCornerReaderSync.collectExtras === 'function')
+      ? window.WorldCornerReaderSync.collectExtras() : { audio_progress: {}, read_positions: {} };
+    var hasAudioProg = extras.audio_progress && Object.keys(extras.audio_progress).length > 0;
+    var hasReadPos = extras.read_positions && Object.keys(extras.read_positions).length > 0;
+    if (!audio && !read && !hasAudioProg && !hasReadPos) return null;
+    return {
+      zen_last_audio: audio,
+      zen_last_read: read,
+      audio_progress: extras.audio_progress,
+      read_positions: extras.read_positions,
+      updatedAt: Date.now()
+    };
+  }
+
+  function applyRemoteSnapshot(remote) {
+    if (!remote || typeof remote !== 'object') return;
+    try {
+      if (remote.zen_last_audio && !localStorage.getItem('zen_last_audio')) {
+        localStorage.setItem('zen_last_audio', JSON.stringify(remote.zen_last_audio));
+      }
+      if (remote.zen_last_read && !localStorage.getItem('zen_last_read')) {
+        localStorage.setItem('zen_last_read', JSON.stringify(remote.zen_last_read));
+      }
+      if (window.WorldCornerReaderSync && typeof window.WorldCornerReaderSync.mergeExtras === 'function') {
+        window.WorldCornerReaderSync.mergeExtras(remote);
+      }
+    } catch (_) {}
+  }
+
+  async function pullAndPushWorldCorner() {
+    var Auth = window.WorldCornerAuth;
+    if (!Auth || !Auth.getCurrentUser()) return;
+    try {
+      var pulled = await Auth.pullSync('worldcorner');
+      if (pulled && pulled.state) applyRemoteSnapshot(pulled.state);
+      syncVer = pulled && typeof pulled.version === 'number' ? pulled.version : 0;
+      var local = readLocalSnapshot();
+      if (local) {
+        var serialized = JSON.stringify(local);
+        if (serialized !== lastSnap) {
+          var res = await Auth.pushSync('worldcorner', local, syncVer);
+          if (res && typeof res.version === 'number') syncVer = res.version;
+          lastSnap = serialized;
+        }
+      }
+    } catch (_) {}
+  }
+
+  function refreshAccountPill() {
+    var btn = document.getElementById('zen-account-pill');
+    var lbl = document.getElementById('zen-account-label');
+    var Auth = window.WorldCornerAuth;
+    if (!btn || !lbl || !Auth) return;
+    var u = Auth.getCurrentUser();
+    var isEn = (document.documentElement.getAttribute('lang') || '').slice(0, 2) === 'en';
+    if (u && u.email) {
+      var shortMail = u.email.length > 20 ? (u.email.slice(0, 17) + '…') : u.email;
+      lbl.textContent = shortMail + (isEn ? ' · Sign out' : ' · 退出');
+    } else {
+      lbl.textContent = isEn ? 'Email Sync' : '登录云同步';
+    }
+  }
+
+  function initSsoBridge() {
+    var Auth = window.WorldCornerAuth;
+    if (!Auth) return;
+    var pill = document.getElementById('zen-account-pill');
+    if (pill && !pill.dataset.bound) {
+      pill.dataset.bound = '1';
+      pill.addEventListener('click', function () {
+        var u = Auth.getCurrentUser();
+        if (u && u.email) {
+          if (window.confirm('当前已登录：' + u.email + '\n是否退出统一账号？')) {
+            Auth.logout().then(refreshAccountPill);
+          }
+        } else {
+          Auth.openModal({
+            app: 'worldcorner',
+            title: '世界一隅 · 邮箱云同步',
+            subtitle: '一次登录，全站听书断点、阅读记录与数学冒险进度互通',
+            onSuccess: function () {
+              refreshAccountPill();
+              pullAndPushWorldCorner();
+            }
+          });
+        }
+      });
+    }
+    window.addEventListener('wc-auth-change', refreshAccountPill);
+    Auth.getSession().then(function (u) {
+      refreshAccountPill();
+      if (u) pullAndPushWorldCorner();
+    });
+    function flushLocalSync() {
+      if (!Auth.getCurrentUser()) return;
+      var local = readLocalSnapshot();
+      if (!local) return;
+      var serialized = JSON.stringify(local);
+      if (serialized === lastSnap) return;
+      lastSnap = serialized;
+      Auth.pushSync('worldcorner', local, syncVer).then(function (r) {
+        if (r && r.version) syncVer = r.version;
+      }).catch(function () {});
+    }
+    window.addEventListener('pagehide', flushLocalSync);
+    document.addEventListener('visibilitychange', function () {
+      if (document.hidden) flushLocalSync();
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initSsoBridge, { once: true });
+  } else {
+    initSsoBridge();
+  }
+})();
+</script>
+
+<script defer src="/js/android-device.v1.js"></script>
+<script>
+if (typeof navigator !== 'undefined' && 'serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
+  navigator.serviceWorker.register('/sw.js', { scope: '/' }).catch(function () {});
+}
+</script>
+
+
+<script>
+    let menu = document.getElementById('menu')
+    if (menu) {
+        menu.scrollLeft = localStorage.getItem("menu-scroll-position");
+        menu.onscroll = function () {
+            localStorage.setItem("menu-scroll-position", menu.scrollLeft);
+        }
+    }
+
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener("click", function (e) {
+            var href = this.getAttribute("href");
+            if (!href || !href.startsWith("#")) return;
+            var id = href.slice(1);
+            var target = document.getElementById(decodeURIComponent(id));
+            if (!target) return;
+
+            e.preventDefault();
+            if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                target.scrollIntoView({
+                    behavior: "smooth"
+                });
+            } else {
+                target.scrollIntoView();
+            }
+            if (id === "top") {
+                history.replaceState(null, null, " ");
+            } else {
+                history.pushState(null, null, `#${id}`);
+            }
+        });
+    });
+
+</script>
+<script>
+    var mybutton = document.getElementById("top-link");
+    if (mybutton) {
+        window.addEventListener('scroll', function () {
+            if (document.body.scrollTop > 1200 || document.documentElement.scrollTop > 1200) {
+                mybutton.style.visibility = "visible";
+                mybutton.style.opacity = "1";
+            } else {
+                mybutton.style.visibility = "hidden";
+                mybutton.style.opacity = "0";
+            }
+        });
+    }
+
+</script>
+<script>
+    document.getElementById("theme-toggle").addEventListener("click", () => {
+        if (document.body.className.includes("dark")) {
+            document.body.classList.remove('dark');
+            localStorage.setItem("pref-theme", 'light');
+        } else {
+            document.body.classList.add('dark');
+            localStorage.setItem("pref-theme", 'dark');
+        }
+    })
+
+</script>
+<script>
+    document.querySelectorAll('pre > code').forEach((codeblock) => {
+        const container = codeblock.parentNode.parentNode;
+
+        const copybutton = document.createElement('button');
+        copybutton.classList.add('copy-code');
+        copybutton.innerHTML = '复制';
+
+        function copyingDone() {
+            copybutton.innerHTML = '已复制！';
+            setTimeout(() => {
+                copybutton.innerHTML = '复制';
+            }, 2000);
+        }
+
+        copybutton.addEventListener('click', (cb) => {
+            if ('clipboard' in navigator) {
+                navigator.clipboard.writeText(codeblock.textContent);
+                copyingDone();
+                return;
+            }
+
+            const range = document.createRange();
+            range.selectNodeContents(codeblock);
+            const selection = window.getSelection();
+            selection.removeAllRanges();
+            selection.addRange(range);
+            try {
+                document.execCommand('copy');
+                copyingDone();
+            } catch (e) { };
+            selection.removeRange(range);
+        });
+
+        if (container.classList.contains("highlight")) {
+            container.appendChild(copybutton);
+        } else if (container.parentNode.firstChild == container) {
+            
+        } else if (codeblock.parentNode.parentNode.parentNode.parentNode.parentNode.nodeName == "TABLE") {
+            
+            codeblock.parentNode.parentNode.parentNode.parentNode.parentNode.appendChild(copybutton);
+        } else {
+            
+            codeblock.parentNode.appendChild(copybutton);
+        }
+    });
+</script>
+</body>
+</html>
