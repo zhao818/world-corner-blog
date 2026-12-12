@@ -37,7 +37,34 @@ const server=http.createServer((req,res)=>{
   assert.ok((await state()).completed.u1_l1);
   assert.equal(await page.locator('.course-chip.active').getAttribute('data-course'),'core');
   assert.equal(await page.locator('[data-course="advanced"]').count(),0);
-  await page.locator('#advanced-explore-entry summary').click();
+  const initial = await state();
+  const placement = page.locator('#btn-placement-test');
+  const oldAnswers = ['160 元','5','(x + 2)(x + 3)','1/2'];
+  await placement.click();
+  assert.equal(await page.locator('#btn-placement-advanced').count(),0);
+  for(const answer of oldAnswers){
+    if(await page.locator('#btn-placement-go').isVisible()) break;
+    await page.locator('.placement-opt[data-opt="'+answer+'"]').click();
+  }
+  await visible('#btn-placement-go');
+  assert.equal(await page.locator('.placement-rec-title').innerText(),'三角函数');
+  await page.locator('#btn-placement-advanced').click();
+  assert.equal(await page.locator('#modal-backdrop').isVisible(),false);
+  assert.equal(await page.locator('#advanced-explore-entry').evaluate(el=>el.open),true);
+  assert.equal(await page.locator('#advanced-explore-entry summary').evaluate(el=>document.activeElement===el),true);
+  assert.deepEqual(await state(),initial);
+  // Skipping all placement questions leaves the existing recommendation path unchanged.
+  await placement.click();
+  for(let i=0;i<5 && !await page.locator('#btn-placement-go').isVisible();i++){
+    await page.locator('#btn-placement-skip').click();
+  }
+  await visible('#btn-placement-advanced');
+  assert.equal(await page.locator('.placement-rec-title').innerText(),'二年级');
+  await page.locator('#btn-placement-go').click();
+  assert.equal(await page.locator('.course-chip.active').getAttribute('data-course'),'g2');
+  await page.locator('[data-course=core]').click();
+  assert.deepEqual((await state()).completed,initial.completed);
+  assert.equal((await state()).xp,initial.xp);
   await page.locator('[name=slope]').selectOption('4'); await page.locator('[name=parabola]').selectOption('max');
   await page.locator('[data-adv-warmup] button[type=submit]').click();
   await visible('[data-adv-prep="alg1_u5_l2"]');
@@ -120,6 +147,6 @@ const server=http.createServer((req,res)=>{
   assert.ok((await state()).completed.u1_l1); assert.ok((await state()).xp>=37);
   assert.equal(await page.evaluate(()=>localStorage.getItem('qa_unrelated_bookshelf')),'keep');
   assert.deepEqual(errors,[]);
-  console.log('PASS 360px: warmup, prerequisite return, 3 native levels, left/right graph, negative equivalent fraction, wrong-answer review, offline reload, prior save');
+  console.log('PASS 360px: placement result opt-in, original recommendations, warmup, prerequisite return, 3 native levels, left/right graph, negative equivalent fraction, wrong-answer review, offline reload, prior save');
  }finally{await browser.close();server.close();}
 })().catch(e=>{console.error(e);server.close();process.exitCode=1;});

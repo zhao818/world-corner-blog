@@ -149,6 +149,9 @@
             }).join('') +
           '</div>' +
           '<button type="button" class="btn-3d btn-green full-btn" id="btn-placement-go">切换到「' + courseTitle + '」开始闯关 →</button>' +
+          (typeof opts.onExploreAdvanced === 'function'
+            ? '<button type="button" class="btn-3d btn-outline full-btn" id="btn-placement-advanced" style="margin-top:8px">试试进阶探索（选修）</button>'
+            : '') +
         '</div>';
 
       var goBtn = document.getElementById('btn-placement-go');
@@ -156,6 +159,13 @@
         goBtn.addEventListener('click', function () {
           backdrop.hidden = true;
           if (typeof opts.onJumpCourse === 'function') opts.onJumpCourse(rec.courseId);
+        });
+      }
+      var exploreBtn = document.getElementById('btn-placement-advanced');
+      if (exploreBtn) {
+        exploreBtn.addEventListener('click', function () {
+          backdrop.hidden = true;
+          opts.onExploreAdvanced();
         });
       }
     }

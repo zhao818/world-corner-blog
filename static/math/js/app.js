@@ -2652,6 +2652,13 @@
       placementBtn.addEventListener('click', function () {
         Sound.tap();
         global.MathPlacement.open({
+          onExploreAdvanced: advanced && !advanced.hidden ? function () {
+            Sound.tap();
+            advanced.open = true;
+            var summary = advanced.querySelector('summary');
+            if (summary) summary.focus({preventScroll:true});
+            advanced.scrollIntoView({block:'start'});
+          } : null,
           onJumpCourse: function (courseId) {
             Storage.setSetting('mapCourse', courseId);
             renderMapTab();
