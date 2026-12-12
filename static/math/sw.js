@@ -110,6 +110,23 @@ self.addEventListener('activate', (event) => {
   );
 });
 
+// December 12 content build changed only the eagerly loaded advanced course.
+// The 17 existing lazy-loaded course payloads are byte-identical across these two stamps.
+const SAME_COURSE_BUILDS = ['mxen9w8r', 'mxk6nupb'];
+const SAME_COURSE_FILES = new Set(["alg1","alg2","algb","arith","bgeo","g1","g2","g3","g4","g5","g6","g7","g8","gk","hgeo","prealg","trig"]);
+async function readCachedStatic(req, url) {
+  const exact = await caches.match(req);
+  if (exact) return exact;
+  const stamp = url.searchParams.get('v');
+  if (!SAME_COURSE_BUILDS.includes(stamp) || [...url.searchParams].length !== 1) return undefined;
+  const file = /^js\/content\/([a-z0-9]+)\.js$/.exec(url.pathname.slice(MATH_PATH.length));
+  if (!file || !SAME_COURSE_FILES.has(file[1])) return undefined;
+  const alias = new URL(url.href);
+  alias.searchParams.set('v', SAME_COURSE_BUILDS.find((v) => v !== stamp));
+  const match = await caches.match(alias.href);
+  return match?.ok && /(?:java|ecma)script/i.test(match.headers.get('content-type') || '') ? match : undefined;
+}
+
 self.addEventListener('fetch', (event) => {
   const req = event.request;
   if (req.method !== 'GET') return;
@@ -127,7 +144,7 @@ self.addEventListener('fetch', (event) => {
 
   if (isStaticAsset) {
     event.respondWith(
-      caches.match(req).then((cached) => {
+      readCachedStatic(req, url).then((cached) => {
         const net = fetch(req).then((resp) => {
           if (resp && resp.ok && resp.type === 'basic') {
             const copy = resp.clone();
