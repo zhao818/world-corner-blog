@@ -2659,6 +2659,13 @@
             if (summary) summary.focus({preventScroll:true});
             advanced.scrollIntoView({block:'start'});
           } : null,
+          onJumpLevel: function (levelId) {
+            var unit = global.MathCurriculum.getUnitByLevelId(levelId);
+            if (!unit || unit.courseId !== 'advanced') return;
+            Storage.setSetting('mapCourse', unit.courseId);
+            renderMapTab();
+            startLevel(levelId);
+          },
           onJumpCourse: function (courseId) {
             Storage.setSetting('mapCourse', courseId);
             renderMapTab();
