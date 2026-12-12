@@ -157,6 +157,8 @@
   }
 
   function matchForContext(ctx) {
+    // University lessons use their own inline graphs, never a title-based school animation.
+    if (ctx && (ctx.unit?.courseId==='advanced' || /^adv_/.test(ctx.unit?.id) || /^adv_/.test(ctx.level?.id))) return null;
     ctx = ctx || {};
     var text = [
       ctx.unit && ctx.unit.id,
@@ -1295,7 +1297,7 @@
       return { stop: stopSpeech };
     }
     containerEl.hidden = false;
-    var lessonAudioKey = (lessonId && LESSON_AUDIO[lessonId]) ? lessonId : null;
+    var lessonAudioKey = (lessonId && (LESSON_AUDIO[lessonId] || /^adv_u(?:1_(?:l[12]|boss)|(?:[2-9]|1[0-4])_(?:l[1-4]|boss))$/.test(lessonId))) ? lessonId : null;
     speechState.sentences = clean;
     speechState.idx = 0;
     speechState.paused = false;
@@ -1319,6 +1321,11 @@
       var i = clamp(speechState.idx, 0, clean.length - 1);
       if (badgeEl) badgeEl.textContent = (i + 1) + ' / ' + clean.length;
       if (subEl) {
+        var speaking=speechState.active && !speechState.paused;
+        if (/^adv_/.test(lessonId)) {
+          subEl.hidden = !speechState.active;
+          document.getElementById('lesson-intro')?.classList.toggle('adv-speaking', speaking && i===0);
+        }
         subEl.textContent = clean[i];
         subEl.classList.toggle('is-speaking', speechState.active && !speechState.paused);
       }

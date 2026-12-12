@@ -13,12 +13,12 @@
     });
   }
 
-  function getBossTitle(level, unitIndex, skin) {
+  function getBossTitle(level, unitIndex, skin, legacy) {
     if (!level.isBoss) return level.title || '数学关卡';
     var names = skin === 'galaxy'
       ? ['比率星门', '负数双星', '代数核心', '勾股星环', '函数枢纽']
       : ['比与百分数', '负数试炼', '代数试炼', '几何勾股', '代数 I'];
-    return '🏆 ' + (names[unitIndex] || (level.title || '终极试炼').replace(/^单元\s*BOSS[：:]?\s*/, ''));
+    return '🏆 ' + ((legacy && names[unitIndex]) || (level.title || '终极试炼').replace(/^单元\s*BOSS[：:]?\s*/, ''));
   }
 
   function artSvg(skin, unitIndex, height) {
@@ -177,7 +177,7 @@
         return { x: 195 + Math.sin(index * 1.23 + unitIndex * 0.9) * 59, y: headerSpace + 30 + index * step };
       });
       var clearedCount = levels.filter(function (level) { return !!completed[level.id]; }).length;
-      var realm = (unit.realm && unit.realm[skin]) || (legacy ? (REALMS[skin] || REALMS.ascend)[unitIndex] : '') || unit.title;
+      var realm = /^adv_/.test(unit.id) ? "大学数学" : (unit.realm && unit.realm[skin]) || (legacy ? (REALMS[skin] || REALMS.ascend)[unitIndex] : '') || unit.title;
       var hints = skin === 'galaxy'
         ? ['引力弹弓 · 入港校准', '正负双星 · 轨道稳定', '星云核心 · 能量汇流', '勾股星团 · 几何测绘', '函数星云 · 代数跃迁']
         : ['初境 · 百分启航', '中境 · 寒渊破冰', '高境 · 踏阶登峰', '仙境 · 凌霄勾股', '天宫 · 函数初悟'];
@@ -218,7 +218,7 @@
           [{ ico: '☁️', text: '凌霄天桥' }, { ico: '🔺', text: '勾股仙峰' }],
           [{ ico: '🏯', text: '函数金阙' }, { ico: '📈', text: '斜率玉阶' }]
         ];
-      var lm = (unit.landmarks && unit.landmarks.length >= 2) ? unit.landmarks
+      var lm = /^adv_/.test(unit.id) ? [{ico:'📖',text:'概念'},{ico:'🏆',text:'综合挑战'}] : (unit.landmarks && unit.landmarks.length >= 2) ? unit.landmarks
         : (legacy ? (landmarkSets[unitIndex] || landmarkSets[0])
           : [{ ico: unit.icon || '📍', text: (unit.title || '').split(/与|、|，/)[0].slice(0, 5) || '数学境域' }, { ico: '🏆', text: 'BOSS 试炼' }]);
       html += '<div class="m2d-landmark" style="--m2d-x:6px;--m2d-y:180px"><b>' + lm[0].ico + '</b>' + esc(lm[0].text) + '</div>' +
@@ -229,7 +229,7 @@
         var cls = st.cleared ? 'm2d-node-cleared' : (st.isCurrent ? 'm2d-node-current' : (st.unlocked ? 'm2d-node-ready' : 'm2d-node-lock'));
         if (level.isBoss) cls += ' m2d-node-boss';
         var icon = st.cleared ? '⭐' : (st.unlocked ? (level.icon || '✦') : '🔒');
-        var label = getBossTitle(level, unitIndex, skin);
+        var label = getBossTitle(level, unitIndex, skin, legacy);
         html += '<div class="m2d-stop" style="--m2d-x:' + (p.x / 390 * 100).toFixed(3) + '%;--m2d-y:' + p.y + 'px">' +
           (st.isCurrent ? '<span class="m2d-start">出发</span>' : '') +
           '<button type="button" class="m2d-node ' + cls + '" data-m2d-level="' + esc(level.id) + '" aria-label="' + esc(label) + (st.unlocked ? '，已解锁' : '，未解锁') + '"><span class="m2d-node-icon">' + icon + '</span>' +
