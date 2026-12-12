@@ -4208,8 +4208,17 @@ body:has(#tab-review.active) .tutor-fab-wrap { display: none; }
 .league-action { color:#0369a1;padding:6px 10px; }
 .league-contact .league-action:first-of-type { margin-left:auto; }
 .league-note,.league-rules { color:#52647a;font-size:13px; }
-.league-rules summary,.league-friends summary { cursor:pointer;font-weight:800;padding:12px 0; }
-.league-friends { background:#eef8ff;border-radius:14px;padding:0 12px; }
+.league-rules summary { cursor:pointer;font-weight:800;padding:12px 0; }
+.league-friends { background:#eef8ff;border-radius:14px;padding:8px 10px 14px; }
+.friend-own-code { font:700 16px monospace;user-select:all;-webkit-user-select:all; }
+.friend-editor { border:0;min-width:0;padding:0;margin:4px 0;scroll-margin-top:72px; }
+.friend-editor label { font-weight:800; }
+.friend-status { color:#075985;min-height:24px; }
+.friend-pad,.friend-tools { display:grid;gap:5px;grid-template-columns:repeat(4,1fr); }
+.friend-tools { grid-template-columns:repeat(auto-fit,minmax(46px,1fr));margin-bottom:4px; }
+.friend-tools button,.friend-pad button { padding:0;touch-action:manipulation; }
+.friend-pad button { background:white;box-shadow:0 2px 0 #c7dded;font-size:19px; }
+.friend-pad button:active { background:#bae6fd;transform:translateY(2px); }
 .league-friends input { width:100%;min-height:44px;border:1px solid #94a3b8;border-radius:10px;font-size:16px;padding:6px; }
 #league-panel .league-name { overflow-wrap:anywhere; }
 #league-panel .league-xp { flex-shrink:0;font-size:14px; }
