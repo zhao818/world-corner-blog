@@ -1,11 +1,11 @@
 {
   "generatedAt": "2026-11-08",
   "stats": {
-    "articlesCount": 93,
-    "tagsCount": 187,
-    "nodesCount": 280,
-    "linksCount": 356,
-    "backlinksArticlesCount": 22
+    "articlesCount": 94,
+    "tagsCount": 188,
+    "nodesCount": 282,
+    "linksCount": 363,
+    "backlinksArticlesCount": 23
   },
   "nodes": [
     {
@@ -1426,8 +1426,8 @@
       ],
       "date": "2026-12-10",
       "description": "深读笔记 · Slate Star Codex《Meditations on Moloch》（Scott Alexander，2014-07-30）：人人都知道合作更好，却没人能先停手——竞争会把一切好东西一点点磨掉；陷阱的反面是花园，花园需要园丁。",
-      "val": 11,
-      "incomingCount": 0,
+      "val": 14,
+      "incomingCount": 1,
       "outgoingCount": 5
     },
     {
@@ -1509,8 +1509,8 @@
       ],
       "date": "2026-12-08",
       "description": "深读笔记 · Aeon《The Singapore strategies》（Peter A. Coclanis，2026-08-31）：新加坡的水做成了，食物没成；核心问题是技术能实现的目标，是否值得社会为之付出代价。",
-      "val": 14,
-      "incomingCount": 2,
+      "val": 17,
+      "incomingCount": 3,
       "outgoingCount": 2
     },
     {
@@ -1634,8 +1634,8 @@
       ],
       "date": "2026-12-08",
       "description": "深读笔记 · Boston Review《How to Save Science》（Zeynep Pamuk，2026-08-25）：特朗普政府的打击只是导火索，战后科学资助模式本身就缺少民主正当性；作者主张把科学真正变成公共品，让公众参与决定研究方向。",
-      "val": 18,
-      "incomingCount": 3,
+      "val": 21,
+      "incomingCount": 4,
       "outgoingCount": 3
     },
     {
@@ -1678,6 +1678,26 @@
       "val": 6,
       "incomingCount": 0,
       "outgoingCount": 0
+    },
+    {
+      "id": "/posts/era-observation/2026-12-12-our-vital-systems/",
+      "title": "世界靠生态系统运转，可多数国家说不清自己有什么——读 Aeon《Our vital systems》",
+      "url": "/posts/era-observation/2026-12-12-our-vital-systems/",
+      "type": "article",
+      "lang": "zh",
+      "section": "时代观察",
+      "sectionKey": "era-observation",
+      "tags": [
+        "生态系统",
+        "系统思维",
+        "时代观察",
+        "认知成长"
+      ],
+      "date": "2026-12-12",
+      "description": "深读笔记 · Aeon《Our vital systems》（Nathalie Pettorelli，2026-12-10）：世界靠生态系统运转，但多数国家说不清自己有哪些、在哪里、是否正在衰败；保护自然要从盯住单个物种，转向看懂整个系统。",
+      "val": 9,
+      "incomingCount": 0,
+      "outgoingCount": 3
     },
     {
       "id": "/en/posts/era-observation/2026-09-07-pseudo-demand/",
@@ -2387,8 +2407,8 @@
       "title": "#系统思维",
       "type": "tag",
       "name": "系统思维",
-      "val": 10.0,
-      "count": 4
+      "val": 11.5,
+      "count": 5
     },
     {
       "id": "tag:人生方向",
@@ -3084,7 +3104,7 @@
       "type": "tag",
       "name": "时代观察",
       "val": 18,
-      "count": 11
+      "count": 12
     },
     {
       "id": "tag:认知成长",
@@ -3092,7 +3112,7 @@
       "type": "tag",
       "name": "认知成长",
       "val": 18,
-      "count": 11
+      "count": 12
     },
     {
       "id": "tag:协调",
@@ -3253,6 +3273,14 @@
       "name": "伦理",
       "val": 7.0,
       "count": 2
+    },
+    {
+      "id": "tag:生态系统",
+      "title": "#生态系统",
+      "type": "tag",
+      "name": "生态系统",
+      "val": 5.5,
+      "count": 1
     },
     {
       "id": "tag:pseudo-demand",
@@ -4326,13 +4354,13 @@
     },
     {
       "source": "/posts/tooling/ai-audit-ai/",
-      "target": "/posts/tooling/construction-documents-rebirth/",
+      "target": "/posts/systems-thinking/ai-no-means-yes/",
       "type": "link",
       "weight": 2.0
     },
     {
       "source": "/posts/tooling/ai-audit-ai/",
-      "target": "/posts/systems-thinking/ai-no-means-yes/",
+      "target": "/posts/tooling/construction-documents-rebirth/",
       "type": "link",
       "weight": 2.0
     },
@@ -4578,6 +4606,12 @@
     },
     {
       "source": "/posts/learning/trigonometry-learning-guide/",
+      "target": "/posts/learning/2026-05-01-learning-as-kernel-reconstruction/",
+      "type": "link",
+      "weight": 2.0
+    },
+    {
+      "source": "/posts/learning/trigonometry-learning-guide/",
       "target": "/posts/learning/economic-thinking/",
       "type": "link",
       "weight": 2.0
@@ -4585,12 +4619,6 @@
     {
       "source": "/posts/learning/trigonometry-learning-guide/",
       "target": "/posts/systems-thinking/outward-and-inward/",
-      "type": "link",
-      "weight": 2.0
-    },
-    {
-      "source": "/posts/learning/trigonometry-learning-guide/",
-      "target": "/posts/learning/2026-05-01-learning-as-kernel-reconstruction/",
       "type": "link",
       "weight": 2.0
     },
@@ -4734,7 +4762,19 @@
     },
     {
       "source": "/posts/era-observation/2026-12-10-meditations-on-moloch/",
+      "target": "/posts/systems-thinking/2026-07-23-deepseek-watershed/",
+      "type": "link",
+      "weight": 2.0
+    },
+    {
+      "source": "/posts/era-observation/2026-12-10-meditations-on-moloch/",
       "target": "/posts/era-observation/2026-12-08-how-to-save-science/",
+      "type": "link",
+      "weight": 2.0
+    },
+    {
+      "source": "/posts/era-observation/2026-12-10-meditations-on-moloch/",
+      "target": "/posts/learning/2026-05-01-learning-as-kernel-reconstruction/",
       "type": "link",
       "weight": 2.0
     },
@@ -4747,18 +4787,6 @@
     {
       "source": "/posts/era-observation/2026-12-10-meditations-on-moloch/",
       "target": "/posts/era-observation/2026-09-02-trust-origin/",
-      "type": "link",
-      "weight": 2.0
-    },
-    {
-      "source": "/posts/era-observation/2026-12-10-meditations-on-moloch/",
-      "target": "/posts/systems-thinking/2026-07-23-deepseek-watershed/",
-      "type": "link",
-      "weight": 2.0
-    },
-    {
-      "source": "/posts/era-observation/2026-12-10-meditations-on-moloch/",
-      "target": "/posts/learning/2026-05-01-learning-as-kernel-reconstruction/",
       "type": "link",
       "weight": 2.0
     },
@@ -4824,12 +4852,6 @@
     },
     {
       "source": "/posts/era-observation/2026-12-08-is-it-the-phones/",
-      "target": "/posts/systems-thinking/outward-and-inward/",
-      "type": "link",
-      "weight": 2.0
-    },
-    {
-      "source": "/posts/era-observation/2026-12-08-is-it-the-phones/",
       "target": "/posts/era-observation/2026-12-08-singapore-strategies/",
       "type": "link",
       "weight": 2.0
@@ -4837,6 +4859,12 @@
     {
       "source": "/posts/era-observation/2026-12-08-is-it-the-phones/",
       "target": "/posts/era-observation/2026-12-08-how-to-save-science/",
+      "type": "link",
+      "weight": 2.0
+    },
+    {
+      "source": "/posts/era-observation/2026-12-08-is-it-the-phones/",
+      "target": "/posts/systems-thinking/outward-and-inward/",
       "type": "link",
       "weight": 2.0
     },
@@ -4878,13 +4906,13 @@
     },
     {
       "source": "/en/posts/era-observation/2026-09-02-trust-ethics/",
-      "target": "/posts/era-observation/2026-08-31-trust-crisis-group-side/",
+      "target": "/posts/era-observation/2026-09-02-trust-origin/",
       "type": "link",
       "weight": 2.0
     },
     {
       "source": "/en/posts/era-observation/2026-09-02-trust-ethics/",
-      "target": "/posts/era-observation/2026-09-02-trust-origin/",
+      "target": "/posts/era-observation/2026-08-31-trust-crisis-group-side/",
       "type": "link",
       "weight": 2.0
     },
@@ -4920,13 +4948,13 @@
     },
     {
       "source": "/posts/era-observation/2026-12-08-singapore-strategies/",
-      "target": "/posts/era-observation/2026-12-08-how-to-save-science/",
+      "target": "/posts/era-observation/2026-12-08-is-it-the-phones/",
       "type": "link",
       "weight": 2.0
     },
     {
       "source": "/posts/era-observation/2026-12-08-singapore-strategies/",
-      "target": "/posts/era-observation/2026-12-08-is-it-the-phones/",
+      "target": "/posts/era-observation/2026-12-08-how-to-save-science/",
       "type": "link",
       "weight": 2.0
     },
@@ -5028,13 +5056,13 @@
     },
     {
       "source": "/posts/era-observation/2026-09-07-pseudo-demand/",
-      "target": "/posts/era-observation/2026-09-03-trust-ethics-addendum/",
+      "target": "/posts/era-observation/2026-09-02-trust-origin/",
       "type": "link",
       "weight": 2.0
     },
     {
       "source": "/posts/era-observation/2026-09-07-pseudo-demand/",
-      "target": "/posts/era-observation/2026-09-02-trust-origin/",
+      "target": "/posts/era-observation/2026-09-03-trust-ethics-addendum/",
       "type": "link",
       "weight": 2.0
     },
@@ -5076,13 +5104,13 @@
     },
     {
       "source": "/posts/era-observation/2026-12-10-age-of-average/",
-      "target": "/posts/era-observation/2026-09-07-pseudo-demand/",
+      "target": "/posts/systems-thinking/soul-index-reconstruction-in-system-noise/",
       "type": "link",
       "weight": 2.0
     },
     {
       "source": "/posts/era-observation/2026-12-10-age-of-average/",
-      "target": "/posts/systems-thinking/soul-index-reconstruction-in-system-noise/",
+      "target": "/posts/learning/2026-05-01-learning-as-kernel-reconstruction/",
       "type": "link",
       "weight": 2.0
     },
@@ -5094,7 +5122,7 @@
     },
     {
       "source": "/posts/era-observation/2026-12-10-age-of-average/",
-      "target": "/posts/learning/2026-05-01-learning-as-kernel-reconstruction/",
+      "target": "/posts/era-observation/2026-09-07-pseudo-demand/",
       "type": "link",
       "weight": 2.0
     },
@@ -5130,7 +5158,7 @@
     },
     {
       "source": "/en/posts/era-observation/2026-09-03-trust-ethics-addendum/",
-      "target": "/posts/era-observation/2026-08-31-trust-crisis-group-side/",
+      "target": "/posts/era-observation/2026-09-02-trust-ethics/",
       "type": "link",
       "weight": 2.0
     },
@@ -5142,7 +5170,7 @@
     },
     {
       "source": "/en/posts/era-observation/2026-09-03-trust-ethics-addendum/",
-      "target": "/posts/era-observation/2026-09-02-trust-ethics/",
+      "target": "/posts/era-observation/2026-08-31-trust-crisis-group-side/",
       "type": "link",
       "weight": 2.0
     },
@@ -5178,7 +5206,7 @@
     },
     {
       "source": "/posts/era-observation/2026-12-08-how-to-save-science/",
-      "target": "/posts/era-observation/2026-12-08-singapore-strategies/",
+      "target": "/posts/learning/2026-05-01-learning-as-kernel-reconstruction/",
       "type": "link",
       "weight": 2.0
     },
@@ -5190,7 +5218,7 @@
     },
     {
       "source": "/posts/era-observation/2026-12-08-how-to-save-science/",
-      "target": "/posts/learning/2026-05-01-learning-as-kernel-reconstruction/",
+      "target": "/posts/era-observation/2026-12-08-singapore-strategies/",
       "type": "link",
       "weight": 2.0
     },
@@ -5232,13 +5260,13 @@
     },
     {
       "source": "/posts/era-observation/2026-09-03-trust-ethics-addendum/",
-      "target": "/posts/era-observation/2026-09-02-trust-ethics/",
+      "target": "/posts/era-observation/2026-09-02-trust-origin/",
       "type": "link",
       "weight": 2.0
     },
     {
       "source": "/posts/era-observation/2026-09-03-trust-ethics-addendum/",
-      "target": "/posts/era-observation/2026-09-02-trust-origin/",
+      "target": "/posts/era-observation/2026-09-02-trust-ethics/",
       "type": "link",
       "weight": 2.0
     },
@@ -5297,14 +5325,56 @@
       "weight": 0.8
     },
     {
+      "source": "/posts/era-observation/2026-12-12-our-vital-systems/",
+      "target": "/posts/era-observation/2026-12-08-singapore-strategies/",
+      "type": "link",
+      "weight": 2.0
+    },
+    {
+      "source": "/posts/era-observation/2026-12-12-our-vital-systems/",
+      "target": "/posts/era-observation/2026-12-10-meditations-on-moloch/",
+      "type": "link",
+      "weight": 2.0
+    },
+    {
+      "source": "/posts/era-observation/2026-12-12-our-vital-systems/",
+      "target": "/posts/era-observation/2026-12-08-how-to-save-science/",
+      "type": "link",
+      "weight": 2.0
+    },
+    {
+      "source": "/posts/era-observation/2026-12-12-our-vital-systems/",
+      "target": "tag:生态系统",
+      "type": "tag-link",
+      "weight": 0.8
+    },
+    {
+      "source": "/posts/era-observation/2026-12-12-our-vital-systems/",
+      "target": "tag:系统思维",
+      "type": "tag-link",
+      "weight": 0.8
+    },
+    {
+      "source": "/posts/era-observation/2026-12-12-our-vital-systems/",
+      "target": "tag:时代观察",
+      "type": "tag-link",
+      "weight": 0.8
+    },
+    {
+      "source": "/posts/era-observation/2026-12-12-our-vital-systems/",
+      "target": "tag:认知成长",
+      "type": "tag-link",
+      "weight": 0.8
+    },
+    {
       "source": "/en/posts/era-observation/2026-09-07-pseudo-demand/",
-      "target": "/posts/era-observation/2026-09-03-trust-ethics-addendum/",
+      "target": "/posts/era-observation/2026-09-02-trust-origin/",
       "type": "link",
       "weight": 2.0
     },
     {
       "source": "/en/posts/era-observation/2026-09-07-pseudo-demand/",
-      "target": "/posts/era-observation/2026-09-02-trust-origin/",
+      "target": "/posts/era-observation/2026-09-03-trust-ethics-addendum/",
       "type": "link",
       "weight": 2.0
     },
@@ -5428,16 +5498,6 @@
         "type": "link"
       }
     ],
-    "/posts/tooling/construction-documents-rebirth/": [
-      {
-        "sourceUrl": "/posts/tooling/ai-audit-ai/",
-        "sourceTitle": "AI审AI",
-        "sourceSection": "效率工具",
-        "sourceDate": "2026-06-10",
-        "excerpt": "…I：设计中的第四道关，多Agent协作做业务逻辑终审，当天未跑。同一套四件套在《施工组织设计的重生》里也用过，那次 Cre…",
-        "type": "link"
-      }
-    ],
     "/posts/systems-thinking/ai-no-means-yes/": [
       {
         "sourceUrl": "/posts/tooling/ai-audit-ai/",
@@ -5448,6 +5508,16 @@
         "type": "link"
       }
     ],
+    "/posts/tooling/construction-documents-rebirth/": [
+      {
+        "sourceUrl": "/posts/tooling/ai-audit-ai/",
+        "sourceTitle": "AI审AI",
+        "sourceSection": "效率工具",
+        "sourceDate": "2026-06-10",
+        "excerpt": "…I：设计中的第四道关，多Agent协作做业务逻辑终审，当天未跑。同一套四件套在《施工组织设计的重生》里也用过，那次 Cre…",
+        "type": "link"
+      }
+    ],
     "/posts/systems-thinking/inner-civilization-cognition/": [
       {
         "sourceUrl": "/posts/tooling/tool-sovereignty-occams-razor/",
@@ -5455,34 +5525,6 @@
         "sourceSection": "效率工具",
         "sourceDate": "2026-05-18",
         "excerpt": "…术问题。这是一个系统性问题。\n\n二、深潜：被“标准化”驯服的创作者\n\n从“内在文明”框架来看…",
-        "type": "link"
-      }
-    ],
-    "/posts/learning/economic-thinking/": [
-      {
-        "sourceUrl": "/posts/learning/trigonometry-learning-guide/",
-        "sourceTitle": "圆上的指针：为什么你不需要记住三角函数，却能用它解决一切",
-        "sourceSection": "认知成长",
-        "sourceDate": "2026-05-03",
-        "excerpt": "…-learning-as-kernel-reconstruction/)\n- 《经济学思维》\n- [《人生的向外与向内》](/posts/…",
-        "type": "link"
-      }
-    ],
-    "/posts/systems-thinking/outward-and-inward/": [
-      {
-        "sourceUrl": "/posts/learning/trigonometry-learning-guide/",
-        "sourceTitle": "圆上的指针：为什么你不需要记住三角函数，却能用它解决一切",
-        "sourceSection": "认知成长",
-        "sourceDate": "2026-05-03",
-        "excerpt": "…(/posts/learning/economic-thinking/)\n- 《人生的向外与向内》",
-        "type": "link"
-      },
-      {
-        "sourceUrl": "/posts/era-observation/2026-12-08-is-it-the-phones/",
-        "sourceTitle": "真的是手机造成的吗？——读 Boston Review《Is It the Phones?》",
-        "sourceSection": "时代观察",
-        "sourceDate": "2026-12-08",
-        "excerpt": "…题。\n\n别忘了，禁令本身也有代价：算上代价，再决定。\n\n相关阅读\n\n- 《人生的向外与向内》——注意力向外还是向内\n-…",
         "type": "link"
       }
     ],
@@ -5520,6 +5562,44 @@
         "type": "link"
       }
     ],
+    "/posts/learning/economic-thinking/": [
+      {
+        "sourceUrl": "/posts/learning/trigonometry-learning-guide/",
+        "sourceTitle": "圆上的指针：为什么你不需要记住三角函数，却能用它解决一切",
+        "sourceSection": "认知成长",
+        "sourceDate": "2026-05-03",
+        "excerpt": "…-learning-as-kernel-reconstruction/)\n- 《经济学思维》\n- [《人生的向外与向内》](/posts/…",
+        "type": "link"
+      }
+    ],
+    "/posts/systems-thinking/outward-and-inward/": [
+      {
+        "sourceUrl": "/posts/learning/trigonometry-learning-guide/",
+        "sourceTitle": "圆上的指针：为什么你不需要记住三角函数，却能用它解决一切",
+        "sourceSection": "认知成长",
+        "sourceDate": "2026-05-03",
+        "excerpt": "…(/posts/learning/economic-thinking/)\n- 《人生的向外与向内》",
+        "type": "link"
+      },
+      {
+        "sourceUrl": "/posts/era-observation/2026-12-08-is-it-the-phones/",
+        "sourceTitle": "真的是手机造成的吗？——读 Boston Review《Is It the Phones?》",
+        "sourceSection": "时代观察",
+        "sourceDate": "2026-12-08",
+        "excerpt": "…题。\n\n别忘了，禁令本身也有代价：算上代价，再决定。\n\n相关阅读\n\n- 《人生的向外与向内》——注意力向外还是向内\n-…",
+        "type": "link"
+      }
+    ],
+    "/posts/systems-thinking/2026-07-23-deepseek-watershed/": [
+      {
+        "sourceUrl": "/posts/era-observation/2026-12-10-meditations-on-moloch/",
+        "sourceTitle": "大家都想停手，却没人能先停手——读 Slate Star Codex《Meditations on Moloch》",
+        "sourceSection": "时代观察",
+        "sourceDate": "2026-12-10",
+        "excerpt": "…ust-crisis-group-side/)——从个人经验走向群体视角\n- 《DeepSeek 分水岭》——技…",
+        "type": "link"
+      }
+    ],
     "/posts/era-observation/2026-12-08-how-to-save-science/": [
       {
         "sourceUrl": "/posts/era-observation/2026-12-10-meditations-on-moloch/",
@@ -5543,6 +5623,14 @@
         "sourceSection": "时代观察",
         "sourceDate": "2026-12-08",
         "excerpt": "…-it-the-phones/)——道德恐慌也是一笔\"花大钱买安心\"的账\n- 《科学不只是赚钱的工具》——公…",
+        "type": "link"
+      },
+      {
+        "sourceUrl": "/posts/era-observation/2026-12-12-our-vital-systems/",
+        "sourceTitle": "世界靠生态系统运转，可多数国家说不清自己有什么——读 Aeon《Our vital systems》",
+        "sourceSection": "时代观察",
+        "sourceDate": "2026-12-12",
+        "excerpt": "…-on-moloch/)——没人盘点、没人记账时，竞争会把系统一点点磨掉\n- 《科学不只是赚钱的工具，更是民主的前提》——共…",
         "type": "link"
       }
     ],
@@ -5662,16 +5750,6 @@
         "type": "link"
       }
     ],
-    "/posts/systems-thinking/2026-07-23-deepseek-watershed/": [
-      {
-        "sourceUrl": "/posts/era-observation/2026-12-10-meditations-on-moloch/",
-        "sourceTitle": "大家都想停手，却没人能先停手——读 Slate Star Codex《Meditations on Moloch》",
-        "sourceSection": "时代观察",
-        "sourceDate": "2026-12-10",
-        "excerpt": "…ust-crisis-group-side/)——从个人经验走向群体视角\n- 《DeepSeek 分水岭》——技…",
-        "type": "link"
-      }
-    ],
     "/posts/era-observation/2026-12-08-singapore-strategies/": [
       {
         "sourceUrl": "/posts/era-observation/2026-12-08-is-it-the-phones/",
@@ -5687,6 +5765,14 @@
         "sourceSection": "时代观察",
         "sourceDate": "2026-12-08",
         "excerpt": "…谁受益——成果最后是谁的？专利归谁，钱归谁？\n\n相关阅读\n\n- 《新加坡的两种安全战略》——…",
+        "type": "link"
+      },
+      {
+        "sourceUrl": "/posts/era-observation/2026-12-12-our-vital-systems/",
+        "sourceTitle": "世界靠生态系统运转，可多数国家说不清自己有什么——读 Aeon《Our vital systems》",
+        "sourceSection": "时代观察",
+        "sourceDate": "2026-12-12",
+        "excerpt": "…预算里的一行、日程里的一格、房间里一个替它说话的人。\n\n相关阅读\n\n- 《新加坡的两种安全战略：水成功了，食物没成》——…",
         "type": "link"
       }
     ],
@@ -5786,6 +5872,16 @@
         "type": "link"
       }
     ],
+    "/posts/systems-thinking/soul-index-reconstruction-in-system-noise/": [
+      {
+        "sourceUrl": "/posts/era-observation/2026-12-10-age-of-average/",
+        "sourceTitle": "全世界的东西为什么越长越像？——读 Alex Murrell《The Age of Average》",
+        "sourceSection": "时代观察",
+        "sourceDate": "2026-12-10",
+        "excerpt": "…nel-reconstruction/)——把碎片信息变成自己的知识结构\n- [《在系统的噪音中，重构灵魂的索引》](/posts/systems-thinking/soul-index-reconstruction-in-syste…",
+        "type": "link"
+      }
+    ],
     "/posts/era-observation/2026-09-07-pseudo-demand/": [
       {
         "sourceUrl": "/posts/era-observation/2026-12-10-age-of-average/",
@@ -5796,13 +5892,13 @@
         "type": "link"
       }
     ],
-    "/posts/systems-thinking/soul-index-reconstruction-in-system-noise/": [
+    "/posts/era-observation/2026-12-10-meditations-on-moloch/": [
       {
-        "sourceUrl": "/posts/era-observation/2026-12-10-age-of-average/",
-        "sourceTitle": "全世界的东西为什么越长越像？——读 Alex Murrell《The Age of Average》",
+        "sourceUrl": "/posts/era-observation/2026-12-12-our-vital-systems/",
+        "sourceTitle": "世界靠生态系统运转，可多数国家说不清自己有什么——读 Aeon《Our vital systems》",
         "sourceSection": "时代观察",
-        "sourceDate": "2026-12-10",
-        "excerpt": "…nel-reconstruction/)——把碎片信息变成自己的知识结构\n- [《在系统的噪音中，重构灵魂的索引》](/posts/systems-thinking/soul-index-reconstruction-in-syste…",
+        "sourceDate": "2026-12-12",
+        "excerpt": "…trategies/)——水和食物都是生态系统服务，新加坡的账算对了一半\n- 《大家都想停手，却没人能先停手——读〈Meditations on Moloch〉》—…",
         "type": "link"
       }
     ],
@@ -8645,14 +8741,14 @@
         ]
       },
       {
-        "url": "/posts/learning/economic-thinking/",
-        "title": "经济学思维：看清世界的另一双眼睛",
-        "section": "认知成长",
-        "date": "2026-06-12",
+        "url": "/posts/era-observation/2026-12-12-our-vital-systems/",
+        "title": "世界靠生态系统运转，可多数国家说不清自己有什么——读 Aeon《Our vital systems》",
+        "section": "时代观察",
+        "date": "2026-12-12",
         "tags": [
-          "经济学",
-          "思维",
-          "认知"
+          "生态系统",
+          "系统思维",
+          "时代观察"
         ]
       }
     ],
@@ -8797,6 +8893,17 @@
     ],
     "/posts/era-observation/2026-12-10-meditations-on-moloch/": [
       {
+        "url": "/posts/era-observation/2026-12-12-our-vital-systems/",
+        "title": "世界靠生态系统运转，可多数国家说不清自己有什么——读 Aeon《Our vital systems》",
+        "section": "时代观察",
+        "date": "2026-12-12",
+        "tags": [
+          "生态系统",
+          "系统思维",
+          "时代观察"
+        ]
+      },
+      {
         "url": "/posts/era-observation/2026-09-08-hidden-poverty/",
         "title": "托底之后：为什么“脱贫”不等于“富起来”",
         "section": "时代观察",
@@ -8827,17 +8934,6 @@
           "手机",
           "社交媒体",
           "道德恐慌"
-        ]
-      },
-      {
-        "url": "/posts/era-observation/2026-12-08-singapore-strategies/",
-        "title": "新加坡的两种安全战略：水成功了，食物没成——读 Aeon《The Singapore strategies》",
-        "section": "时代观察",
-        "date": "2026-12-08",
-        "tags": [
-          "新加坡",
-          "粮食安全",
-          "水安全"
         ]
       }
     ],
@@ -9390,6 +9486,52 @@
           "pseudo-demand",
           "consumerism",
           "Marcuse"
+        ]
+      }
+    ],
+    "/posts/era-observation/2026-12-12-our-vital-systems/": [
+      {
+        "url": "/posts/era-observation/2026-12-10-meditations-on-moloch/",
+        "title": "大家都想停手，却没人能先停手——读 Slate Star Codex《Meditations on Moloch》",
+        "section": "时代观察",
+        "date": "2026-12-10",
+        "tags": [
+          "协调",
+          "系统思维",
+          "信任"
+        ]
+      },
+      {
+        "url": "/posts/era-observation/2026-09-08-hidden-poverty/",
+        "title": "托底之后：为什么“脱贫”不等于“富起来”",
+        "section": "时代观察",
+        "date": "2026-09-08",
+        "tags": [
+          "隐性贫困",
+          "脱贫攻坚",
+          "消费主义"
+        ]
+      },
+      {
+        "url": "/posts/era-observation/2026-08-31-trust-crisis-group-side/",
+        "title": "个体在换货币,群体在等重铸:信任危机 · 群体侧观察",
+        "section": "时代观察",
+        "date": "2026-08-31",
+        "tags": [
+          "信任危机",
+          "社会观察",
+          "时代观察"
+        ]
+      },
+      {
+        "url": "/posts/era-observation/2026-12-08-is-it-the-phones/",
+        "title": "真的是手机造成的吗？——读 Boston Review《Is It the Phones?》",
+        "section": "时代观察",
+        "date": "2026-12-08",
+        "tags": [
+          "手机",
+          "社交媒体",
+          "道德恐慌"
         ]
       }
     ],
