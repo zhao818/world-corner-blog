@@ -955,15 +955,20 @@
         if (!race || race.locked || race.pendingAnswer) return;
         root.MathSound.tap();
         var key = btn.getAttribute('data-pkey');
-        var val = root.MathEngine.nextKeypadValue(String(race.userAnswer || ''), key, 16);
+        var q = race.questions[race.seq];
+        var val = root.MathEngine.nextKeypadValue(String(race.userAnswer || ''), key, 15, q);
         race.userAnswer = val;
+        var unit = $('pq-keypad-display').querySelector('.keypad-unit');
+        if (unit) unit.hidden = val.endsWith('%');
         var disp = $('pq-keypad-display');
         var textEl = $('pq-keypad-value');
         if (disp && textEl) {
           disp.classList.toggle('empty', !val);
           root.MathEngine.renderKeypadValue(textEl, val || '请点击下方数字输入');
         }
-        $('btn-pq-submit').disabled = !root.MathEngine.keypadValueReady(val);
+        var issue = root.MathEngine.keypadIssue(val, q);
+        $('pq-keypad-note').textContent = val ? issue : '';
+        $('btn-pq-submit').disabled = !!issue;
       });
     });
   }
@@ -1202,6 +1207,12 @@
           '<span id="pq-keypad-value">请用下方数字小键盘输入</span>' +
           (q.unit ? '<span class="keypad-unit">' + esc(q.unit) + '</span>' : '') +
         '</div>';
+      var note = document.createElement('div');
+      note.id = 'pq-keypad-note';
+      note.className = 'keypad-note';
+      note.setAttribute('role', 'status');
+      wrap.appendChild(note);
+      root.MathEngine.configureKeypad($('pq-keypad'), 'data-pkey', q);
       box.appendChild(wrap);
       return;
     }
@@ -1280,6 +1291,10 @@
         var zone = $('pq-blocks-zone');
         var bank = $('pq-blocks-bank');
         var picked = race.userAnswer;
+        var required = q.answerOrder ? q.answerOrder.length : q.chips.length;
+        var progress = document.createElement('div');
+        progress.className = 'step-progress';
+        progress.textContent = '已选 ' + picked.length + ' / ' + required + '，点已选项可撤回';
         zone.innerHTML = picked.length ? '' : '<div class="blocks-placeholder">按顺序点击下方步骤块 👇</div>';
         picked.forEach(function (cid, idx) {
           var chip = q.chips.find(function (c) { return c.id === cid; });
@@ -1295,6 +1310,7 @@
           });
           zone.appendChild(btn);
         });
+        zone.appendChild(progress);
         bank.innerHTML = '';
         q.chips.forEach(function (chip) {
           var used = picked.indexOf(chip.id) !== -1;
@@ -1302,7 +1318,7 @@
           btn.type = 'button';
           btn.className = 'step-chip' + (used ? ' used' : '');
           btn.innerHTML = chipLabelHtml(chip);
-          btn.disabled = used;
+          btn.disabled = used || picked.length >= required;
           btn.addEventListener('click', function () {
             if (race.locked || race.pendingAnswer || used) return;
             root.MathSound.tap();
@@ -1313,7 +1329,7 @@
         });
         root.MathEngine.typesetFractions(zone);
         root.MathEngine.typesetFractions(bank);
-        $('btn-pq-submit').disabled = picked.length === 0;
+        $('btn-pq-submit').disabled = picked.length !== required;
       };
       renderBlocks();
     }
@@ -1321,10 +1337,11 @@
 
   function submitPartyAnswer(isTimeout) {
     if (!race || race.locked || race.ended) return;
+    var q = race.questions[race.seq];
+    if (!isTimeout && !race.pendingAnswer && q.type === 'keypad' &&
+        !root.MathEngine.keypadValueReady(race.userAnswer, q)) return;
     race.locked = true;
     clearInterval(race.qTimerId);
-
-    var q = race.questions[race.seq];
     var elapsedMs = Math.max(50, Date.now() - race.qStartAt);
     var seconds = isTimeout ? (root.MathPartyScoring.TIME_LIMIT[q.type] || 12) : Number((elapsedMs / 1000).toFixed(2));
     var active = race;
@@ -1337,7 +1354,7 @@
         payload: {
           seq: answeredSeq,
           requestId: 'r_' + answeredSeq + '_' + Date.now(),
-          answer: isTimeout ? null : root.MathEngine.answerForTransport(active.userAnswer),
+          answer: isTimeout ? null : root.MathEngine.answerForTransport(active.userAnswer, q),
           elapsedMs: isTimeout ? 99999 : elapsedMs
         },
       };

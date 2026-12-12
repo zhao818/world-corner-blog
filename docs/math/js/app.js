@@ -1881,6 +1881,12 @@
           '<span id="keypad-value">' + escapeHtml(q.placeholder || '请用下方数学小键盘输入') + '</span>' +
           (q.unit ? '<span class="keypad-unit">' + escapeHtml(q.unit) + '</span>' : '') +
         '</div>';
+      var note = document.createElement('div');
+      note.id = 'keypad-note';
+      note.className = 'keypad-note';
+      note.setAttribute('role', 'status');
+      wrap.appendChild(note);
+      global.MathEngine.configureKeypad($('math-keypad'), 'data-key', q);
       box.appendChild(wrap);
       return;
     }
@@ -2192,6 +2198,10 @@
         var zone = $('blocks-answer-zone');
         var bank = $('blocks-bank');
         var picked = session.userAnswer;
+        var required = q.answerOrder.length;
+        var progress = document.createElement('div');
+        progress.className = 'step-progress';
+        progress.textContent = '已选 ' + picked.length + ' / ' + required + '，点已选项可撤回';
 
         if (picked.length === 0) {
           zone.innerHTML = '<div class="blocks-placeholder">' + (q.zonePrompt || '按正确解题顺序，依次点击下方步骤块 👇') + '</div>';
@@ -2214,6 +2224,7 @@
           });
         }
 
+        zone.appendChild(progress);
         bank.innerHTML = '';
         q.chips.forEach(function (chip) {
           var used = picked.indexOf(chip.id) !== -1;
@@ -2221,6 +2232,7 @@
           btn.type = 'button';
           btn.className = 'step-chip' + (used ? ' used' : '');
           btn.innerHTML = chip.labelHtml;
+          btn.disabled = used || picked.length >= required;
           btn.addEventListener('click', function () {
             if (session.checked || used) return;
             Sound.tap();
@@ -2232,7 +2244,7 @@
 
         global.MathEngine.typesetFractions(zone);
         global.MathEngine.typesetFractions(bank);
-        $('btn-check-answer').disabled = (picked.length < q.answerOrder.length);
+        $('btn-check-answer').disabled = picked.length !== required;
       }
 
       renderBlocks();
@@ -2243,11 +2255,16 @@
   function handleKeypadPress(key) {
     if (!session || session.checked || !session.currentQ || session.currentQ.type !== 'keypad') return;
     Sound.tap();
-    var cur = global.MathEngine.nextKeypadValue(String(session.userAnswer || ''), key, 12);
+    var cur = global.MathEngine.nextKeypadValue(String(session.userAnswer || ''), key, 15, session.currentQ);
     session.userAnswer = cur;
     var disp = $('keypad-display');
     var valEl = $('keypad-value');
     if (!disp || !valEl) return;
+    var unit = disp.querySelector && disp.querySelector('.keypad-unit');
+    if (unit) unit.hidden = cur.endsWith('%');
+    var issue = global.MathEngine.keypadIssue(cur, session.currentQ);
+    var note = $('keypad-note');
+    if (note) note.textContent = cur ? issue : '';
     if (cur.length === 0) {
       disp.classList.add('empty');
       valEl.textContent = session.currentQ.placeholder || '请用下方数学小键盘输入';
@@ -2255,7 +2272,7 @@
     } else {
       disp.classList.remove('empty');
       global.MathEngine.renderKeypadValue(valEl, cur);
-      $('btn-check-answer').disabled = !global.MathEngine.keypadValueReady(cur);
+      $('btn-check-answer').disabled = !!issue;
     }
   }
 
@@ -2264,6 +2281,7 @@
     if (!session || session.checked || !session.currentQ) return;
     var q = session.currentQ;
     var res = global.MathEngine.checkAnswer(q, session.userAnswer);
+    if (res.invalid) return;
     session.checked = true;
     if (session.mode === 'review') session.reviewAnswered += 1;
     var independent = !q._isRetry && !session.questionAssisted;
@@ -2586,7 +2604,7 @@
       'js/party/vo.js?v=20261202p2',
       'js/party/ai-eggs.js?v=20261202p2',
       'js/party/api.js?v=20261202p2',
-      'js/party/party-app.js?v=math-20261207-keypad2'
+      'js/party/party-app.js?v=math-20261212-grade1'
     ];
     partyLoaderPromise = files.reduce(function (chain, src) {
       return chain.then(function () {
