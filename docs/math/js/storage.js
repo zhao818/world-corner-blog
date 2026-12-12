@@ -193,6 +193,7 @@
     var base = defaultState();
     if (!raw || typeof raw !== 'object') return base;
     var merged = Object.assign(base, raw);
+    merged.bestStreak = Math.max(Number(raw.bestStreak)||0, Number(raw.streak)||0);
     merged.completed = raw.completed && typeof raw.completed === 'object' ? raw.completed : {};
     // Older builds could overwrite stars when replaying a level at a lower score.
     // Repair them from the saved best result without granting new clears or XP.
@@ -268,6 +269,7 @@
       var gap = diffDays(state.lastStudyDate, today);
       state.streak = gap === 1 ? state.streak + 1 : 1;
     }
+    state.bestStreak = Math.max(state.bestStreak||0, state.streak);
     state.lastStudyDate = today;
   }
 
@@ -526,6 +528,7 @@
       var local = state;
 
       // XP 取更高值；连击取有效最新日期与更高连击
+      local.bestStreak = Math.max(local.bestStreak||0,remote.bestStreak||0,local.streak||0,remote.streak||0);
       local.xp = Math.max(Number(local.xp) || 0, Number(remote.xp) || 0);
       if (Study) local.studyMembership = Study.merge(local.studyMembership,remote.studyMembership);
       if (remote.lastStudyDate && (!local.lastStudyDate || remote.lastStudyDate > local.lastStudyDate)) {

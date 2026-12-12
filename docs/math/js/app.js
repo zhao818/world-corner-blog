@@ -273,7 +273,6 @@
 
     // 段位与联赛状态
     var rankInfo = W.getRankInfo(st.xp);
-    var league = W.getLeagueStandings(st);
     var curSkinId = (st.settings && st.settings.mapSkin) || 'ascend';
     var skin = W.getSkin(curSkinId);
 
@@ -281,7 +280,7 @@
     $('hero-rank-name').textContent = rankInfo.current.name + ' · ' + rankInfo.current.realm;
     $('hero-rank-emblem').innerHTML = W.rankEmblemSvg(rankInfo.current);
     $('hero-rank-motto').textContent = rankInfo.current.motto;
-    $('btn-hero-league').textContent = '🏆 第 ' + league.myRank + ' 名';
+    $('btn-hero-league').textContent = '🏆 真人榜';
     $('hero-rank-fill').style.width = rankInfo.progressPct + '%';
     $('hero-rank-next').textContent = rankInfo.next
       ? ('距' + rankInfo.next.name + '还差 ' + rankInfo.xpToNext + ' 点经验')
@@ -630,26 +629,8 @@
   function renderLeagueTab() {
     var W = global.MathWorld;
     var st = Storage.get();
-    var league = W.getLeagueStandings(st);
-    var rankInfo = league.rankInfo;
-
-    $('league-my-tier-tag').textContent = '当前：' + rankInfo.current.name + ' · ' + rankInfo.current.realm;
-    $('league-title').textContent = league.leagueName;
-    $('league-my-rank').textContent = '#' + league.myRank;
-
-    var tipBar = $('league-tip-bar');
-    if (league.myRank === 1) {
-      tipBar.className = 'league-tip-bar promo';
-      tipBar.textContent = '👑 你正领跑本组第 1 名！继续保持即可强势晋级下一段位！';
-    } else if (league.inPromotionZone) {
-      tipBar.className = 'league-tip-bar promo';
-      tipBar.textContent = '🟢 你已进入前 3 晋级区！再拿 ' + league.xpToOvertake + ' 点经验即可超越「' + league.abovePlayer.name + '」';
-    } else {
-      tipBar.className = 'league-tip-bar';
-      tipBar.textContent = '⚡ 再拿 ' + league.xpToOvertake + ' 点经验即可超越第 ' + (league.myRank - 1) + ' 名「' + league.abovePlayer.name + '」';
-    }
-
-    // 七阶飞升段位阶梯
+    var rankInfo = W.getRankInfo(st.xp);
+    $('league-my-tier-tag').textContent = rankInfo.current.icon+' '+rankInfo.current.name+' · '+st.xp+' 经验';
     $('rank-ladder').innerHTML = W.RANKS.map(function (r) {
       var reached = st.xp >= r.minXp;
       var isCur = r.id === rankInfo.current.id;
@@ -662,31 +643,9 @@
       );
     }).join('');
 
-    // 渲染榜单列表（带前 3 名晋级线）
-    var medals = ['🥇', '🥈', '🥉'];
-    var listHtml = '';
-    league.entries.forEach(function (entry, idx) {
-      var pos = idx + 1;
-      var topCls = pos <= 3 ? (' top-' + pos) : '';
-      var meCls = entry.isMe ? ' is-me' : '';
-      var nameHtml = entry.isMe
-        ? '我 <span class="league-me-tag">当前挑战者</span>'
-        : escapeHtml(entry.name);
-      listHtml +=
-        '<div class="league-row' + topCls + meCls + '">' +
-          '<div class="league-pos">' + (pos <= 3 ? medals[pos - 1] : pos) + '</div>' +
-          '<div class="league-avatar">' + entry.avatar + '</div>' +
-          '<div class="league-user">' +
-            '<div class="league-name">' + nameHtml + '</div>' +
-            '<div class="league-sub">' + escapeHtml(entry.tag) + ' · 🔥 ' + entry.streak + ' 天</div>' +
-          '</div>' +
-          '<div class="league-xp">⚡ ' + entry.xp + ' 点经验</div>' +
-        '</div>';
-      if (pos === 3) {
-        listHtml += '<div class="league-divider">▲ 以上前 3 名进入段位晋级区 ▲</div>';
-      }
+    global.MathLeague.open(function(){
+      return syncMathWithCloud(false);
     });
-    $('league-list').innerHTML = listHtml;
   }
 
   /* ====== 弹窗：单元速览 & 跳关确认 ====== */
@@ -977,6 +936,8 @@
   function renderChapterBadges(C, st) {
     var card = $('chapter-badges-card'), locked = $('chapter-badge-locked');
     var ids = new Set(st.badges);
+    // Some older saves retained boss records without the associated badge IDs.
+    global.MathRewards.catalog(st,'badge').forEach(function(b){if(b.unlocked) ids.add(b.id);});
     var earned = C.BADGES.filter(function (b) { return ids.has(b.id); });
     var pending = C.BADGES.filter(function (b) { return !ids.has(b.id); });
     var signature = C.BADGES.length + ':' + earned.map(function (b) { return b.id; }).join(',');
@@ -1277,6 +1238,7 @@
       try { localStorage.removeItem('wc_math_pending_sync'); } catch (_) {}
       cloudSyncState.lastSyncText = '刚刚已同步';
       renderCloudCard();
+      if (global.MathLeague) global.MathLeague.synced();
       if (!silent) showToast('☁️ 进度已同步到云端！');
       return true;
     } catch (err) {
@@ -1295,6 +1257,7 @@
             renderOutfitOptions();
           }
           renderCloudCard();
+          if (global.MathLeague) global.MathLeague.synced();
           if (!silent) showToast('☁️ 已合并云端与本地进度！');
           return true;
         } catch (_) {}
@@ -1324,7 +1287,7 @@
         }
       }
       cloudSyncState.version = pulled && typeof pulled.version === 'number' ? pulled.version : 0;
-      await pushMathToCloud(!showFeedback);
+      return await pushMathToCloud(!showFeedback);
     } catch (err) {
       if (showFeedback) {
         showToast('云同步失败：' + ((err && err.message) || '请稍后重试'));
@@ -2447,7 +2410,6 @@
     var W = global.MathWorld;
     var beforeXp = Storage.get().xp;
     var beforeRank = W ? W.getRankInfo(beforeXp).current : null;
-    var beforePos = W ? W.getLeagueStandings(Storage.get()).myRank : null;
 
     var elapsed = Date.now() - session.startedAt;
     var acc = session.answeredFirstPass > 0
@@ -2494,13 +2456,9 @@
     pushMathToCloud(true);
 
     var afterRank = W ? W.getRankInfo(Storage.get().xp).current : null;
-    var afterPos = W ? W.getLeagueStandings(Storage.get()).myRank : null;
     var rankUpEl = $('complete-rankup');
     if (beforeRank && afterRank && afterRank.tier > beforeRank.tier) {
       rankUpEl.textContent = '⚔️ 段位飞升！晋级 ' + afterRank.icon + ' ' + afterRank.name + ' · ' + afterRank.realm;
-      rankUpEl.hidden = false;
-    } else if (beforePos && afterPos && afterPos < beforePos) {
-      rankUpEl.textContent = '🚀 联赛排名飙升！第 ' + beforePos + ' 名 → 第 ' + afterPos + ' 名！';
       rankUpEl.hidden = false;
     } else {
       rankUpEl.hidden = true;
@@ -2809,7 +2767,7 @@
       showToast('已连续学习 ' + st.streak + ' 天，每天过 1 关就能续上火苗！');
     });
     $('btn-xp').addEventListener('click', function () {
-      showToast('闯关经验用来升段位、上榜；学习积分另算，用来开通学习会员。');
+      showToast('经验提升个人段位。真人榜按通关和满分计分，学习积分另算。');
     });
     $('btn-hearts').addEventListener('click', function () {
       var st = Storage.get();
@@ -3131,6 +3089,7 @@
     });
     if (global.WorldCornerAuth) {
       global.addEventListener('wc-auth-change', function () {
+        if (activeTab === 'league') renderLeagueTab();
         renderCloudCard();
       });
       global.WorldCornerAuth.getSession().then(function (u) {
