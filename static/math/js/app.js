@@ -114,7 +114,10 @@
   function getNextPlayableLevel() {
     var C = global.MathCurriculum;
     var st = Storage.get();
-    var all = C.getAllLevels();
+    var all = C.getAllLevels().filter(function (level) {
+      var course = C.getCourseOfLevel(level.id);
+      return !course || !course.optional;
+    });
     var furthest = -1;
     var i;
     for (i = 0; i < all.length; i++) if (st.completed[all[i].id]) furthest = i;
@@ -161,7 +164,7 @@
     var st = Storage.get();
     var rail = $('course-rail');
     if (!rail) return;
-    rail.innerHTML = C.COURSES.map(function (course) {
+    rail.innerHTML = C.COURSES.filter(function (c) { return !c.optional || c.id === activeId; }).map(function (course) {
       var levels = unitsOfCourse(course.id).reduce(function (a, u) { return a.concat(u.levels); }, []);
       var done = levels.filter(function (l) { return !!st.completed[l.id]; }).length;
       var cls = 'course-chip' + (course.id === activeId ? ' active' : '') + (levels.length && done === levels.length ? ' done' : '');
@@ -1742,6 +1745,8 @@
         visEl.innerHTML = les.visualHtml;
         visEl.hidden = false;
         mountPrismInside(visEl);
+        var graph = visEl.querySelector('[data-advanced-graph]');
+        if (graph && global.MathAdvancedExplore) global.MathAdvancedExplore.mountGraph(graph);
       } else {
         visEl.innerHTML = '';
         visEl.hidden = true;
@@ -2630,6 +2635,17 @@
 
   /* ====== 事件绑定与启动 ====== */
   function bindEvents() {
+    var advanced = $('advanced-explore-entry');
+    if (advanced && global.MathAdvancedExplore && global.MathCurriculum.getCourse('advanced') &&
+        global.MathContent.isLoaded('advanced')) {
+      advanced.hidden = false;
+      global.MathAdvancedExplore.bindWarmup(advanced, function () {
+        Storage.setSetting('mapCourse', 'advanced');
+        renderMapTab();
+        var bar = document.querySelector('.map-mode-bar');
+        if (bar && bar.scrollIntoView) bar.scrollIntoView({block:'start'});
+      }, startLevel);
+    }
     if (global.MathScratchpad) global.MathScratchpad.bind($('btn-quiz-scratch'));
     var placementBtn = $('btn-placement-test');
     if (placementBtn && global.MathPlacement) {

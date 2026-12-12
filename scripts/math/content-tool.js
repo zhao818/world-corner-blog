@@ -22,6 +22,7 @@ const TYPES = ['choice', 'keypad', 'visual_bar', 'number_line', 'step_blocks', '
 
 // Explicit whitelist of course modules. Add one line per new js/content/<id>.js.
 const COURSE_FILES = {
+  advanced: () => require('../../static/math/js/content/advanced.js'),
   trig: () => require('../../static/math/js/content/trig.js'),
   alg2: () => require('../../static/math/js/content/alg2.js'),
   bgeo: () => require('../../static/math/js/content/bgeo.js'),
@@ -135,6 +136,7 @@ function build() {
     return {
     id: def.id, slug: def.slug || '', title: def.title, khanRef: def.khanRef || '', khanUrl: def.khanUrl || '',
     order: def.order || 0, realm: def.realm || null,
+    ...(def.optional ? {optional:true} : {}),
     levelCount: def.units.reduce((n, u) => n + u.levels.length, 0),
     units: def.units.map((u) => ({
       id: u.id, khan: u.khan || '', khanTitle: khanTitle[u.khan] || '', icon: u.icon || '', title: u.title, subtitle: u.subtitle || '',
