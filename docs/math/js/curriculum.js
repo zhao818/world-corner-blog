@@ -174,7 +174,7 @@
   units.forEach(function (u) { u.courseId = 'core'; u.levels.forEach(function (l) { l.skills.forEach(function (s) { SKILL_COURSE[s] = 'core'; }); }); });
   (index.courses || []).slice().sort(function (a, b) { return (a.order || 0) - (b.order || 0); }).forEach(function (c, ci) {
     COURSES.push({
-      id: c.id, slug: c.slug || '', title: c.title, order: c.order || 0, realm: c.realm || null,
+      id: c.id, slug: c.slug || '', title: c.title, order: c.order || 0, realm: c.realm || null, optional: c.optional === true,
       khanRef: c.khanRef || '', khanUrl: c.khanUrl || '', levelCount: c.levelCount,
       units: c.units.map(function (u) { return u.id; })
     });
@@ -183,7 +183,7 @@
         id: iu.id, courseId: c.id, order: (ci + 2) * 100 + ui, theme: iu.theme || THEMES[(ci + ui) % THEMES.length],
         badgeId: iu.id + '_badge', title: iu.title, subtitle: iu.subtitle || '', realm: iu.realm || null,
         icon: iu.icon || '', landmarks: iu.landmarks || null, badgeName: iu.badgeName || '',
-        khanRef: (c.khanRef || '可汗中文版') + (iu.khanTitle ? ' · ' + iu.khanTitle : ''),
+        khanRef: c.optional ? '原创选修' : (c.khanRef || '可汗中文版') + (iu.khanTitle ? ' · ' + iu.khanTitle : ''),
         khanUrl: (c.khanUrl || '') + (iu.khan ? '/' + iu.khan : ''),
         levels: iu.levels.map(function (il) {
           il.skills.forEach(function (s) { SKILL_COURSE[s] = c.id; });

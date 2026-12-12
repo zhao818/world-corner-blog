@@ -4354,13 +4354,13 @@
     },
     {
       "source": "/posts/tooling/ai-audit-ai/",
-      "target": "/posts/systems-thinking/ai-no-means-yes/",
+      "target": "/posts/tooling/construction-documents-rebirth/",
       "type": "link",
       "weight": 2.0
     },
     {
       "source": "/posts/tooling/ai-audit-ai/",
-      "target": "/posts/tooling/construction-documents-rebirth/",
+      "target": "/posts/systems-thinking/ai-no-means-yes/",
       "type": "link",
       "weight": 2.0
     },
@@ -4762,19 +4762,13 @@
     },
     {
       "source": "/posts/era-observation/2026-12-10-meditations-on-moloch/",
-      "target": "/posts/systems-thinking/2026-07-23-deepseek-watershed/",
+      "target": "/posts/learning/2026-05-01-learning-as-kernel-reconstruction/",
       "type": "link",
       "weight": 2.0
     },
     {
       "source": "/posts/era-observation/2026-12-10-meditations-on-moloch/",
       "target": "/posts/era-observation/2026-12-08-how-to-save-science/",
-      "type": "link",
-      "weight": 2.0
-    },
-    {
-      "source": "/posts/era-observation/2026-12-10-meditations-on-moloch/",
-      "target": "/posts/learning/2026-05-01-learning-as-kernel-reconstruction/",
       "type": "link",
       "weight": 2.0
     },
@@ -4787,6 +4781,12 @@
     {
       "source": "/posts/era-observation/2026-12-10-meditations-on-moloch/",
       "target": "/posts/era-observation/2026-09-02-trust-origin/",
+      "type": "link",
+      "weight": 2.0
+    },
+    {
+      "source": "/posts/era-observation/2026-12-10-meditations-on-moloch/",
+      "target": "/posts/systems-thinking/2026-07-23-deepseek-watershed/",
       "type": "link",
       "weight": 2.0
     },
@@ -4852,12 +4852,6 @@
     },
     {
       "source": "/posts/era-observation/2026-12-08-is-it-the-phones/",
-      "target": "/posts/era-observation/2026-12-08-singapore-strategies/",
-      "type": "link",
-      "weight": 2.0
-    },
-    {
-      "source": "/posts/era-observation/2026-12-08-is-it-the-phones/",
       "target": "/posts/era-observation/2026-12-08-how-to-save-science/",
       "type": "link",
       "weight": 2.0
@@ -4865,6 +4859,12 @@
     {
       "source": "/posts/era-observation/2026-12-08-is-it-the-phones/",
       "target": "/posts/systems-thinking/outward-and-inward/",
+      "type": "link",
+      "weight": 2.0
+    },
+    {
+      "source": "/posts/era-observation/2026-12-08-is-it-the-phones/",
+      "target": "/posts/era-observation/2026-12-08-singapore-strategies/",
       "type": "link",
       "weight": 2.0
     },
@@ -4900,7 +4900,7 @@
     },
     {
       "source": "/en/posts/era-observation/2026-09-02-trust-ethics/",
-      "target": "/posts/era-observation/2026-09-03-trust-ethics-addendum/",
+      "target": "/posts/era-observation/2026-08-31-trust-crisis-group-side/",
       "type": "link",
       "weight": 2.0
     },
@@ -4912,7 +4912,7 @@
     },
     {
       "source": "/en/posts/era-observation/2026-09-02-trust-ethics/",
-      "target": "/posts/era-observation/2026-08-31-trust-crisis-group-side/",
+      "target": "/posts/era-observation/2026-09-03-trust-ethics-addendum/",
       "type": "link",
       "weight": 2.0
     },
@@ -4948,13 +4948,13 @@
     },
     {
       "source": "/posts/era-observation/2026-12-08-singapore-strategies/",
-      "target": "/posts/era-observation/2026-12-08-is-it-the-phones/",
+      "target": "/posts/era-observation/2026-12-08-how-to-save-science/",
       "type": "link",
       "weight": 2.0
     },
     {
       "source": "/posts/era-observation/2026-12-08-singapore-strategies/",
-      "target": "/posts/era-observation/2026-12-08-how-to-save-science/",
+      "target": "/posts/era-observation/2026-12-08-is-it-the-phones/",
       "type": "link",
       "weight": 2.0
     },
@@ -5104,13 +5104,13 @@
     },
     {
       "source": "/posts/era-observation/2026-12-10-age-of-average/",
-      "target": "/posts/systems-thinking/soul-index-reconstruction-in-system-noise/",
+      "target": "/posts/learning/2026-05-01-learning-as-kernel-reconstruction/",
       "type": "link",
       "weight": 2.0
     },
     {
       "source": "/posts/era-observation/2026-12-10-age-of-average/",
-      "target": "/posts/learning/2026-05-01-learning-as-kernel-reconstruction/",
+      "target": "/posts/era-observation/2026-09-07-pseudo-demand/",
       "type": "link",
       "weight": 2.0
     },
@@ -5122,7 +5122,7 @@
     },
     {
       "source": "/posts/era-observation/2026-12-10-age-of-average/",
-      "target": "/posts/era-observation/2026-09-07-pseudo-demand/",
+      "target": "/posts/systems-thinking/soul-index-reconstruction-in-system-noise/",
       "type": "link",
       "weight": 2.0
     },
@@ -5158,6 +5158,12 @@
     },
     {
       "source": "/en/posts/era-observation/2026-09-03-trust-ethics-addendum/",
+      "target": "/posts/era-observation/2026-08-31-trust-crisis-group-side/",
+      "type": "link",
+      "weight": 2.0
+    },
+    {
+      "source": "/en/posts/era-observation/2026-09-03-trust-ethics-addendum/",
       "target": "/posts/era-observation/2026-09-02-trust-ethics/",
       "type": "link",
       "weight": 2.0
@@ -5165,12 +5171,6 @@
     {
       "source": "/en/posts/era-observation/2026-09-03-trust-ethics-addendum/",
       "target": "/posts/era-observation/2026-09-02-trust-origin/",
-      "type": "link",
-      "weight": 2.0
-    },
-    {
-      "source": "/en/posts/era-observation/2026-09-03-trust-ethics-addendum/",
-      "target": "/posts/era-observation/2026-08-31-trust-crisis-group-side/",
       "type": "link",
       "weight": 2.0
     },
@@ -5254,6 +5254,12 @@
     },
     {
       "source": "/posts/era-observation/2026-09-03-trust-ethics-addendum/",
+      "target": "/posts/era-observation/2026-09-02-trust-ethics/",
+      "type": "link",
+      "weight": 2.0
+    },
+    {
+      "source": "/posts/era-observation/2026-09-03-trust-ethics-addendum/",
       "target": "/posts/era-observation/2026-08-31-trust-crisis-group-side/",
       "type": "link",
       "weight": 2.0
@@ -5261,12 +5267,6 @@
     {
       "source": "/posts/era-observation/2026-09-03-trust-ethics-addendum/",
       "target": "/posts/era-observation/2026-09-02-trust-origin/",
-      "type": "link",
-      "weight": 2.0
-    },
-    {
-      "source": "/posts/era-observation/2026-09-03-trust-ethics-addendum/",
-      "target": "/posts/era-observation/2026-09-02-trust-ethics/",
       "type": "link",
       "weight": 2.0
     },
@@ -5326,13 +5326,13 @@
     },
     {
       "source": "/posts/era-observation/2026-12-12-our-vital-systems/",
-      "target": "/posts/era-observation/2026-12-08-singapore-strategies/",
+      "target": "/posts/era-observation/2026-12-10-meditations-on-moloch/",
       "type": "link",
       "weight": 2.0
     },
     {
       "source": "/posts/era-observation/2026-12-12-our-vital-systems/",
-      "target": "/posts/era-observation/2026-12-10-meditations-on-moloch/",
+      "target": "/posts/era-observation/2026-12-08-singapore-strategies/",
       "type": "link",
       "weight": 2.0
     },
@@ -5416,6 +5416,12 @@
     },
     {
       "source": "/posts/era-observation/2026-09-02-trust-ethics/",
+      "target": "/posts/era-observation/2026-08-31-trust-crisis-group-side/",
+      "type": "link",
+      "weight": 2.0
+    },
+    {
+      "source": "/posts/era-observation/2026-09-02-trust-ethics/",
       "target": "/posts/era-observation/2026-09-03-trust-ethics-addendum/",
       "type": "link",
       "weight": 2.0
@@ -5423,12 +5429,6 @@
     {
       "source": "/posts/era-observation/2026-09-02-trust-ethics/",
       "target": "/posts/era-observation/2026-09-02-trust-origin/",
-      "type": "link",
-      "weight": 2.0
-    },
-    {
-      "source": "/posts/era-observation/2026-09-02-trust-ethics/",
-      "target": "/posts/era-observation/2026-08-31-trust-crisis-group-side/",
       "type": "link",
       "weight": 2.0
     },
@@ -5498,16 +5498,6 @@
         "type": "link"
       }
     ],
-    "/posts/systems-thinking/ai-no-means-yes/": [
-      {
-        "sourceUrl": "/posts/tooling/ai-audit-ai/",
-        "sourceTitle": "AI审AI",
-        "sourceSection": "效率工具",
-        "sourceDate": "2026-06-10",
-        "excerpt": "…道关，才是对数据负责。格式零错误，金额全对上，前三道关跑完，全绿入库。\n\n这跟《AI说不行的时候》讨论的是同一个底层逻辑——AI的能…",
-        "type": "link"
-      }
-    ],
     "/posts/tooling/construction-documents-rebirth/": [
       {
         "sourceUrl": "/posts/tooling/ai-audit-ai/",
@@ -5515,6 +5505,16 @@
         "sourceSection": "效率工具",
         "sourceDate": "2026-06-10",
         "excerpt": "…I：设计中的第四道关，多Agent协作做业务逻辑终审，当天未跑。同一套四件套在《施工组织设计的重生》里也用过，那次 Cre…",
+        "type": "link"
+      }
+    ],
+    "/posts/systems-thinking/ai-no-means-yes/": [
+      {
+        "sourceUrl": "/posts/tooling/ai-audit-ai/",
+        "sourceTitle": "AI审AI",
+        "sourceSection": "效率工具",
+        "sourceDate": "2026-06-10",
+        "excerpt": "…道关，才是对数据负责。格式零错误，金额全对上，前三道关跑完，全绿入库。\n\n这跟《AI说不行的时候》讨论的是同一个底层逻辑——AI的能…",
         "type": "link"
       }
     ],
@@ -5587,16 +5587,6 @@
         "sourceSection": "时代观察",
         "sourceDate": "2026-12-08",
         "excerpt": "…题。\n\n别忘了，禁令本身也有代价：算上代价，再决定。\n\n相关阅读\n\n- 《人生的向外与向内》——注意力向外还是向内\n-…",
-        "type": "link"
-      }
-    ],
-    "/posts/systems-thinking/2026-07-23-deepseek-watershed/": [
-      {
-        "sourceUrl": "/posts/era-observation/2026-12-10-meditations-on-moloch/",
-        "sourceTitle": "大家都想停手，却没人能先停手——读 Slate Star Codex《Meditations on Moloch》",
-        "sourceSection": "时代观察",
-        "sourceDate": "2026-12-10",
-        "excerpt": "…ust-crisis-group-side/)——从个人经验走向群体视角\n- 《DeepSeek 分水岭》——技…",
         "type": "link"
       }
     ],
@@ -5750,6 +5740,16 @@
         "type": "link"
       }
     ],
+    "/posts/systems-thinking/2026-07-23-deepseek-watershed/": [
+      {
+        "sourceUrl": "/posts/era-observation/2026-12-10-meditations-on-moloch/",
+        "sourceTitle": "大家都想停手，却没人能先停手——读 Slate Star Codex《Meditations on Moloch》",
+        "sourceSection": "时代观察",
+        "sourceDate": "2026-12-10",
+        "excerpt": "…ust-crisis-group-side/)——从个人经验走向群体视角\n- 《DeepSeek 分水岭》——技…",
+        "type": "link"
+      }
+    ],
     "/posts/era-observation/2026-12-08-singapore-strategies/": [
       {
         "sourceUrl": "/posts/era-observation/2026-12-08-is-it-the-phones/",
@@ -5806,7 +5806,7 @@
         "sourceTitle": "伦理不是道德说教,是信任的水源:信任·伦理篇",
         "sourceSection": "时代观察",
         "sourceDate": "2026-09-02",
-        "excerpt": "…人为什么会为“善”激烈争吵？处于真空期里的普通人该怎么行动？  \n 👉 阅读体系终章：《伦理篇·补遗——伦理总在迟到，社会总在重造它》→…",
+        "excerpt": "…善”激烈争吵？处于真空期里的普通人该怎么行动？  \n 👉 阅读体系终章：《伦理篇·补遗——伦理总在迟到，社会总在重造它》→…",
         "type": "link"
       }
     ],
@@ -5872,16 +5872,6 @@
         "type": "link"
       }
     ],
-    "/posts/systems-thinking/soul-index-reconstruction-in-system-noise/": [
-      {
-        "sourceUrl": "/posts/era-observation/2026-12-10-age-of-average/",
-        "sourceTitle": "全世界的东西为什么越长越像？——读 Alex Murrell《The Age of Average》",
-        "sourceSection": "时代观察",
-        "sourceDate": "2026-12-10",
-        "excerpt": "…nel-reconstruction/)——把碎片信息变成自己的知识结构\n- [《在系统的噪音中，重构灵魂的索引》](/posts/systems-thinking/soul-index-reconstruction-in-syste…",
-        "type": "link"
-      }
-    ],
     "/posts/era-observation/2026-09-07-pseudo-demand/": [
       {
         "sourceUrl": "/posts/era-observation/2026-12-10-age-of-average/",
@@ -5889,6 +5879,16 @@
         "sourceSection": "时代观察",
         "sourceDate": "2026-12-10",
         "excerpt": "…it-the-phones/)——注意力被手机重塑之后，品味也被算法重塑\n- 《伪需求：被替你量产好的\"想要\"》——我想要的，是我…",
+        "type": "link"
+      }
+    ],
+    "/posts/systems-thinking/soul-index-reconstruction-in-system-noise/": [
+      {
+        "sourceUrl": "/posts/era-observation/2026-12-10-age-of-average/",
+        "sourceTitle": "全世界的东西为什么越长越像？——读 Alex Murrell《The Age of Average》",
+        "sourceSection": "时代观察",
+        "sourceDate": "2026-12-10",
+        "excerpt": "…nel-reconstruction/)——把碎片信息变成自己的知识结构\n- [《在系统的噪音中，重构灵魂的索引》](/posts/systems-thinking/soul-index-reconstruction-in-syste…",
         "type": "link"
       }
     ],
