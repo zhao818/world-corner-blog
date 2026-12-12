@@ -732,6 +732,11 @@
       if (['post','reply','withdraw','resolve','report'].indexOf(action)===-1) return Promise.reject(new Error('Unknown forum action'));
       return apiFetch(base+action,{method:'POST',body:payload,signal:signal});
     },
+    mathLeague: function(action, tab, code) {
+      if (!['board','join','leave','sync','request','accept','remove'].includes(action)) throw new Error('未知榜单操作');
+      return apiFetch('/api/math-league/'+action+'?tab='+encodeURIComponent(tab),
+        action==='board'?{cache:'no-store'}:{method:'POST',body:{code:code || ''}});
+    },
     getCurrentUser: function () { return cachedUser; },
     isDeveloper: function () { return Boolean(cachedUser && cachedIsDeveloper); },
     getSession: getSession,

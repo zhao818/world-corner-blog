@@ -13,7 +13,7 @@ def request(route):
     if ROOT not in f.parents or not f.is_file(): return route.fulfill(status=404)
     return route.fulfill(path=str(f))
 
-with sync_playwright() as pw, pw.chromium.launch() as browser:
+with sync_playwright() as pw, pw.chromium.launch(executable_path=os.environ.get('PLAYWRIGHT_CHROMIUM_EXECUTABLE')) as browser:
     page = browser.new_page(viewport={'width':360,'height':680}, is_mobile=True, has_touch=True)
     page.set_default_timeout(10000)
     errors = []
@@ -21,7 +21,7 @@ with sync_playwright() as pw, pw.chromium.launch() as browser:
     page.route('**/*', request)
     page.goto('http://'+HOST+'/math/')
     expect(page.locator('#course-rail [data-course]')).to_have_count(19)
-    assert page.evaluate('MathCurriculum.getAllLevels().length') == 988
+    assert page.evaluate('MathCurriculum.getAllLevels().length') == 1056
     for cid, n in [('gk',3),('g1',6),('g2',10),('g3',11),('g4',13),('g5',9),('arith',6)]:
         page.locator(f'[data-course={cid}]').tap()
         page.wait_for_function('(id) => MathCurriculum.isCourseReady(id)', arg=cid)
@@ -34,7 +34,7 @@ with sync_playwright() as pw, pw.chromium.launch() as browser:
         expect(page.locator('#stage-quiz')).to_be_visible()
         assert page.locator('#quiz-interact').inner_text().strip() or page.locator('#quiz-interact svg').count()
         page.reload()
-    assert page.evaluate("MathRewards.catalog(MathStorage.get(), 'skin').length") == 19
+    assert page.evaluate("MathRewards.catalog(MathStorage.get(), 'skin').length") == 23
     page.locator('[data-course=g6]').tap()
     expect(page.locator('#hero-stage-badge')).to_contain_text('六年级')
     expect(page.locator('#map3d-canvas')).to_be_visible()
@@ -60,6 +60,9 @@ with sync_playwright() as pw, pw.chromium.launch() as browser:
     }""")
     page.reload()
     page.locator('[data-target=profile]').tap()
+    page.locator('#math-outfit-card > summary').tap()
+    page.locator('#outfit-skin-locked > summary').tap()
+    expect(page.locator('#chapter-badge-count')).to_contain_text('已获得 10 /')
     expect(page.get_by_role('button',name='启明星图',exact=False)).to_be_enabled()
     expect(page.get_by_role('button',name='函数轨迹',exact=False)).to_be_disabled()
     expect(page.get_by_role('button',name='比例开拓者',exact=False)).to_be_enabled()
@@ -74,4 +77,4 @@ with sync_playwright() as pw, pw.chromium.launch() as browser:
     assert page.evaluate("MathStorage.get().outfit.skin.id") == 'journey_g6'
     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
     assert not errors, errors
-    print('PASS: 360px 3D/2D course switch, 18 courses, 988 levels, seven new first lessons, original lesson & quiz, old save, course skin/title, persistence')
+    print('PASS: 360px 3D/2D course switch, 18 main courses + optional, 1056 levels, seven new first lessons, original lesson & quiz, old save, course skin/title, persistence')

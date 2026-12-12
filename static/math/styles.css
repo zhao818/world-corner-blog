@@ -4198,3 +4198,23 @@ body:has(#tab-review.active) .tutor-fab-wrap { display: none; }
 .placement-log-row summary { padding:10px 0; cursor:pointer; font-weight:700; }
 .placement-explain { padding:10px; background:#f1f5f9; border-radius:10px; line-height:1.65; }
 .placement-result button + button { margin-top:10px; }
+
+/* 真人榜与大学数学装扮 */
+#league-tabs { display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:4px;background:#eef2f7;border-radius:15px;margin:12px 0; }
+#league-tabs button,.league-action { font:inherit;font-weight:800;min-height:44px;border:0;border-radius:11px;background:transparent;color:#40526a;cursor:pointer; }
+#league-tabs [aria-pressed="true"] { color:#075985;background:white;box-shadow:0 2px 4px #1e293b24; }
+#league-panel,.league-rules { font-size:14px;line-height:1.6;overflow-wrap:anywhere; }
+.league-contact { display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-weight:700; }
+.league-action { color:#0369a1;padding:6px 10px; }
+.league-contact .league-action:first-of-type { margin-left:auto; }
+.league-note,.league-rules { color:#52647a;font-size:13px; }
+.league-rules summary,.league-friends summary { cursor:pointer;font-weight:800;padding:12px 0; }
+.league-friends { background:#eef8ff;border-radius:14px;padding:0 12px; }
+.league-friends input { width:100%;min-height:44px;border:1px solid #94a3b8;border-radius:10px;font-size:16px;padding:6px; }
+#league-panel .league-name { overflow-wrap:anywhere; }
+#league-panel .league-xp { flex-shrink:0;font-size:14px; }
+.rank-ladder { grid-template-columns:repeat(auto-fit,minmax(52px,1fr)); }
+.outfit-hero[data-skin="calculus"],.outfit-option[data-skin="calculus"]:enabled {background:radial-gradient(circle at 24% 21%,#fff 1px,transparent 2px) 0 0/17px 23px,linear-gradient(135deg,#dbeafe,#c4b5fd);box-shadow:0 0 0 2px #818cf8;}
+.outfit-hero[data-skin="matrix"],.outfit-option[data-skin="matrix"]:enabled {background:linear-gradient(#0f766e26 1px,transparent 1px) 0 0/14px 14px,linear-gradient(90deg,#0f766e26 1px,transparent 1px) 0 0/14px 14px,#ccfbf1;box-shadow:0 0 0 2px #14b8a6;}
+.outfit-hero[data-skin="chance"],.outfit-option[data-skin="chance"]:enabled {background:radial-gradient(ellipse at 32% 50%,#fff7ed,#fbcfe8 50%,#c4b5fd);box-shadow:0 0 0 2px #f472b6;}
+.outfit-hero[data-skin="discrete"],.outfit-option[data-skin="discrete"]:enabled {background:radial-gradient(circle,#b4530944 2px,transparent 2.5px) 0 0/16px 16px,#fef3c7;box-shadow:0 0 0 2px #f59e0b;}

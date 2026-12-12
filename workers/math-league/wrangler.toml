@@ -1,0 +1,15 @@
+name = "wc-math-league"
+main = "index.mjs"
+compatibility_date = "2025-10-01"
+workers_dev = false
+preview_urls = false
+routes = [{ pattern = "site.worldcorner.xyz/api/math-league/*", zone_name = "worldcorner.xyz" }]
+[build]
+command = "node build.cjs"
+[[services]]
+binding = "AUTH"
+service = "smart-project-worker"
+[[d1_databases]]
+binding = "DB"
+database_name = "wc-math-league"
+database_id = "fc214cf9-322d-4845-b9bf-7c68e80be50d"

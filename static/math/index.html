@@ -13,7 +13,7 @@
   <link rel="manifest" href="manifest.json?v=wc-brand1">
   <link rel="icon" href="/math/icon-192.png?v=wc-brand1" type="image/png" sizes="192x192">
   <link rel="apple-touch-icon" sizes="180x180" href="/math/apple-touch-icon.png?v=wc-brand1">
-  <link rel="stylesheet" href="styles.css?v=math-20261212-placement-uni2">
+  <link rel="stylesheet" href="styles.css?v=math-league-1212a">
   <link rel="stylesheet" href="advanced-explore.css?v=adv1">
   <link rel="stylesheet" href="party.css?v=fbee0491">
 <link rel="stylesheet" href="/js/wc-share-app.css?v=20261207-web-only1">
@@ -67,7 +67,7 @@
             <div class="hero-rank-meta">
               <div class="hero-rank-line">
                 <span class="hero-rank-motto" id="hero-rank-motto">学海无涯苦作舟，起航第一桨！</span>
-                <button type="button" class="league-mini-pill" id="btn-hero-league">🏆 第 12 名</button>
+                <button type="button" class="league-mini-pill" id="btn-hero-league">🏆 真人榜</button>
               </div>
               <div class="hero-progress-wrap">
                 <div class="hero-progress-track rank-track">
@@ -230,33 +230,38 @@
       <section class="tab-panel" id="tab-league" data-tab="league">
         <div class="section-head">
           <h2>段位飞升与联赛榜单</h2>
-          <p>通关积累经验，榜单前 3 名进入晋级区！</p>
+          <p>经验决定个人段位，通关和满分赢得榜单分。</p>
         </div>
 
+        <div class="card league-board-card">
+          <div class="league-header">
+            <div><div class="league-kicker">真人联赛</div><h3 id="league-title">本周进步榜</h3></div>
+            <div class="league-my-rank-box">
+              <div class="league-my-rank-num" id="league-my-rank">—</div>
+              <div class="league-my-rank-lbl">我的排名</div>
+            </div>
+          </div>
+          <div id="league-tabs" role="group" aria-label="选择排行榜">
+            <button type="button" data-board="week">周榜</button>
+            <button type="button" data-board="all">总榜</button>
+            <button type="button" data-board="friends">好友榜</button>
+          </div>
+          <div id="league-panel" aria-live="polite"></div>
+          <details class="league-rules"><summary>计分与隐私说明</summary>
+            <p>普通关 25 分，单元试炼 40 分，每关首次满分再加 10 分。重复通关、摸底和错题练习不重复加榜单分。</p>
+            <p>总榜含加入前的云端通关记录。周榜按加入后首次同步的新成绩计分，北京时间周一零点重新计算。好友榜比较累计分。并列同名次，展示前 50 人及本人。</p>
+            <p>加入后其他参榜者能看到随机代号、称号和分数。好友码请私下分享。退出会清除榜单记录和好友关系，保留学习进度。</p>
+          </details>
+        </div>
         <!-- 当前段位飞升阶梯 -->
         <div class="card rank-ladder-card">
           <div class="card-title-row">
-            <h3>⚔️ 十一阶飞升段位</h3>
+            <h3>⚔️ 17 阶段位</h3>
             <span class="pill-tag" id="league-my-tier-tag">当前：青铜</span>
           </div>
           <div id="rank-ladder" class="rank-ladder"></div>
         </div>
 
-        <!-- 本周段位联赛榜 -->
-        <div class="card league-board-card">
-          <div class="league-header">
-            <div>
-              <div class="league-kicker">本周段位排位赛</div>
-              <h3 id="league-title">青铜段位赛 · 学海渡客组</h3>
-            </div>
-            <div class="league-my-rank-box">
-              <div class="league-my-rank-num" id="league-my-rank">#12</div>
-              <div class="league-my-rank-lbl">我的排名</div>
-            </div>
-          </div>
-          <div class="league-tip-bar" id="league-tip-bar">再拿 15 点经验即可超越上一名！</div>
-          <div id="league-list" class="league-list"></div>
-        </div>
       </section>
 
       <!-- Tab 2: 错题复盘与每日任务 -->
@@ -789,15 +794,16 @@
   <!-- Toast 轻提示 -->
   <div id="toast" class="toast" hidden></div>
 
-  <script src="/js/wc-auth.js?v=20261207-math-feedback-login1"></script>
+  <script src="/js/wc-auth.js?v=math-league-1212a"></script>
   <script src="js/app-update.js?v=math-20261207-upd2" defer></script>
   <script src="js/sound.js?v=math-20261205-release1"></script>
   <script src="js/study-membership.js?v=math-20261206-study1"></script>
-  <script src="js/storage.js?v=4108051d"></script>
+  <script src="js/storage.js?v=math-league-1212a"></script>
   <script src="js/content-index.js?v=mxk6nupb"></script>
   <script src="js/curriculum.js?v=math-20261212-adv1"></script>
-  <script src="js/rewards.js?v=math-20261206-study1"></script>
-  <script src="js/world.js?v=math-20261205-release1"></script>
+  <script src="js/rewards.js?v=math-league-1212a"></script>
+  <script src="js/league.js?v=math-league-1212a"></script>
+  <script src="js/world.js?v=math-league-1212a"></script>
   <script src="js/map3d.js?v=27848d2b"></script>
   <script src="js/map2d.js?v=a7655066"></script>
   <script src="js/engine.js?v=math-20261212-grade1"></script>
@@ -816,7 +822,7 @@
   <script src="js/forum-entry.js?v=20261206-ui3"></script>
   <script src="js/feedback-viewport.js?v=20261206-ui3"></script>
   <script src="js/retry-insight.js?v=20261206-ui3"></script>
-  <script src="js/app.js?v=math-20261212-placement-uni2"></script>
+  <script src="js/app.js?v=math-league-1212a"></script>
 <script defer src="/js/android-device.v1.js"></script>
 </body>
 </html>

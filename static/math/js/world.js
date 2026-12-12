@@ -1,8 +1,8 @@
-/* 世界地形地图（书山飞升 / 星系远征双皮肤）+ 七阶双维段位 + 多人联赛排行榜 */
+/* 世界地形地图（书山飞升 / 星系远征双皮肤）+ 个人经验段位 */
 (function (global) {
   'use strict';
 
-  /* ====== 七阶双维段位体系（竞技段位 × 修行境界） ====== */
+  /* ====== 个人段位体系（竞技段位 × 修行境界） ====== */
   var RANKS = [
     {
       id: 'bronze', tier: 1, name: '青铜', realm: '学海渡客',
@@ -59,7 +59,13 @@
       id: 'eternal', tier: 11, name: '永恒', realm: '大道至简',
       minXp: 3600, color: '#0ea5e9', dark: '#0369a1', bg: '#f0f9ff',
       icon: '♾️', motto: '学无止境，至此方知至简。'
-    }
+    },
+    {id:'orbit',tier:12,name:'星轨',realm:'极限寻踪',minXp:5200,icon:'☄️',motto:'从变化看见规律。',color:'#0284c7',dark:'#075985',bg:'#e0f2fe'},
+    {id:'nebula',tier:13,name:'星云',realm:'积微成著',minXp:8000,icon:'🌌',motto:'每一次练习都在累积。',color:'#7c3aed',dark:'#5b21b6',bg:'#ede9fe'},
+    {id:'vector',tier:14,name:'天枢',realm:'向量空间',minXp:12000,icon:'🧭',motto:'换个坐标看问题。',color:'#0d9488',dark:'#115e59',bg:'#ccfbf1'},
+    {id:'cosmos',tier:15,name:'寰宇',realm:'数理之光',minXp:18000,icon:'🪐',motto:'在不确定中寻找秩序。',color:'#db2777',dark:'#9d174d',bg:'#fce7f3'},
+    {id:'axiom',tier:16,name:'至理',realm:'万象明辨',minXp:25000,icon:'💎',motto:'先看条件，再下结论。',color:'#4f46e5',dark:'#3730a3',bg:'#e0e7ff'},
+    {id:'infinity',tier:17,name:'无界',realm:'知行无涯',minXp:35000,icon:'🌠',motto:'试着把原理讲给别人听。',color:'#d97706',dark:'#92400e',bg:'#fef3c7'}
   ];
 
   function getRankInfo(xp) {
@@ -308,96 +314,11 @@
     return SKINS[skinId] || SKINS.ascend;
   }
 
-  /* ====== 融合多人竞技感的每周段位联赛榜 ====== */
-  var RIVAL_POOL = [
-    { name: '泰山刷题侠', avatar: '⛰️', tag: '泰山登峰' },
-    { name: '苦海划桨王', avatar: '🚣', tag: '学海渡客' },
-    { name: '欧拉不掉发', avatar: '🧠', tag: '数理狂人' },
-    { name: '高斯的小徒弟', avatar: '📐', tag: '心算大师' },
-    { name: '星系解方程', avatar: '🚀', tag: '银河旅人' },
-    { name: '零下五度猫', avatar: '🐱', tag: '数轴达人' },
-    { name: '书山小青蛙', avatar: '🐸', tag: '每日连胜' },
-    { name: '函数御剑客', avatar: '⚔️', tag: '凌霄仙途' },
-    { name: '比例炼金师', avatar: '⚗️', tag: '配比专家' },
-    { name: '圆周率背诵机', avatar: '🥧', tag: '稳扎稳打' },
-    { name: '勾股星航员', avatar: '🛰️', tag: '几何控' }
-  ];
-
-  function getWeekSeed() {
-    var now = new Date();
-    var oneJan = new Date(now.getFullYear(), 0, 1);
-    var weekNum = Math.ceil((((now - oneJan) / 86400000) + oneJan.getDay() + 1) / 7);
-    return now.getFullYear() * 100 + weekNum;
-  }
-
-  function seededRand(seed) {
-    var x = Math.sin(seed) * 10000;
-    return x - Math.floor(x);
-  }
-
-  function getLeagueStandings(userState) {
-    var xp = Number(userState && userState.xp) || 0;
-    var streak = Number(userState && userState.streak) || 0;
-    var rankInfo = getRankInfo(xp);
-    var curRank = rankInfo.current;
-    var weekSeed = getWeekSeed();
-
-    // 以玩家当前段位为基准生成 11 位同段位活跃对手，既有可超越的、也有领跑的标杆
-    var baseMin = curRank.minXp;
-    var nextMin = rankInfo.next ? rankInfo.next.minXp : (curRank.minXp + 300);
-    var span = Math.max(80, nextMin - baseMin);
-
-    var entries = RIVAL_POOL.map(function (r, idx) {
-      var frac = 0.08 + (idx / (RIVAL_POOL.length - 1)) * 0.98;
-      var jitter = (seededRand(weekSeed + idx * 17 + curRank.tier * 31) - 0.5) * 0.14;
-      var rivalXp = Math.max(10, Math.round(baseMin + span * Math.max(0.05, frac + jitter)));
-      var rivalStreak = 1 + Math.floor(seededRand(weekSeed + idx * 29) * 12);
-      return {
-        id: 'rival_' + idx,
-        name: r.name,
-        avatar: r.avatar,
-        tag: r.tag,
-        xp: rivalXp,
-        streak: rivalStreak,
-        isMe: false
-      };
-    });
-
-    entries.push({
-      id: 'me',
-      name: '我（当前挑战者）',
-      avatar: curRank.icon,
-      tag: curRank.name + ' · ' + curRank.realm,
-      xp: xp,
-      streak: streak,
-      isMe: true
-    });
-
-    entries.sort(function (a, b) {
-      if (b.xp !== a.xp) return b.xp - a.xp;
-      return a.isMe ? -1 : 1;
-    });
-
-    var myIndex = entries.findIndex(function (e) { return e.isMe; });
-    var above = myIndex > 0 ? entries[myIndex - 1] : null;
-    return {
-      leagueName: curRank.name + '段位赛 · ' + curRank.realm + '组',
-      rankInfo: rankInfo,
-      entries: entries,
-      myRank: myIndex + 1,
-      totalPlayers: entries.length,
-      inPromotionZone: myIndex < 3,
-      abovePlayer: above,
-      xpToOvertake: above ? Math.max(1, above.xp - xp + 1) : 0
-    };
-  }
-
   global.MathWorld = {
     RANKS: RANKS,
     SKINS: SKINS,
     getRankInfo: getRankInfo,
     rankEmblemSvg: rankEmblemSvg,
-    getSkin: getSkin,
-    getLeagueStandings: getLeagueStandings
+    getSkin: getSkin
   };
 })(window);
