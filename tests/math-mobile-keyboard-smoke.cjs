@@ -68,6 +68,8 @@ async function run() {
     assert.equal(await feedback.isVisible(), true);
     console.log('PASS: tutor Enter, open report dialog, IME and ordinary quiz Enter');
     await checkShortLandscape(browser);
+    await checkAnswerRules(browser);
+    await checkPartySteps(browser);
     await testFeedbackSubmission(browser);
   } finally {
     await browser.close();
@@ -200,3 +202,89 @@ async function testFeedbackSubmission(browser) {
 
 
 run().catch(error => { console.error(error); process.exitCode = 1; });
+
+async function checkAnswerRules(browser) {
+  const page = await browser.newPage({ viewport: {width:360,height:640}, isMobile:true, hasTouch:true });
+  await mockSite(page);
+  await page.goto(origin + '/math/');
+  for (const course of ['alg1','g5']) await page.addScriptTag({url:origin+'/math/js/content/'+course+'.js'});
+  await page.evaluate(() => {
+    const E=window.MathEngine;
+    E.generateLevelQuestions=()=>[
+      E.util.keypadQuestion('alg1_u12_l1_s3','求 2 的 −2 次幂，答案写成最简分数。','1/4',{numericValue:0.25}),
+      E.util.keypadQuestion('g5_triangle_area','三角形的底为 13 厘米，高为 7 厘米。求面积。','45.5',{unit:'平方厘米',numericValue:45.5}),
+      E.generateSkillQuestion('equation_one_step'),
+      E.util.keypadQuestion('alg1_u6_l1_s1','f(x) = 2x − 6，求 f(3)。','0',{numericValue:0})
+    ];
+  });
+  await page.locator('#btn-continue-play').tap();
+  await page.locator('#btn-start-quiz').tap();
+  const submit=page.locator('#btn-check-answer');
+  const entry=async keys=>{
+    for(const key of keys) await page.locator('#math-keypad [data-key="'+key+'"]').tap();
+  };
+  const grade=async correct=>{
+    await submit.tap();
+    await page.locator('#feedback-drawer.'+(correct?'is-correct':'is-wrong')).waitFor();
+    if(correct) await page.locator('#btn-next-question').tap();
+  };
+  const hearts=page.locator('#play-hearts-num');
+  const before=await hearts.textContent();
+  await entry(['2','/','0']);
+  assert.ok(await submit.isDisabled());
+  assert.match(await page.locator('#keypad-note').innerText(),/分母不能/);
+  await entry(['BACK','8']);
+  assert.ok(await submit.isDisabled());
+  assert.match(await page.locator('#keypad-note').innerText(),/约分/);
+  await page.keyboard.press('Enter');
+  assert.equal(await hearts.textContent(),before);
+  assert.ok(await page.locator('#feedback-drawer').isHidden());
+  await entry(['CLEAR','1','/','4']);
+  await grade(true);
+  await entry(['4','5','MIXED','1','/','2']);
+  await grade(true);
+  const bank=page.locator('#blocks-bank');
+  for(const label of ['保持平衡',/^两边都[加减]/,'得到 x']) {
+    assert.ok(await submit.isDisabled());
+    await bank.getByText(label).first().tap();
+  }
+  assert.equal(await bank.locator('button:enabled').count(),0);
+  await page.locator('#blocks-answer-zone .in-answer').last().tap();
+  assert.ok(await submit.isDisabled());
+  await bank.getByText('得到 x').tap();
+  await grade(true);
+  await entry([...'1/10001']);
+  await grade(false);
+  await page.locator('#btn-next-question').tap();
+  await submit.waitFor();
+  assert.notEqual(await page.locator('#quiz-prompt').innerText(), '');
+  console.log('PASS: format correction without heart loss, equivalent measurements, step count, exact zero');
+  await page.close();
+}
+
+async function checkPartySteps(browser) {
+  const p=await browser.newPage({viewport:{width:360,height:720},isMobile:true,hasTouch:true});
+  await mockSite(p);
+  await p.goto(origin+'/math/');
+  await p.locator('#btn-open-party').evaluate(el=>el.click());
+  await p.locator('#btn-start-ai-race').waitFor();
+  await p.evaluate(()=>{
+  const old=MathPartyAI.generatePartyQuestions;
+  MathPartyAI.generatePartyQuestions=id=>{
+  const qs=old(id); qs[0]=MathEngine.generateSkillQuestion('equation_one_step');qs[1]=MathEngine.generateSkillQuestion('unit_rate');return qs};
+  });
+  await p.locator('#btn-start-ai-race').tap();
+  const bank=p.locator('#pq-blocks-bank'),submit=p.locator('#btn-pq-submit');
+  await bank.waitFor({timeout:10000});
+  for(const label of ['保持平衡',/^两边都[加减]/,'得到 x']) {
+   assert.ok(await submit.isDisabled());await bank.getByText(label).first().tap();
+  }
+  assert.equal(await bank.locator('button:enabled').count(),0);
+  await p.locator('#pq-blocks-zone .in-answer').last().tap();
+  assert.ok(await submit.isDisabled());await bank.getByText('得到 x').tap();
+  await submit.tap();await p.locator('#pq-keypad-display').waitFor();
+  for(const k of ['1','/','0'])await p.locator('[data-pkey="'+k+'"]').tap();
+  assert.ok(await submit.isDisabled());assert.match(await p.locator('#pq-keypad-note').innerText(),/分母/);
+  console.log('PASS AI race steps, undo, continued to keypad, zero denominator blocked');
+  await p.close();
+}

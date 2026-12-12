@@ -43,7 +43,7 @@ function harness(opts = {}) {
   }
   function stubNode() {
     return {
-      classList: { add: none, remove: none, toggle: none }, style: {},
+      classList: { add: none, remove: none, toggle: none }, style: {}, setAttribute: none,
       addEventListener: none, querySelector: () => null, querySelectorAll: () => [], appendChild: none,
       innerHTML: '', textContent: '', hidden: false
     };

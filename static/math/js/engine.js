@@ -168,30 +168,124 @@
     return m[1] + (n / a) + '/' + (d / a);
   }
 
-  function answerForTransport(value) {
-    return typeof value === 'string' ? mixedAsFraction(value) || value : value;
+  // Current course packs predate answerFormat. Only infer explicit instructions,
+  // never the required input form from the representation of the solution.
+  function answerFormat(q) {
+    if (!q) return 'any';
+    if (q.requireExactRatio) return 'ratio';
+    if (q.answerFormat) return q.answerFormat;
+    var text = String(q.promptHtml || '').replace(/<[^>]*>/g, '');
+    if (q.unit === '%' || /百分号前/.test(text)) return 'percent';
+    if (/最简(?:假?分数|结果)|化简繁分数/.test(text)) return 'reduced';
+    if (/用分数表示|表示什么分数/.test(text)) return 'fraction';
+    if (/一位小数|四舍五入到十分位/.test(text)) return 'decimal1';
+    if (/两位小数|二位小数|四舍五入到百分位/.test(text)) return 'decimal2';
+    if (/化成小数|写成(?:哪个)?小数|对应的小数|表示哪个小数/.test(text)) return 'decimal';
+    return 'any';
   }
 
-  function nextKeypadValue(value, key, limit) {
+  function cleanAnswer(value) {
+    return String(value == null ? '' : value).trim().replace(/−/g, '-').replace(/：/g, ':').replace(/％/g, '%');
+  }
+
+  // Compare exact rationals, including finite decimals, without floating point rounding.
+  function rational(value) {
+    var s = mixedAsFraction(value) || value;
+    if (s.length > 64 || !/^-?(?:\d+|\d*\.\d+)(?:\/\d+)?$/.test(s)) return null;
+    var parts = s.split('/');
+    var decimals = (parts[0].split('.')[1] || '').length;
+    var d = BigInt(parts[1] || '1') * BigInt('1' + '0'.repeat(decimals));
+    return d ? { n: BigInt(parts[0].replace('.', '')), d: d } : null;
+  }
+
+  function equivalent(left, right) {
+    var a = rational(left), b = rational(right);
+    return !!(a && b && a.n * b.d === b.n * a.d);
+  }
+
+  function answerForTransport(value, question) {
+    if (typeof value !== 'string') return value;
+    // Online races currently ask for integer results. Send exact integers even
+    // when players enter 6/2. Preserve non-integral fractions on the wire.
+    if (question && question.type === 'keypad') {
+      var r = rational(value);
+      if (r) return r.n % r.d ? r.n + '/' + r.d : String(r.n / r.d);
+    }
+    return mixedAsFraction(value) || value;
+  }
+
+  function gcd(a, b) {
+    while (b) { var remainder = a % b; a = b; b = remainder; }
+    return a;
+  }
+
+  function keypadIssue(value, q) {
+    var format = answerFormat(q);
+    if (!value || value === '-') return '请补全数字';
+    if (format === 'ratio') {
+      if (!/^\d+:\d+$/.test(value)) return '请按 a:b 输入整数比';
+      var pair = value.split(':');
+      if (!+pair[1]) return '比的后项不能为 0';
+      return gcd(+pair[0], +pair[1]) === 1 ? '' : '请把比化到最简';
+    }
+    if (format === 'percent') value = value.replace(/%$/, '');
+    if (value.includes(':')) return '请用分数线或小数作答';
+    if (/\/0+$/.test(value)) return '分母不能为 0';
+    if (/\/$/.test(value)) return '请补上分母';
+    if (value.includes(' ') && !mixedAsFraction(value)) return '请补全带分数，分子应大于 0 且小于分母';
+    if (!rational(value)) return '请补全数字或检查符号';
+    if (format === 'fraction' || format === 'reduced') {
+      if (/^-?\d+$/.test(value)) return '';
+      if (!/^-?\d+\/\d+$/.test(value)) return '请用分数线输入整数分子和分母';
+      var parts = value.split('/');
+      if (format === 'reduced' && gcd(Math.abs(+parts[0]), +parts[1]) !== 1) return '分子和分母还能约分，请化到最简';
+    }
+    if (format.startsWith('decimal')) {
+      if (format === 'decimal' && /^-?\d+$/.test(value)) return '';
+      if (!/^-?\d*\.\d+$/.test(value)) return '请写成小数';
+      var places = Number(format.slice(7));
+      if (places && value.split('.')[1].length !== places) return '请写到小数点后 ' + places + ' 位';
+    }
+    return '';
+  }
+
+  function keyAllowed(format, key) {
+    if (key === ':') return format === 'ratio';
+    if (key === '%') return format === 'percent';
+    if (key === 'MIXED') return format === 'any';
+    if (key === '/') return format !== 'ratio' && !format.startsWith('decimal');
+    if (key === '.') return format === 'any' || format === 'percent' || format.startsWith('decimal');
+    return key !== '-' || format !== 'ratio';
+  }
+
+  function configureKeypad(element, attribute, q) {
+    var format = answerFormat(q);
+    element.querySelectorAll('[' + attribute + ']').forEach(function (button) {
+      button.disabled = !keyAllowed(format, button.getAttribute(attribute));
+    });
+  }
+
+  function nextKeypadValue(value, key, limit, q) {
     if (key === 'BACK') return value.slice(0, -1);
     if (key === 'CLEAR') return '';
+    if (q && !keyAllowed(answerFormat(q), key)) return value;
     if (key === '-') {
-      if (value.indexOf(':') !== -1) return value;
+      if (value.includes(':')) return value;
       if (value.charAt(0) === '-') return value.slice(1);
       return value.length < limit ? '-' + value : value;
     }
-    if (value.length >= limit) return value;
+    if (value.length >= limit || value.endsWith('%')) return value;
+    if (/^\d$/.test(key)) return value + key;
     if (key === 'MIXED') return /^-?\d+$/.test(value) ? value + ' ' : value;
-    if (key === '/') return /^-?(?:\d+(?:\.\d+)?|\d+ \d+)$/.test(value) ? value + '/' : value;
-    if (value.indexOf(' ') !== -1 && !/^\d$/.test(key)) return value;
-    if (value.indexOf('/') !== -1 &&
-        (!/^[\d.]$/.test(key) || (key === '.' && /\/(?:|\d*\.\d*)$/.test(value)))) return value;
-    return value + key;
+    if (key === '/') return /^-?(?:\d+|\d+ \d+)$/.test(value) ? value + '/' : value;
+    if (key === ':') return /^\d+$/.test(value) ? value + ':' : value;
+    if (key === '.') return /^-?\d*$/.test(value) ? value + '.' : value;
+    if (key === '%' && /^-?(?:\d+|\d*\.\d+)$/.test(value)) return value + '%';
+    return value;
   }
 
-  function keypadValueReady(value) {
-    if (value.indexOf(' ') !== -1) return mixedAsFraction(value) !== null;
-    return !!value && value !== '-' && !/\/$/.test(value);
+  function keypadValueReady(value, q) {
+    return !keypadIssue(value, q);
   }
 
   function renderKeypadValue(element, value) {
@@ -311,6 +405,12 @@
     if (opts.accepted) q.accepted = opts.accepted.map(String);
     if (typeof opts.numericValue === 'number') q.numericValue = opts.numericValue;
     if (opts.requireExactRatio) q.requireExactRatio = true;
+    q.answerFormat = opts.answerFormat || answerFormat(q);
+    if (/^decimal[12]$/.test(q.answerFormat)) {
+      var places = Number(q.answerFormat.slice(7));
+      var fixed = Number(q.answer).toFixed(places);
+      if (Number(fixed) === Number(q.answer)) q.answer = fixed;
+    }
     if (opts.diagnose) q.diagnose = opts.diagnose;
     return q;
   }
@@ -997,6 +1097,11 @@
     return Number(str);
   }
 
+  function numericEntry(value) {
+    return (typeof value === 'number' || typeof value === 'string') &&
+      String(value).trim() !== '' && Number.isFinite(Number(value));
+  }
+
   function checkAnswer(question, userAnswer) {
     if (!question) return { correct: false, feedbackHtml: '题目数据暂不可用，请重新进入本关。' };
     var correct = false;
@@ -1008,23 +1113,17 @@
       return { correct: false, feedbackHtml: wrong ? escapeHtml(wrong) : (question.explanationHtml || '再看一眼数量关系和运算符号。') };
     }
     if (question.type === 'keypad') {
-      var entered = String(raw == null ? '' : raw).trim().replace(/−/g, '-').replace(/：/g, ':');
-      var mixed = mixedAsFraction(entered);
-      var invalidMixed = mixedParts(entered) && !mixed;
-      var input = invalidMixed ? '' : mixed ? entered : entered.replace(/\s+/g, '');
-      if (question.unit === '%' && input.endsWith('%')) input = input.slice(0, -1);
-      var accepted = question.accepted || [];
-      correct = input === String(question.answer).trim();
-      if (!correct && !question.requireExactRatio) {
-        for (var i = 0; i < accepted.length; i++) if (input === String(accepted[i]).trim()) correct = true;
-        if (!correct && mixed && !question.unit) {
-          var expected = parseNumeric(question.answer);
-          correct = Number.isFinite(expected) && Math.abs(parseNumeric(mixed) - expected) < 1e-12;
-        }
-        if (!correct && !invalidMixed && (!mixed || !question.unit) && typeof question.numericValue === 'number') {
-          var parsed = parseNumeric(input);
-          correct = isFinite(parsed) && Math.abs(parsed - question.numericValue) <= 1e-4;
-        }
+      if (typeof raw !== 'string' && typeof raw !== 'number') return { correct: false, invalid: true, feedbackHtml: '请填写数字' };
+      var input = cleanAnswer(raw);
+      var issue = keypadIssue(input, question);
+      if (issue) return { correct: false, invalid: true, feedbackHtml: issue };
+      if (answerFormat(question) === 'ratio') {
+        correct = input.split(':').map(Number).join(':') === cleanAnswer(question.answer);
+      } else {
+        input = input.replace(/%$/, '');
+        correct = [question.answer].concat(question.accepted || []).some(function (candidate) {
+          return equivalent(input, cleanAnswer(candidate));
+        });
       }
       if (correct) return { correct: true, feedbackHtml: question.explanationHtml || '' };
       if (typeof question.diagnose === 'function') {
@@ -1034,11 +1133,11 @@
       return { correct: false, feedbackHtml: question.explanationHtml || '再检查一次计算过程。' };
     }
     if (question.type === 'visual_bar') {
-      correct = Number(raw) === Number(question.targetCells);
+      correct = numericEntry(raw) && Number(raw) === Number(question.targetCells);
       return { correct: correct, feedbackHtml: question.explanationHtml || (correct ? '涂色数量正确。' : '数一数每一格代表多少。') };
     }
     if (question.type === 'number_line') {
-      correct = Number(raw) === Number(question.answer) && raw !== null && raw !== '';
+      correct = numericEntry(raw) && Number(raw) === Number(question.answer);
       return { correct: correct, feedbackHtml: question.explanationHtml || '再从起点沿数轴数一数。' };
     }
     if (question.type === 'step_blocks') {
@@ -1058,13 +1157,13 @@
       correct = false;
       if (raw && typeof raw === 'object') {
         var keys = Object.keys(question.answer || {});
-        correct = keys.length > 0 && keys.every(function (k) { return String(raw[k]) === String(question.answer[k]); });
+        correct = keys.length > 0 && Object.keys(raw).length === keys.length && keys.every(function (k) { return String(raw[k]) === String(question.answer[k]); });
       }
       return { correct: correct, feedbackHtml: question.explanationHtml || (correct ? '全部配对正确。' : '点击已配对的左侧项可以重新选择。') };
     }
     if (question.type === 'point') {
       var pt = question.answer || {};
-      correct = !!raw && typeof raw === 'object' && Number(raw.x) === Number(pt.x) && Number(raw.y) === Number(pt.y);
+      correct = !!raw && numericEntry(raw.x) && numericEntry(raw.y) && Number(raw.x) === Number(pt.x) && Number(raw.y) === Number(pt.y);
       return { correct: correct, feedbackHtml: question.explanationHtml || (correct ? '位置正确。' : '先看横坐标，再看纵坐标。') };
     }
     return { correct: false, feedbackHtml: '暂不支持这种题型。' };
@@ -1095,6 +1194,8 @@
     renderKeypadValue: renderKeypadValue,
     nextKeypadValue: nextKeypadValue,
     keypadValueReady: keypadValueReady,
+    keypadIssue: keypadIssue,
+    configureKeypad: configureKeypad,
     answerForTransport: answerForTransport,
     mathPlainText: mathPlainText,
     parseNumeric: parseNumeric,

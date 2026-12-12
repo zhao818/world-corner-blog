@@ -1424,6 +1424,17 @@ a {
   padding: 10px 14px;
 }
 
+.step-progress { width: 100%; font-size: 13px; font-weight: 700; color: #475569; }
+.blocks-bank .step-chip:disabled { opacity: .45; cursor: default; }
+.keypad-note:empty { display: none; }
+.keypad-note { color: #994500; font-size: 14px; font-weight: 700; text-align: center; }
+#math-keypad .k-btn:disabled, #pq-keypad .k-btn:disabled {
+  opacity: .35;
+  cursor: default;
+  box-shadow: none;
+}
+#keypad-value, #pq-keypad-value { overflow-wrap: anywhere; min-width: 0; }
+
 .keypad-display.empty {
   color: #94a3b8;
   font-size: 17px;

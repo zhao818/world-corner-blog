@@ -215,11 +215,25 @@ function checkQuestion(q, E, problems) {
   }
   if (q.type === 'keypad') {
     if (E.checkAnswer(q, 'abc').correct) problems.push(where + 'garbage accepted');
-    if (typeof q.numericValue === 'number' && !E.checkAnswer(q, String(q.numericValue)).correct) problems.push(where + 'numericValue form rejected');
+    // A JS decimal approximation to 1/3 is not a valid exact fraction.
+    if (typeof q.numericValue === 'number' && E.parseNumeric(q.answer) !== q.numericValue) problems.push(where + 'numericValue differs from reference');
+    if (q.answerFormat === 'reduced' && q.answer.includes('/')) {
+      const unreduced = q.answer.split('/').map(v => Number(v) * 2).join('/');
+      if (!E.checkAnswer(q, unreduced).invalid) problems.push(where + 'unreduced fraction accepted for grading');
+    }
+    if (q.answerFormat === 'any' && /^-?\d+$/.test(q.answer)) {
+      if (E.checkAnswer(q, q.answer + '.00001').correct) problems.push(where + 'near miss accepted');
+      if (!E.checkAnswer(q, (Number(q.answer) * 2) + '/2').correct) problems.push(where + 'equivalent fraction rejected');
+    }
+    let typed = '';
+    for (const key of String(q.answer)) typed = E.nextKeypadValue(typed, key === ' ' ? 'MIXED' : key, 15, q);
+    if (!E.keypadValueReady(typed, q) || !E.checkAnswer(q, typed).correct) problems.push(where + 'reference cannot be typed: ' + q.answer + ' / ' + q.answerFormat);
   }
   if (q.type === 'number_line' && (q.answer < q.min || q.answer > q.max || q.answer !== Math.round(q.answer))) problems.push(where + 'answer off the number line');
   if (q.type === 'step_blocks') {
     const ids = q.chips.map((c) => c.id);
+    if (q.chips.some(c => !String(c.labelHtml || '').trim())) problems.push(where + 'empty step label');
+    if (new Set(q.answerOrder).size !== q.answerOrder.length) problems.push(where + 'step requires reusing a chip');
     if (new Set(ids).size !== ids.length || ids.length < q.answerOrder.length || q.answerOrder.some((id) => ids.indexOf(id) === -1)) problems.push(where + 'bad chips/order');
   }
   if (q.type === 'match') {
