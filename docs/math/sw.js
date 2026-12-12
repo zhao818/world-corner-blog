@@ -1,8 +1,6 @@
 /* 数学冒险离线缓存 Service Worker（纯本地运算题库支持断网闯关，API 走实时网络） */
 const CACHE_NAME = 'wc-math-shell-20261209-voice4';
 const PRECACHE_URLS = [
-  './',
-  './index.html',
   './styles.css',
   './party.css',
   './manifest.json',
@@ -29,13 +27,79 @@ const PRECACHE_URLS = [
   './js/app.js'
 ];
 
+
+const SHELL_URL = new URL('./index.html', self.location.href);
+const COMPLETE_SHELL = new URL('./index.html?wc-shell=complete-v1', self.location.href);
+const MATH_PATH = new URL('./', self.location.href).pathname;
+function exactShellAssets(html) {
+  const urls = new Set();
+  const value = (tag, name) => new RegExp('\\s' + name + '\\s*=\\s*(?:"([^"]+)"|\'([^\']+)\')','i').exec(tag)?.slice(1).find(Boolean);
+  for (const {0:tag} of html.matchAll(/<(?:script|link)\b[^>]*>/gi)) {
+    const script = /^<script\b/i.test(tag);
+    if (!script && !/^stylesheet$/i.test(value(tag, 'rel') || '')) continue;
+    const raw = value(tag, script ? 'src' : 'href');
+    if (!raw) continue;
+    const url = new URL(raw, SHELL_URL);
+    if (url.origin !== SHELL_URL.origin || !url.pathname.startsWith(MATH_PATH)) continue;
+    if (script ? url.pathname.endsWith('.js') : url.pathname.endsWith('.css')) urls.add(url.href);
+  }
+  for (const path of ['styles.css','js/engine.js','js/app.js','js/content-core.js']) {
+    if (![...urls].some(url => new URL(url).pathname === MATH_PATH + path)) {
+      throw new Error('Incomplete math shell: ' + path);
+    }
+  }
+  return [...urls];
+}
+
+async function prepareShell(cache, response, allowNetwork) {
+  if (!response?.ok || !response.headers.get('content-type')?.includes('text/html')) {
+    throw new Error('Math shell HTML unavailable');
+  }
+  const inputs = exactShellAssets(await response.clone().text());
+  await Promise.all(inputs.map(async (url) => {
+    const usable = (response) => response?.ok && (new URL(url).pathname.endsWith('.css')
+      ? /text\/css/i : /(?:java|ecma)script/i).test(response.headers.get('content-type') || '');
+    if (usable(await cache.match(url))) return;
+    if (!allowNetwork) throw new Error('Missing cached shell dependency');
+    const asset = await fetch(new Request(url, {cache:'reload'}));
+    if (!usable(asset)) throw new Error('Unavailable shell dependency');
+    await cache.put(url, asset);
+  }));
+  return response;
+}
+
+async function rememberCompleteShell(response) {
+  const cache = await caches.open(CACHE_NAME);
+  await prepareShell(cache, response, true);
+  await cache.put(COMPLETE_SHELL, response);
+}
+
+async function offlineShell() {
+  const cache = await caches.open(CACHE_NAME);
+  const complete = await cache.match(COMPLETE_SHELL);
+  if (complete) {
+    try { return await prepareShell(cache, complete, false); } catch (_) {}
+  }
+  // Upgrading an existing installation may already have a complete legacy page.
+  for (const url of [new URL('./', SHELL_URL), SHELL_URL]) {
+    try { return await prepareShell(cache, await cache.match(url), false); } catch (_) {}
+  }
+  return new Response('数学冒险还未完成离线准备，请联网打开一次。', {
+    status: 503, headers: {'Content-Type':'text/plain; charset=utf-8'}
+  });
+}
+
 self.addEventListener('install', (event) => {
-  self.skipWaiting();
-  event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) =>
-      Promise.allSettled(PRECACHE_URLS.map((u) => cache.add(new Request(u, { cache: 'reload' }))))
-    )
-  );
+  event.waitUntil((async () => {
+    const cache = await caches.open(CACHE_NAME);
+    await Promise.allSettled(PRECACHE_URLS.map((url) => cache.add(new Request(url, {cache:'reload'}))));
+    try {
+      await rememberCompleteShell(await fetch(new Request(SHELL_URL, {cache:'reload'})));
+    } catch (_) {
+      // Keep any complete older shell instead of replacing it on a partial download.
+    }
+    await self.skipWaiting();
+  })());
 });
 
 self.addEventListener('activate', (event) => {
@@ -77,14 +141,11 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Navigation / index.html: Network-First with offline cache fallback
-  event.respondWith(
-    fetch(req).then((resp) => {
-      if (resp && resp.ok && resp.type === 'basic') {
-        const copy = resp.clone();
-        caches.open(CACHE_NAME).then((c) => c.put(req, copy));
-      }
-      return resp;
-    }).catch(() => caches.match(req).then((cached) => cached || caches.match('./index.html')))
-  );
+
+  if (req.mode !== 'navigate' || ![MATH_PATH, SHELL_URL.pathname].includes(url.pathname)) return;
+  const net = fetch(req).catch(() => null);
+  event.waitUntil(net.then((response) => {
+    if (response?.ok && response.type === 'basic') return rememberCompleteShell(response.clone()).catch(() => {});
+  }));
+  event.respondWith(net.then((response) => response && response.status < 500 ? response : offlineShell()));
 });
