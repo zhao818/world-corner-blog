@@ -16827,7 +16827,7 @@ window.MathContentIndex = {
     "galaxy": "变化星河"
    },
    "optional": true,
-   "levelCount": 3,
+   "levelCount": 68,
    "units": [
     {
      "id": "adv_u1",
@@ -16886,6 +16886,1111 @@ window.MathContentIndex = {
         "adv_tangent_sign",
         "adv_secant",
         "adv_avg_speed"
+       ],
+       "questionCount": 4
+      }
+     ]
+    },
+    {
+     "id": "adv_u2",
+     "khan": "",
+     "khanTitle": "",
+     "icon": "🔎",
+     "title": "极限与连续",
+     "subtitle": "从靠近一个点到走向无穷远。",
+     "theme": "",
+     "realm": {
+      "ascend": "极限山口",
+      "galaxy": "趋近星云"
+     },
+     "landmarks": [
+      {
+       "ico": "🔎",
+       "text": "极限台"
+      },
+      {
+       "ico": "🏁",
+       "text": "趋近站"
+      }
+     ],
+     "badgeName": "极限观察员",
+     "levelCount": 5,
+     "levels": [
+      {
+       "id": "adv_u2_l1",
+       "index": 1,
+       "title": "直接代入",
+       "icon": "🧭",
+       "isBoss": false,
+       "skills": [
+        "adv_limit"
+       ],
+       "questionCount": 3
+      },
+      {
+       "id": "adv_u2_l2",
+       "index": 2,
+       "title": "消去零因子",
+       "icon": "🔍",
+       "isBoss": false,
+       "skills": [
+        "adv_hole"
+       ],
+       "questionCount": 3
+      },
+      {
+       "id": "adv_u2_l3",
+       "index": 3,
+       "title": "给断点补值",
+       "icon": "🧩",
+       "isBoss": false,
+       "skills": [
+        "adv_continuity"
+       ],
+       "questionCount": 3
+      },
+      {
+       "id": "adv_u2_l4",
+       "index": 4,
+       "title": "无穷远的比值",
+       "icon": "🎯",
+       "isBoss": false,
+       "skills": [
+        "adv_infinity"
+       ],
+       "questionCount": 3
+      },
+      {
+       "id": "adv_u2_boss",
+       "index": 5,
+       "title": "极限观察员挑战",
+       "icon": "🏆",
+       "isBoss": true,
+       "skills": [
+        "adv_limit",
+        "adv_hole",
+        "adv_continuity",
+        "adv_infinity"
+       ],
+       "questionCount": 4
+      }
+     ]
+    },
+    {
+     "id": "adv_u3",
+     "khan": "",
+     "khanTitle": "",
+     "icon": "📐",
+     "title": "导数与求导法则",
+     "subtitle": "把变化率从图像变成能计算的量。",
+     "theme": "",
+     "realm": {
+      "ascend": "求导石径",
+      "galaxy": "微分星环"
+     },
+     "landmarks": [
+      {
+       "ico": "📐",
+       "text": "求导台"
+      },
+      {
+       "ico": "🏁",
+       "text": "微分站"
+      }
+     ],
+     "badgeName": "切线测量师",
+     "levelCount": 5,
+     "levels": [
+      {
+       "id": "adv_u3_l1",
+       "index": 1,
+       "title": "从差商到导数",
+       "icon": "🧭",
+       "isBoss": false,
+       "skills": [
+        "adv_difference"
+       ],
+       "questionCount": 3
+      },
+      {
+       "id": "adv_u3_l2",
+       "index": 2,
+       "title": "幂函数求导",
+       "icon": "🔍",
+       "isBoss": false,
+       "skills": [
+        "adv_power"
+       ],
+       "questionCount": 3
+      },
+      {
+       "id": "adv_u3_l3",
+       "index": 3,
+       "title": "乘积法则",
+       "icon": "🧩",
+       "isBoss": false,
+       "skills": [
+        "adv_product"
+       ],
+       "questionCount": 3
+      },
+      {
+       "id": "adv_u3_l4",
+       "index": 4,
+       "title": "复合函数",
+       "icon": "🎯",
+       "isBoss": false,
+       "skills": [
+        "adv_chain"
+       ],
+       "questionCount": 3
+      },
+      {
+       "id": "adv_u3_boss",
+       "index": 5,
+       "title": "切线测量师挑战",
+       "icon": "🏆",
+       "isBoss": true,
+       "skills": [
+        "adv_difference",
+        "adv_power",
+        "adv_product",
+        "adv_chain"
+       ],
+       "questionCount": 4
+      }
+     ]
+    },
+    {
+     "id": "adv_u4",
+     "khan": "",
+     "khanTitle": "",
+     "icon": "🚲",
+     "title": "导数的应用",
+     "subtitle": "用局部变化解释运动、估计误差和最优方案。",
+     "theme": "",
+     "realm": {
+      "ascend": "最优峰顶",
+      "galaxy": "速率轨道"
+     },
+     "landmarks": [
+      {
+       "ico": "🚲",
+       "text": "最优台"
+      },
+      {
+       "ico": "🏁",
+       "text": "速率站"
+      }
+     ],
+     "badgeName": "最优规划师",
+     "levelCount": 5,
+     "levels": [
+      {
+       "id": "adv_u4_l1",
+       "index": 1,
+       "title": "速度和加速度",
+       "icon": "🧭",
+       "isBoss": false,
+       "skills": [
+        "adv_velocity"
+       ],
+       "questionCount": 3
+      },
+      {
+       "id": "adv_u4_l2",
+       "index": 2,
+       "title": "用切线近似",
+       "icon": "🔍",
+       "isBoss": false,
+       "skills": [
+        "adv_linearize"
+       ],
+       "questionCount": 3
+      },
+      {
+       "id": "adv_u4_l3",
+       "index": 3,
+       "title": "识别极值",
+       "icon": "🧩",
+       "isBoss": false,
+       "skills": [
+        "adv_critical"
+       ],
+       "questionCount": 3
+      },
+      {
+       "id": "adv_u4_l4",
+       "index": 4,
+       "title": "固定周长求最大面积",
+       "icon": "🎯",
+       "isBoss": false,
+       "skills": [
+        "adv_fence"
+       ],
+       "questionCount": 3
+      },
+      {
+       "id": "adv_u4_boss",
+       "index": 5,
+       "title": "最优规划师挑战",
+       "icon": "🏆",
+       "isBoss": true,
+       "skills": [
+        "adv_velocity",
+        "adv_linearize",
+        "adv_critical",
+        "adv_fence"
+       ],
+       "questionCount": 4
+      }
+     ]
+    },
+    {
+     "id": "adv_u5",
+     "khan": "",
+     "khanTitle": "",
+     "icon": "🌊",
+     "title": "定积分与累积",
+     "subtitle": "从水流量累加到曲线下的有向面积。",
+     "theme": "",
+     "realm": {
+      "ascend": "累积河湾",
+      "galaxy": "面积星海"
+     },
+     "landmarks": [
+      {
+       "ico": "🌊",
+       "text": "累积台"
+      },
+      {
+       "ico": "🏁",
+       "text": "面积站"
+      }
+     ],
+     "badgeName": "积分测绘员",
+     "levelCount": 5,
+     "levels": [
+      {
+       "id": "adv_u5_l1",
+       "index": 1,
+       "title": "矩形和",
+       "icon": "🧭",
+       "isBoss": false,
+       "skills": [
+        "adv_rectangles"
+       ],
+       "questionCount": 3
+      },
+      {
+       "id": "adv_u5_l2",
+       "index": 2,
+       "title": "有向面积",
+       "icon": "🔍",
+       "isBoss": false,
+       "skills": [
+        "adv_signed"
+       ],
+       "questionCount": 3
+      },
+      {
+       "id": "adv_u5_l3",
+       "index": 3,
+       "title": "寻找原函数",
+       "icon": "🧩",
+       "isBoss": false,
+       "skills": [
+        "adv_primitive"
+       ],
+       "questionCount": 3
+      },
+      {
+       "id": "adv_u5_l4",
+       "index": 4,
+       "title": "微积分基本定理",
+       "icon": "🎯",
+       "isBoss": false,
+       "skills": [
+        "adv_ftc"
+       ],
+       "questionCount": 3
+      },
+      {
+       "id": "adv_u5_boss",
+       "index": 5,
+       "title": "积分测绘员挑战",
+       "icon": "🏆",
+       "isBoss": true,
+       "skills": [
+        "adv_rectangles",
+        "adv_signed",
+        "adv_primitive",
+        "adv_ftc"
+       ],
+       "questionCount": 4
+      }
+     ]
+    },
+    {
+     "id": "adv_u6",
+     "khan": "",
+     "khanTitle": "",
+     "icon": "🧮",
+     "title": "积分方法与应用",
+     "subtitle": "换元、分部积分、累积函数与平均值。",
+     "theme": "",
+     "realm": {
+      "ascend": "换元峡谷",
+      "galaxy": "原函星港"
+     },
+     "landmarks": [
+      {
+       "ico": "🧮",
+       "text": "换元台"
+      },
+      {
+       "ico": "🏁",
+       "text": "原函站"
+      }
+     ],
+     "badgeName": "积分解题家",
+     "levelCount": 5,
+     "levels": [
+      {
+       "id": "adv_u6_l1",
+       "index": 1,
+       "title": "换元积分",
+       "icon": "🧭",
+       "isBoss": false,
+       "skills": [
+        "adv_substitution"
+       ],
+       "questionCount": 3
+      },
+      {
+       "id": "adv_u6_l2",
+       "index": 2,
+       "title": "分部积分",
+       "icon": "🔍",
+       "isBoss": false,
+       "skills": [
+        "adv_parts"
+       ],
+       "questionCount": 3
+      },
+      {
+       "id": "adv_u6_l3",
+       "index": 3,
+       "title": "变上限积分求导",
+       "icon": "🧩",
+       "isBoss": false,
+       "skills": [
+        "adv_accumulation"
+       ],
+       "questionCount": 3
+      },
+      {
+       "id": "adv_u6_l4",
+       "index": 4,
+       "title": "函数的平均值",
+       "icon": "🎯",
+       "isBoss": false,
+       "skills": [
+        "adv_mean"
+       ],
+       "questionCount": 3
+      },
+      {
+       "id": "adv_u6_boss",
+       "index": 5,
+       "title": "积分解题家挑战",
+       "icon": "🏆",
+       "isBoss": true,
+       "skills": [
+        "adv_substitution",
+        "adv_parts",
+        "adv_accumulation",
+        "adv_mean"
+       ],
+       "questionCount": 4
+      }
+     ]
+    },
+    {
+     "id": "adv_u7",
+     "khan": "",
+     "khanTitle": "",
+     "icon": "♾️",
+     "title": "数列与无穷级数",
+     "subtitle": "区分每一项的极限与无穷多项的和。",
+     "theme": "",
+     "realm": {
+      "ascend": "收敛云阶",
+      "galaxy": "级数星团"
+     },
+     "landmarks": [
+      {
+       "ico": "♾️",
+       "text": "收敛台"
+      },
+      {
+       "ico": "🏁",
+       "text": "级数站"
+      }
+     ],
+     "badgeName": "无穷探险家",
+     "levelCount": 5,
+     "levels": [
+      {
+       "id": "adv_u7_l1",
+       "index": 1,
+       "title": "数列极限",
+       "icon": "🧭",
+       "isBoss": false,
+       "skills": [
+        "adv_sequence"
+       ],
+       "questionCount": 3
+      },
+      {
+       "id": "adv_u7_l2",
+       "index": 2,
+       "title": "等比级数",
+       "icon": "🔍",
+       "isBoss": false,
+       "skills": [
+        "adv_geometric"
+       ],
+       "questionCount": 3
+      },
+      {
+       "id": "adv_u7_l3",
+       "index": 3,
+       "title": "判断级数收敛",
+       "icon": "🧩",
+       "isBoss": false,
+       "skills": [
+        "adv_pseries"
+       ],
+       "questionCount": 3
+      },
+      {
+       "id": "adv_u7_l4",
+       "index": 4,
+       "title": "泰勒近似",
+       "icon": "🎯",
+       "isBoss": false,
+       "skills": [
+        "adv_taylor"
+       ],
+       "questionCount": 3
+      },
+      {
+       "id": "adv_u7_boss",
+       "index": 5,
+       "title": "无穷探险家挑战",
+       "icon": "🏆",
+       "isBoss": true,
+       "skills": [
+        "adv_sequence",
+        "adv_geometric",
+        "adv_pseries",
+        "adv_taylor"
+       ],
+       "questionCount": 4
+      }
+     ]
+    },
+    {
+     "id": "adv_u8",
+     "khan": "",
+     "khanTitle": "",
+     "icon": "⛰️",
+     "title": "多元微积分",
+     "subtitle": "在一张起伏的曲面上辨认不同方向的变化。",
+     "theme": "",
+     "realm": {
+      "ascend": "偏导山脊",
+      "galaxy": "梯度星图"
+     },
+     "landmarks": [
+      {
+       "ico": "⛰️",
+       "text": "偏导台"
+      },
+      {
+       "ico": "🏁",
+       "text": "梯度站"
+      }
+     ],
+     "badgeName": "曲面领航员",
+     "levelCount": 5,
+     "levels": [
+      {
+       "id": "adv_u8_l1",
+       "index": 1,
+       "title": "偏导数",
+       "icon": "🧭",
+       "isBoss": false,
+       "skills": [
+        "adv_partial"
+       ],
+       "questionCount": 3
+      },
+      {
+       "id": "adv_u8_l2",
+       "index": 2,
+       "title": "梯度的长度",
+       "icon": "🔍",
+       "isBoss": false,
+       "skills": [
+        "adv_gradient"
+       ],
+       "questionCount": 3
+      },
+      {
+       "id": "adv_u8_l3",
+       "index": 3,
+       "title": "方向导数",
+       "icon": "🧩",
+       "isBoss": false,
+       "skills": [
+        "adv_direction"
+       ],
+       "questionCount": 3
+      },
+      {
+       "id": "adv_u8_l4",
+       "index": 4,
+       "title": "二重积分",
+       "icon": "🎯",
+       "isBoss": false,
+       "skills": [
+        "adv_double"
+       ],
+       "questionCount": 3
+      },
+      {
+       "id": "adv_u8_boss",
+       "index": 5,
+       "title": "曲面领航员挑战",
+       "icon": "🏆",
+       "isBoss": true,
+       "skills": [
+        "adv_partial",
+        "adv_gradient",
+        "adv_direction",
+        "adv_double"
+       ],
+       "questionCount": 4
+      }
+     ]
+    },
+    {
+     "id": "adv_u9",
+     "khan": "",
+     "khanTitle": "",
+     "icon": "⏱️",
+     "title": "常微分方程",
+     "subtitle": "从变化规律推回函数，预测下一刻的状态。",
+     "theme": "",
+     "realm": {
+      "ascend": "初值溪谷",
+      "galaxy": "解曲星座"
+     },
+     "landmarks": [
+      {
+       "ico": "⏱️",
+       "text": "初值台"
+      },
+      {
+       "ico": "🏁",
+       "text": "解曲站"
+      }
+     ],
+     "badgeName": "变化预测师",
+     "levelCount": 5,
+     "levels": [
+      {
+       "id": "adv_u9_l1",
+       "index": 1,
+       "title": "初值问题",
+       "icon": "🧭",
+       "isBoss": false,
+       "skills": [
+        "adv_initial"
+       ],
+       "questionCount": 3
+      },
+      {
+       "id": "adv_u9_l2",
+       "index": 2,
+       "title": "指数增长",
+       "icon": "🔍",
+       "isBoss": false,
+       "skills": [
+        "adv_growth"
+       ],
+       "questionCount": 3
+      },
+      {
+       "id": "adv_u9_l3",
+       "index": 3,
+       "title": "平衡解",
+       "icon": "🧩",
+       "isBoss": false,
+       "skills": [
+        "adv_equilibrium"
+       ],
+       "questionCount": 3
+      },
+      {
+       "id": "adv_u9_l4",
+       "index": 4,
+       "title": "欧拉法走一步",
+       "icon": "🎯",
+       "isBoss": false,
+       "skills": [
+        "adv_euler"
+       ],
+       "questionCount": 3
+      },
+      {
+       "id": "adv_u9_boss",
+       "index": 5,
+       "title": "变化预测师挑战",
+       "icon": "🏆",
+       "isBoss": true,
+       "skills": [
+        "adv_initial",
+        "adv_growth",
+        "adv_equilibrium",
+        "adv_euler"
+       ],
+       "questionCount": 4
+      }
+     ]
+    },
+    {
+     "id": "adv_u10",
+     "khan": "",
+     "khanTitle": "",
+     "icon": "🧭",
+     "title": "向量与线性变换",
+     "subtitle": "用向量描述方向，用矩阵描述变换。",
+     "theme": "",
+     "realm": {
+      "ascend": "向量林道",
+      "galaxy": "映射星门"
+     },
+     "landmarks": [
+      {
+       "ico": "🧭",
+       "text": "向量台"
+      },
+      {
+       "ico": "🏁",
+       "text": "映射站"
+      }
+     ],
+     "badgeName": "空间导航员",
+     "levelCount": 5,
+     "levels": [
+      {
+       "id": "adv_u10_l1",
+       "index": 1,
+       "title": "线性组合",
+       "icon": "🧭",
+       "isBoss": false,
+       "skills": [
+        "adv_linear_combination"
+       ],
+       "questionCount": 3
+      },
+      {
+       "id": "adv_u10_l2",
+       "index": 2,
+       "title": "内积与垂直",
+       "icon": "🔍",
+       "isBoss": false,
+       "skills": [
+        "adv_dot"
+       ],
+       "questionCount": 3
+      },
+      {
+       "id": "adv_u10_l3",
+       "index": 3,
+       "title": "矩阵乘向量",
+       "icon": "🧩",
+       "isBoss": false,
+       "skills": [
+        "adv_matrix"
+       ],
+       "questionCount": 3
+      },
+      {
+       "id": "adv_u10_l4",
+       "index": 4,
+       "title": "行列式与面积",
+       "icon": "🎯",
+       "isBoss": false,
+       "skills": [
+        "adv_det"
+       ],
+       "questionCount": 3
+      },
+      {
+       "id": "adv_u10_boss",
+       "index": 5,
+       "title": "空间导航员挑战",
+       "icon": "🏆",
+       "isBoss": true,
+       "skills": [
+        "adv_linear_combination",
+        "adv_dot",
+        "adv_matrix",
+        "adv_det"
+       ],
+       "questionCount": 4
+      }
+     ]
+    },
+    {
+     "id": "adv_u11",
+     "khan": "",
+     "khanTitle": "",
+     "icon": "🧱",
+     "title": "线性方程组与特征值",
+     "subtitle": "判断解的自由度，找到变换中方向不变的直线。",
+     "theme": "",
+     "realm": {
+      "ascend": "消元石阵",
+      "galaxy": "特征星核"
+     },
+     "landmarks": [
+      {
+       "ico": "🧱",
+       "text": "消元台"
+      },
+      {
+       "ico": "🏁",
+       "text": "特征站"
+      }
+     ],
+     "badgeName": "矩阵分析师",
+     "levelCount": 5,
+     "levels": [
+      {
+       "id": "adv_u11_l1",
+       "index": 1,
+       "title": "高斯消元",
+       "icon": "🧭",
+       "isBoss": false,
+       "skills": [
+        "adv_eliminate"
+       ],
+       "questionCount": 3
+      },
+      {
+       "id": "adv_u11_l2",
+       "index": 2,
+       "title": "秩与自由变量",
+       "icon": "🔍",
+       "isBoss": false,
+       "skills": [
+        "adv_rank"
+       ],
+       "questionCount": 3
+      },
+      {
+       "id": "adv_u11_l3",
+       "index": 3,
+       "title": "特征向量",
+       "icon": "🧩",
+       "isBoss": false,
+       "skills": [
+        "adv_eigen"
+       ],
+       "questionCount": 3
+      },
+      {
+       "id": "adv_u11_l4",
+       "index": 4,
+       "title": "由迹找特征值",
+       "icon": "🎯",
+       "isBoss": false,
+       "skills": [
+        "adv_trace"
+       ],
+       "questionCount": 3
+      },
+      {
+       "id": "adv_u11_boss",
+       "index": 5,
+       "title": "矩阵分析师挑战",
+       "icon": "🏆",
+       "isBoss": true,
+       "skills": [
+        "adv_eliminate",
+        "adv_rank",
+        "adv_eigen",
+        "adv_trace"
+       ],
+       "questionCount": 4
+      }
+     ]
+    },
+    {
+     "id": "adv_u12",
+     "khan": "",
+     "khanTitle": "",
+     "icon": "🎲",
+     "title": "概率与随机变量",
+     "subtitle": "从样本空间到条件概率、贝叶斯和数学期望。",
+     "theme": "",
+     "realm": {
+      "ascend": "随机棋盘",
+      "galaxy": "概率星池"
+     },
+     "landmarks": [
+      {
+       "ico": "🎲",
+       "text": "随机台"
+      },
+      {
+       "ico": "🏁",
+       "text": "概率站"
+      }
+     ],
+     "badgeName": "概率推理师",
+     "levelCount": 5,
+     "levels": [
+      {
+       "id": "adv_u12_l1",
+       "index": 1,
+       "title": "不放回抽样",
+       "icon": "🧭",
+       "isBoss": false,
+       "skills": [
+        "adv_without"
+       ],
+       "questionCount": 3
+      },
+      {
+       "id": "adv_u12_l2",
+       "index": 2,
+       "title": "条件概率",
+       "icon": "🔍",
+       "isBoss": false,
+       "skills": [
+        "adv_conditional"
+       ],
+       "questionCount": 3
+      },
+      {
+       "id": "adv_u12_l3",
+       "index": 3,
+       "title": "贝叶斯反推",
+       "icon": "🧩",
+       "isBoss": false,
+       "skills": [
+        "adv_bayes"
+       ],
+       "questionCount": 3
+      },
+      {
+       "id": "adv_u12_l4",
+       "index": 4,
+       "title": "期望收益",
+       "icon": "🎯",
+       "isBoss": false,
+       "skills": [
+        "adv_expectation"
+       ],
+       "questionCount": 3
+      },
+      {
+       "id": "adv_u12_boss",
+       "index": 5,
+       "title": "概率推理师挑战",
+       "icon": "🏆",
+       "isBoss": true,
+       "skills": [
+        "adv_without",
+        "adv_conditional",
+        "adv_bayes",
+        "adv_expectation"
+       ],
+       "questionCount": 4
+      }
+     ]
+    },
+    {
+     "id": "adv_u13",
+     "khan": "",
+     "khanTitle": "",
+     "icon": "📊",
+     "title": "统计与估计",
+     "subtitle": "描述数据波动，理解抽样估计的不确定性。",
+     "theme": "",
+     "realm": {
+      "ascend": "样本观测",
+      "galaxy": "估计星盘"
+     },
+     "landmarks": [
+      {
+       "ico": "📊",
+       "text": "样本台"
+      },
+      {
+       "ico": "🏁",
+       "text": "估计站"
+      }
+     ],
+     "badgeName": "数据分析师",
+     "levelCount": 5,
+     "levels": [
+      {
+       "id": "adv_u13_l1",
+       "index": 1,
+       "title": "合并平均数",
+       "icon": "🧭",
+       "isBoss": false,
+       "skills": [
+        "adv_weighted"
+       ],
+       "questionCount": 3
+      },
+      {
+       "id": "adv_u13_l2",
+       "index": 2,
+       "title": "总体方差",
+       "icon": "🔍",
+       "isBoss": false,
+       "skills": [
+        "adv_variance"
+       ],
+       "questionCount": 3
+      },
+      {
+       "id": "adv_u13_l3",
+       "index": 3,
+       "title": "标准分数",
+       "icon": "🧩",
+       "isBoss": false,
+       "skills": [
+        "adv_standard"
+       ],
+       "questionCount": 3
+      },
+      {
+       "id": "adv_u13_l4",
+       "index": 4,
+       "title": "均值的标准误",
+       "icon": "🎯",
+       "isBoss": false,
+       "skills": [
+        "adv_stderr"
+       ],
+       "questionCount": 3
+      },
+      {
+       "id": "adv_u13_boss",
+       "index": 5,
+       "title": "数据分析师挑战",
+       "icon": "🏆",
+       "isBoss": true,
+       "skills": [
+        "adv_weighted",
+        "adv_variance",
+        "adv_standard",
+        "adv_stderr"
+       ],
+       "questionCount": 4
+      }
+     ]
+    },
+    {
+     "id": "adv_u14",
+     "khan": "",
+     "khanTitle": "",
+     "icon": "🕸️",
+     "title": "离散数学",
+     "subtitle": "借助计数、图和递推解决有限结构中的问题。",
+     "theme": "",
+     "realm": {
+      "ascend": "组合花园",
+      "galaxy": "图论星网"
+     },
+     "landmarks": [
+      {
+       "ico": "🕸️",
+       "text": "组合台"
+      },
+      {
+       "ico": "🏁",
+       "text": "图论站"
+      }
+     ],
+     "badgeName": "结构设计师",
+     "levelCount": 5,
+     "levels": [
+      {
+       "id": "adv_u14_l1",
+       "index": 1,
+       "title": "有序选择",
+       "icon": "🧭",
+       "isBoss": false,
+       "skills": [
+        "adv_permutation"
+       ],
+       "questionCount": 3
+      },
+      {
+       "id": "adv_u14_l2",
+       "index": 2,
+       "title": "无序组合",
+       "icon": "🔍",
+       "isBoss": false,
+       "skills": [
+        "adv_combination"
+       ],
+       "questionCount": 3
+      },
+      {
+       "id": "adv_u14_l3",
+       "index": 3,
+       "title": "图与握手定理",
+       "icon": "🧩",
+       "isBoss": false,
+       "skills": [
+        "adv_handshake"
+       ],
+       "questionCount": 3
+      },
+      {
+       "id": "adv_u14_l4",
+       "index": 4,
+       "title": "用递推数路径",
+       "icon": "🎯",
+       "isBoss": false,
+       "skills": [
+        "adv_recurrence"
+       ],
+       "questionCount": 3
+      },
+      {
+       "id": "adv_u14_boss",
+       "index": 5,
+       "title": "结构设计师挑战",
+       "icon": "🏆",
+       "isBoss": true,
+       "skills": [
+        "adv_permutation",
+        "adv_combination",
+        "adv_handshake",
+        "adv_recurrence"
        ],
        "questionCount": 4
       }
