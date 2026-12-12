@@ -14,7 +14,7 @@
   <link rel="icon" href="/math/icon-192.png?v=wc-brand1" type="image/png" sizes="192x192">
   <link rel="apple-touch-icon" sizes="180x180" href="/math/apple-touch-icon.png?v=wc-brand1">
   <link rel="stylesheet" href="styles.css?v=math-friends-1212b">
-  <link rel="stylesheet" href="advanced-explore.css?v=adv1">
+  <link rel="stylesheet" href="advanced-explore.css?v=adv-review-1212c">
   <link rel="stylesheet" href="party.css?v=fbee0491">
 <link rel="stylesheet" href="/js/wc-share-app.css?v=20261207-web-only1">
 <script src="/js/wc-share-app.js?v=20261207-web-only1" defer></script>
@@ -103,19 +103,19 @@
         <div class="course-rail-wrap">
           <div class="course-rail-head">
             <span>选课程 · 左右滑动切换</span>
-            <button type="button" class="placement-entry-btn" id="btn-placement-test">🧭 3 分钟定级测</button>
+            <button type="button" class="placement-entry-btn" id="btn-placement-test">🧭 3 分钟定级测 · 含大学单元诊断</button>
           </div>
           <div class="course-rail" id="course-rail" role="group" aria-label="课程选择"></div>
         </div>
         <details class="adv-entry" id="advanced-explore-entry" hidden>
-          <summary>🔭 进阶探索 · 大学数学</summary>
-          <p>14 个单元 · 68 关选修。从极限、导数和积分出发，再学微分方程、线性代数、概率统计和离散数学。选修不影响主线进度。</p>
+          <summary><span>🔭 进阶探索 · 大学数学<small>选修导览 · 14 单元 · 68 关 · 建议高中及以上</small></span></summary>
+          <p>从极限、导数和积分出发，再学微分方程、线性代数、概率统计和离散数学。选修不改变主线关卡进度。<strong>与主线共用生命值、经验和今日目标，答错也会扣心。</strong></p>
           <label>任选单元，从首个未完成的关卡开始
             <select data-adv-unit></select>
           </label>
           <button type="button" class="btn-3d btn-green full-btn" data-adv-start>开始这个单元</button>
           <form data-adv-warmup>
-            <strong>斜率与导数 · 可选热身</strong>
+            <strong>斜率与导数 · 可选热身（不计分）</strong>
             <label>1. 过 (0, 1) 和 (2, 5) 的直线斜率是多少？
               <select name="slope" required><option value="">请选择</option><option>2</option><option>4</option><option>5</option></select>
             </label>
@@ -165,6 +165,7 @@
         </section>
 
         <!-- V3: 3D/2D 视图切换与三维交互世界沙盘 -->
+        <button type="button" id="adv-tutor" class="placement-entry-btn">🦊 向 AI 助教提问</button>
         <div class="map-mode-bar">
           <div class="map-mode-title">
             <span>🌍</span>
@@ -805,15 +806,15 @@
   <script src="js/league.js?v=math-friends-1212b"></script>
   <script src="js/world.js?v=math-league-1212a"></script>
   <script src="js/map3d.js?v=27848d2b"></script>
-  <script src="js/map2d.js?v=a7655066"></script>
+  <script src="js/map2d.js?v=adv-review-1212c"></script>
   <script src="js/engine.js?v=math-20261212-grade1"></script>
   <script src="js/content-core.js?v=mxk6nupb"></script>
-  <script src="js/content/advanced.js?v=uni1"></script>
-  <script src="js/advanced-explore.js?v=uni1"></script>
+  <script src="js/content/advanced.js?v=adv-review-1212c"></script>
+  <script src="js/advanced-explore.js?v=adv-review-1212c"></script>
   <script src="js/vendor/katex-0.19.1.min.js"></script>
   <script src="js/scratchpad.js?v=eab30cd8"></script>
   <script src="js/placement.js?v=math-20261212-placement-uni2"></script>
-  <script src="js/sandbox-anim.js?v=math-20261209-voice4"></script>
+  <script src="js/sandbox-anim.js?v=adv-review-1212c"></script>
   <script src="js/tutor.js?v=9494b101"></script>
   <script src="js/party/scoring.js?v=20261202p2"></script>
   <script src="js/party/costumes.js?v=math-20261206-experience1"></script>
@@ -822,7 +823,7 @@
   <script src="js/forum-entry.js?v=20261206-ui3"></script>
   <script src="js/feedback-viewport.js?v=20261206-ui3"></script>
   <script src="js/retry-insight.js?v=20261206-ui3"></script>
-  <script src="js/app.js?v=math-league-1212a"></script>
+  <script src="js/app.js?v=adv-review-1212c"></script>
 <script defer src="/js/android-device.v1.js"></script>
 </body>
 </html>

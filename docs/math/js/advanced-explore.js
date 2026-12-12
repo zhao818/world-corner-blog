@@ -30,7 +30,80 @@
     buttons[1].onclick=function(){slider.stepUp();draw();};
     draw();
   }
+  function derivativePractice(host) {
+    var cards=[
+      ['sin x','cos x','−cos x','正弦求导变成余弦。'],
+      ['cos x','−sin x','sin x','余弦求导要带负号。'],
+      ['eˣ','eˣ','x eˣ','自然指数函数的导数仍是它本身。'],
+      ['ln x（x ＞ 0）','1/x','1/ln x','自然对数求导得到自变量的倒数。'],
+      ['sin(3x)','3 cos(3x)','cos(3x)','外层正弦求导，再乘内层 3x 的导数 3。']
+    ];
+    var i=0;
+    function show(){
+      var card=cards[i], choices=[card[1],card[2]];
+      if(i%2)choices.reverse();
+      host.innerHTML='<div class="adv-graph"><strong>随堂自测 · '+(i+1)+' / '+cards.length+'</strong><p>求 '+card[0]+' 的导数（角度用弧度）。</p><div class="adv-picks"></div><p role="status">选一项试试，不扣心。</p></div>';
+      var picks=host.querySelector('.adv-picks'), status=host.querySelector('p[role]');
+      choices.forEach(function(c){
+        var b=document.createElement('button');
+        b.type='button'; b.textContent=c;
+        b.onclick=function(){
+          if(c!==card[1]){status.textContent='再想想。'+card[3];return;}
+          status.textContent='答对了！'+card[3];
+          picks.textContent='';
+          var next=document.createElement('button');
+          next.type='button'; next.textContent=i===cards.length-1?'再练一轮':'下一题';
+          next.onclick=function(){i=(i+1)%cards.length;show();};
+          picks.appendChild(next);
+        };
+        picks.appendChild(b);
+      });
+    }
+    show();
+  }
+  function explore(host,kind){
+    var config={
+      limit:['左右靠近 x = 2，观察 x² 的变化。','靠近程度',1,4,1],
+      partial:['在曲面 z = x² + xy 上固定 y，观察截线在 x = 1 处的切线。','固定的 y 值',-2,2,0],
+      bayes:['A 袋有 80% 红球，B 袋有 20% 红球。随机选袋抽到红球，来自 A 袋的可能性多大？','选中 A 袋的概率（每格 10%）',1,9,5]
+    }[kind];
+    host.innerHTML='<figure class="adv-graph"><figcaption>'+config[0]+'</figcaption><svg viewBox="0 0 300 160" role="img" aria-label="'+config[0]+'"></svg>'+
+      '<div class="adv-controls"><button type="button" aria-label="减小">−</button><input type="range" aria-label="'+config[1]+'" min="'+config[2]+'" max="'+config[3]+'" value="'+config[4]+'"><button type="button" aria-label="增大">＋</button></div><p class="adv-readout" aria-live="polite"></p></figure>';
+    var range=host.querySelector('input'), buttons=host.querySelectorAll('button');
+    function draw(){
+      var n=Number(range.value),svg='',out='';
+      if(kind==='bayes'){
+        var a=8*n,b=2*(10-n),p=fmt(100*a/(a+b));
+        svg='<text x="15" y="24">每 100 次，预计抽到红球</text><text x="15" y="53">A 袋 '+a+' 次</text><rect x="15" y="62" width="'+3.6*a+'" height="19" fill="#1476ba"/><text x="15" y="110">B 袋 '+b+' 次</text><rect x="15" y="119" width="'+3.6*b+'" height="19" fill="#db8029"/>';
+        out='选 A 的概率 '+n*10+'% → 已知红球，来自 A 的概率为 '+a+' / '+(a+b)+' ≈ '+p+'%。';
+      }else{
+        var limit=kind==='limit',x0=limit?2:1, h=limit?[0,1,0.5,0.2,0.1][n]:0;
+        var f=x=>x*x+(limit?0:n*x), X=x=>30+80*x, Y=y=>124-10*y;
+        var point=x=>X(x)+' '+Y(f(x));
+        svg='<path class="adv-axis" d="M30 12V146M15 124H288"/><text x="282" y="141">x</text><text x="8" y="15">'+(limit?'y':'z')+'</text><path class="adv-curve" d="M'+point(0)+' Q150 '+Y(limit?0:1.5*n)+' '+point(3)+'"/>';
+        for(var j=0;j<=3;j++)svg+='<text x="'+(X(j)-4)+'" y="155">'+j+'</text>';
+        if(limit){
+          for(var x of [x0-h,x0+h])svg+='<circle class="adv-point" cx="'+X(x)+'" cy="'+Y(f(x))+'" r="5"/>';
+          out='左侧 '+fmt(2-h)+'² = '+fmt(f(2-h))+'，右侧 '+fmt(2+h)+'² = '+fmt(f(2+h))+'。两边都趋近 4。';
+        }else{
+          svg+='<path class="adv-tangent" d="M30 134L230 '+Y(-1+2.5*(2+n))+'"/>';
+          out='固定 y = '+fmt(n)+'，在 x = 1 处，∂f/∂x = 2x + y = '+(2+n)+'。虚线是切线。';
+        }
+        svg+='<circle cx="'+X(x0)+'" cy="'+Y(f(x0))+'" r="4" fill="#df6a12"/>';
+      }
+      host.querySelector('svg').innerHTML=svg;
+      host.querySelector('.adv-readout').textContent=out;
+      buttons[0].disabled=n===config[2];buttons[1].disabled=n===config[3];
+    }
+    range.oninput=draw;
+    buttons[0].onclick=function(){range.stepDown();draw();};
+    buttons[1].onclick=function(){range.stepUp();draw();};
+    draw();
+  }
   function mountGraph(host) {
+    var kind=host.dataset.advancedGraph;
+    if(kind==='derivatives')return derivativePractice(host);
+    if(['limit','partial','bayes'].includes(kind))return explore(host,kind);
     if (host.getAttribute('data-advanced-graph')==='integral') return mountIntegral(host);
     host.innerHTML =
       '<figure class="adv-graph"><figcaption>拖动滑杆，或点按钮，让 B 从左右两边靠近 A(1, 1)。</figcaption>' +
@@ -110,11 +183,12 @@
       help.querySelector('[data-adv-prep="alg1_u5_l2"]').hidden=flags[0];
       help.querySelector('[data-adv-prep="alg1_u16_l8"]').hidden=flags[1];
       root.querySelector('[data-adv-result]').textContent=flags.every(Boolean) ?
-        '两题都对了，可以直接开始。' : '建议先补下面的基础关。也可以跳过，直接进入进阶星图。';
+        '两题都对了！建议从「从斜率到导数」开始，观察割线怎样靠近切线。已熟悉导数可用定级测选择单元。' : '建议先补下面的基础关。也可以跳过，直接进入进阶星图。';
     });
     root.querySelectorAll('[data-adv-prep]').forEach(function (btn) {
       btn.onclick=function () { learn(btn.getAttribute('data-adv-prep')); };
     });
+    return refresh;
   }
   global.MathAdvancedExplore={ mountGraph:mountGraph, bindWarmup:bindWarmup };
 })(window);

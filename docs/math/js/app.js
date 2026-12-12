@@ -254,13 +254,16 @@
   }
 
   /* ====== Tab 1: 渲染沉浸式地形闯关地图 ====== */
+  var refreshAdvanced;
   function renderMapTab() {
+    if(refreshAdvanced)refreshAdvanced();
     var C = global.MathCurriculum;
     var W = global.MathWorld;
     var st = Storage.get();
     var recommendation = getNextPlayableLevel();
     var courseId = currentCourseId(recommendation);
     var course = C.getCourse(courseId);
+    $('tab-map').classList.toggle('advanced-map', courseId==='advanced');
     var courseUnits = unitsOfCourse(courseId);
     var allLevels = courseUnits.reduce(function (a,u) { return a.concat(u.levels); },[]);
     var clearedCount = allLevels.filter(function (l) { return !!st.completed[l.id]; }).length;
@@ -292,7 +295,7 @@
 
     $('hero-mascot').innerHTML = mascotSvg(clearedCount > 0 ? 'happy' : 'thinking');
     renderHeroOutfit();
-    $('hero-stage-badge').textContent = '课程 · ' + course.title + '（可汗顺序 · ' + skin.shortLabel + '）';
+    $('hero-stage-badge').textContent = courseId==='advanced' ? '大学数学 · 选修导览' : '课程 · ' + course.title + '（可汗顺序 · ' + skin.shortLabel + '）';
     $('hero-next-title').textContent = (clearedCount === allLevels.length)
       ? ('🎉 已通关全部 ' + allLevels.length + ' 关！可任意重刷挑战满分')
       : ('下一关：' + nextLevel.title);
@@ -341,7 +344,7 @@
         : '';
       hudZones.innerHTML = allBtn + courseUnits.map(function (u, i) {
         var legacy = courseId === 'core' ? LEGACY_HUD[skin.id][i] : '';
-        var realm = (u.realm && u.realm[skin.id]) || u.title;
+        var realm = courseId==='advanced' ? u.title : (u.realm && u.realm[skin.id]) || u.title;
         // 没有专属境域名时，用标题里“与/、”之前的短语作短标签；仍太长就取“……的”后面的中心词
         var short = realm.split(/与|、|，|：/)[0];
         if (short.length > 6) short = short.replace(/^.*的(?=\S{2,4}$)/, '');
@@ -674,6 +677,10 @@
           '<p>' + item.body + '</p>' +
         '</div>';
     });
+    if (unit.courseId==='advanced') {
+      var boss=unit.levels.find(l=>l.isBoss);
+      if(boss)html+='<div class="guide-block"><h4>🏆 '+escapeHtml(boss.title)+'</h4><p>综合挑战 · '+boss.questionCount+' 题。'+escapeHtml(boss.lesson.intro)+'</p></div>';
+    }
     if (unit.khanUrl) {
       html +=
         '<a href="' + unit.khanUrl + '" target="_blank" rel="noopener noreferrer" class="btn-3d btn-blue full-btn" style="text-decoration:none;margin-top:6px;">' +
@@ -847,7 +854,7 @@
     $('hero-outfit').dataset.skin = skin ? skin.palette : '';
     $('hero-outfit-badge').hidden = $('hero-outfit-title').hidden = !badge;
     $('hero-outfit-badge').textContent = badge ? badge.icon : '';
-    $('hero-outfit-title').textContent = badge ? badge.name : '';
+    $('hero-outfit-title').textContent = badge ? '佩戴称号 · '+badge.name : '';
   }
 
   function equipOutfit(slot, id, name) {
@@ -1533,7 +1540,15 @@
     $('play-hearts-num').textContent = st.settings.unlimitedHearts ? '∞' : st.hearts;
     if (!session) return;
     var total = Math.max(1, session.totalGoal);
-    var done = Math.min(total, session.correctCount);
+    var comboEl = $('quiz-combo-tag');
+    if (session.combo >= 2) {
+      comboEl.textContent = '🔥 ' + session.combo + ' 连击';
+      comboEl.hidden = false;
+    } else {
+      comboEl.hidden = true;
+    }
+
+    var done = Math.min(total, session.answeredCount || 0);
     if (session.mode === 'review') {
       total = Math.max(1, session.reviewSkillCount);
       done = session.resolvedSkills.length;
@@ -1701,6 +1716,7 @@
       ov.textContent = '📌 本关学什么：' + (level.title || '核心概念') + ' · 共 ' + qCount + ' 题 · 看完下方原理即可开始闯关';
     }
     $('lesson-mascot').innerHTML = mascotSvg('happy');
+    $('lesson-intro').classList.remove('adv-speaking');
     $('lesson-intro').innerHTML = les.intro;
     var visEl = $('lesson-visual');
     if (visEl) {
@@ -1715,7 +1731,7 @@
         visEl.hidden = true;
       }
     }
-    $('lesson-formula').innerHTML = les.formulaHtml;
+    $('lesson-formula').innerHTML = les.formulaHtml + (les.notationHtml || '');
     $('lesson-example').innerHTML =
       '<div class="ex-head">✏️ ' + escapeHtml(les.exampleTitle || '看一个例子') + '</div>' +
       les.exampleSteps.map(function (s) {
@@ -1781,14 +1797,6 @@
     updatePlayHeader();
 
     $('quiz-type-tag').textContent = q._isRetry ? '🔁 错题再战' : (q.typeLabel || '互动练习');
-    var comboEl = $('quiz-combo-tag');
-    if (session.combo >= 2) {
-      comboEl.textContent = '🔥 ' + session.combo + ' 连击';
-      comboEl.hidden = false;
-    } else {
-      comboEl.hidden = true;
-    }
-
     $('btn-quiz-hint').hidden = !q.hint;
     $('quiz-prompt').innerHTML = q.promptHtml;
 
@@ -2261,6 +2269,7 @@
     }
     if (res.correct && independent && session.mode === 'personal') session.independentCount++;
 
+    session.answeredCount = (session.answeredCount || 0) + 1;
     if (!q._isRetry) {
       session.answeredFirstPass += 1;
     }
@@ -2505,6 +2514,7 @@
       badgeBox.hidden = true;
     }
 
+    if (session.mode==='level' && activeTab==='map') renderMapTab();
     if (!reviewPending) spawnConfetti();
     showPlayStage('stage-complete');
     syncTopbar();
@@ -2536,9 +2546,7 @@
       if (session.mode === 'review') {
         exitToast = '已保留巩固进度，没巩固的题可回错题本继续。';
       } else if (session.mode === 'level') {
-        exitToast = session.correctCount > 0
-          ? ('本次已答对 ' + session.correctCount + ' / ' + session.totalGoal + ' 题，通关后统一结算经验与今日目标')
-          : '已返回地图，随时可继续闯关';
+        exitToast = '本关未完成，下次从微课重新开始。退出不会退还已扣的心，通关后才结算经验。';
       }
     } else if (session && session.finished && session.mode === 'level' && justClearedLevelId) {
       celebrateId = justClearedLevelId;
@@ -2593,11 +2601,12 @@
 
   /* ====== 事件绑定与启动 ====== */
   function bindEvents() {
+    $('adv-tutor').onclick=function(){global.MathTutor.open();};
     var advanced = $('advanced-explore-entry');
     if (advanced && global.MathAdvancedExplore && global.MathCurriculum.getCourse('advanced') &&
         global.MathContent.isLoaded('advanced')) {
       advanced.hidden = false;
-      global.MathAdvancedExplore.bindWarmup(advanced, function () {
+      refreshAdvanced=global.MathAdvancedExplore.bindWarmup(advanced, function () {
         Storage.setSetting('mapCourse', 'advanced');
         renderMapTab();
         var bar = document.querySelector('.map-mode-bar');

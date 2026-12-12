@@ -37,6 +37,7 @@
   // 每个主题用同一个出题器生成讲解例题、随机练习和错题重练。
   var extra = [], unit;
   function chapter(n, title, subtitle, icon, mountain, star, badge) {
+    finishChapter();
     unit = {id:'adv_u'+n, title:title, subtitle:subtitle, icon:icon, badgeName:badge,
       realm:{ascend:mountain, galaxy:star},
       landmarks:[{ico:icon,text:mountain.slice(0,2)+'台'},{ico:'🏁',text:star.slice(0,2)+'站'}],
@@ -55,7 +56,8 @@
     var card=lesson(idea,rule,[sample[0],sample[2],'因此答案为 '+sample[1]+'。'],tip);
     card.exampleTitle='跟着算一遍';
     if (sample[4]) card.visualHtml=sample[4];
-    if (name==='rectangles') card.visualHtml='<div data-advanced-graph="integral"></div>';
+    var graph={rectangles:'integral',limit:'limit',partial:'partial',bayes:'bayes',chain:'derivatives'}[name];
+    if(graph) card.visualHtml='<div data-advanced-graph="'+graph+'"></div>';
     skills[id]={title:title,make:function(h){
       var item=make(h.int(id+'a',2,9),h.int(id+'b',2,10),h.int(id+'c',1,5));
       var opts={hint:rule,explanationHtml:item[2]+' 答案为 <strong>'+item[1]+'</strong>。'};
@@ -67,15 +69,34 @@
       opts.numericValue=global.MathEngine.parseNumeric(item[1]);
       return h.keypad(id,item[0],item[1],opts);
     }};
-    unit.guidebook.push({title:title,body:idea+' '+rule});
-    unit.levels.push({id:unit.id+'_l'+index,title:title,icon:['🧭','🔍','🧩','🎯'][index-1],skills:[id],questionCount:3,lesson:card});
-    if(index===4){
+    var notation={
+      limit:'lim<sub>x→a</sub> f(x) = f(a)（在 a 连续）',
+      difference:'f′(x) = lim<sub>h→0</sub> [f(x+h) − f(x)] / h',
+      power:'(x<sup>n</sup>)′ = n x<sup>n−1</sup>',
+      product:'商法则　(u/v)′ = (u′v − uv′)/v²，v ≠ 0',
+      chain:'(sin x)′ = cos x　(cos x)′ = −sin x<br>(eˣ)′ = eˣ　(ln x)′ = 1/x（x ＞ 0）',
+      rectangles:'∫<sub>0</sub><sup>4</sup> x dx = 8',
+      ftc:'∫<sub>a</sub><sup>b</sup> f(x) dx = F(b) − F(a)，其中 f 连续、F′ = f',
+      geometric:'Σ<sub>k=0</sub><sup>∞</sup> ar<sup>k</sup> = a/(1−r)，|r| ＜ 1',
+      pseries:'反常积分也取极限，例如 ∫<sub>1</sub><sup>∞</sup> 1/x² dx = lim<sub>b→∞</sub> (1 − 1/b) = 1',
+      partial:'f(x,y) = x² + xy　∂f/∂x = 2x + y　∂f/∂y = x',
+      gradient:'∇f = (∂f/∂x, ∂f/∂y)',
+      matrix:'<span class="adv-matrix">1　2<br>3　4</span> × <span class="adv-matrix">2<br>1</span> = <span class="adv-matrix">4<br>10</span>',
+      bayes:'P(A | B) = P(B | A) P(A) / P(B)，P(B) ＞ 0',
+      stderr:'正态总体、独立同分布抽样且 σ 已知时，均值的 95% 置信区间为 x̄ ± 1.96 σ/√n（临界值取近似值）'
+    }[name];
+    card.notationHtml=notation?'<span class="adv-notation">'+notation+'</span>':'';
+    unit.guidebook.push({title:title,body:idea+' '+rule+card.notationHtml});
+    unit.levels.push({id:unit.id+'_l'+index,title:title,icon:['🧭','🔍','🧩','🎯'][index-1]||'📘',skills:[id],questionCount:3,lesson:card});
+  }
+  function finishChapter(){
+    if(unit && unit.levels.length){
       var levels=unit.levels, names=levels.map(l=>l.title);
-      var review=lesson('四种问题混合出现。先判断题目要求的量，再选择方法。',names.join(' · '),
+      var review=lesson('本单元问题混合出现。先判断题目要求的量，再选择方法。',names.join(' · '),
         unit.guidebook.map((g,i)=>names[i]+' → '+levels[i].lesson.formulaHtml),'答错后回看对应的例题，换一组数字重新算。');
-      review.exampleTitle='四种方法速查';
+      review.exampleTitle='本单元方法速查';
       levels.push({id:unit.id+'_boss',title:unit.badgeName+'挑战',icon:'🏆',isBoss:true,
-        skills:levels.map(l=>l.skills[0]),questionCount:4,lesson:review});
+        skills:levels.map(l=>l.skills[0]),questionCount:levels.length,lesson:review});
     }
   }
 
@@ -96,7 +117,7 @@
     (a,b,c)=>['f(x) = '+a+'x³ + '+b+'，求 f′('+c+')。',3*a*c*c,'导函数为 '+3*a+'x²，代入得到 '+3*a+' × '+c*c+'。']);
   topic('product','乘积法则','两个因子都在变，每个因子的变化都要计入。','(uv)′ = u′v + uv′。','不要把两个导数直接相乘。',
     (a,b,c)=>['f(x) = (x + '+a+')(x + '+b+')，求 f′('+c+')。',2*c+a+b,'两因子的导数都是 1，故相加得到 ('+c+' + '+b+') + ('+c+' + '+a+')。']);
-  topic('chain','复合函数','把括号看成一个整体。外层随内层变化，内层又随 x 变化。','链式法则：若 y = u²，则 y′ = 2u · u′。','别漏乘内层的导数。',
+  topic('chain','复合函数','把括号看成一个整体。用弧度制时，正弦的导数是余弦，余弦的导数是负正弦。自然指数函数求导后不变，自然对数在正数处的导数是自变量的倒数。外层随内层变化，内层又随 x 变化。','链式法则：若 y = u²，则 y′ = 2u · u′。','别漏乘内层的导数。',
     (a,b,c)=>['y = ('+a+'x + '+b+')²，求 x = '+c+' 时的导数。',2*a*(a*c+b),'内层的值为 '+(a*c+b)+'，变化率为 '+a+'，所以计算 2 × '+(a*c+b)+' × '+a+'。']);
 
   chapter(4,'导数的应用','用局部变化解释运动、估计误差和最优方案。','🚲','最优峰顶','速率轨道','最优规划师');
@@ -143,9 +164,9 @@
     (a,b)=>{var c=a+b;return ['用二阶展开估算 eˣ 在 x = '+c+'/40 时的值。可填分数。',frac(3200+80*c+c*c,3200),'代入得 1 + '+c+'/40 + '+c*c+'/3200，通分求和。'];});
 
   chapter(8,'多元微积分','在一张起伏的曲面上辨认不同方向的变化。','⛰️','偏导山脊','梯度星图','曲面领航员');
-  topic('partial','偏导数','求沿某个坐标方向的变化率时，先固定其他坐标。','对 x 求偏导时，把 y 看作常数。','含 y 的乘积 xy 对 x 求导得到 y。',
+  topic('partial','偏导数','把曲面想成一座山。固定 y，只沿 x 方向走，山坡就变成一条截线。截线在脚下的斜率，就是对 x 的偏导数。','对 x 求偏导时，把 y 看作常数。','含 y 的乘积 xy 对 x 求导得到 y。',
     (a,b,c)=>['f(x,y) = '+a+'x² + xy。在 ('+c+', '+b+') 处，关于 x 的偏导数是多少？',2*a*c+b,'偏导为 '+2*a+'x + y，代入两个坐标。']);
-  topic('gradient','梯度的长度','梯度按顺序收集各个偏导数。它的长度给出单位方向上的最大方向导数。','梯度 (u,v) 的长度为 √(u² + v²)。','梯度是向量，题目求的是它的长度。',
+  topic('gradient','梯度的长度','向量可以用一对有顺序的数表示，分别描述沿两个坐标轴的分量。梯度就是把两个偏导数按顺序排成的向量。它的长度给出单位方向上的最大方向导数。','梯度 (u,v) 的长度为 √(u² + v²)。','梯度是向量，题目求的是它的长度。',
     (a,b)=>['f(x,y) = '+3*a+'x + '+4*a+'y + '+b+'。求梯度的长度。',5*a,'梯度为 ('+3*a+', '+4*a+')。两分量为 3 和 4 的 '+a+' 倍，长度为 5 × '+a+'。']);
   topic('direction','方向导数','沿单位向量前进时，函数变化率由梯度在该方向的投影给出。','方向导数 = 梯度与单位方向向量的点积。','若方向向量长度不为 1，必须先单位化。',
     (a,b)=>['梯度为 ('+a+', '+b+')。沿单位向量 (3/5, 4/5) 的方向导数是多少？',frac(3*a+4*b,5),'对应分量相乘再相加，得到 ('+3*a+' + '+4*b+')/5。']);
@@ -212,6 +233,7 @@
   topic('recurrence','用递推数路径','按最后一步分类，可以把大问题拆成规模更小且不重叠的两类。','每次走 1 或 2 级时，走法数满足 W(n) = W(n−1) + W(n−2)。','每条路径的最后一步只属于其中一类。',
     (a,b)=>{var n=a+b,x=1,y=1;for(var i=2;i<n;i++){var next=x+y;x=y;y=next;}
       return ['每次走 1 或 2 级。走到第 '+(n-2)+' 级有 '+x+' 种走法，到第 '+(n-1)+' 级有 '+y+' 种。到第 '+n+' 级有几种？',x+y,'最后跨两级有 '+x+' 种，跨一级有 '+y+' 种，两类相加。'];});
+  finishChapter();
   global.MathContent.register('advanced', {
     id:'advanced', title:'进阶探索', optional:true, order:90, realm:{ascend:'函数远峰',galaxy:'变化星河'},
     skills:skills,
