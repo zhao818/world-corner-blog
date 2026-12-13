@@ -13,11 +13,11 @@ comments: false
 
 [打开轻图 CAD 网页版](/tools/litecad/)
 
-<p><strong><a href="/downloads/litecad/LiteCAD-DXF-Setup-0.1.14.exe" download>下载 Windows 安装版</a> · <a href="/downloads/apps/litecad-preview-v0.1.17.apk" download>下载安卓试用版</a></strong></p>
+<p><strong><a href="/downloads/litecad/LiteCAD-DXF-Setup-0.1.15.exe" download>下载 Windows 安装版</a> · <a href="/downloads/apps/litecad-preview-v0.1.17.apk" download>下载安卓试用版</a></strong></p>
 
-版本 0.1.14 · 2.86 MiB · Windows 10/11，需已安装 Microsoft Edge。开图、量测和保存不需要联网。安装包未签名，Windows 可能显示「未知发布者」；请核对来源与校验值。
+版本 0.1.15 · 2.86 MiB · Windows 10/11，需已安装 Microsoft Edge。开图、量测和保存不需要联网。安装包未签名，Windows 可能显示「未知发布者」；请核对来源与校验值。
 
-<details><summary>安装包 SHA-256</summary><code>e67f0706df5c467bf2809f75ed834d72748244065c8a608865e607cc70177c5f</code></details>
+<details><summary>安装包 SHA-256</summary><code>e7735cd4fd96f316b9792186119a6223f81defa6942e56a06a6f15831df1f43e</code></details>
 
 
 - **文件**：网页版打开与另存 DXF，DWG 请先用原 CAD 另存为 DXF；Windows 安装版 0.1.12 起可直接打开常见版本 DWG（本机试读，专有对象、外部参照可能缺失，用于算量前请对照原图，保留原 DWG）。开图和编辑在本机处理，不会自动上传图纸。安装版内置的 DWG 解码器为 GPL-3.0 开源软件，许可与来源见[第三方软件说明](/downloads/litecad/third-party-notices.txt)。
@@ -40,6 +40,11 @@ comments: false
 - 草稿可先预览再恢复为副本。图纸体检只读，不会改图或上传。
 - 在线提交诊断后，只有收到回执编号才显示已发送；本机导出的诊断仍由你决定是否分享。
 - 修正 DXF 进出、封闭区算量和编辑中的多处问题。复杂代理图元、非标准三维和近似曲线仍需核对，保留原工程图。
+
+### Windows 0.1.15 双击改字与世界一隅统一账号 AI
+
+- 支持画布左键双击 `TEXT` 文字原位多行修改（回车确认、`Shift+Enter` 换行、`Esc` 取消，支持撤销）。
+- 接入世界一隅「一处登录，全站共享在线」统一邮箱账号与一键 SSO 授权同步；开发者邮箱登录后自动开通云端 AI 智能体服务，无需手动配置 API 密钥。
 
 ### Windows 0.1.14 天正标注排版与图案填充修复
 
