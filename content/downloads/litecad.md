@@ -13,11 +13,11 @@ comments: false
 
 [打开轻图 CAD 网页版](/tools/litecad/)
 
-<p><strong><a href="/downloads/litecad/LiteCAD-DXF-Setup-0.1.13.exe" download>下载 Windows 安装版</a> · <a href="/downloads/apps/litecad-preview-v0.1.17.apk" download>下载安卓试用版</a></strong></p>
+<p><strong><a href="/downloads/litecad/LiteCAD-DXF-Setup-0.1.14.exe" download>下载 Windows 安装版</a> · <a href="/downloads/apps/litecad-preview-v0.1.17.apk" download>下载安卓试用版</a></strong></p>
 
-版本 0.1.13 · 2.85 MiB · Windows 10/11，需已安装 Microsoft Edge。开图、量测和保存不需要联网。安装包未签名，Windows 可能显示「未知发布者」；请核对来源与校验值。
+版本 0.1.14 · 2.86 MiB · Windows 10/11，需已安装 Microsoft Edge。开图、量测和保存不需要联网。安装包未签名，Windows 可能显示「未知发布者」；请核对来源与校验值。
 
-<details><summary>安装包 SHA-256</summary><code>938e9b1aba7b06cf35d9277ed4a031364e0dea86f1872fdfd55b6a3830c47dcd</code></details>
+<details><summary>安装包 SHA-256</summary><code>e67f0706df5c467bf2809f75ed834d72748244065c8a608865e607cc70177c5f</code></details>
 
 
 - **文件**：网页版打开与另存 DXF，DWG 请先用原 CAD 另存为 DXF；Windows 安装版 0.1.12 起可直接打开常见版本 DWG（本机试读，专有对象、外部参照可能缺失，用于算量前请对照原图，保留原 DWG）。开图和编辑在本机处理，不会自动上传图纸。安装版内置的 DWG 解码器为 GPL-3.0 开源软件，许可与来源见[第三方软件说明](/downloads/litecad/third-party-notices.txt)。
@@ -40,6 +40,11 @@ comments: false
 - 草稿可先预览再恢复为副本。图纸体检只读，不会改图或上传。
 - 在线提交诊断后，只有收到回执编号才显示已发送；本机导出的诊断仍由你决定是否分享。
 - 修正 DXF 进出、封闭区算量和编辑中的多处问题。复杂代理图元、非标准三维和近似曲线仍需核对，保留原工程图。
+
+### Windows 0.1.14 天正标注排版与图案填充修复
+
+- 修复天正索引标注（`TCH_INDEXPOINTER`）国标圆圈分栏排版、标高（`TCH_ELEVATION`）实心倒三角、坡度箭头（`TCH_ARROW`）`%%%` 转义及文字旋转偏移，并过滤 `TCH_COORD` 头部参考原点折返长线。
+- 改用 Canvas 原生 `setLineDash` 按线族合批渲染 `HATCH` 图案填充，解决放大或跨屏时截断与摩尔纹问题，并修复乱序/反向 `HATCH` 边界边自交镂空。
 
 ### Windows 0.1.13 天正原生解码
 
