@@ -13,9 +13,9 @@ comments: false
 
 <p><strong><a href="https://github.com/zhao818/world-corner-blog/releases/download/engineering-ai-v0.4.0/EngineeringAIWorkbench-v0.4.0-Windows-Portable.zip" download>下载 Windows 便携版（V0.4.0）</a></strong></p>
 
-版本 0.4.0 · 38.46 MiB · Windows 10/11（64 位），解压后直接运行 `工程协作台.exe`。本地点表试算、离线演练和任务归档不需要联网。程序未做商业代码签名，Windows 可能提示「未知发布者」；请先核对来源与下方校验值，并将完整目录解压到稳定可写路径后使用。
+版本 0.4.0 · 38.48 MiB · Windows 10/11（64 位），解压后直接运行 `工程协作台.exe`。本地点表试算、离线演练和任务归档不需要联网。程序未做商业代码签名，Windows 可能提示「未知发布者」；请先核对来源与下方校验值，并将完整目录解压到稳定可写路径后使用。
 
-<details><summary>便携包 SHA-256</summary><code>bef13d24e69f850ed2f8a37940e8a2383491ac8aa9016705ff321e26aacf32ad</code></details>
+<details><summary>便携包 SHA-256</summary><code>bbf7406e1b07d2ec572317d3aebb35a34931006db85f3109f3868fede3e61fb7</code></details>
 
 
 - **四步入门引导**：首次打开提供交互式向导，可从认识流程、准备点表、执行计算到查看结果一路点击体验，随时可跳过或从顶部重新打开。
