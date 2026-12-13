@@ -13,7 +13,7 @@ comments: false
 
 [打开轻图 CAD 网页版](/tools/litecad/)
 
-<p><strong><a href="/downloads/litecad/LiteCAD-DXF-Setup-0.1.15.exe" download>下载 Windows 安装版</a> · <a href="/downloads/apps/litecad-preview-v0.1.17.apk" download>下载安卓试用版</a></strong></p>
+<p><strong><a href="/downloads/litecad/LiteCAD-DXF-Setup-0.1.15.exe" download>下载 Windows 安装版</a> · <a href="/downloads/apps/litecad-preview-v0.1.18.apk" download>下载安卓试用版</a></strong></p>
 
 版本 0.1.15 · 2.86 MiB · Windows 10/11，需已安装 Microsoft Edge。开图、量测和保存不需要联网。安装包未签名，Windows 可能显示「未知发布者」；请核对来源与校验值。
 
@@ -97,11 +97,13 @@ comments: false
 
 0.1.17 顶部新增「← 世界一隅」和「分享应用」。打开主站后可以返回原图纸；分享只发送公开下载链接。
 
-[下载轻图 CAD 安卓试用版 0.1.17（构建 17）](/downloads/apps/litecad-preview-v0.1.17.apk)
+0.1.18 优化图案填充渲染避免放大截断，支持双击文字原位修改，接入世界一隅统一邮箱账号与开发者云端 AI 服务。
+
+[下载轻图 CAD 安卓试用版 0.1.18（构建 18）](/downloads/apps/litecad-preview-v0.1.18.apk)
 
 支持 DXF 开图、面积和连续测距、坐标标注。已安装「轻图 CAD 试用」的用户可点「更多 → 检查更新」，或直接下载后覆盖安装，不用卸载。安装前请保存需要保留的图纸。
 
-<details><summary>安卓安装包 SHA-256</summary><code>e793c813f007cc531a11829fe763a2bed394a7ca247c8a4d10ceb5ba3e2b8530</code></details>
+<details><summary>安卓安装包 SHA-256</summary><code>6c267f17df324ddd06b5b0437b3e0aec3df772ded283436ba3be0091312a94f7</code></details>
 
 ### Windows 怎么更新？
 
