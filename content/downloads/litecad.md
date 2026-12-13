@@ -13,14 +13,14 @@ comments: false
 
 [打开轻图 CAD 网页版](/tools/litecad/)
 
-<p><strong><a href="/downloads/litecad/LiteCAD-DXF-Setup-0.1.10.exe" download>下载 Windows 安装版</a> · <a href="/downloads/apps/litecad-preview-v0.1.17.apk" download>下载安卓试用版</a></strong></p>
+<p><strong><a href="/downloads/litecad/LiteCAD-DXF-Setup-0.1.12.exe" download>下载 Windows 安装版</a> · <a href="/downloads/apps/litecad-preview-v0.1.17.apk" download>下载安卓试用版</a></strong></p>
 
-版本 0.1.10 · 0.71 MiB · Windows 10/11，需已安装 Microsoft Edge。开图、量测和保存不需要联网。安装包未签名，Windows 可能显示「未知发布者」；请核对来源与校验值。
+版本 0.1.12 · 2.84 MiB · Windows 10/11，需已安装 Microsoft Edge。开图、量测和保存不需要联网。安装包未签名，Windows 可能显示「未知发布者」；请核对来源与校验值。
 
-<details><summary>安装包 SHA-256</summary><code>7060d8d9d9e5a6ec2b9d87f41f0d84fe5ea0c1f11f8ca6d98c0692e2183559f3</code></details>
+<details><summary>安装包 SHA-256</summary><code>1db850cc40d16b23c4971895772c0a5e35e65d97b3e51915ec39d9435d85455e</code></details>
 
 
-- **文件**：当前公开版打开与另存 DXF；DWG 请先用原 CAD 另存为 DXF。开图和编辑在本机处理，不会自动上传图纸。
+- **文件**：网页版打开与另存 DXF，DWG 请先用原 CAD 另存为 DXF；Windows 安装版 0.1.12 起可直接打开常见版本 DWG（本机试读，专有对象、外部参照可能缺失，用于算量前请对照原图，保留原 DWG）。开图和编辑在本机处理，不会自动上传图纸。安装版内置的 DWG 解码器为 GPL-3.0 开源软件，许可与来源见[第三方软件说明](/downloads/litecad/third-party-notices.txt)。
 - **AI 附件和手绘描图**：顶部「问 AI」可添加 PNG、JPG、WebP 或 UTF-8 CSV、TSV、TXT、JSON。支持看图的模型可识别草图上明确标出的总尺寸，核对后落成可编辑多段线；不是精确自动描图，不会自行改图。
 - **GPS 点位与高程**：在本机从 CSV、TSV、TXT 导入，确认列顺序、坐标系和单位后生成点及高程标注。DXF 保留 Z 值，不自动转换经纬度或高程基准。
 - **CAD 参照**：两张同单位、同坐标系的 DXF 可在本机对比模型空间，或选图层合入，整图不上传。仅在你主动发送已添加的匿名比对摘要时，模型才会收到摘要。
@@ -40,6 +40,12 @@ comments: false
 - 草稿可先预览再恢复为副本。图纸体检只读，不会改图或上传。
 - 在线提交诊断后，只有收到回执编号才显示已发送；本机导出的诊断仍由你决定是否分享。
 - 修正 DXF 进出、封闭区算量和编辑中的多处问题。复杂代理图元、非标准三维和近似曲线仍需核对，保留原工程图。
+
+### Windows 0.1.12 界面瘦身与一键更新
+
+- 工具栏默认一行，只留绘制、修改和标注测量；其余命令收进「更多」。绘图特性条和右侧面板默认收起，提示条合并成一行，绘图区明显变大，开合选择会被记住。
+- 状态栏发现新版后可点「覆盖更新」：下载并校验后自动关闭、覆盖安装并重新打开，不用再手动找安装包。0.1.11 及更早版本升级到 0.1.12 仍需手动运行一次安装包，之后即可一键更新。
+- Windows 版可直接打开常见版本 DWG（本机试读，见上方文件说明）。
 
 ### Windows 0.1.10
 
@@ -84,10 +90,10 @@ comments: false
 
 ### Windows 怎么更新？
 
-从本页下载最新版，保存图纸、关闭轻图 CAD 后运行安装包覆盖即可，不用卸载。0.1.2 起，底部一直显示当前版本；点「检查更新」可对比官网版本，断网时不会误报为最新版。更新不会自动下载安装。
+0.1.12 起支持一键覆盖更新：应用内发现新版后点「覆盖更新」，下载校验通过会自动关闭、覆盖安装并重新打开，不用卸载。0.1.11 及更早版本先从本页下载安装包，保存图纸、关闭轻图 CAD 后运行覆盖即可。底部一直显示当前版本；点「检查更新」可对比官网版本，断网时不会误报为最新版。
 
 ### 手上只有 DWG？
 
-用原来能打开图纸的 CAD 软件选择「另存为」，格式选 DXF。保留原 DWG，再用轻图打开 DXF 副本。轻图里的「DWG 怎么打开」也有说明。当前不自动下载或安装解码器，不能只改文件后缀。
+Windows 安装版 0.1.12 已内置 DWG 解码器，可直接打开常见版本的 DWG（本机试读，少数老格式或加密图可能读不出，请保留原 DWG）。网页版仍只支持 DXF：用原来能打开图纸的 CAD 软件选择「另存为」，格式选 DXF，再用轻图打开副本。轻图里的「DWG 怎么打开」也有说明。
 
 [第三方软件许可与说明](/downloads/litecad/third-party-notices.txt)
