@@ -52,14 +52,14 @@
     "litecadPreview": {
       "appId": "xyz.worldcorner.litecad.preview",
       "appName": "轻图 CAD 安卓试用",
-      "versionCode": 19,
-      "versionName": "0.1.19",
-      "fileName": "litecad-preview-v0.1.19.apk",
-      "sizeBytes": 4552668,
+      "versionCode": 20,
+      "versionName": "0.1.20",
+      "fileName": "litecad-preview-v0.1.20.apk",
+      "sizeBytes": 4552748,
       "sizeMB": 4.34,
-      "sha256": "9b46a641aaa23d97b8b4531b784ffc74b6453c3475d3e2bb0cf9002a1aebdb16",
+      "sha256": "b0a3244e23c122f79a164530f74b1bff4dc2ebc02f6cd73c62ddf0db92f1c2a6",
       "forceUpdate": false,
-      "changelog": "安卓版正式内置 DWG 与天正原生解码器（直接打开 DWG 与常见天正对象，含 GPL-3.0 开源组件说明）。请先保存图纸，再覆盖安装。"
+      "changelog": "手机端顶部按钮改为「打开 DWG/DXF」，「DWG 本机试读」提醒支持关闭不再遮挡屏幕，并在「更多」菜单补充世界一隅「邮箱账号」登录入口。请先保存图纸，再覆盖安装。"
     },
     "remoteCompanion": {
       "appId": "xyz.worldcorner.remotecompanion",
