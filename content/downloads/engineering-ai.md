@@ -11,11 +11,11 @@ comments: false
 
 **工程协作台是「世界一隅」面向土建和市政项目推出的 Windows 本地多智能体工作台。** 输入一个工程目标，把任务拆成几步，让不同助手分工处理、独立复核，最后由负责人审核归档。
 
-<p><strong><a href="https://github.com/zhao818/world-corner-blog/releases/download/engineering-ai-v0.4.0/EngineeringAIWorkbench-v0.4.0-Windows-Portable.zip" download>下载 Windows 便携版（V0.4.0）</a></strong></p>
+<p><strong><a href="https://github.com/zhao818/world-corner-blog/releases/download/engineering-ai-v0.4.5/EngineeringAIWorkbench-v0.4.5-Windows-Portable.zip" download>下载 Windows 便携版（V0.4.5）</a></strong></p>
 
-版本 0.4.0 · 38.48 MiB · Windows 10/11（64 位），解压后直接运行 `工程协作台.exe`。本地点表试算、离线演练和任务归档不需要联网。程序未做商业代码签名，Windows 可能提示「未知发布者」；请先核对来源与下方校验值，并将完整目录解压到稳定可写路径后使用。
+版本 0.4.5 · 27.63 MiB · Windows 10/11（64 位），解压后直接运行 `工程协作台.exe`。本地点表试算、离线演练和任务归档不需要联网。程序未做商业代码签名，Windows 可能提示「未知发布者」；请先核对来源与下方校验值，并将完整目录解压到稳定可写路径后使用。
 
-<details><summary>便携包 SHA-256</summary><code>bbf7406e1b07d2ec572317d3aebb35a34931006db85f3109f3868fede3e61fb7</code></details>
+<details><summary>便携包 SHA-256</summary><code>53ae9f9661027073327d855f4ed109aee5b33bc05e9ce39e98080be8f0e756cc</code></details>
 
 
 ### 协作功能
@@ -30,6 +30,11 @@ comments: false
 道路标高复核是首批可体验场景之一。准备 UTF-8 CSV（最简表头 `编号,X,Y,H`），也可以加上 DWG/DXF 副本核对；当前版本可生成 Excel 对照表、复核用 DXF 与文本报告。首次打开可用四步向导走完这个样例，也可以用离线演练体验派单、复核和归档。
 
 后续优先验证道路与排水施工复核，再评估把这套协作流程用于工程量复核、签证整理和验收资料核对。这些是后续方向，不是 V0.4.0 已有的专项功能。
+
+### V0.4.5 更新（2026-12-13）
+
+- 「覆盖更新」支持自动检查、下载、应用内验签、备份并重启；旁边的下拉箭头仍可选择本地更新包。
+- 便携 ZIP 使用应用内签名，和 Windows 程序代码签名不同；首次安装请完整解压。0.4.3 / 0.4.4 可从原版选择本地 ZIP 覆盖更新；更早版本请先备份项目，解压到新目录。
 
 ### V0.4.0 更新（2026-12-13）
 
