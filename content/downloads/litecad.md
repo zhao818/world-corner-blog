@@ -13,13 +13,13 @@ comments: false
 
 [打开轻图 CAD 网页版](/tools/litecad/)
 
-<p><strong><a href="/downloads/litecad/LiteCAD-DXF-Setup-0.1.17.exe" download>下载 Windows 安装版</a> · <a href="/downloads/apps/litecad-preview-v0.1.21.apk" download>下载安卓试用版</a></strong></p>
+<p><strong><a href="/downloads/litecad/LiteCAD-DXF-Setup-0.1.18.exe" download>下载 Windows 安装版</a> · <a href="/downloads/apps/litecad-preview-v0.1.21.apk" download>下载安卓试用版</a></strong></p>
 
-版本 0.1.17 · 2.87 MiB · Windows 10/11，需已安装 Microsoft Edge。开图、量测和保存不需要联网。安装包未签名，Windows 可能显示「未知发布者」；请核对来源与校验值。
+版本 0.1.18 · 2.87 MiB · Windows 10/11，需已安装 Microsoft Edge。开图、量测和保存不需要联网。安装包未签名，Windows 可能显示「未知发布者」；请核对来源与校验值。
 
-<details><summary>安装包 SHA-256</summary><code>6c59ef9209a6d8011e54d4df2dd3638850d26a73fe003883c88161dba9b82242</code></details>
+<details><summary>安装包 SHA-256</summary><code>a5b7c10dacab11488cb53010c226ffa1bf8f87e61b4b95fa843d15e8f37490e9</code></details>
 
-[下载 0.1.17 对应源码与构建说明（GPL-3.0）](/downloads/litecad/LiteCAD-0.1.17-source.zip)
+[下载 0.1.18 对应源码与构建说明（GPL-3.0）](/downloads/litecad/LiteCAD-0.1.18-source.zip)
 
 
 - **文件**：网页版打开与另存 DXF，DWG 请先用原 CAD 另存为 DXF；Windows 安装版 0.1.12 起可直接打开常见版本 DWG（本机试读，专有对象、外部参照可能缺失，用于算量前请对照原图，保留原 DWG）。开图和编辑在本机处理，不会自动上传图纸。安装版内置的 DWG 解码器为 GPL-3.0 开源软件，许可与来源见[第三方软件说明](/downloads/litecad/third-party-notices.txt)。
@@ -43,10 +43,11 @@ comments: false
 - 在线提交诊断后，只有收到回执编号才显示已发送；本机导出的诊断仍由你决定是否分享。
 - 修正 DXF 进出、封闭区算量和编辑中的多处问题。复杂代理图元、非标准三维和近似曲线仍需核对，保留原工程图。
 
-### Windows 0.1.17 覆盖更新修复
+### Windows 0.1.18 覆盖更新与启动修复
 
 - 修复应用内「覆盖更新」偶发失败并提示「另一个进程正在使用此文件」：安装器现在等旧版进程完全退出后再替换目录，并对目录替换重命名做至多 15 秒重试，杀毒软件扫描等瞬时占用不再让升级误报。升级失败时原版不受影响的行为不变。
-- 本版的完整对应源码同步包含上述安装器修复。
+- 修复部分 Windows 设备上冷启动偶发只弹出错误页、要重开才能进入的问题：启动器现在要求 Edge 以本窗口进程为准运行，不再被系统兼容性重启拆散本地服务与窗口。0.1.17 已包含覆盖更新修复，0.1.18 一并包含两者。
+- 本版的完整对应源码同步包含上述安装器与启动器修复。
 
 ### Windows 0.1.16 另存 DWG 与修改工具修复
 
