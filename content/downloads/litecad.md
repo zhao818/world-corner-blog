@@ -13,18 +13,20 @@ comments: false
 
 [打开轻图 CAD 网页版](/tools/litecad/)
 
-<p><strong><a href="/downloads/litecad/LiteCAD-DXF-Setup-0.1.15.exe" download>下载 Windows 安装版</a> · <a href="/downloads/apps/litecad-preview-v0.1.21.apk" download>下载安卓试用版</a></strong></p>
+<p><strong><a href="/downloads/litecad/LiteCAD-DXF-Setup-0.1.16.exe" download>下载 Windows 安装版</a> · <a href="/downloads/apps/litecad-preview-v0.1.21.apk" download>下载安卓试用版</a></strong></p>
 
-版本 0.1.15 · 2.86 MiB · Windows 10/11，需已安装 Microsoft Edge。开图、量测和保存不需要联网。安装包未签名，Windows 可能显示「未知发布者」；请核对来源与校验值。
+版本 0.1.16 · 2.87 MiB · Windows 10/11，需已安装 Microsoft Edge。开图、量测和保存不需要联网。安装包未签名，Windows 可能显示「未知发布者」；请核对来源与校验值。
 
-<details><summary>安装包 SHA-256</summary><code>e7735cd4fd96f316b9792186119a6223f81defa6942e56a06a6f15831df1f43e</code></details>
+<details><summary>安装包 SHA-256</summary><code>cf2087f5fc4893ee2e94fcd2ee83372fa807205214acbff1acd0e13cb0080f98</code></details>
+
+[下载 0.1.16 对应源码与构建说明（GPL-3.0）](/downloads/litecad/LiteCAD-0.1.16-source.zip)
 
 
 - **文件**：网页版打开与另存 DXF，DWG 请先用原 CAD 另存为 DXF；Windows 安装版 0.1.12 起可直接打开常见版本 DWG（本机试读，专有对象、外部参照可能缺失，用于算量前请对照原图，保留原 DWG）。开图和编辑在本机处理，不会自动上传图纸。安装版内置的 DWG 解码器为 GPL-3.0 开源软件，许可与来源见[第三方软件说明](/downloads/litecad/third-party-notices.txt)。
 - **AI 附件和手绘描图**：顶部「问 AI」可添加 PNG、JPG、WebP 或 UTF-8 CSV、TSV、TXT、JSON。支持看图的模型可识别草图上明确标出的总尺寸，核对后落成可编辑多段线；不是精确自动描图，不会自行改图。
 - **GPS 点位与高程**：在本机从 CSV、TSV、TXT 导入，确认列顺序、坐标系和单位后生成点及高程标注。DXF 保留 Z 值，不自动转换经纬度或高程基准。
 - **CAD 参照**：两张同单位、同坐标系的 DXF 可在本机对比模型空间，或选图层合入，整图不上传。仅在你主动发送已添加的匿名比对摘要时，模型才会收到摘要。
-- **工程图编辑**：新增图层管理、绘图特性预设、文字查找替换（Ctrl+F）、可拖动弹窗和参照旋转。多段线回车结束，输入 C 再回车闭合。 工程坐标对齐可用两点定位、独立第三点校核，生成模型副本，原图和布局不变。
+- **工程图编辑**：网页版支持打断带弧多段线、修剪多段线，打散时保留圆弧，特性刷可复制线型比例和透明度。新增图层管理、绘图特性预设、文字查找替换（Ctrl+F）、可拖动弹窗和参照旋转。多段线回车结束，输入 C 再回车闭合。 工程坐标对齐可用两点定位、独立第三点校核，生成模型副本，原图和布局不变。
 - **保存和算量**：取消另存不会误报已保存，提供本机草稿恢复；支持导出算量明细 CSV，优化大图打开和视口操作。
 - **重绘边界**：在「算量」勾选封闭区域，点「重绘边界」生成可编辑的闭合多段线，原始边线保留；圆弧边界会作多段线近似。
 - **登录**：看图、测量和编辑不需要登录。发反馈时可用能收到邮件的常用邮箱验证，不限 QQ 邮箱。
@@ -40,6 +42,12 @@ comments: false
 - 草稿可先预览再恢复为副本。图纸体检只读，不会改图或上传。
 - 在线提交诊断后，只有收到回执编号才显示已发送；本机导出的诊断仍由你决定是否分享。
 - 修正 DXF 进出、封闭区算量和编辑中的多处问题。复杂代理图元、非标准三维和近似曲线仍需核对，保留原工程图。
+
+### Windows 0.1.16 另存 DWG 与修改工具修复
+
+- 在「更多 → 图纸 → 另存 DWG」将当前图纸和修改写入 AutoCAD 2018 格式的 DWG 副本。写入使用本机已安装的 AutoCAD。已还原的天正图形以普通图元写入，请保留原工程图。
+- 修复多段线打断与修剪、嵌套块打散和特性刷。带弧多段线打断后保留圆弧参数，打散后保留圆弧图元。
+- 本版的完整对应源码包含轻图构建脚本、锁定依赖以及内置 DWG 解码器的源码与构建脚本。
 
 ### Windows 0.1.15 双击改字与世界一隅统一账号 AI
 
