@@ -13,7 +13,7 @@ comments: false
 
 [打开轻图 CAD 网页版](/tools/litecad/)
 
-<p><strong><a href="/downloads/litecad/LiteCAD-DXF-Setup-0.1.18.exe" download>下载 Windows 安装版</a> · <a href="/downloads/apps/litecad-preview-v0.1.21.apk" download>下载安卓试用版</a></strong></p>
+<p><strong><a href="/downloads/litecad/LiteCAD-DXF-Setup-0.1.18.exe" download>下载 Windows 安装版</a> · <a href="/downloads/apps/litecad-preview-v0.1.22.apk" download>下载安卓试用版</a></strong></p>
 
 版本 0.1.18 · 2.87 MiB · Windows 10/11，需已安装 Microsoft Edge。开图、量测和保存不需要联网。安装包未签名，Windows 可能显示「未知发布者」；请核对来源与校验值。
 
@@ -119,11 +119,13 @@ comments: false
 
 0.1.21 手机端将标签栏兼容性提醒收窄为单行「⚠ 提醒」胶囊，并将顶部 DWG 试读提示压成单行窄条，避免窄屏换行撑高遮挡图纸。
 
-[下载轻图 CAD 安卓试用版 0.1.21（构建 21）](/downloads/apps/litecad-preview-v0.1.21.apk)
+0.1.22 修复 R2007/R2010 原生 DWG 中 `UNKNOWN_ENT`（`0x08` 天正 8 位流）被误判为 T20 格式导致天正图元未解码的问题。
+
+[下载轻图 CAD 安卓试用版 0.1.22（构建 22）](/downloads/apps/litecad-preview-v0.1.22.apk)
 
 支持 DWG / DXF 开图、天正原生对象解析、面积和连续测距、坐标标注。已安装「轻图 CAD 试用」的用户可点「更多 → 检查更新」，或直接下载后覆盖安装，不用卸载。安装前请保存需要保留的图纸。
 
-<details><summary>安卓安装包 SHA-256</summary><code>bad929df13f7f4abfa9b140b16083885ca2ab5069c845305223123ef97b03e0f</code></details>
+<details><summary>安卓安装包 SHA-256</summary><code>b816e43614a60451ee3184badf1b4711213b61fba39f6e586c966a97e9ab3e2e</code></details>
 
 ### Windows 怎么更新？
 
