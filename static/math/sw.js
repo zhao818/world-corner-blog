@@ -1,5 +1,5 @@
 /* 数学冒险离线缓存 Service Worker（纯本地运算题库支持断网闯关，API 走实时网络） */
-const CACHE_NAME = 'wc-math-shell-20261209-voice4';
+const CACHE_NAME = 'wc-math-shell-20261215-push1';
 const PRECACHE_URLS = [
   './styles.css',
   './party.css',
@@ -165,4 +165,34 @@ self.addEventListener('fetch', (event) => {
     if (response?.ok && response.type === 'basic') return rememberCompleteShell(response.clone()).catch(() => {});
   }));
   event.respondWith(net.then((response) => response && response.status < 500 ? response : offlineShell()));
+});
+
+/* Web Push 每日提醒（试点）：收到推送弹通知，点击打开数学冒险 */
+self.addEventListener('push', (event) => {
+  let data = {};
+  try { data = event.data ? event.data.json() : {}; } catch (_) {
+    data = { title: '数学冒险', body: event.data ? event.data.text() : '' };
+  }
+  const title = data.title || '数学冒险';
+  const options = {
+    body: data.body || '今天还没闯关，连续打卡别断了！',
+    icon: '/math/icon-192.png',
+    badge: '/math/icon-192.png',
+    tag: data.tag || 'wc-math-reminder',
+    data: { url: data.url || '/math/' }
+  };
+  event.waitUntil(self.registration.showNotification(title, options));
+});
+
+self.addEventListener('notificationclick', (event) => {
+  event.notification.close();
+  const url = (event.notification.data && event.notification.data.url) || '/math/';
+  event.waitUntil(
+    clients.matchAll({ type: 'window', includeUncontrolled: true }).then((list) => {
+      for (const client of list) {
+        if (client.url.includes('/math/') && 'focus' in client) return client.focus();
+      }
+      return clients.openWindow(url);
+    })
+  );
 });
