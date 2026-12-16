@@ -1,107 +1,91 @@
-/* 数学冒险每日提醒：Web Push 订阅（试点） */
-(function () {
-  'use strict';
-  var API = 'https://api.worldcorner.xyz/community/api/push';
-  var APP = 'math';
-
-  function urlB64ToUint8Array(base64) {
-    var padding = '='.repeat((4 - (base64.length % 4)) % 4);
-    var b64 = (base64 + padding).replace(/-/g, '+').replace(/_/g, '/');
-    var raw = atob(b64);
-    var arr = new Uint8Array(raw.length);
-    for (var i = 0; i < raw.length; i++) arr[i] = raw.charCodeAt(i);
-    return arr;
+(function(){
+'use strict';
+const UI=document.getElementById('math-reminders'), action=document.getElementById('math-reminders-action'), msg=document.getElementById('math-reminders-msg');
+if(!UI||!action||!msg||!('serviceWorker' in navigator)||!window.PushManager||!window.Notification)return;
+const API='https://site.worldcorner.xyz/math-reminders/v1/';
+let reg,state,busy=false,seq=0,retry=0;
+function timeout(fn,ms=9000){
+ const c=new AbortController();let t;
+ return Promise.race([Promise.resolve().then(()=>fn(c.signal)),new Promise((_,reject)=>{t=setTimeout(()=>{reject(Error('timeout'));c.abort();},ms);})]).finally(()=>clearTimeout(t));
+}
+const api=(path,body)=>timeout(async signal=>{
+ const r=await fetch(API+path,{method:'POST',credentials:'include',cache:'no-store',redirect:'error',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),signal});
+ if(!r.ok){let d={};try{d=await r.json();}catch{}throw Object.assign(Error(d.error||'network'),{status:r.status});}
+ return r.json();
+});
+async function registration(){
+ const r=await timeout(()=>navigator.serviceWorker.getRegistration('/math/'));
+ if(!r?.active||new URL(r.scope).pathname!=='/math/')return null;
+ return r;
+}
+function render(s){
+ state=s;retry=0;UI.hidden=false;
+ action.disabled=s.state==='off'&&Notification.permission==='denied';
+ action.textContent=s.state==='this_device'?'关闭每日提醒':s.state==='other_device'?'关闭另一设备的提醒':'开启每日提醒';
+ msg.textContent=(s.state==='this_device'?'这台设备已开启。':s.state==='other_device'?'另一台设备已开启。':Notification.permission==='denied'?'浏览器已禁止通知，请到浏览器设置里允许。':'默认关闭，仅在你主动开启后发送。')+' '+s.hour+'，每天最多一条。';
+}
+async function refresh(hide=true,force=false){
+ if(busy&&!force)return false;
+ const n=++seq;
+ if(hide){UI.hidden=true;state=null;}
+ try {
+  const r=await registration();
+  if(!r){if(n===seq){UI.hidden=true;state=null;}return false;}
+  const sub=await timeout(()=>r.pushManager.getSubscription());
+  const s=await api('status',{endpoint:sub?.endpoint??null});
+  if(n!==seq)return false;
+  if(!['off','this_device','other_device'].includes(s?.state)||!/^[A-Za-z0-9_-]{87}$/.test(s?.publicKey||''))throw Error('status');
+  reg=r;render(s);return true;
+ }catch(e){
+  if(n===seq){
+   if(e?.status===403){UI.hidden=true;state=null;retry=0;}
+   else if(state){msg.textContent=hide?'网络较慢，状态待确认，正在重试。':'未能确认设置是否保存，请联网后刷新重查。';}
+   else if(!hide){msg.textContent='未能确认设置是否保存，请联网后刷新重查。';action.disabled=true;}
+   else{UI.hidden=true;state=null;}
+   if(e?.status!==403&&retry<3){retry++;setTimeout(()=>refresh(false,true),retry*4000);}
   }
-
-  function supported() {
-    return 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
-  }
-
-  function makeButton() {
-    var btn = document.createElement('button');
-    btn.id = 'wc-push-reminder-btn';
-    btn.type = 'button';
-    btn.style.cssText = 'position:fixed;right:14px;bottom:86px;z-index:9999;' +
-      'background:#58CC02;color:#fff;border:none;border-radius:999px;' +
-      'padding:10px 16px;font-size:14px;font-weight:700;box-shadow:0 4px 14px rgba(0,0,0,.25);cursor:pointer';
-    document.body.appendChild(btn);
-    return btn;
-  }
-
-  function setState(btn, text, disabled) {
-    btn.textContent = text;
-    btn.disabled = !!disabled;
-    btn.style.opacity = disabled ? '0.6' : '1';
-  }
-
-  async function currentSubscription() {
-    var reg = await navigator.serviceWorker.ready;
-    return reg.pushManager.getSubscription();
-  }
-
-  async function subscribe() {
-    var keyResp = await fetch(API + '/vapid-public-key');
-    if (!keyResp.ok) throw new Error('backend-not-ready');
-    var keyData = await keyResp.json();
-    var permission = await Notification.requestPermission();
-    if (permission !== 'granted') throw new Error('permission-denied');
-    var reg = await navigator.serviceWorker.ready;
-    var sub = await reg.pushManager.subscribe({
-      userVisibleOnly: true,
-      applicationServerKey: urlB64ToUint8Array(keyData.publicKey)
-    });
-    var resp = await fetch(API + '/subscribe', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        app: APP,
-        subscription: sub.toJSON(),
-        tz: Intl.DateTimeFormat().resolvedOptions().timeZone || 'Asia/Shanghai'
-      })
-    });
-    if (!resp.ok) throw new Error('subscribe-failed');
-  }
-
-  async function unsubscribe() {
-    var sub = await currentSubscription();
-    if (!sub) return;
-    await fetch(API + '/unsubscribe', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ app: APP, endpoint: sub.endpoint })
-    }).catch(function () {});
-    await sub.unsubscribe();
-  }
-
-  async function init() {
-    if (!supported()) return;
-    var btn = makeButton();
-    var sub = null;
-    try { sub = await currentSubscription(); } catch (e) { /* ignore */ }
-    setState(btn, sub ? '🔔 每日提醒已开（点此关闭）' : '🔔 开启每日提醒', false);
-    btn.addEventListener('click', async function () {
-      setState(btn, '处理中…', true);
-      try {
-        var existing = await currentSubscription();
-        if (existing) {
-          await unsubscribe();
-          setState(btn, '🔔 开启每日提醒', false);
-        } else {
-          await subscribe();
-          setState(btn, '🔔 每日提醒已开（点此关闭）', false);
-        }
-      } catch (e) {
-        var msg = '🔔 开启每日提醒';
-        if (e && e.message === 'permission-denied') msg = '通知权限被拒绝，请在浏览器设置里允许';
-        else if (e && e.message === 'backend-not-ready') msg = '提醒服务还没上线，稍后再试';
-        setState(btn, msg, false);
-      }
-    });
-  }
-
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', init);
+  return false;
+ }
+}
+action.onclick=async()=>{
+ if(busy)return;
+ if(!state){msg.textContent='正在确认状态…';await refresh(false,true);if(!state)return;}
+ busy=true;action.disabled=true;const current=state;let sub,created=false,creating=false;
+ try{
+  if(current.state==='off'){
+   if(Notification.permission!=='granted'&&await Notification.requestPermission()!=='granted'){
+    msg.textContent='未允许浏览器通知，提醒没有开启。';return;
+   }
+   sub=await timeout(()=>reg.pushManager.getSubscription());
+   if(!sub){
+    const bytes=Uint8Array.from(atob(current.publicKey.replace(/-/g,'+').replace(/_/g,'/')+'='),c=>c.charCodeAt(0));
+    creating=true;
+    sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:bytes});
+    created=true;
+   }
+   await api('subscribe',{subscription:sub.toJSON()});
   } else {
-    init();
+   await api('unsubscribe',{revision:current.revision});
+   if(current.state==='this_device')sub=await timeout(()=>reg.pushManager.getSubscription()).catch(()=>null);
+   if(current.state==='this_device'&&sub)await timeout(()=>sub.unsubscribe()).catch(()=>{});
   }
+  await refresh(false,true);
+ }catch(e){
+  if([403,409,422].includes(e.status)&&created)await timeout(()=>sub.unsubscribe()).catch(()=>{});
+  if(e.status===403){UI.hidden=true;state=null;}
+  else if(e.message==='other_device'||e.message==='refresh'){await refresh(false,true);}
+  else if(e.message==='temporarily_full'){msg.textContent='当前提醒名额已满，未开启。';}
+  else if(e.status===422||e.message==='browser_subscription_in_use'||(creating&&!sub)){msg.textContent='这台浏览器未能开启提醒。请用支持网页通知的 Chrome 测试。';}
+  else{
+   const synced=await refresh(false,true);
+   if(synced)msg.textContent='服务未确认本次更改，请以上方当前状态为准。';
+  }
+ }finally{busy=false;if(!UI.hidden&&state&&action.disabled&&!(state.state==='off'&&Notification.permission==='denied')&&!msg.textContent.startsWith('未能确认'))action.disabled=false;}
+};
+window.addEventListener('focus',()=>refresh());
+window.addEventListener('pageshow',()=>refresh());
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh();});
+navigator.serviceWorker.addEventListener('controllerchange',()=>refresh());
+window.addEventListener('online',()=>refresh());
+refresh();
 })();
