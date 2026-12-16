@@ -1,5 +1,5 @@
 /* 数学冒险离线缓存 Service Worker（纯本地运算题库支持断网闯关，API 走实时网络） */
-const CACHE_NAME = 'wc-math-shell-37f625e390';
+const CACHE_NAME = 'wc-math-shell-2cea5775a6';
 const PRECACHE_URLS = [
   'styles.css?v=a27f08c1',
   'advanced-explore.css?v=1bde4db8',
@@ -7,7 +7,7 @@ const PRECACHE_URLS = [
   'js/app-update.js?v=e3d954da',
   'js/sound.js?v=a1f4db8d',
   'js/study-membership.js?v=f77b6d02',
-  'js/storage.js?v=3b3ca088',
+  'js/storage.js?v=18f563d2',
   'js/content-index.js?v=e69b235e',
   'js/curriculum.js?v=955f0cb4',
   'js/rewards.js?v=2c4786b3',
@@ -30,7 +30,7 @@ const PRECACHE_URLS = [
   'js/forum-entry.js?v=4d559e73',
   'js/feedback-viewport.js?v=6d99d12e',
   'js/retry-insight.js?v=3f407edb',
-  'js/app.js?v=5bbe428b',
+  'js/app.js?v=6672db04',
   'js/push-reminder.js?v=bc6653e7'
 ];
 
@@ -133,18 +133,22 @@ async function migrateLegacyAudio(oldKeys) {
   if (!oldKeys.length) return;
   const audioCache = await caches.open(AUDIO_CACHE);
   let migrated = false;
+  // 只搬最近一个上限内的条目，避免首次激活时长时间阻塞 fetch（WebView 看似卡死）
+  let budget = AUDIO_LIMIT;
   for (const key of oldKeys) {
     try {
       const oldCache = await caches.open(key);
       const reqs = await oldCache.keys();
       for (const req of reqs) {
         if (!isMathAudioRequest(req)) continue;
+        if (budget <= 0) break;
         try {
           if (await audioCache.match(req)) continue;
           const res = await oldCache.match(req);
           if (res) {
             await audioCache.put(req, res);
             migrated = true;
+            budget -= 1;
           }
         } catch {
           // 单个损坏条目不阻塞其余配音迁移与旧壳缓存清理
@@ -161,7 +165,8 @@ self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches.keys().then(async (keys) => {
       const oldKeys = keys.filter((k) => k.startsWith('wc-math-shell-') && k !== CACHE_NAME);
-      await migrateLegacyAudio(oldKeys);
+      // 迁移失败（如配额不足）只会损失旧配音，绝不能阻断旧壳清理与 clients.claim()
+      try { await migrateLegacyAudio(oldKeys); } catch {}
       await Promise.all(oldKeys.map((k) => caches.delete(k)));
     }).then(() => self.clients.claim())
   );

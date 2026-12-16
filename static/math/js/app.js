@@ -1187,13 +1187,19 @@
     }
     if (existing) return;
 
+    var parked = true;
+    try {
+      if (typeof Storage.corruptParked === 'function') parked = Storage.corruptParked() !== false;
+    } catch (e) {}
     var box = document.createElement('div');
     box.id = 'profile-corrupt-note';
     box.className = 'card';
     box.style.cssText = 'border:2px solid #f59e0b;background:#fffbeb;';
     box.innerHTML =
       '<h3 style="margin-top:0;">⚠️ 发现损坏的旧存档，可尝试恢复</h3>' +
-      '<p class="backup-tip">上次退出时本机存档没有写完，原始内容已单独备份，不会被覆盖。' +
+      '<p class="backup-tip">' + (parked
+        ? '上次退出时本机存档没有写完，原始内容已单独备份，不会被覆盖。'
+        : '上次退出时本机存档没有写完，且本机空间不足无法另存备份；为保护原始内容，本次进度暂不写入本机，请先恢复或清除。') +
         '可粘贴之前复制的 <code>MQ1:...</code> 存档码恢复进度。</p>' +
       '<div class="backup-actions">' +
         '<button type="button" class="btn-3d btn-outline" id="btn-corrupt-import">用存档码恢复</button>' +

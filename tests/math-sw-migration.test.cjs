@@ -194,3 +194,19 @@ test('activate handles empty or failing legacy cache entries without blocking cl
   assert.equal(audioCache._store.get('https://worldcorner.xyz/math/audio/good.mp3'), validAudio);
   assert.equal(sw.isClaimed(), true);
 });
+
+test('activate still deletes old shells and claims clients when the audio cache cannot open', async () => {
+  const sw = loadSw(
+    {
+      'wc-math-shell-legacy-v1': [
+        ['https://worldcorner.xyz/math/audio/q1.mp3', { body: 'a' }],
+      ],
+    },
+    { failOpen: new Set(['wc-math-audio']) }
+  );
+
+  await sw.triggerActivate();
+
+  assert.equal(sw.stores.has('wc-math-shell-legacy-v1'), false);
+  assert.equal(sw.isClaimed(), true);
+});

@@ -34,6 +34,7 @@ function session(data=new Map(), options={}) {
       setItem:(key,value)=>{
         writes.push({key,value});
         if (options.failWrites) throw new Error('QuotaExceededError');
+        if (options.failKeys && options.failKeys.has(key)) throw new Error('QuotaExceededError');
         data.set(key,value);
       },
       removeItem:key=>data.delete(key)
@@ -238,8 +239,53 @@ test('importing a legacy MQ1 archive runs the same version chain',async()=>{
   assert.equal(imported.version,2);
   assert.equal(imported.reviewMastery.frac_add.stage,1);
   assert.equal(JSON.parse(data.get(MAIN_KEY)).reviewMastery.frac_add.stage,1);
-  // 导入会整体覆盖本机进度，导入前的原文先进 .bak。
-  assert.equal(data.get(BAK_KEY),liveBefore);
+  // 导入会整体覆盖本机进度，导入前的原文每次都进 .preimport（不受 .bak 只保最早一份的限制）。
+  assert.equal(data.get(MAIN_KEY+'.preimport'),liveBefore);
+});
+
+test('a later import still snapshots the progress it replaces even when .bak is occupied',async()=>{
+  const data=new Map();
+  data.set(BAK_KEY,'{"version":1,"xp":1}');
+  const {store,now}=session(data);
+  store.completeLevel('u1_1',90,false,null);
+  await flushMicrotasks();
+  const liveBefore=data.get(MAIN_KEY);
+  const code='MQ1:'+Buffer.from(unescape(encodeURIComponent(legacyV1Text(now(),[]))),'binary').toString('base64');
+  store.importCode(code);
+  assert.equal(data.get(BAK_KEY),'{"version":1,"xp":1}');
+  assert.equal(data.get(MAIN_KEY+'.preimport'),liveBefore);
+});
+
+test('a newer different crash is kept in .latest instead of being lost',()=>{
+  const data=new Map();
+  const {reload}=session(data);
+  data.set(MAIN_KEY,'{"xp":1,"completed":{');
+  reload();
+  const second='{"xp":2,"completed":{"zz"';
+  data.set(MAIN_KEY,second);
+  const s=reload();
+  assert.equal(data.get(CORRUPT_KEY+'.latest'),second);
+  assert.equal(s.corruptParked(),true);
+});
+
+test('when the corrupt copy cannot be parked the live key is never overwritten',async()=>{
+  const data=new Map();
+  const {reload,options}=session(data);
+  const broken='{"version":2,"xp":999,"completed":{"u1_1"';
+  data.set(MAIN_KEY,broken);
+  options.failKeys=new Set([CORRUPT_KEY,CORRUPT_KEY+'.latest']);
+  const s=reload();
+  assert.equal(s.corruptParked(),false);
+  s.completeLevel('u1_1',100,false,null);
+  s.save();
+  await flushMicrotasks();
+  assert.equal(data.get(MAIN_KEY),broken);
+  assert.equal(s.corruptBackup(),broken);
+  // 用户明确清除后才恢复写盘。
+  s.dismissCorruptBackup();
+  s.save();
+  await flushMicrotasks();
+  assert.notEqual(data.get(MAIN_KEY),broken);
 });
 
 test('a malformed archive code reports instead of wiping the local save',async()=>{

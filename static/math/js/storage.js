@@ -5,7 +5,9 @@
   var Study = global.MathStudyMembership;
   var STORAGE_KEY = 'wc_math_quest_v1';
   var CORRUPT_KEY = 'wc_math_quest_corrupt_v1';
+  var CORRUPT_LATEST_KEY = CORRUPT_KEY + '.latest';
   var BACKUP_KEY = STORAGE_KEY + '.bak';
+  var PREIMPORT_KEY = STORAGE_KEY + '.preimport';
   var SCHEMA_VERSION = 2;
   var STORAGE_FULL_MESSAGE = '本机空间不足，进度未保存';
   var STORAGE_FULL_GUIDE = '请前往「我的」页使用云存档（邮箱云同步），或导出存档码备份进度。';
@@ -273,6 +275,8 @@
 
   var state = defaultState();
   var corruptText = '';
+  var corruptParked = true;
+  var liveGuard = false;
   var dirty = false;
   var flushQueued = false;
   var batchWrites = false;
@@ -313,8 +317,11 @@
     while (current < SCHEMA_VERSION) {
       var step = MIGRATIONS[current];
       if (!step) break;
+      // Each step works on a clone so a step that throws halfway never leaves a
+      // half-migrated object that would then be normalized and written back.
       try {
-        raw = step(raw) || raw;
+        var draft = JSON.parse(JSON.stringify(raw));
+        raw = step(draft) || draft;
       } catch (e) {
         break;
       }
@@ -347,6 +354,13 @@
       state = defaultState();
       if (text) {
         preserveFirst(CORRUPT_KEY, text);
+        // The earliest copy is kept in CORRUPT_KEY; a newer, different crash goes
+        // to an overwritable slot so neither copy is ever lost silently.
+        if (readKey(CORRUPT_KEY) !== text) writeKey(CORRUPT_LATEST_KEY, text);
+        corruptParked = readKey(CORRUPT_KEY) === text || readKey(CORRUPT_LATEST_KEY) === text;
+        // Parking failed (usually storage full): the live key holds the only copy,
+        // so refuse to overwrite it until the user imports, resets or dismisses.
+        liveGuard = !corruptParked;
         corruptText = readKey(CORRUPT_KEY) || text;
       }
     }
@@ -385,6 +399,11 @@
   }
 
   function writeNow() {
+    if (liveGuard) {
+      dirty = true;
+      warnPersistFailure();
+      return false;
+    }
     var text;
     try {
       text = JSON.stringify(state);
@@ -499,9 +518,13 @@
       if (!corruptText) corruptText = readKey(CORRUPT_KEY);
       return corruptText;
     },
+    corruptParked: function () { return corruptParked; },
     dismissCorruptBackup: function () {
       removeKey(CORRUPT_KEY);
+      removeKey(CORRUPT_LATEST_KEY);
       corruptText = '';
+      corruptParked = true;
+      liveGuard = false;
       return true;
     },
     todayStr: todayStr,
@@ -734,7 +757,11 @@
       }
       // 存档码可能来自旧版设备，同样走版本链，避免只靠 normalize 兜底。
       var result = migrate(parsed);
-      preserveFirst(BACKUP_KEY, readKey(STORAGE_KEY));
+      // Always snapshot the progress being replaced (not just the first time), so
+      // importing the wrong code can be undone even long after a schema migration.
+      var before = readKey(STORAGE_KEY);
+      if (before) writeKey(PREIMPORT_KEY, before);
+      liveGuard = false;
       state = normalize(result.raw);
       persistOrWarn(true);
       return state;
@@ -946,6 +973,7 @@
       };
     },
     reset: function () {
+      liveGuard = false;
       state = defaultState();
       persistOrWarn(true);
       return state;
