@@ -248,3 +248,11 @@ global.MathContent.register('trig', {
   }
 });
 ```
+
+## 附：运行时基线（2026-12-16 定版，Issue #12）
+
+- **最低运行时：Chrome / Android WebView 80+。** 应用侧脚本已使用可选链、空值合并、async/await、BigInt 等语法，事实基线即 80；低于此版本的 WebView 会整文件 SyntaxError、功能静默消失，不做降级兼容。
+- **课程内容文件仍写 ES5**（第 3 节风格要求不变）：内容文件由生成器与校验工具处理，ES5 是内容侧约定，与应用侧基线分开，不互相放宽。
+- **不引入打包器转译**：转译真 ES5 成本高、收益≈0，且与 bump-cache/stamp-check 源文件粒度戳体系冲突。
+- Android 壳的 minSdk 与 WebView 版本无直接对应关系；壳内应运行时检测 WebView 版本，低于 80 时提示升级系统 WebView / Chrome，而不是白屏。
+- 新增应用侧语法特性前，先确认其 Chrome 版本 ≤ 80；超过 80 的语法（如逻辑赋值 `||=`，Chrome 85）不得直接使用，除非同步抬高本基线并在此登记。
