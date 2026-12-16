@@ -1,5 +1,5 @@
 /* 数学冒险离线缓存 Service Worker（纯本地运算题库支持断网闯关，API 走实时网络） */
-const CACHE_NAME = 'wc-math-shell-2cea5775a6';
+const CACHE_NAME = 'wc-math-shell-c7e176b9d5';
 const PRECACHE_URLS = [
   'styles.css?v=a27f08c1',
   'advanced-explore.css?v=1bde4db8',
@@ -17,11 +17,10 @@ const PRECACHE_URLS = [
   'js/map2d.js?v=759026f4',
   'js/engine.js?v=33dbd41f',
   'js/content-core.js?v=d2d870f2',
-  'js/content/advanced.js?v=346b1c29',
-  'js/advanced-explore.js?v=a2f4b291',
+  'js/advanced-explore.js?v=d5d97c4b',
   'js/vendor/katex-0.19.1.min.js?v=fa140498',
   'js/scratchpad.js?v=f7d809fa',
-  'js/placement.js?v=8760ef19',
+  'js/placement.js?v=ead484b0',
   'js/sandbox-anim.js?v=4365be98',
   'js/tutor.js?v=a3472bad',
   'js/party/scoring.js?v=99dd0baa',
@@ -30,7 +29,7 @@ const PRECACHE_URLS = [
   'js/forum-entry.js?v=4d559e73',
   'js/feedback-viewport.js?v=6d99d12e',
   'js/retry-insight.js?v=3f407edb',
-  'js/app.js?v=6672db04',
+  'js/app.js?v=9b0ce753',
   'js/push-reminder.js?v=bc6653e7'
 ];
 

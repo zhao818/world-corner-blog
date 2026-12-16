@@ -4621,6 +4621,12 @@
     },
     {
       "source": "/posts/learning/trigonometry-learning-guide/",
+      "target": "/posts/learning/2026-05-01-learning-as-kernel-reconstruction/",
+      "type": "link",
+      "weight": 2.0
+    },
+    {
+      "source": "/posts/learning/trigonometry-learning-guide/",
       "target": "/posts/learning/economic-thinking/",
       "type": "link",
       "weight": 2.0
@@ -4628,12 +4634,6 @@
     {
       "source": "/posts/learning/trigonometry-learning-guide/",
       "target": "/posts/systems-thinking/outward-and-inward/",
-      "type": "link",
-      "weight": 2.0
-    },
-    {
-      "source": "/posts/learning/trigonometry-learning-guide/",
-      "target": "/posts/learning/2026-05-01-learning-as-kernel-reconstruction/",
       "type": "link",
       "weight": 2.0
     },
@@ -4777,12 +4777,6 @@
     },
     {
       "source": "/posts/era-observation/2026-12-10-meditations-on-moloch/",
-      "target": "/posts/era-observation/2026-09-02-trust-origin/",
-      "type": "link",
-      "weight": 2.0
-    },
-    {
-      "source": "/posts/era-observation/2026-12-10-meditations-on-moloch/",
       "target": "/posts/era-observation/2026-08-31-trust-crisis-group-side/",
       "type": "link",
       "weight": 2.0
@@ -4790,6 +4784,12 @@
     {
       "source": "/posts/era-observation/2026-12-10-meditations-on-moloch/",
       "target": "/posts/systems-thinking/2026-07-23-deepseek-watershed/",
+      "type": "link",
+      "weight": 2.0
+    },
+    {
+      "source": "/posts/era-observation/2026-12-10-meditations-on-moloch/",
+      "target": "/posts/era-observation/2026-09-02-trust-origin/",
       "type": "link",
       "weight": 2.0
     },
@@ -4867,12 +4867,6 @@
     },
     {
       "source": "/posts/era-observation/2026-12-08-is-it-the-phones/",
-      "target": "/posts/systems-thinking/outward-and-inward/",
-      "type": "link",
-      "weight": 2.0
-    },
-    {
-      "source": "/posts/era-observation/2026-12-08-is-it-the-phones/",
       "target": "/posts/era-observation/2026-12-08-how-to-save-science/",
       "type": "link",
       "weight": 2.0
@@ -4880,6 +4874,12 @@
     {
       "source": "/posts/era-observation/2026-12-08-is-it-the-phones/",
       "target": "/posts/era-observation/2026-12-08-singapore-strategies/",
+      "type": "link",
+      "weight": 2.0
+    },
+    {
+      "source": "/posts/era-observation/2026-12-08-is-it-the-phones/",
+      "target": "/posts/systems-thinking/outward-and-inward/",
       "type": "link",
       "weight": 2.0
     },
@@ -4963,13 +4963,13 @@
     },
     {
       "source": "/posts/era-observation/2026-12-08-singapore-strategies/",
-      "target": "/posts/era-observation/2026-12-08-is-it-the-phones/",
+      "target": "/posts/era-observation/2026-12-08-how-to-save-science/",
       "type": "link",
       "weight": 2.0
     },
     {
       "source": "/posts/era-observation/2026-12-08-singapore-strategies/",
-      "target": "/posts/era-observation/2026-12-08-how-to-save-science/",
+      "target": "/posts/era-observation/2026-12-08-is-it-the-phones/",
       "type": "link",
       "weight": 2.0
     },
@@ -5011,13 +5011,13 @@
     },
     {
       "source": "/posts/era-observation/2026-09-02-trust-origin/",
-      "target": "/posts/era-observation/2026-09-02-trust-ethics/",
+      "target": "/posts/era-observation/2026-08-31-trust-crisis-group-side/",
       "type": "link",
       "weight": 2.0
     },
     {
       "source": "/posts/era-observation/2026-09-02-trust-origin/",
-      "target": "/posts/era-observation/2026-08-31-trust-crisis-group-side/",
+      "target": "/posts/era-observation/2026-09-02-trust-ethics/",
       "type": "link",
       "weight": 2.0
     },
@@ -5071,13 +5071,13 @@
     },
     {
       "source": "/posts/era-observation/2026-09-07-pseudo-demand/",
-      "target": "/posts/era-observation/2026-09-03-trust-ethics-addendum/",
+      "target": "/posts/era-observation/2026-09-02-trust-origin/",
       "type": "link",
       "weight": 2.0
     },
     {
       "source": "/posts/era-observation/2026-09-07-pseudo-demand/",
-      "target": "/posts/era-observation/2026-09-02-trust-origin/",
+      "target": "/posts/era-observation/2026-09-03-trust-ethics-addendum/",
       "type": "link",
       "weight": 2.0
     },
@@ -5119,7 +5119,7 @@
     },
     {
       "source": "/posts/era-observation/2026-12-10-age-of-average/",
-      "target": "/posts/era-observation/2026-12-08-is-it-the-phones/",
+      "target": "/posts/learning/2026-05-01-learning-as-kernel-reconstruction/",
       "type": "link",
       "weight": 2.0
     },
@@ -5131,7 +5131,7 @@
     },
     {
       "source": "/posts/era-observation/2026-12-10-age-of-average/",
-      "target": "/posts/learning/2026-05-01-learning-as-kernel-reconstruction/",
+      "target": "/posts/era-observation/2026-12-08-is-it-the-phones/",
       "type": "link",
       "weight": 2.0
     },
@@ -5221,7 +5221,7 @@
     },
     {
       "source": "/posts/era-observation/2026-12-08-how-to-save-science/",
-      "target": "/posts/era-observation/2026-12-08-is-it-the-phones/",
+      "target": "/posts/learning/2026-05-01-learning-as-kernel-reconstruction/",
       "type": "link",
       "weight": 2.0
     },
@@ -5233,7 +5233,7 @@
     },
     {
       "source": "/posts/era-observation/2026-12-08-how-to-save-science/",
-      "target": "/posts/learning/2026-05-01-learning-as-kernel-reconstruction/",
+      "target": "/posts/era-observation/2026-12-08-is-it-the-phones/",
       "type": "link",
       "weight": 2.0
     },
@@ -5341,7 +5341,7 @@
     },
     {
       "source": "/posts/era-observation/2026-12-12-our-vital-systems/",
-      "target": "/posts/era-observation/2026-12-08-singapore-strategies/",
+      "target": "/posts/era-observation/2026-12-10-meditations-on-moloch/",
       "type": "link",
       "weight": 2.0
     },
@@ -5353,7 +5353,7 @@
     },
     {
       "source": "/posts/era-observation/2026-12-12-our-vital-systems/",
-      "target": "/posts/era-observation/2026-12-10-meditations-on-moloch/",
+      "target": "/posts/era-observation/2026-12-08-singapore-strategies/",
       "type": "link",
       "weight": 2.0
     },
@@ -5431,13 +5431,13 @@
     },
     {
       "source": "/posts/era-observation/2026-09-02-trust-ethics/",
-      "target": "/posts/era-observation/2026-09-02-trust-origin/",
+      "target": "/posts/era-observation/2026-09-03-trust-ethics-addendum/",
       "type": "link",
       "weight": 2.0
     },
     {
       "source": "/posts/era-observation/2026-09-02-trust-ethics/",
-      "target": "/posts/era-observation/2026-09-03-trust-ethics-addendum/",
+      "target": "/posts/era-observation/2026-09-02-trust-origin/",
       "type": "link",
       "weight": 2.0
     },
@@ -5549,34 +5549,6 @@
         "type": "link"
       }
     ],
-    "/posts/learning/economic-thinking/": [
-      {
-        "sourceUrl": "/posts/learning/trigonometry-learning-guide/",
-        "sourceTitle": "圆上的指针：为什么你不需要记住三角函数，却能用它解决一切",
-        "sourceSection": "认知成长",
-        "sourceDate": "2026-05-03",
-        "excerpt": "…-learning-as-kernel-reconstruction/)\n- 《经济学思维》\n- [《人生的向外与向内》](/posts/…",
-        "type": "link"
-      }
-    ],
-    "/posts/systems-thinking/outward-and-inward/": [
-      {
-        "sourceUrl": "/posts/learning/trigonometry-learning-guide/",
-        "sourceTitle": "圆上的指针：为什么你不需要记住三角函数，却能用它解决一切",
-        "sourceSection": "认知成长",
-        "sourceDate": "2026-05-03",
-        "excerpt": "…(/posts/learning/economic-thinking/)\n- 《人生的向外与向内》",
-        "type": "link"
-      },
-      {
-        "sourceUrl": "/posts/era-observation/2026-12-08-is-it-the-phones/",
-        "sourceTitle": "真的是手机造成的吗？——读 Boston Review《Is It the Phones?》",
-        "sourceSection": "时代观察",
-        "sourceDate": "2026-12-08",
-        "excerpt": "…题。\n\n别忘了，禁令本身也有代价：算上代价，再决定。\n\n相关阅读\n\n- 《人生的向外与向内》——注意力向外还是向内\n-…",
-        "type": "link"
-      }
-    ],
     "/posts/learning/2026-05-01-learning-as-kernel-reconstruction/": [
       {
         "sourceUrl": "/posts/learning/trigonometry-learning-guide/",
@@ -5608,6 +5580,94 @@
         "sourceSection": "时代观察",
         "sourceDate": "2026-12-08",
         "excerpt": "…-is-it-the-phones/)——当\"保护\"变成监控，代价由谁付\n- [《学习的本质，是为内心「重新索引」》](/posts/learning/2026-05-01-learning-as-kernel-reconstructi…",
+        "type": "link"
+      }
+    ],
+    "/posts/learning/economic-thinking/": [
+      {
+        "sourceUrl": "/posts/learning/trigonometry-learning-guide/",
+        "sourceTitle": "圆上的指针：为什么你不需要记住三角函数，却能用它解决一切",
+        "sourceSection": "认知成长",
+        "sourceDate": "2026-05-03",
+        "excerpt": "…-learning-as-kernel-reconstruction/)\n- 《经济学思维》\n- [《人生的向外与向内》](/posts/…",
+        "type": "link"
+      }
+    ],
+    "/posts/systems-thinking/outward-and-inward/": [
+      {
+        "sourceUrl": "/posts/learning/trigonometry-learning-guide/",
+        "sourceTitle": "圆上的指针：为什么你不需要记住三角函数，却能用它解决一切",
+        "sourceSection": "认知成长",
+        "sourceDate": "2026-05-03",
+        "excerpt": "…(/posts/learning/economic-thinking/)\n- 《人生的向外与向内》",
+        "type": "link"
+      },
+      {
+        "sourceUrl": "/posts/era-observation/2026-12-08-is-it-the-phones/",
+        "sourceTitle": "真的是手机造成的吗？——读 Boston Review《Is It the Phones?》",
+        "sourceSection": "时代观察",
+        "sourceDate": "2026-12-08",
+        "excerpt": "…题。\n\n别忘了，禁令本身也有代价：算上代价，再决定。\n\n相关阅读\n\n- 《人生的向外与向内》——注意力向外还是向内\n-…",
+        "type": "link"
+      }
+    ],
+    "/posts/era-observation/2026-08-31-trust-crisis-group-side/": [
+      {
+        "sourceUrl": "/posts/era-observation/2026-12-10-meditations-on-moloch/",
+        "sourceTitle": "大家都想停手，却没人能先停手——读 Slate Star Codex《Meditations on Moloch》",
+        "sourceSection": "时代观察",
+        "sourceDate": "2026-12-10",
+        "excerpt": "…-09-02-trust-origin/)——信任为什么是可预测性的底盘\n- [《个体在换货币，群体在等重铸：信任危机 · 群体侧观察》](/posts/era-observation/2026-08-31-trust-crisis-group-side/…",
+        "type": "link"
+      },
+      {
+        "sourceUrl": "/en/posts/era-observation/2026-09-02-trust-ethics/",
+        "sourceTitle": "Ethics Is Not Moral Preaching; It Is Trust's Water Supply: Trust · On Ethics",
+        "sourceSection": "时代观察",
+        "sourceDate": "2026-09-02",
+        "excerpt": "…oiding, riding\n- The group mirror: [Trust Crisis · Group-Side Observation](/posts/era-observation/2026-08-31-trust-crisis-group-side/…",
+        "type": "link"
+      },
+      {
+        "sourceUrl": "/posts/era-observation/2026-09-02-trust-origin/",
+        "sourceTitle": "信任不是道德,是生存底盘:信任本源论",
+        "sourceSection": "时代观察",
+        "sourceDate": "2026-09-02",
+        "excerpt": "…—空窗期里人怎么走:六坑五势,辨利弊、避坑、借势\n- 再看群体那半边:[《信任危机·群体侧观察》](/posts/era-observation/2026-08-31-trust-crisis-group-side/…",
+        "type": "link"
+      },
+      {
+        "sourceUrl": "/en/posts/era-observation/2026-09-03-trust-ethics-addendum/",
+        "sourceTitle": "Ethics Is Always Late, and Society Keeps Rebuilding It: Trust · On Ethics, Addendum",
+        "sourceSection": "时代观察",
+        "sourceDate": "2026-09-03",
+        "excerpt": "…gh the vacuum.\n- The group mirror: [Trust Crisis · Group-Side Observation](/posts/era-observation/2026-08-31-trust-crisis-group-side/…",
+        "type": "link"
+      },
+      {
+        "sourceUrl": "/posts/era-observation/2026-09-03-trust-ethics-addendum/",
+        "sourceTitle": "伦理总在迟到，社会总在重造它：信任·伦理篇补遗",
+        "sourceSection": "时代观察",
+        "sourceDate": "2026-09-03",
+        "excerpt": "…xinqian/)——六坑五势，空窗期里个体怎么走。\n- 群体侧镜像：[《信任危机·群体侧观察》](/posts/era-observation/2026-08-31-trust-crisis-group-side/…",
+        "type": "link"
+      },
+      {
+        "sourceUrl": "/posts/era-observation/2026-09-02-trust-ethics/",
+        "sourceTitle": "伦理不是道德说教,是信任的水源:信任·伦理篇",
+        "sourceSection": "时代观察",
+        "sourceDate": "2026-09-02",
+        "excerpt": "…——空窗期里人怎么走:六坑五势,辨利弊、避坑、借势\n- 群体侧镜像: [《信任危机·群体侧观察》](/posts/era-observation/2026-08-31-trust-crisis-group-side/…",
+        "type": "link"
+      }
+    ],
+    "/posts/systems-thinking/2026-07-23-deepseek-watershed/": [
+      {
+        "sourceUrl": "/posts/era-observation/2026-12-10-meditations-on-moloch/",
+        "sourceTitle": "大家都想停手，却没人能先停手——读 Slate Star Codex《Meditations on Moloch》",
+        "sourceSection": "时代观察",
+        "sourceDate": "2026-12-10",
+        "excerpt": "…ust-crisis-group-side/)——从个人经验走向群体视角\n- 《DeepSeek 分水岭》——技…",
         "type": "link"
       }
     ],
@@ -5677,66 +5737,6 @@
         "type": "link"
       }
     ],
-    "/posts/era-observation/2026-08-31-trust-crisis-group-side/": [
-      {
-        "sourceUrl": "/posts/era-observation/2026-12-10-meditations-on-moloch/",
-        "sourceTitle": "大家都想停手，却没人能先停手——读 Slate Star Codex《Meditations on Moloch》",
-        "sourceSection": "时代观察",
-        "sourceDate": "2026-12-10",
-        "excerpt": "…-09-02-trust-origin/)——信任为什么是可预测性的底盘\n- [《个体在换货币，群体在等重铸：信任危机 · 群体侧观察》](/posts/era-observation/2026-08-31-trust-crisis-group-side/…",
-        "type": "link"
-      },
-      {
-        "sourceUrl": "/en/posts/era-observation/2026-09-02-trust-ethics/",
-        "sourceTitle": "Ethics Is Not Moral Preaching; It Is Trust's Water Supply: Trust · On Ethics",
-        "sourceSection": "时代观察",
-        "sourceDate": "2026-09-02",
-        "excerpt": "…oiding, riding\n- The group mirror: [Trust Crisis · Group-Side Observation](/posts/era-observation/2026-08-31-trust-crisis-group-side/…",
-        "type": "link"
-      },
-      {
-        "sourceUrl": "/posts/era-observation/2026-09-02-trust-origin/",
-        "sourceTitle": "信任不是道德,是生存底盘:信任本源论",
-        "sourceSection": "时代观察",
-        "sourceDate": "2026-09-02",
-        "excerpt": "…—空窗期里人怎么走:六坑五势,辨利弊、避坑、借势\n- 再看群体那半边:[《信任危机·群体侧观察》](/posts/era-observation/2026-08-31-trust-crisis-group-side/…",
-        "type": "link"
-      },
-      {
-        "sourceUrl": "/en/posts/era-observation/2026-09-03-trust-ethics-addendum/",
-        "sourceTitle": "Ethics Is Always Late, and Society Keeps Rebuilding It: Trust · On Ethics, Addendum",
-        "sourceSection": "时代观察",
-        "sourceDate": "2026-09-03",
-        "excerpt": "…gh the vacuum.\n- The group mirror: [Trust Crisis · Group-Side Observation](/posts/era-observation/2026-08-31-trust-crisis-group-side/…",
-        "type": "link"
-      },
-      {
-        "sourceUrl": "/posts/era-observation/2026-09-03-trust-ethics-addendum/",
-        "sourceTitle": "伦理总在迟到，社会总在重造它：信任·伦理篇补遗",
-        "sourceSection": "时代观察",
-        "sourceDate": "2026-09-03",
-        "excerpt": "…xinqian/)——六坑五势，空窗期里个体怎么走。\n- 群体侧镜像：[《信任危机·群体侧观察》](/posts/era-observation/2026-08-31-trust-crisis-group-side/…",
-        "type": "link"
-      },
-      {
-        "sourceUrl": "/posts/era-observation/2026-09-02-trust-ethics/",
-        "sourceTitle": "伦理不是道德说教,是信任的水源:信任·伦理篇",
-        "sourceSection": "时代观察",
-        "sourceDate": "2026-09-02",
-        "excerpt": "…——空窗期里人怎么走:六坑五势,辨利弊、避坑、借势\n- 群体侧镜像: [《信任危机·群体侧观察》](/posts/era-observation/2026-08-31-trust-crisis-group-side/…",
-        "type": "link"
-      }
-    ],
-    "/posts/systems-thinking/2026-07-23-deepseek-watershed/": [
-      {
-        "sourceUrl": "/posts/era-observation/2026-12-10-meditations-on-moloch/",
-        "sourceTitle": "大家都想停手，却没人能先停手——读 Slate Star Codex《Meditations on Moloch》",
-        "sourceSection": "时代观察",
-        "sourceDate": "2026-12-10",
-        "excerpt": "…ust-crisis-group-side/)——从个人经验走向群体视角\n- 《DeepSeek 分水岭》——技…",
-        "type": "link"
-      }
-    ],
     "/posts/era-observation/2026-12-08-how-to-save-science/": [
       {
         "sourceUrl": "/posts/era-observation/2026-12-10-meditations-on-moloch/",
@@ -5803,7 +5803,7 @@
         "sourceTitle": "Ethics Is Not Moral Preaching; It Is Trust's Water Supply: Trust · On Ethics",
         "sourceSection": "时代观察",
         "sourceDate": "2026-09-02",
-        "excerpt": "…👉 [Read the system's final chapter: On Ethics · Addendum — Ethics Is Always Late, and Society Keeps Rebuilding It →](/posts/era-observation/2026-09-03-trust-ethics-addendum/…",
+        "excerpt": "…le inside the vacuum period act?\n 👉 Read the system's final chapter: On Ethics · Addendum — Ethics Is Always Late, and Society Keeps Rebuilding It →…",
         "type": "link"
       },
       {

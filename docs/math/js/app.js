@@ -2680,15 +2680,17 @@
   function bindEvents() {
     $('adv-tutor').onclick=function(){global.MathTutor.open();};
     var advanced = $('advanced-explore-entry');
-    if (advanced && global.MathAdvancedExplore && global.MathCurriculum.getCourse('advanced') &&
-        global.MathContent.isLoaded('advanced')) {
+    // advanced.js 按需加载：入口依据课程骨架立即显示，内容由 bindWarmup 自行加载，失败才隐藏。
+    if (advanced && global.MathAdvancedExplore && global.MathCurriculum.getCourse('advanced')) {
       advanced.hidden = false;
       refreshAdvanced=global.MathAdvancedExplore.bindWarmup(advanced, function () {
         Storage.setSetting('mapCourse', 'advanced');
         renderMapTab();
         var bar = document.querySelector('.map-mode-bar');
         if (bar && bar.scrollIntoView) bar.scrollIntoView({block:'start'});
-      }, startLevel);
+      }, startLevel, function () {
+        advanced.hidden = true;
+      });
     }
     if (global.MathScratchpad) global.MathScratchpad.bind($('btn-quiz-scratch'));
     var placementBtn = $('btn-placement-test');
