@@ -5,9 +5,20 @@ if(!UI||!action||!msg)return;
 if(!('serviceWorker' in navigator)||!window.PushManager||!window.Notification){
  const BR=window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.Browser;
  if(!BR)return;
- UI.hidden=false;action.disabled=false;action.textContent='用 Chrome 开启每日提醒';
- msg.textContent='应用内置浏览器不支持网页推送，或未在此登录。点这里用 Chrome 打开，开启后每天 20:00 至 20:11 提醒一次。';
- action.onclick=()=>{BR.open({url:location.origin+'/math/',rightDrawer:false}).catch(()=>{location.href=location.origin+'/math/';});};
+ // 内置浏览器查不到 Chrome 的订阅，先问后台账号状态：已开通就不再提示开启
+ fetch('https://site.worldcorner.xyz/math-reminders/v1/status',{method:'POST',credentials:'include',cache:'no-store',headers:{'Content-Type':'application/json'},body:JSON.stringify({endpoint:null})})
+  .then(r=>r.ok?r.json():null)
+  .then(s=>{
+   if(s&&(s.state==='this_device'||s.state==='other_device')){
+    UI.hidden=false;action.disabled=true;action.textContent='每日提醒已开启';
+    msg.textContent='提醒已开通，北京时间 20:00 至 20:11，每天最多一条。如需关闭，请用 Chrome 打开本页操作。';
+    return;
+   }
+   UI.hidden=false;action.disabled=false;action.textContent='用 Chrome 开启每日提醒';
+   msg.textContent='应用内置浏览器不支持网页推送，或未在此登录。点这里用 Chrome 打开，开启后每天 20:00 至 20:11 提醒一次。';
+   action.onclick=()=>{BR.open({url:location.origin+'/math/',rightDrawer:false}).catch(()=>{location.href=location.origin+'/math/';});};
+  })
+  .catch(()=>{UI.hidden=true;});
  return;
 }
 const API='https://site.worldcorner.xyz/math-reminders/v1/';
