@@ -1,5 +1,5 @@
 /* 数学冒险离线缓存 Service Worker（纯本地运算题库支持断网闯关，API 走实时网络） */
-const CACHE_NAME = 'wc-math-shell-905f08070e';
+const CACHE_NAME = 'wc-math-shell-2cea5775a6';
 const PRECACHE_URLS = [
   'styles.css?v=a27f08c1',
   'advanced-explore.css?v=1bde4db8',
@@ -7,7 +7,7 @@ const PRECACHE_URLS = [
   'js/app-update.js?v=e3d954da',
   'js/sound.js?v=a1f4db8d',
   'js/study-membership.js?v=f77b6d02',
-  'js/storage.js?v=924b1653',
+  'js/storage.js?v=18f563d2',
   'js/content-index.js?v=e69b235e',
   'js/curriculum.js?v=955f0cb4',
   'js/rewards.js?v=2c4786b3',
@@ -30,7 +30,7 @@ const PRECACHE_URLS = [
   'js/forum-entry.js?v=4d559e73',
   'js/feedback-viewport.js?v=6d99d12e',
   'js/retry-insight.js?v=3f407edb',
-  'js/app.js?v=9d879c00',
+  'js/app.js?v=6672db04',
   'js/push-reminder.js?v=bc6653e7'
 ];
 
@@ -109,14 +109,6 @@ self.addEventListener('install', (event) => {
   })());
 });
 
-self.addEventListener('activate', (event) => {
-  event.waitUntil(
-    caches.keys().then((keys) =>
-      Promise.all(keys.filter((k) => k.startsWith('wc-math-shell-') && k !== CACHE_NAME).map((k) => caches.delete(k)))
-    ).then(() => self.clients.claim())
-  );
-});
-
 // 带 ?v=<内容哈希> 的 URL 是不可变的：同一 URL 永远是同一份字节，
 // 因此命中缓存后不再重新下载，改动只会通过 index.html 里的新戳自然生效。
 // 音频单独成缓存且不随壳版本清除，避免每次发版重下几十 MB 配音。
@@ -128,6 +120,57 @@ async function trimAudioCache(cache) {
   if (reqs.length <= AUDIO_LIMIT) return;
   for (const req of reqs.slice(0, reqs.length - AUDIO_LIMIT)) await cache.delete(req);
 }
+
+function isMathAudioRequest(req) {
+  try {
+    return new URL(req.url).pathname.startsWith('/math/audio/');
+  } catch {
+    return typeof req.url === 'string' && req.url.includes('/math/audio/');
+  }
+}
+
+async function migrateLegacyAudio(oldKeys) {
+  if (!oldKeys.length) return;
+  const audioCache = await caches.open(AUDIO_CACHE);
+  let migrated = false;
+  // 只搬最近一个上限内的条目，避免首次激活时长时间阻塞 fetch（WebView 看似卡死）
+  let budget = AUDIO_LIMIT;
+  for (const key of oldKeys) {
+    try {
+      const oldCache = await caches.open(key);
+      const reqs = await oldCache.keys();
+      for (const req of reqs) {
+        if (!isMathAudioRequest(req)) continue;
+        if (budget <= 0) break;
+        try {
+          if (await audioCache.match(req)) continue;
+          const res = await oldCache.match(req);
+          if (res) {
+            await audioCache.put(req, res);
+            migrated = true;
+            budget -= 1;
+          }
+        } catch {
+          // 单个损坏条目不阻塞其余配音迁移与旧壳缓存清理
+        }
+      }
+    } catch {
+      // 旧缓存读取异常时不阻塞 activate 清理
+    }
+  }
+  if (migrated) await trimAudioCache(audioCache);
+}
+
+self.addEventListener('activate', (event) => {
+  event.waitUntil(
+    caches.keys().then(async (keys) => {
+      const oldKeys = keys.filter((k) => k.startsWith('wc-math-shell-') && k !== CACHE_NAME);
+      // 迁移失败（如配额不足）只会损失旧配音，绝不能阻断旧壳清理与 clients.claim()
+      try { await migrateLegacyAudio(oldKeys); } catch {}
+      await Promise.all(oldKeys.map((k) => caches.delete(k)));
+    }).then(() => self.clients.claim())
+  );
+});
 
 self.addEventListener('fetch', (event) => {
   const req = event.request;
