@@ -5,6 +5,41 @@
   var Study = global.MathStudyMembership;
   var STORAGE_KEY = 'wc_math_quest_v1';
   var CORRUPT_KEY = 'wc_math_quest_corrupt_v1';
+  var BACKUP_KEY = STORAGE_KEY + '.bak';
+  var SCHEMA_VERSION = 2;
+  var STORAGE_FULL_MESSAGE = '本机空间不足，进度未保存';
+  var STORAGE_FULL_GUIDE = '请前往「我的」页使用云存档（邮箱云同步），或导出存档码备份进度。';
+
+  function readKey(key) {
+    try {
+      return global.localStorage.getItem(key) || '';
+    } catch (e) {
+      return '';
+    }
+  }
+
+  function writeKey(key, value) {
+    try {
+      global.localStorage.setItem(key, value);
+      return true;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function removeKey(key) {
+    try {
+      global.localStorage.removeItem(key);
+    } catch (e) {}
+  }
+
+  // Repeated crashes must not bury the first recoverable copy: only an empty
+  // slot is filled, so the earliest bad save / pre-migration archive survives.
+  function preserveFirst(key, text) {
+    if (!text) return false;
+    if (readKey(key)) return false;
+    return writeKey(key, text);
+  }
 
   function todayStr() {
     var d = new Date();
@@ -23,7 +58,7 @@
 
   function defaultState() {
     return {
-      version: 1,
+      version: SCHEMA_VERSION,
       xp: 0,
       hearts: 5,
       streak: 0,
@@ -238,35 +273,185 @@
 
   var state = defaultState();
   var corruptText = '';
+  var dirty = false;
+  var flushQueued = false;
+  var batchWrites = false;
+  var warnedPersistFailure = false;
+  var lastPersistError = null;
+  var persistListeners = [];
+
+  /* ====== schema 版本链：读取 → 比对 → 按版本迁移 → 保留 .bak 后落盘 ====== */
+
+  // v1 reviewMastery entries only carried {missAt, clearedAt, answers}; the SM-2
+  // scheduler added stage/dueAt. Rebuild them from the saved answer history so an
+  // upgraded device resumes the real interval instead of restarting every skill.
+  function migrateV1toV2(raw) {
+    var marks = raw.reviewMastery;
+    if (marks && typeof marks === 'object') {
+      Object.keys(marks).forEach(function (key) {
+        var entry = marks[key];
+        if (!entry || typeof entry !== 'object') return;
+        if (Number.isInteger(entry.stage) && reviewTime(entry.dueAt) > 0) return;
+        var merged = mergeReviewEntry(entry, null);
+        var stage = Math.min(REVIEW_INTERVAL_DAYS.length - 1, merged.answers.length);
+        var anchor = merged.answers.length ? merged.answers[0].at : merged.missAt;
+        merged.stage = stage;
+        merged.dueAt = Math.max(reviewTime(entry.dueAt),
+          anchor + REVIEW_INTERVAL_DAYS[stage] * 86400000);
+        marks[key] = merged;
+      });
+    }
+    raw.version = 2;
+    return raw;
+  }
+
+  var MIGRATIONS = { 1: migrateV1toV2 };
+
+  function migrate(raw) {
+    var from = raw && Number.isInteger(raw.version) && raw.version > 0 ? raw.version : 1;
+    var current = from;
+    while (current < SCHEMA_VERSION) {
+      var step = MIGRATIONS[current];
+      if (!step) break;
+      try {
+        raw = step(raw) || raw;
+      } catch (e) {
+        break;
+      }
+      current += 1;
+    }
+    // A save written by a newer build keeps its version so this build cannot
+    // claim it already handled an unknown format.
+    if (raw && typeof raw === 'object') {
+      if (current === SCHEMA_VERSION) raw.version = SCHEMA_VERSION;
+    }
+    return { raw: raw, from: from, to: current, migrated: from < current };
+  }
 
   function load() {
-    var text = '';
+    var text = readKey(STORAGE_KEY);
     try {
-      text = global.localStorage.getItem(STORAGE_KEY) || '';
       if (text) {
-        state = normalize(JSON.parse(text));
+        var result = migrate(JSON.parse(text));
+        state = normalize(result.raw);
+        if (result.migrated) {
+          preserveFirst(BACKUP_KEY, text);
+          persistOrWarn();
+        }
       } else {
         state = defaultState();
       }
     } catch (e) {
-      // A save interrupted by the OS leaves unparsable text. Keep it out of the
-      // reach of the next save(), otherwise an interrupted write wipes progress.
+      // An interrupted write on Android WebView leaves unparsable text. Park it
+      // before falling back, otherwise the next save() wipes the only copy.
       state = defaultState();
       if (text) {
-        corruptText = text;
-        try { global.localStorage.setItem(CORRUPT_KEY, text); } catch (_) {}
+        preserveFirst(CORRUPT_KEY, text);
+        corruptText = readKey(CORRUPT_KEY) || text;
       }
     }
     return state;
   }
 
-  function save() {
+  function notifyPersistFailure(info) {
+    persistListeners.slice().forEach(function (fn) {
+      try {
+        fn(info);
+      } catch (e) {}
+    });
     try {
-      global.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      return true;
+      if (typeof global.dispatchEvent !== 'function') return;
+      var ev = null;
+      if (typeof global.CustomEvent === 'function') {
+        ev = new global.CustomEvent('wc-math-persist-error', { detail: info });
+      } else if (typeof global.Event === 'function') {
+        ev = new global.Event('wc-math-persist-error');
+        try { ev.detail = info; } catch (e) {}
+      }
+      if (ev) global.dispatchEvent(ev);
+    } catch (e) {}
+  }
+
+  function warnPersistFailure() {
+    if (warnedPersistFailure && lastPersistError) return;
+    warnedPersistFailure = true;
+    lastPersistError = {
+      code: 'quota',
+      message: STORAGE_FULL_MESSAGE,
+      guide: STORAGE_FULL_GUIDE
+    };
+    lastPersistError.text = STORAGE_FULL_MESSAGE + '，' + STORAGE_FULL_GUIDE;
+    notifyPersistFailure(lastPersistError);
+  }
+
+  function writeNow() {
+    var text;
+    try {
+      text = JSON.stringify(state);
     } catch (e) {
+      dirty = true;
+      warnPersistFailure();
       return false;
     }
+    if (writeKey(STORAGE_KEY, text)) {
+      dirty = false;
+      warnedPersistFailure = false;
+      lastPersistError = null;
+      return true;
+    }
+    dirty = true;
+    warnPersistFailure();
+    return false;
+  }
+
+  function flush() {
+    flushQueued = false;
+    if (!dirty) return true;
+    return writeNow();
+  }
+
+  function scheduleFlush() {
+    try {
+      if (typeof queueMicrotask === 'function') queueMicrotask(flush);
+      else if (typeof Promise === 'function') Promise.resolve().then(flush);
+      else if (typeof setTimeout === 'function') setTimeout(flush, 0);
+      else flush();
+    } catch (e) {
+      flushQueued = false;
+      flush();
+    }
+  }
+
+  function save() {
+    if (!batchWrites) return writeNow();
+    dirty = true;
+    if (!flushQueued) {
+      flushQueued = true;
+      scheduleFlush();
+    }
+    return true;
+  }
+
+  function persistOrWarn(immediate) {
+    var queued = save();
+    if (immediate && batchWrites) return flush();
+    return queued;
+  }
+
+  function bindLifecycleFlush() {
+    try {
+      if (typeof global.addEventListener === 'function') {
+        global.addEventListener('pagehide', function () { flush(); });
+      }
+    } catch (e) {}
+    try {
+      var doc = global.document;
+      if (doc && typeof doc.addEventListener === 'function') {
+        doc.addEventListener('visibilitychange', function () {
+          if (doc.hidden || doc.visibilityState === 'hidden') flush();
+        });
+      }
+    } catch (e) {}
   }
 
   function touchStreak() {
@@ -294,11 +479,14 @@
       };
       state.hearts = 5;
       if (diffDays(state.lastStudyDate, today) > 1) state.streak = 0;
-      save();
+      persistOrWarn();
     }
   }
 
   load();
+  // 迁移必须在启动阶段同步落盘；之后同一事件循环内的保存合并到一次 microtask 写入。
+  batchWrites = true;
+  bindLifecycleFlush();
 
   global.MathStorage = {
     get: function () {
@@ -306,7 +494,16 @@
       return state;
     },
     save: save,
-    corruptBackup: function () { return corruptText; },
+    schemaVersion: function () { return SCHEMA_VERSION; },
+    corruptBackup: function () {
+      if (!corruptText) corruptText = readKey(CORRUPT_KEY);
+      return corruptText;
+    },
+    dismissCorruptBackup: function () {
+      removeKey(CORRUPT_KEY);
+      corruptText = '';
+      return true;
+    },
     todayStr: todayStr,
     recordStudyAnswer: function (q, res, independent) {
       if (!Study || !q || !q.skillId) return;
@@ -526,15 +723,25 @@
       if (!trimmed.startsWith('MQ1:')) {
         throw new Error('存档码格式不正确（应以 MQ1: 开头）');
       }
-      var json = decodeURIComponent(escape(atob(trimmed.slice(4))));
-      var parsed = JSON.parse(json);
-      state = normalize(parsed);
-      save();
+      var parsed;
+      try {
+        parsed = JSON.parse(decodeURIComponent(escape(atob(trimmed.slice(4)))));
+      } catch (e) {
+        parsed = null;
+      }
+      if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
+        throw new Error('存档码内容无法识别，请确认已复制完整');
+      }
+      // 存档码可能来自旧版设备，同样走版本链，避免只靠 normalize 兜底。
+      var result = migrate(parsed);
+      preserveFirst(BACKUP_KEY, readKey(STORAGE_KEY));
+      state = normalize(result.raw);
+      persistOrWarn(true);
       return state;
     },
     mergeFromCloud: function (rawRemote) {
       if (!rawRemote || typeof rawRemote !== 'object') return state;
-      var remote = normalize(rawRemote);
+      var remote = normalize(migrate(rawRemote).raw);
       var local = state;
 
       // XP 取更高值；连击取有效最新日期与更高连击
@@ -611,7 +818,7 @@
         });
       }
 
-      save();
+      persistOrWarn(true);
       return state;
     },
     getParty: function () {
@@ -725,9 +932,22 @@
       save();
       return { kind: 'stars', stars: stars, totalStars: state.party.candyStars };
     },
+    flush: flush,
+    persistWarning: function () { return lastPersistError; },
+    onPersistError: function (fn) {
+      if (typeof fn !== 'function') return function () {};
+      persistListeners.push(fn);
+      if (lastPersistError) {
+        try { fn(lastPersistError); } catch (e) {}
+      }
+      return function () {
+        var idx = persistListeners.indexOf(fn);
+        if (idx !== -1) persistListeners.splice(idx, 1);
+      };
+    },
     reset: function () {
       state = defaultState();
-      save();
+      persistOrWarn(true);
       return state;
     }
   };

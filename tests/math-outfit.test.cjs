@@ -10,7 +10,7 @@ function open(seed={}, time=1000) {
   for(const f of ['storage','curriculum','rewards']){
     vm.runInNewContext(fs.readFileSync(path.join(__dirname,'../static/math/js',f+'.js'),'utf8'),{window,Date:Clock});
   }
-  return {storage:window.MathStorage,rewards:window.MathRewards,reload:()=>open(JSON.parse(saved),time)};
+  return {storage:window.MathStorage,rewards:window.MathRewards,reload:()=>{window.MathStorage.flush?.();return open(JSON.parse(saved),time);}};
 }
 const initial=['badge_u1','badge_u2','badge_u3'];
 test('legacy completed records award designs without changing XP or party',()=>{

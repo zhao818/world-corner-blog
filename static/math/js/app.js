@@ -1147,9 +1147,80 @@
     renderStudyMembership(st);
   }
 
+  /* 存档码导入：个人页按钮与损坏存档提示共用同一条 MQ1: 恢复路径 */
+  function openImportModal(tipHtml) {
+    openModal(
+      '📥 导入存档码',
+      '<p style="margin-top:0;font-size:13px;color:#64748b;">' +
+        (tipHtml || '粘贴之前导出的 <code>MQ1:...</code> 存档码：') +
+      '</p>' +
+      '<textarea id="import-code-input" style="width:100%;height:110px;padding:10px;border:2px solid #cbd5e1;border-radius:12px;font-size:12px;" placeholder="MQ1:..."></textarea>' +
+      '<button type="button" class="btn-3d btn-green full-btn" style="margin-top:10px;" id="btn-do-import">确认导入</button>'
+    );
+    $('btn-do-import').addEventListener('click', function () {
+      try {
+        Storage.importCode($('import-code-input').value);
+        closeModal();
+        syncTopbar();
+        renderProfileTab();
+        showToast('✅ 进度恢复成功！');
+      } catch (err) {
+        showToast('❌ ' + err.message);
+      }
+    });
+  }
+
+  // 崩溃留下的坏档无法被本机解析，只能提示用户用之前复制的存档码找回进度。
+  function renderCorruptSaveNotice() {
+    var section = $('tab-profile');
+    if (!section) return;
+    var existing = $('profile-corrupt-note');
+    var corrupt = '';
+    try {
+      corrupt = typeof Storage.corruptBackup === 'function' ? String(Storage.corruptBackup() || '') : '';
+    } catch (e) {
+      corrupt = '';
+    }
+    if (!corrupt) {
+      if (existing && existing.parentNode) existing.parentNode.removeChild(existing);
+      return;
+    }
+    if (existing) return;
+
+    var box = document.createElement('div');
+    box.id = 'profile-corrupt-note';
+    box.className = 'card';
+    box.style.cssText = 'border:2px solid #f59e0b;background:#fffbeb;';
+    box.innerHTML =
+      '<h3 style="margin-top:0;">⚠️ 发现损坏的旧存档，可尝试恢复</h3>' +
+      '<p class="backup-tip">上次退出时本机存档没有写完，原始内容已单独备份，不会被覆盖。' +
+        '可粘贴之前复制的 <code>MQ1:...</code> 存档码恢复进度。</p>' +
+      '<div class="backup-actions">' +
+        '<button type="button" class="btn-3d btn-outline" id="btn-corrupt-import">用存档码恢复</button>' +
+        '<button type="button" class="text-btn" id="btn-corrupt-dismiss">清除损坏备份</button>' +
+      '</div>';
+    var head = section.querySelector('.section-head');
+    if (head && head.parentNode === section) head.parentNode.insertBefore(box, head.nextSibling);
+    else section.insertBefore(box, section.firstChild);
+
+    $('btn-corrupt-import').addEventListener('click', function () {
+      Sound.tap();
+      openImportModal('检测到损坏存档，粘贴之前导出的 <code>MQ1:...</code> 存档码：');
+    });
+    $('btn-corrupt-dismiss').addEventListener('click', function () {
+      Sound.tap();
+      try {
+        Storage.dismissCorruptBackup();
+      } catch (e) {}
+      if (box.parentNode) box.parentNode.removeChild(box);
+      showToast('已清除本机损坏备份');
+    });
+  }
+
   function renderProfileTab() {
     var st = Storage.get();
     renderProfileProgress(st);
+    renderCorruptSaveNotice();
     $('toggle-sound').checked = !!st.settings.sound;
     if ($('toggle-voiceover')) $('toggle-voiceover').checked = st.settings.voiceOver !== false;
     if ($('toggle-lesson-voice')) $('toggle-lesson-voice').checked = st.settings.lessonVoice !== false;
@@ -3004,23 +3075,7 @@
     });
 
     $('btn-import-save').addEventListener('click', function () {
-      openModal(
-        '📥 导入存档码',
-        '<p style="margin-top:0;font-size:13px;color:#64748b;">粘贴之前导出的 <code>MQ1:...</code> 存档码：</p>' +
-        '<textarea id="import-code-input" style="width:100%;height:110px;padding:10px;border:2px solid #cbd5e1;border-radius:12px;font-size:12px;" placeholder="MQ1:..."></textarea>' +
-        '<button type="button" class="btn-3d btn-green full-btn" style="margin-top:10px;" id="btn-do-import">确认导入</button>'
-      );
-      $('btn-do-import').addEventListener('click', function () {
-        try {
-          Storage.importCode($('import-code-input').value);
-          closeModal();
-          syncTopbar();
-          renderProfileTab();
-          showToast('✅ 进度恢复成功！');
-        } catch (err) {
-          showToast('❌ ' + err.message);
-        }
-      });
+      openImportModal();
     });
 
     $('btn-reset-save').addEventListener('click', function () {

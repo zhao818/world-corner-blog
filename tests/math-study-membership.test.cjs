@@ -35,6 +35,7 @@ test('100 points automatically unlock at threshold, no XP or payment and survive
   assert.equal(h.storage.recordStudyAnswer(q('s9',2),true,true).unlocked,true);
   assert.equal(stats(h).points,105);
   assert.equal(h.storage.get().xp,321);
+  h.storage.flush?.();
   assert.equal(stats(h.load()).unlocked,true);
   assert.equal(h.storage.setStudyPlan({unit:'u',minutes:10,view:'focus'}),true);
   assert.equal(h.storage.get().studyMembership.plan.view,'focus');
