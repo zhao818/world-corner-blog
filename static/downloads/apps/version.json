@@ -52,14 +52,14 @@
     "litecadPreview": {
       "appId": "xyz.worldcorner.litecad.preview",
       "appName": "轻图 CAD 安卓试用",
-      "versionCode": 17,
-      "versionName": "0.1.17",
-      "fileName": "litecad-preview-v0.1.17.apk",
-      "sizeBytes": 2346918,
-      "sizeMB": 2.24,
-      "sha256": "e793c813f007cc531a11829fe763a2bed394a7ca247c8a4d10ceb5ba3e2b8530",
+      "versionCode": 22,
+      "versionName": "0.1.22",
+      "fileName": "litecad-preview-v0.1.22.apk",
+      "sizeBytes": 4557252,
+      "sizeMB": 4.35,
+      "sha256": "b816e43614a60451ee3184badf1b4711213b61fba39f6e586c966a97e9ab3e2e",
       "forceUpdate": false,
-      "changelog": "顶部新增返回世界一隅和分享应用；分享仅含公开链接。请先保存图纸，再覆盖安装。"
+      "changelog": "修复 R2007/R2010 原生 DWG（UNKNOWN_ENT 内 0x08 天正 8 位流）被误判为 T20 格式导致天正图元解码为 0 的问题。请先保存图纸，再覆盖安装。"
     },
     "remoteCompanion": {
       "appId": "xyz.worldcorner.remotecompanion",
