@@ -11,7 +11,8 @@ from datetime import date
 
 # ===== 配置 =====
 APPID = "wx331b651c8159fdcb"
-APPSECRET = "9b25e7466310c7971eeb777600697d3d"
+from wx_credentials import require_appsecret
+APPSECRET = require_appsecret()
 TITLE = "文学更懂你的心"          # ≤9中文字
 SUMMARY = "心理学给地图，文学陪你走路"  # ≤17中文字
 COVER_OUTPUT = "cover_intro.jpg"

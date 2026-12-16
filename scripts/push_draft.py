@@ -3,7 +3,8 @@
 import json, requests, sys, os
 
 APPID = "wx331b651c8159fdcb"
-APPSECRET = "9b25e7466310c7971eeb777600697d3d"
+from wx_credentials import require_appsecret
+APPSECRET = require_appsecret()
 AUTHOR = "美好需要创造"
 
 html_path = os.path.join(os.path.dirname(__file__), "articles", "20260704_生态位法则.html")

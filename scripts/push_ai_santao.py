@@ -21,7 +21,8 @@ cover_path = cover.generate_cover(
 print(f"封面: {cover_path}")
 
 APPID = "wx331b651c8159fdcb"
-APPSECRET = "9b25e7466310c7971eeb777600697d3d"
+from wx_credentials import require_appsecret
+APPSECRET = require_appsecret()
 AUTHOR = "美好需要创造"
 
 print("获取 token...")
