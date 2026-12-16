@@ -2,6 +2,19 @@
 (function (global) {
   'use strict';
 
+  // 防点框架劫持缓解：GitHub Pages 无法下发 HTTP frame-ancestors，若被第三方 iframe 嵌套则跳出或隐藏界面
+  try {
+    if (global.top && global.top !== global.self) {
+      try {
+        global.top.location.replace(global.location.href);
+      } catch (e) {
+        if (global.document && global.document.documentElement) {
+          global.document.documentElement.style.display = 'none';
+        }
+      }
+    }
+  } catch (e) {}
+
   var Sound = global.MathSound;
   var Storage = global.MathStorage;
 

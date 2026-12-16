@@ -6,6 +6,7 @@
   var lastPick = Object.create(null);
   var lastQuestionSignature = Object.create(null);
   var patternCalls = Object.create(null);
+  var lastPattern = Object.create(null);
   var serial = 0;
 
   function escapeHtml(value) {
@@ -340,15 +341,24 @@
     calls[skillId] = n + 1;
     var range = max - min + 1;
     var value = min + ((n * 7 + Math.floor(Math.random() * range) + 3) % range);
+    for (var tries = 0; range > 1 && lastPick[skillId] === value && tries < 8; tries++) {
+      value = min + Math.floor(Math.random() * range);
+    }
     if (range > 1 && lastPick[skillId] === value) value = min + ((value - min + 1) % range);
     lastPick[skillId] = value;
     return value;
   }
 
   function nextPattern(skillId, count) {
-    var index = patternCalls[skillId] || 0;
-    patternCalls[skillId] = index + 1;
-    return index % count;
+    patternCalls[skillId] = (patternCalls[skillId] || 0) + 1;
+    if (count <= 1) return 0;
+    var pick = Math.floor(Math.random() * count);
+    for (var tries = 0; lastPattern[skillId] === pick && tries < 8; tries++) {
+      pick = Math.floor(Math.random() * count);
+    }
+    if (lastPattern[skillId] === pick) pick = (pick + 1) % count;
+    lastPattern[skillId] = pick;
+    return pick;
   }
 
   function uniqueId(prefix) {
@@ -1122,7 +1132,7 @@
       } else {
         input = input.replace(/%$/, '');
         correct = [question.answer].concat(question.accepted || []).some(function (candidate) {
-          return equivalent(input, cleanAnswer(candidate));
+          return equivalent(input, cleanAnswer(candidate).replace(/%$/, ''));
         });
       }
       if (correct) return { correct: true, feedbackHtml: question.explanationHtml || '' };
@@ -1206,6 +1216,7 @@
     hasSkill: function (id) { return typeof generators[id] === 'function'; },
     util: {
       escapeHtml: escapeHtml, uniqueId: uniqueId, shuffle: shuffle, mathSvg: mathSvg,
+      nextInt: nextInt, nextPattern: nextPattern,
       choiceQuestion: choiceQuestion, keypadQuestion: keypadQuestion,
       numberLineQuestion: numberLineQuestion, stepQuestion: stepQuestion
     }
