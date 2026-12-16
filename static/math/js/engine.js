@@ -229,7 +229,9 @@
       if (!+pair[1]) return '比的后项不能为 0';
       return gcd(+pair[0], +pair[1]) === 1 ? '' : '请把比化到最简';
     }
-    if (format === 'percent') value = value.replace(/%$/, '');
+    // checkAnswer strips a trailing % on both sides for every non-ratio format;
+    // mirror that here so e.g. "50%" is not rejected as invalid input first.
+    value = value.replace(/%$/, '');
     if (value.includes(':')) return '请用分数线或小数作答';
     if (/\/0+$/.test(value)) return '分母不能为 0';
     if (/\/$/.test(value)) return '请补上分母';
@@ -337,14 +339,19 @@
   }
 
   function nextInt(skillId, min, max) {
-    var n = calls[skillId] || 0;
-    calls[skillId] = n + 1;
+    calls[skillId] = (calls[skillId] || 0) + 1;
     var range = max - min + 1;
-    var value = min + ((n * 7 + Math.floor(Math.random() * range) + 3) % range);
-    for (var tries = 0; range > 1 && lastPick[skillId] === value && tries < 8; tries++) {
+    var value;
+    if (range <= 1) {
+      value = min;
+    } else if (lastPick[skillId] == null || lastPick[skillId] < min || lastPick[skillId] > max) {
       value = min + Math.floor(Math.random() * range);
+    } else {
+      // Uniform over every value except the previous pick: no retry loop,
+      // and no deterministic +1 fallback a player could learn to predict.
+      var offset = 1 + Math.floor(Math.random() * (range - 1));
+      value = min + ((lastPick[skillId] - min + offset) % range);
     }
-    if (range > 1 && lastPick[skillId] === value) value = min + ((value - min + 1) % range);
     lastPick[skillId] = value;
     return value;
   }
@@ -352,11 +359,13 @@
   function nextPattern(skillId, count) {
     patternCalls[skillId] = (patternCalls[skillId] || 0) + 1;
     if (count <= 1) return 0;
-    var pick = Math.floor(Math.random() * count);
-    for (var tries = 0; lastPattern[skillId] === pick && tries < 8; tries++) {
+    var pick;
+    if (lastPattern[skillId] == null || lastPattern[skillId] >= count) {
       pick = Math.floor(Math.random() * count);
+    } else {
+      // Uniform over every pattern except the previous one (no pure rotation).
+      pick = (lastPattern[skillId] + 1 + Math.floor(Math.random() * (count - 1))) % count;
     }
-    if (lastPattern[skillId] === pick) pick = (pick + 1) % count;
     lastPattern[skillId] = pick;
     return pick;
   }
@@ -383,14 +392,27 @@
       v = String(v);
       if (vals.indexOf(v) === -1 && vals.length < optionLimit) vals.push(v);
     });
-    var bump = 1;
     var numMatch = /^(-?\d+)(.*)$/.exec(String(answer));
-    while (vals.length < optionLimit) {
-      var fallback = numMatch
-        ? String(Number(numMatch[1]) + bump) + numMatch[2]
-        : ('选项 ' + bump);
-      bump += 1;
+    var guard = 0;
+    while (vals.length < optionLimit && guard < 200) {
+      guard += 1;
+      var fallback;
+      if (numMatch) {
+        // Random signed offset, so padded options are not always answer+1, +2, ...
+        var magnitude = 1 + Math.floor(Math.random() * 9);
+        var delta = Math.random() < 0.5 ? -magnitude : magnitude;
+        fallback = String(Number(numMatch[1]) + delta) + numMatch[2];
+      } else {
+        fallback = '选项 ' + 'ABCDEFGH'.charAt(Math.floor(Math.random() * 8));
+      }
       if (vals.indexOf(fallback) === -1) vals.push(fallback);
+    }
+    // Pathological guard exit: still fill deterministically rather than ship short.
+    var bump = 1;
+    while (vals.length < optionLimit) {
+      var lastResort = numMatch ? String(Number(numMatch[1]) + bump) + numMatch[2] : ('选项 ' + bump);
+      bump += 1;
+      if (vals.indexOf(lastResort) === -1) vals.push(lastResort);
     }
     var options = shuffle(vals).map(function (v) {
       var label = opts.labels && opts.labels[v] != null ? opts.labels[v] : v;

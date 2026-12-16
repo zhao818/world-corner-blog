@@ -277,6 +277,7 @@
   var corruptText = '';
   var corruptParked = true;
   var liveGuard = false;
+  var futureGuard = false; // 存档版本高于本构建：只读不写，防止旧版 normalize 覆盖新格式
   var dirty = false;
   var flushQueued = false;
   var batchWrites = false;
@@ -340,6 +341,7 @@
     try {
       if (text) {
         var result = migrate(JSON.parse(text));
+        if (result.from > SCHEMA_VERSION) futureGuard = true;
         state = normalize(result.raw);
         if (result.migrated) {
           preserveFirst(BACKUP_KEY, text);
@@ -386,19 +388,32 @@
     } catch (e) {}
   }
 
-  function warnPersistFailure() {
+  function warnPersistFailure(code) {
     if (warnedPersistFailure && lastPersistError) return;
     warnedPersistFailure = true;
-    lastPersistError = {
-      code: 'quota',
-      message: STORAGE_FULL_MESSAGE,
-      guide: STORAGE_FULL_GUIDE
-    };
-    lastPersistError.text = STORAGE_FULL_MESSAGE + '，' + STORAGE_FULL_GUIDE;
+    if (code === 'future-version') {
+      lastPersistError = {
+        code: 'future-version',
+        message: '存档来自更新版本，本机暂不写入',
+        guide: '请更新应用后再继续，避免旧版覆盖新存档；本次进度仅保留在当前页面。'
+      };
+    } else {
+      lastPersistError = {
+        code: 'quota',
+        message: STORAGE_FULL_MESSAGE,
+        guide: STORAGE_FULL_GUIDE
+      };
+    }
+    lastPersistError.text = lastPersistError.message + '，' + lastPersistError.guide;
     notifyPersistFailure(lastPersistError);
   }
 
   function writeNow() {
+    if (futureGuard) {
+      dirty = true;
+      warnPersistFailure('future-version');
+      return false;
+    }
     if (liveGuard) {
       dirty = true;
       warnPersistFailure();
@@ -519,6 +534,7 @@
       return corruptText;
     },
     corruptParked: function () { return corruptParked; },
+    futureVersionGuarded: function () { return futureGuard; },
     dismissCorruptBackup: function () {
       removeKey(CORRUPT_KEY);
       removeKey(CORRUPT_LATEST_KEY);
@@ -762,8 +778,10 @@
       var before = readKey(STORAGE_KEY);
       if (before) writeKey(PREIMPORT_KEY, before);
       liveGuard = false;
+      futureGuard = false;
       state = normalize(result.raw);
       persistOrWarn(true);
+      if (result.from > SCHEMA_VERSION) futureGuard = true;
       return state;
     },
     mergeFromCloud: function (rawRemote) {
@@ -974,6 +992,7 @@
     },
     reset: function () {
       liveGuard = false;
+      futureGuard = false;
       state = defaultState();
       persistOrWarn(true);
       return state;

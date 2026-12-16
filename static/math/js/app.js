@@ -69,6 +69,13 @@
     }, 2400);
   }
 
+  // 保存失败（空间不足/高版本存档保护）由 storage 统一去重后通知，这里只负责提示。
+  if (Storage && typeof Storage.onPersistError === 'function') {
+    Storage.onPersistError(function (info) {
+      showToast('⚠️ ' + ((info && info.text) || '进度未保存，请前往「我的」页备份。'));
+    });
+  }
+
   function escapeHtml(str) {
     return String(str || '')
       .replace(/&/g, '&amp;')

@@ -369,3 +369,29 @@ test('hiding the app force-flushes pending progress',async()=>{
   await flushMicrotasks();
   assert.equal(h.writes.length,1);
 });
+
+test('a future-version save is never overwritten by this build',async()=>{
+  const data=new Map();
+  const {reload,now}=session(data);
+  const future=JSON.parse(legacyV1Text(now(),[]));
+  future.version=9;
+  future.futureField={nested:[1,2,3]};
+  const futureText=JSON.stringify(future);
+  data.set(MAIN_KEY,futureText);
+  const loaded=reload();
+  assert.equal(loaded.futureVersionGuarded(),true);
+  const warnings=[];
+  loaded.onPersistError(info=>warnings.push(info));
+  loaded.completeLevel('u1_1',100,false,null);
+  loaded.save();
+  await flushMicrotasks();
+  // 主键逐字节不变，高版本字段不被旧版 normalize 抹掉；只提示一次。
+  assert.equal(data.get(MAIN_KEY),futureText);
+  assert.equal(warnings.length,1);
+  assert.equal(warnings[0].code,'future-version');
+  // 用户明确重置后恢复写盘。
+  loaded.reset();
+  await flushMicrotasks();
+  assert.equal(JSON.parse(data.get(MAIN_KEY)).version,2);
+  assert.equal(loaded.futureVersionGuarded(),false);
+});
