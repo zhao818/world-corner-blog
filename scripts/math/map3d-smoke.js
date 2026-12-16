@@ -1,9 +1,16 @@
 'use strict';
 
 var assert = require('node:assert/strict');
+var fs = require('node:fs');
+var path = require('node:path');
 global.window = global;
 require('../../static/math/js/content-index.js');
 require('../../static/math/js/curriculum.js');
+fs.readdirSync(path.join(__dirname, '../../static/math/js/content-levels')).filter(function (file) {
+  return file.endsWith('.js');
+}).sort().forEach(function (file) {
+  require('../../static/math/js/content-levels/' + file);
+});
 require('../../static/math/js/map3d.js');
 
 var queued = Object.create(null);

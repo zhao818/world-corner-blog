@@ -1,5 +1,5 @@
 /* 数学冒险离线缓存 Service Worker（纯本地运算题库支持断网闯关，API 走实时网络） */
-const CACHE_NAME = 'wc-math-shell-cd4ca824e1';
+const CACHE_NAME = 'wc-math-shell-4d2a89ae9d';
 const PRECACHE_URLS = [
   'styles.css?v=bfdd7cf8',
   'advanced-explore.css?v=1bde4db8',
@@ -8,25 +8,25 @@ const PRECACHE_URLS = [
   'js/sound.js?v=a1f4db8d',
   'js/study-membership.js?v=f77b6d02',
   'js/storage.js?v=12d025c6',
-  'js/content-index.js?v=45278cea',
-  'js/curriculum.js?v=955f0cb4',
-  'js/rewards.js?v=2c4786b3',
+  'js/content-index.js?v=d062cfee',
+  'js/curriculum.js?v=f62999fa',
+  'js/rewards.js?v=c746aae5',
   'js/league.js?v=c3a2f564',
   'js/world.js?v=3bcb5587',
   'js/map3d.js?v=3c83601c',
   'js/map2d.js?v=759026f4',
   'js/engine.js?v=bbf24668',
-  'js/content-core.js?v=d2d870f2',
-  'js/advanced-explore.js?v=d5d97c4b',
+  'js/content-core.js?v=9d510048',
+  'js/advanced-explore.js?v=07eca000',
   'js/vendor/katex-0.19.1.min.js?v=fa140498',
   'js/scratchpad.js?v=f7d809fa',
-  'js/placement.js?v=ead484b0',
+  'js/placement.js?v=470a8ba5',
   'js/sandbox-anim.js?v=4365be98',
   'js/tutor.js?v=a3472bad',
   'js/party/scoring.js?v=99dd0baa',
   'js/party/costumes.js?v=d317ac8c',
   'js/small-bundle.js?v=ff1170f3',
-  'js/app.js?v=8f4799e7',
+  'js/app.js?v=6ec8749a',
   'js/push-reminder.js?v=d041a338'
 ];
 
