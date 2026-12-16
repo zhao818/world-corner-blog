@@ -4,6 +4,7 @@
 
   var Study = global.MathStudyMembership;
   var STORAGE_KEY = 'wc_math_quest_v1';
+  var CORRUPT_KEY = 'wc_math_quest_corrupt_v1';
 
   function todayStr() {
     var d = new Date();
@@ -236,17 +237,25 @@
   }
 
   var state = defaultState();
+  var corruptText = '';
 
   function load() {
+    var text = '';
     try {
-      var text = global.localStorage.getItem(STORAGE_KEY);
+      text = global.localStorage.getItem(STORAGE_KEY) || '';
       if (text) {
         state = normalize(JSON.parse(text));
       } else {
         state = defaultState();
       }
     } catch (e) {
+      // A save interrupted by the OS leaves unparsable text. Keep it out of the
+      // reach of the next save(), otherwise an interrupted write wipes progress.
       state = defaultState();
+      if (text) {
+        corruptText = text;
+        try { global.localStorage.setItem(CORRUPT_KEY, text); } catch (_) {}
+      }
     }
     return state;
   }
@@ -297,6 +306,7 @@
       return state;
     },
     save: save,
+    corruptBackup: function () { return corruptText; },
     todayStr: todayStr,
     recordStudyAnswer: function (q, res, independent) {
       if (!Study || !q || !q.skillId) return;

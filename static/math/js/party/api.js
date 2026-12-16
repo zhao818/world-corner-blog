@@ -25,7 +25,8 @@
     var headers = {};
     var ssoToken = '';
     try {
-      ssoToken = root.localStorage.getItem('wc_user_token') || '';
+      ssoToken = (root.WorldCornerAuth && root.WorldCornerAuth.getToken())
+        || root.localStorage.getItem('wc_user_token_v1') || '';
     } catch (_) {}
     if (ssoToken) {
       headers.Authorization = 'Bearer ' + ssoToken;
