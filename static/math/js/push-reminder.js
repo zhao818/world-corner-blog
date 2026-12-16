@@ -1,7 +1,15 @@
 (function(){
 'use strict';
 const UI=document.getElementById('math-reminders'), action=document.getElementById('math-reminders-action'), msg=document.getElementById('math-reminders-msg');
-if(!UI||!action||!msg||!('serviceWorker' in navigator)||!window.PushManager||!window.Notification)return;
+if(!UI||!action||!msg)return;
+if(!('serviceWorker' in navigator)||!window.PushManager||!window.Notification){
+ const BR=window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.Browser;
+ if(!BR)return;
+ UI.hidden=false;action.disabled=false;action.textContent='用 Chrome 开启每日提醒';
+ msg.textContent='应用内置浏览器不支持网页推送，或未在此登录。点这里用 Chrome 打开，开启后每天 20:00 至 20:11 提醒一次。';
+ action.onclick=()=>{BR.open({url:location.origin+'/math/',rightDrawer:false}).catch(()=>{location.href=location.origin+'/math/';});};
+ return;
+}
 const API='https://site.worldcorner.xyz/math-reminders/v1/';
 let reg,state,busy=false,seq=0,retry=0;
 function timeout(fn,ms=9000){
