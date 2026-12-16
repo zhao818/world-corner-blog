@@ -179,7 +179,13 @@
     return {get current(){return current;},submit:submit,result:result};
   }
 
-  function open(opts) {
+  function open(opts, retried) {
+    // advanced.js 不随首屏加载：定级测需要进阶单元时先按需加载一次，失败则按无进阶课程继续。
+    var MC = global.MathContent;
+    if (!retried && MC && typeof MC.load === 'function' && !MC.isLoaded('advanced')) {
+      MC.load('advanced', function () { open(opts, true); });
+      return;
+    }
     opts=opts || {};
     var backdrop=document.getElementById('modal-backdrop');
     var title=document.getElementById('modal-title');
