@@ -17,7 +17,30 @@ defaults:
     shell: bash
 
 jobs:
+  checks:
+    name: 内容/缓存戳/测试门禁
+    runs-on: ubuntu-latest
+    steps:
+      - name: 检出代码
+        uses: actions/checkout@v4
+      - name: 安装 Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: 缓存戳必须与文件内容一致
+        run: node scripts/math/stamp-check.js
+      - name: 课程覆盖与题目自洽校验
+        run: node scripts/math/content-tool.js check
+      - name: 前端单元测试
+        run: node --test tests/math-*.test.cjs
+      - name: 联赛 Worker 单元测试
+        working-directory: workers/math-league
+        run: |
+          node build.cjs
+          node --test --experimental-sqlite test.mjs
+
   build:
+    needs: checks
     runs-on: ubuntu-latest
     env:
       HUGO_VERSION: 0.145.0
