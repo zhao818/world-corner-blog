@@ -40,14 +40,14 @@
     "math": {
       "appId": "xyz.worldcorner.math",
       "appName": "数学冒险",
-      "versionCode": 10,
-      "versionName": "1.0.9",
-      "fileName": "math-v1.0.9.apk",
-      "sizeBytes": 3234777,
-      "sizeMB": 3.08,
-      "sha256": "29ca6e7a0a1e930c7f5b177bd191853028271a17211d02d024df065baf11ce82",
+      "versionCode": 11,
+      "versionName": "1.0.10",
+      "fileName": "math-v1.0.10.apk",
+      "sizeBytes": 3314828,
+      "sizeMB": 3.16,
+      "sha256": "473259cd23b8242545be5abe953f6de6af2c44d2d43dc9dc7ea1469df41417a0",
       "forceUpdate": false,
-      "changelog": "修复键盘弹出时输入框被遮挡的问题（WebView 预留软键盘空间）。"
+      "changelog": "内置浏览器不支持网页推送时，新增「用 Chrome 开启每日提醒」入口（Custom Tabs 打开在线版，通知走 Chrome 内核）。"
     },
     "litecadPreview": {
       "appId": "xyz.worldcorner.litecad.preview",
