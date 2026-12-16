@@ -143,7 +143,45 @@
     buttons[1].onclick=function () { range.stepUp(); redraw(); };
     redraw();
   }
-  function bindWarmup(root, go, learn) {
+  // advanced.js 不再随首屏加载：调用方不假设课程已就绪，展开探索面板时再按需加载。
+  // 返回的 refresh 在课程就绪前调用为空操作；onFail 在加载失败时调用。
+  function bindWarmup(root, go, learn, onFail) {
+    var inner = null;
+    var loading = false;
+    var C = global.MathContent;
+    function proxy() { if (inner) inner(); }
+    function ensure() {
+      if (inner || loading) return;
+      if (C && C.isLoaded('advanced')) {
+        inner = bindLoaded(root, go, learn);
+        return;
+      }
+      if (!C || typeof C.load !== 'function') { if (onFail) onFail(); return; }
+      loading = true;
+      var start = root.querySelector('[data-adv-start]');
+      if (start) start.textContent = '正在加载进阶课程…';
+      C.load('advanced', function (err, def) {
+        loading = false;
+        if (err || !def || !def.units) {
+          if (start) start.textContent = '课程加载失败，请重试';
+          if (onFail) onFail(err);
+          return;
+        }
+        inner = bindLoaded(root, go, learn);
+      });
+    }
+    if ((C && C.isLoaded('advanced')) || root.open) {
+      ensure();
+      return proxy;
+    }
+    root.querySelector('[data-adv-go]').onclick = go;
+    root.addEventListener('toggle', function () {
+      if (root.open) ensure();
+    });
+    return proxy;
+  }
+
+  function bindLoaded(root, go, learn) {
     root.querySelector('[data-adv-go]').onclick=go;
     var units = global.MathContent.get('advanced').units;
     var picker = root.querySelector('[data-adv-unit]');
