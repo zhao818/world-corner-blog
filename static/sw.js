@@ -1,5 +1,5 @@
 /* 世界一隅全站轻量离线阅读 Service Worker（仅缓存已阅读的文章/书籍/静态资源，不缓存大音频与 API） */
-const CACHE_NAME = 'wc-site-offline-v20261207';
+const CACHE_NAME = 'wc-site-offline-v20261216-push';
 const PRECACHE = [
   '/',
   '/offline/',
@@ -88,4 +88,35 @@ self.addEventListener('message', (event) => {
       ).catch(() => {})
     );
   } catch (_) {}
+});
+
+// 每日文章提醒推送（主站通道，与数学冒险 /math/ 通道独立）
+self.addEventListener('push', (event) => {
+  let data = {};
+  try { data = event.data ? event.data.json() : {}; } catch (_) {}
+  const title = data.title || '世界一隅 · 今日文章';
+  const options = {
+    body: data.body || '今天的文章到了，来坐坐。',
+    icon: '/favicon-192x192.png',
+    badge: '/favicon-192x192.png',
+    tag: data.tag || 'wc-site-daily',
+    data: { url: data.url || '/' }
+  };
+  event.waitUntil(self.registration.showNotification(title, options));
+});
+
+self.addEventListener('notificationclick', (event) => {
+  event.notification.close();
+  const target = (event.notification.data && event.notification.data.url) || '/';
+  event.waitUntil(
+    self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then((clients) => {
+      for (const client of clients) {
+        if (new URL(client.url).origin === self.location.origin && 'focus' in client) {
+          client.navigate(target).catch(() => {});
+          return client.focus();
+        }
+      }
+      return self.clients.openWindow(target);
+    })
+  );
 });
