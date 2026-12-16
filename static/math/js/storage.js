@@ -5,6 +5,9 @@
   var Study = global.MathStudyMembership;
   var STORAGE_KEY = 'wc_math_quest_v1';
   var CORRUPT_KEY = 'wc_math_quest_corrupt_v1';
+  var BACKUP_KEY = STORAGE_KEY + '.bak';
+  var CURRENT_VERSION = 2;
+  var PERSIST_ERROR_MESSAGE = '本机空间不足，进度未保存。请清理浏览器存储空间，或登录账号同步云存档。';
 
   function todayStr() {
     var d = new Date();
@@ -23,7 +26,7 @@
 
   function defaultState() {
     return {
-      version: 1,
+      version: CURRENT_VERSION,
       xp: 0,
       hearts: 5,
       streak: 0,
@@ -190,12 +193,51 @@
     state.mistakes=state.mistakes.filter(m=>m.skillId!==skillId);
   }
 
+  var MISTAKE_FIELDS = ['id', 'skillId', 'levelTitle', 'promptText', 'tip', 'count', 'updatedAt'];
+
+  function schemaVersion(raw) {
+    var v = raw && raw.version;
+    return Number.isInteger(v) && v > 0 ? v : 1;
+  }
+
+  function migrateV1toV2(raw) {
+    var next = Object.assign({}, raw);
+    if (Array.isArray(next.mistakes)) {
+      next.mistakes = next.mistakes.map(function (row) {
+        if (!row || typeof row !== 'object') return row;
+        var slim = {};
+        MISTAKE_FIELDS.forEach(function (key) {
+          if (row[key] !== undefined) slim[key] = row[key];
+        });
+        return slim;
+      });
+    }
+    next.version = 2;
+    return next;
+  }
+
+  function migrate(raw) {
+    if (!raw || typeof raw !== 'object') return raw;
+    var from = schemaVersion(raw);
+    // Keep saves written by a newer client intact instead of downgrading them.
+    if (from > CURRENT_VERSION) return raw;
+    var next = raw;
+    if (from < 2) {
+      next = migrateV1toV2(next);
+    }
+    if (from < CURRENT_VERSION) {
+      next = Object.assign({}, next, { version: CURRENT_VERSION });
+    }
+    return next;
+  }
+
   function normalize(raw) {
     var base = defaultState();
     if (!raw || typeof raw !== 'object') return base;
-    var merged = Object.assign(base, raw);
-    merged.bestStreak = Math.max(Number(raw.bestStreak)||0, Number(raw.streak)||0);
-    merged.completed = raw.completed && typeof raw.completed === 'object' ? raw.completed : {};
+    var migrated = migrate(raw);
+    var merged = Object.assign(base, migrated);
+    merged.bestStreak = Math.max(Number(migrated.bestStreak)||0, Number(migrated.streak)||0);
+    merged.completed = migrated.completed && typeof migrated.completed === 'object' ? migrated.completed : {};
     // Older builds could overwrite stars when replaying a level at a lower score.
     // Repair them from the saved best result without granting new clears or XP.
     Object.keys(merged.completed).forEach(function (id) {
@@ -206,16 +248,16 @@
         record.stars = Math.max(Number(record.stars) || 0, record.perfect ? 3 : starsForScore(best));
       }
     });
-    merged.badges = Array.isArray(raw.badges) ? raw.badges : [];
-    var reviews=combineReviews(raw.reviewMastery,null,Array.isArray(raw.mistakes)?raw.mistakes:[]);
+    merged.badges = Array.isArray(migrated.badges) ? migrated.badges : [];
+    var reviews=combineReviews(migrated.reviewMastery,null,Array.isArray(migrated.mistakes)?migrated.mistakes:[]);
     merged.mistakes=reviews.mistakes;
     merged.reviewMastery=reviews.map;
-    merged.settings = Object.assign(base.settings, raw.settings || {});
-    merged.party = normalizeParty(raw.party);
-    merged.outfit = normalizeOutfit(raw.outfit);
-    merged.studyMembership = Study ? Study.merge(null, raw.studyMembership) : null;
+    merged.settings = Object.assign(base.settings, migrated.settings || {});
+    merged.party = normalizeParty(migrated.party);
+    merged.outfit = normalizeOutfit(migrated.outfit);
+    merged.studyMembership = Study ? Study.merge(null, migrated.studyMembership) : null;
     var today = todayStr();
-    if (!raw.daily || raw.daily.date !== today) {
+    if (!migrated.daily || migrated.daily.date !== today) {
       merged.daily = {
         date: today,
         xpToday: 0,
@@ -225,7 +267,7 @@
       };
       merged.hearts = 5;
     } else {
-      merged.daily = Object.assign(base.daily, raw.daily);
+      merged.daily = Object.assign(base.daily, migrated.daily);
     }
     if (merged.lastStudyDate) {
       var gap = diffDays(merged.lastStudyDate, today);
@@ -238,13 +280,113 @@
 
   var state = defaultState();
   var corruptText = '';
+  var dirty = false;
+  var flushScheduled = false;
+  var lastPersistError = null;
+  var persistFailureNotified = false;
+  var pendingPersistNotice = null;
+  var persistErrorHandler = null;
+
+  function notifyPersistFailure(err) {
+    if (persistFailureNotified) return;
+    persistFailureNotified = true;
+    var info = { message: PERSIST_ERROR_MESSAGE, error: err || null };
+    if (persistErrorHandler) {
+      try { persistErrorHandler(info); } catch (_) {}
+      return;
+    }
+    pendingPersistNotice = info;
+    try {
+      if (typeof global.dispatchEvent === 'function' && typeof global.CustomEvent === 'function') {
+        global.dispatchEvent(new global.CustomEvent('wc-math-persist-error', { detail: info }));
+      }
+    } catch (_) {}
+    try {
+      if (global.console && typeof global.console.warn === 'function') {
+        global.console.warn('[MathStorage] ' + PERSIST_ERROR_MESSAGE, err);
+      }
+    } catch (_) {}
+  }
+
+  function writeState() {
+    try {
+      global.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      dirty = false;
+      lastPersistError = null;
+      persistFailureNotified = false;
+      pendingPersistNotice = null;
+      return true;
+    } catch (e) {
+      dirty = true;
+      lastPersistError = e;
+      notifyPersistFailure(e);
+      return false;
+    }
+  }
+
+  function flush() {
+    flushScheduled = false;
+    if (!dirty) return true;
+    return writeState();
+  }
+
+  function scheduleFlush() {
+    flushScheduled = true;
+    if (typeof Promise === 'function') {
+      Promise.resolve().then(function () { flush(); });
+    } else if (typeof setTimeout === 'function') {
+      setTimeout(function () { flush(); }, 0);
+    } else {
+      flush();
+    }
+  }
+
+  function persistOrWarn() {
+    dirty = true;
+    if (!flushScheduled) scheduleFlush();
+    return !lastPersistError;
+  }
+
+  function persistNow() {
+    dirty = true;
+    return flush();
+  }
+
+  function save() {
+    return persistOrWarn();
+  }
+
+  function bindLifecycleFlush() {
+    try {
+      if (typeof global.addEventListener === 'function') {
+        global.addEventListener('pagehide', function () { flush(); });
+        global.addEventListener('freeze', function () { flush(); });
+      }
+      var doc = global.document;
+      if (doc && typeof doc.addEventListener === 'function') {
+        doc.addEventListener('visibilitychange', function () {
+          if (doc.visibilityState === 'hidden' || doc.hidden) flush();
+        });
+      }
+    } catch (_) {}
+  }
 
   function load() {
     var text = '';
+    var migrated = false;
     try {
       text = global.localStorage.getItem(STORAGE_KEY) || '';
       if (text) {
-        state = normalize(JSON.parse(text));
+        var parsed = JSON.parse(text);
+        if (schemaVersion(parsed) < CURRENT_VERSION) {
+          migrated = true;
+          try {
+            if (!global.localStorage.getItem(BACKUP_KEY)) {
+              global.localStorage.setItem(BACKUP_KEY, text);
+            }
+          } catch (_) {}
+        }
+        state = normalize(parsed);
       } else {
         state = defaultState();
       }
@@ -253,20 +395,25 @@
       // reach of the next save(), otherwise an interrupted write wipes progress.
       state = defaultState();
       if (text) {
-        corruptText = text;
-        try { global.localStorage.setItem(CORRUPT_KEY, text); } catch (_) {}
+        try {
+          var existing = global.localStorage.getItem(CORRUPT_KEY);
+          if (existing) {
+            corruptText = existing;
+          } else {
+            corruptText = text;
+            global.localStorage.setItem(CORRUPT_KEY, text);
+          }
+        } catch (_) {
+          corruptText = text;
+        }
       }
     }
-    return state;
-  }
-
-  function save() {
-    try {
-      global.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      return true;
-    } catch (e) {
-      return false;
+    if (migrated) {
+      dirty = true;
+      // Persist the upgraded schema right away; on quota failure dirty stays set so a later flush retries.
+      writeState();
     }
+    return state;
   }
 
   function touchStreak() {
@@ -294,11 +441,12 @@
       };
       state.hearts = 5;
       if (diffDays(state.lastStudyDate, today) > 1) state.streak = 0;
-      save();
+      persistOrWarn();
     }
   }
 
   load();
+  bindLifecycleFlush();
 
   global.MathStorage = {
     get: function () {
@@ -306,6 +454,17 @@
       return state;
     },
     save: save,
+    flush: flush,
+    SCHEMA_VERSION: CURRENT_VERSION,
+    persistErrorMessage: PERSIST_ERROR_MESSAGE,
+    setPersistErrorHandler: function (handler) {
+      persistErrorHandler = typeof handler === 'function' ? handler : null;
+      if (persistErrorHandler && pendingPersistNotice) {
+        var info = pendingPersistNotice;
+        pendingPersistNotice = null;
+        try { persistErrorHandler(info); } catch (_) {}
+      }
+    },
     corruptBackup: function () { return corruptText; },
     todayStr: todayStr,
     recordStudyAnswer: function (q, res, independent) {
@@ -319,7 +478,7 @@
         fingerprint:res && independent ? Study.fingerprint(q) : ''}, todayStr(), prior);
       var cur = Study.summary(m);
       if (cur.unlocked) m.unlocked = true;
-      if (!res || independent) save();
+      if (!res || independent) persistOrWarn();
       return {earned:cur.points-old.points, unlocked:!old.unlocked && cur.unlocked};
     },
     setStudyPlan: function (p) {
@@ -330,29 +489,29 @@
         since:sameTopic && m.plan.since ? m.plan.since : todayStr()})}).plan;
       if (!valid) return false;
       m.plan = valid;
-      save();
+      persistOrWarn();
       return true;
     },
     completePersonalStudy: function (key, challenge) {
       var m = state.studyMembership;
       if (key) m.done[key] = todayStr();
       if (challenge === 3 || challenge === 4) m.challenge = Math.max(m.challenge,challenge);
-      save();
+      persistOrWarn();
     },
     setSetting: function (key, val) {
       state.settings[key] = val;
-      save();
+      persistOrWarn();
     },
     loseHeart: function () {
       ensureTodayDaily();
       if (state.settings.unlimitedHearts) return state.hearts;
       state.hearts = Math.max(0, state.hearts - 1);
-      save();
+      persistOrWarn();
       return state.hearts;
     },
     refillHearts: function () {
       state.hearts = 5;
-      save();
+      persistOrWarn();
       return state.hearts;
     },
     recordMistake: function (skillId, levelTitle, promptText, tip) {
@@ -391,7 +550,7 @@
       if (state.mistakes.length > 30) {
         state.mistakes = state.mistakes.slice(0, 30);
       }
-      return { saved: save(), updated: Boolean(existing) };
+      return { saved: persistOrWarn(), updated: Boolean(existing) };
     },
     reviewProgress: function (skillId) {
       return mergeReviewEntry(state.reviewMastery[skillId],null).answers.length;
@@ -424,16 +583,16 @@
       state.reviewMastery[skillId]=entry;
       var cleared=masteryCleared(entry);
       if(cleared)state.mistakes=state.mistakes.filter(m=>m.skillId!==skillId);
-      save();
+      persistOrWarn();
       return {count:entry.answers.length,cleared:cleared,fresh:true,stage:entry.stage,dueAt:entry.dueAt};
     },
     resolveMistakeSkill: function (skillId) {
       dismissMistake(skillId);
-      save();
+      persistOrWarn();
     },
     clearAllMistakes: function () {
       state.mistakes.slice().forEach(m=>dismissMistake(m.skillId));
-      save();
+      persistOrWarn();
     },
     equipReward: function (slot, id) {
       if ((slot !== 'badge' && slot !== 'skin') || typeof id !== 'string') return false;
@@ -443,7 +602,7 @@
       var previous = state.outfit[slot];
       if (previous.id === id) return true;
       state.outfit[slot] = { id:id, at:Math.max(Date.now(), previous.at + 1) };
-      save();
+      persistOrWarn();
       return true;
     },
     completeLevel: function (levelId, accuracy, isBoss, unitBadgeId) {
@@ -492,7 +651,7 @@
       if (state.streak >= 3) grant('streak_3');
       if (isBoss && unitBadgeId) grant(unitBadgeId);
 
-      save();
+      persistOrWarn();
       return {
         xpEarned: xpEarned,
         xpNote: xpNote,
@@ -510,7 +669,7 @@
       if (state.badges.indexOf('mistake_hunter') === -1) {
         state.badges.push('mistake_hunter');
       }
-      save();
+      persistOrWarn();
       return {
         xpEarned: xpEarned,
         xpNote: '认真复习错题，获得错题复习经验！',
@@ -529,7 +688,7 @@
       var json = decodeURIComponent(escape(atob(trimmed.slice(4))));
       var parsed = JSON.parse(json);
       state = normalize(parsed);
-      save();
+      persistNow();
       return state;
     },
     mergeFromCloud: function (rawRemote) {
@@ -611,7 +770,7 @@
         });
       }
 
-      save();
+      persistNow();
       return state;
     },
     getParty: function () {
@@ -622,7 +781,7 @@
     setPartyCostume: function (costumeId) {
       state.party = normalizeParty(state.party);
       state.party.costumeId = String(costumeId || 'S0');
-      save();
+      persistOrWarn();
       return state.party.costumeId;
     },
     saveLocalGhost: function (ghost) {
@@ -631,7 +790,7 @@
       state.party.ghosts = state.party.ghosts.filter(function (g) { return g.ghostId !== ghost.ghostId; });
       state.party.ghosts.unshift(ghost);
       if (state.party.ghosts.length > 20) state.party.ghosts = state.party.ghosts.slice(0, 20);
-      save();
+      persistOrWarn();
     },
     recordPartyResult: function (opts) {
       opts = opts || {};
@@ -698,7 +857,7 @@
         }
       }
 
-      save();
+      persistOrWarn();
       return {
         xpEarned: xpEarned,
         candyEarned: candyEarned,
@@ -717,17 +876,17 @@
         var picked = candidates[Math.floor(Math.random() * candidates.length)];
         var until = Date.now() + 24 * 3600 * 1000;
         state.party.trials[picked] = until;
-        save();
+        persistOrWarn();
         return { kind: 'trial', costumeId: picked, expiresAt: until };
       }
       var stars = 1 + Math.floor(Math.random() * 3);
       state.party.candyStars += stars;
-      save();
+      persistOrWarn();
       return { kind: 'stars', stars: stars, totalStars: state.party.candyStars };
     },
     reset: function () {
       state = defaultState();
-      save();
+      persistNow();
       return state;
     }
   };

@@ -3049,6 +3049,11 @@
       document.body.innerHTML = '<div style="padding:24px;text-align:center;">题库模块加载失败，请刷新重试。</div>';
       return;
     }
+    if (Storage && typeof Storage.setPersistErrorHandler === 'function') {
+      Storage.setPersistErrorHandler(function (info) {
+        showToast(info.message);
+      });
+    }
     bindEvents();
     if (global.MathTutor && typeof global.MathTutor.init === 'function') {
       global.MathTutor.init({

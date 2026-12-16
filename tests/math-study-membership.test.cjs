@@ -12,11 +12,14 @@ function setup(raw, data = new Map()) {
     constructor(...a) { super(...(a.length ? a : [clock])); }
     static now() { return clock; }
   }
+  let prev = null;
   function load() {
+    if (prev && prev.flush) prev.flush();
     const window={localStorage:{getItem:k=>data.get(k)??null,setItem:(k,v)=>data.set(k,v)}};
     const ctx=vm.createContext({window,Date:Clock,atob,btoa});
     for (const code of files) vm.runInContext(code,ctx);
-    return {storage:window.MathStorage, study:window.MathStudyMembership};
+    prev = window.MathStorage;
+    return {storage:prev, study:window.MathStudyMembership};
   }
   return {...load(), load, data, next:()=>{clock+=86400000;}};
 }

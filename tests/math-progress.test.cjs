@@ -11,13 +11,15 @@ function session(data=new Map()) {
     constructor(...args){ super(...(args.length ? args : [now])); }
     static now(){ return now; }
   }
+  let current;
   function load() {
     const localStorage={getItem:key=>data.get(key)??null,setItem:(key,value)=>data.set(key,value)};
     const window={localStorage};
     vm.runInNewContext(source,{window,Date:Clock});
-    return window.MathStorage;
+    current=window.MathStorage;
+    return current;
   }
-  return {store:load(), reload:load, nextDay:()=>{now=new Date(2026,11,5,0,1).getTime();}};
+  return {store:load(), reload:()=>{if(current&&current.flush)current.flush();return load();}, nextDay:()=>{now=new Date(2026,11,5,0,1).getTime();}};
 }
 
 test('a replay with a lower score keeps the earned stars, best score and crown',()=>{
@@ -57,6 +59,7 @@ test('legacy saves recover a downgraded star record without granting XP',()=>{
   const data=new Map();
   const {store,reload}=session(data);
   store.completeLevel('u1_1',100,false,null);
+  store.flush();
   const old=JSON.parse(data.get('wc_math_quest_v1'));
   old.completed.u1_1.stars=1;
   data.set('wc_math_quest_v1',JSON.stringify(old));
