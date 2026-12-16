@@ -384,8 +384,12 @@
       if (vals.indexOf(v) === -1 && vals.length < optionLimit) vals.push(v);
     });
     var bump = 1;
+    var numMatch = /^(-?\d+)(.*)$/.exec(String(answer));
     while (vals.length < optionLimit) {
-      var fallback = String(answer) + (bump++);
+      var fallback = numMatch
+        ? String(Number(numMatch[1]) + bump) + numMatch[2]
+        : ('选项 ' + bump);
+      bump += 1;
       if (vals.indexOf(fallback) === -1) vals.push(fallback);
     }
     var options = shuffle(vals).map(function (v) {
