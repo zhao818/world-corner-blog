@@ -2,6 +2,14 @@
 'use strict';
 const UI=document.getElementById('math-reminders'), action=document.getElementById('math-reminders-action'), msg=document.getElementById('math-reminders-msg');
 if(!UI||!action||!msg)return;
+// 折叠：已开通时说明文字默认收起，点小按钮展开/收起，选择记在本机
+const fold=document.createElement('button');
+fold.type='button';fold.className='wc-share-app-button';fold.style.marginLeft='8px';
+let folded=true;
+try{folded=localStorage.getItem('wc_math_reminder_folded')!=='0';}catch(_){}
+function applyFold(){msg.style.display=folded?'none':'';fold.textContent=folded?'展开说明':'收起说明';fold.setAttribute('aria-expanded',String(!folded));}
+fold.onclick=()=>{folded=!folded;try{localStorage.setItem('wc_math_reminder_folded',folded?'1':'0');}catch(_){}applyFold();};
+action.after(fold);applyFold();
 if(!('serviceWorker' in navigator)||!window.PushManager||!window.Notification){
  const BR=window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.Browser;
  if(!BR)return;
