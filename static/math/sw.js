@@ -27,7 +27,7 @@ const PRECACHE_URLS = [
   'js/party/costumes.js?v=d317ac8c',
   'js/small-bundle.js?v=ff1170f3',
   'js/app.js?v=8f4799e7',
-  'js/push-reminder.js?v=push-20261216-fix1'
+  'js/push-reminder.js?v=a6cf1041'
 ];
 
 
