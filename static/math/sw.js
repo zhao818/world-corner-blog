@@ -1,30 +1,36 @@
 /* 数学冒险离线缓存 Service Worker（纯本地运算题库支持断网闯关，API 走实时网络） */
-const CACHE_NAME = 'wc-math-shell-20261209-voice4';
+const CACHE_NAME = 'wc-math-shell-6df5f82b0c';
 const PRECACHE_URLS = [
-  './styles.css',
-  './party.css',
-  './manifest.json',
-  './js/vendor/katex-0.19.1.min.js',
-  './js/sound.js',
-  './js/study-membership.js',
-  './js/storage.js',
-  './js/content-index.js',
-  './js/curriculum.js',
-  './js/rewards.js',
-  './js/world.js',
-  './js/map3d.js',
-  './js/map2d.js',
-  './js/engine.js',
-  './js/content-core.js',
-  './js/scratchpad.js',
-  './js/placement.js',
-  './js/sandbox-anim.js',
-  './js/tutor.js',
-  './js/peer-hints.js',
-  './js/forum-entry.js',
-  './js/feedback-viewport.js',
-  './js/retry-insight.js',
-  './js/app.js'
+  'styles.css?v=b262e883',
+  'advanced-explore.css?v=9ecc1bb1',
+  'party.css?v=fbee0491',
+  'js/app-update.js?v=a83669e5',
+  'js/sound.js?v=257ff728',
+  'js/study-membership.js?v=e47e2426',
+  'js/storage.js?v=06bf04e4',
+  'js/content-index.js?v=4e8ca73b',
+  'js/curriculum.js?v=7151c262',
+  'js/rewards.js?v=ef949faf',
+  'js/league.js?v=2de9735a',
+  'js/world.js?v=42b1882d',
+  'js/map3d.js?v=27848d2b',
+  'js/map2d.js?v=17494cdd',
+  'js/engine.js?v=4b7e948e',
+  'js/content-core.js?v=1236c1aa',
+  'js/content/advanced.js?v=a38665c3',
+  'js/advanced-explore.js?v=15a9e056',
+  'js/vendor/katex-0.19.1.min.js?v=fa140498',
+  'js/scratchpad.js?v=eab30cd8',
+  'js/placement.js?v=1df5c435',
+  'js/sandbox-anim.js?v=39213c54',
+  'js/tutor.js?v=9494b101',
+  'js/party/scoring.js?v=4d325da5',
+  'js/party/costumes.js?v=5e014649',
+  'js/peer-hints.js?v=f145a372',
+  'js/forum-entry.js?v=f5de0025',
+  'js/feedback-viewport.js?v=a03081a5',
+  'js/retry-insight.js?v=b2c6bd08',
+  'js/app.js?v=40035096'
 ];
 
 
@@ -110,21 +116,16 @@ self.addEventListener('activate', (event) => {
   );
 });
 
-// December 12 content build changed only the eagerly loaded advanced course.
-// The 17 existing lazy-loaded course payloads are byte-identical across these two stamps.
-const SAME_COURSE_BUILDS = ['mxen9w8r', 'mxk6nupb'];
-const SAME_COURSE_FILES = new Set(["alg1","alg2","algb","arith","bgeo","g1","g2","g3","g4","g5","g6","g7","g8","gk","hgeo","prealg","trig"]);
-async function readCachedStatic(req, url) {
-  const exact = await caches.match(req);
-  if (exact) return exact;
-  const stamp = url.searchParams.get('v');
-  if (!SAME_COURSE_BUILDS.includes(stamp) || [...url.searchParams].length !== 1) return undefined;
-  const file = /^js\/content\/([a-z0-9]+)\.js$/.exec(url.pathname.slice(MATH_PATH.length));
-  if (!file || !SAME_COURSE_FILES.has(file[1])) return undefined;
-  const alias = new URL(url.href);
-  alias.searchParams.set('v', SAME_COURSE_BUILDS.find((v) => v !== stamp));
-  const match = await caches.match(alias.href);
-  return match?.ok && /(?:java|ecma)script/i.test(match.headers.get('content-type') || '') ? match : undefined;
+// 带 ?v=<内容哈希> 的 URL 是不可变的：同一 URL 永远是同一份字节，
+// 因此命中缓存后不再重新下载，改动只会通过 index.html 里的新戳自然生效。
+// 音频单独成缓存且不随壳版本清除，避免每次发版重下几十 MB 配音。
+const AUDIO_CACHE = 'wc-math-audio';
+const AUDIO_LIMIT = 1500;
+
+async function trimAudioCache(cache) {
+  const reqs = await cache.keys();
+  if (reqs.length <= AUDIO_LIMIT) return;
+  for (const req of reqs.slice(0, reqs.length - AUDIO_LIMIT)) await cache.delete(req);
 }
 
 self.addEventListener('fetch', (event) => {
@@ -143,18 +144,20 @@ self.addEventListener('fetch', (event) => {
     url.pathname.endsWith('.png');
 
   if (isStaticAsset) {
-    event.respondWith(
-      readCachedStatic(req, url).then((cached) => {
-        const net = fetch(req).then((resp) => {
-          if (resp && resp.ok && resp.type === 'basic') {
-            const copy = resp.clone();
-            caches.open(CACHE_NAME).then((c) => c.put(req, copy));
-          }
-          return resp;
-        }).catch(() => cached);
-        return cached || net;
-      })
-    );
+    const audio = url.pathname.startsWith('/math/audio/');
+    event.respondWith((async () => {
+      const cache = await caches.open(audio ? AUDIO_CACHE : CACHE_NAME);
+      const cached = await cache.match(req);
+      if (cached) return cached;
+      const resp = await fetch(req).catch(() => null);
+      if (resp && resp.ok && resp.type === 'basic') {
+        await cache.put(req, resp.clone());
+        if (audio) await trimAudioCache(cache);
+      }
+      return resp || new Response('离线，且该资源尚未缓存。', {
+        status: 503, headers: { 'Content-Type': 'text/plain; charset=utf-8' }
+      });
+    })());
     return;
   }
 

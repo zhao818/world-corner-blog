@@ -5,7 +5,8 @@
   'use strict';
   var E = global.MathEngine;
   var U = E.util;
-  var VERSION = 'mxk6nupb'; // bump to force clients to refetch changed course files
+  var COURSE_STAMPS = {"advanced":"a38665c3","alg1":"454ba074","alg2":"233dce7e","algb":"4c28f58e","arith":"f6ab2fb2","bgeo":"fb31dde9","g1":"c3e59036","g2":"e8608ad6","g3":"af25101c","g4":"4bf5ce2e","g5":"62814dc7","g6":"dd37f3fa","g7":"66e05e3e","g8":"a89cc260","gk":"e0086712","hgeo":"fe511ec5","prealg":"98cc85bb","trig":"5f5fb8cc"};
+  var VERSION = '009496c1'; // 全部课程文件的组合指纹，由 bump-cache.js 生成
   var defs = Object.create(null);
   var pending = Object.create(null);
   var listeners = [];
@@ -190,7 +191,7 @@
     pending[courseId] = [cb];
     if (typeof document === 'undefined' || !document.createElement) { flush(courseId, new Error('loader unavailable')); return; }
     var script = document.createElement('script');
-    script.src = 'js/content/' + courseId + '.js?v=' + VERSION;
+    script.src = 'js/content/' + courseId + '.js?v=' + (COURSE_STAMPS[courseId] || VERSION);
     script.async = true;
     script.onload = function () { flush(courseId, defs[courseId] ? null : new Error('course file did not register "' + courseId + '"')); };
     script.onerror = function () { flush(courseId, new Error('failed to load course "' + courseId + '"')); };
