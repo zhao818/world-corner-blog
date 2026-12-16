@@ -197,31 +197,36 @@
     });
   });
 
+  var levelIndex = Object.create(null);
+  var unitIndex = Object.create(null);
+  var badgeIndex = Object.create(null);
+  var courseIndex = Object.create(null);
+  var allLevels = [];
+  units.forEach(function (u) {
+    unitIndex[u.id] = u;
+    u.levels.forEach(function (l) { levelIndex[l.id] = l; allLevels.push(l); });
+  });
+  badges.forEach(function (b) { badgeIndex[b.id] = b; });
+  COURSES.forEach(function (c) { courseIndex[c.id] = c; });
+
   function getAllLevels() {
-    var all = [];
-    units.forEach(function (u) { u.levels.forEach(function (l) { all.push(l); }); });
-    return all;
+    return allLevels;
   }
   function getLevelById(id) {
-    var all = getAllLevels();
-    for (var i = 0; i < all.length; i++) if (all[i].id === id) return all[i];
-    return null;
+    return levelIndex[id] || null;
   }
   function getUnitById(id) {
-    for (var i = 0; i < units.length; i++) if (units[i].id === id) return units[i];
-    return null;
+    return unitIndex[id] || null;
   }
   function getUnitByLevelId(levelId) {
     var l = getLevelById(levelId);
     return l ? getUnitById(l.unitId) : null;
   }
   function getBadgeById(id) {
-    for (var i = 0; i < badges.length; i++) if (badges[i].id === id) return badges[i];
-    return null;
+    return badgeIndex[id] || null;
   }
   function getCourse(id) {
-    for (var i = 0; i < COURSES.length; i++) if (COURSES[i].id === id) return COURSES[i];
-    return null;
+    return courseIndex[id] || null;
   }
   function getCourseOfUnit(unitId) {
     var u = getUnitById(unitId);

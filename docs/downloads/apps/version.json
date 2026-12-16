@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-13",
+  "updatedAt": "2026-12-16",
   "apps": {
     "welder": {
       "appId": "xyz.worldcorner.welder",
@@ -40,14 +40,14 @@
     "math": {
       "appId": "xyz.worldcorner.math",
       "appName": "数学冒险",
-      "versionCode": 9,
-      "versionName": "1.0.8",
-      "fileName": "math-v1.0.8.apk",
-      "sizeBytes": 3234581,
+      "versionCode": 10,
+      "versionName": "1.0.9",
+      "fileName": "math-v1.0.9.apk",
+      "sizeBytes": 3234777,
       "sizeMB": 3.08,
-      "sha256": "4bf09f9352050b7060c3b665b295c4b52a3f1276226a19e77cf174c25183124d",
+      "sha256": "29ca6e7a0a1e930c7f5b177bd191853028271a17211d02d024df065baf11ce82",
       "forceUpdate": false,
-      "changelog": "点击「返回世界一隅」支持优先直接唤起已安装的世界一隅客户端，未安装时自动打开官网。"
+      "changelog": "修复键盘弹出时输入框被遮挡的问题（WebView 预留软键盘空间）。"
     },
     "litecadPreview": {
       "appId": "xyz.worldcorner.litecad.preview",

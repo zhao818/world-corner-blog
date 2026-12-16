@@ -2572,10 +2572,10 @@
     if (global.MathPartyApp) return Promise.resolve(global.MathPartyApp);
     if (partyLoaderPromise) return partyLoaderPromise;
     var files = [
-      'js/party/vo.js?v=20261202p2',
-      'js/party/ai-eggs.js?v=20261202p2',
-      'js/party/api.js?v=20261202p2',
-      'js/party/party-app.js?v=math-20261212-grade1'
+      'js/party/vo.js?v=84f02563',
+      'js/party/ai-eggs.js?v=a32a77c4',
+      'js/party/api.js?v=75681964',
+      'js/party/party-app.js?v=b418a329'
     ];
     partyLoaderPromise = files.reduce(function (chain, src) {
       return chain.then(function () {

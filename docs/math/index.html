@@ -2,6 +2,9 @@
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
+  <!-- GitHub Pages 无法设置响应头，meta 形式的 CSP 不含 frame-ancestors；
+       防嵌框架需要把 /math/ 迁到可控托管或用 Cloudflare 规则，已另列任务。 -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; font-src 'self' data:; connect-src 'self' https://worldcorner.xyz https://www.worldcorner.xyz https://api.worldcorner.xyz https://site.worldcorner.xyz; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
   <meta name="theme-color" content="#58CC02">
   <meta name="mobile-web-app-capable" content="yes">
@@ -13,11 +16,11 @@
   <link rel="manifest" href="manifest.json?v=wc-brand1">
   <link rel="icon" href="/math/icon-192.png?v=wc-brand1" type="image/png" sizes="192x192">
   <link rel="apple-touch-icon" sizes="180x180" href="/math/apple-touch-icon.png?v=wc-brand1">
-  <link rel="stylesheet" href="styles.css?v=math-friends-1212b">
-  <link rel="stylesheet" href="advanced-explore.css?v=adv-review-1212c">
-  <link rel="stylesheet" href="party.css?v=fbee0491">
-<link rel="stylesheet" href="/js/wc-share-app.css?v=20261207-web-only1">
-<script src="/js/wc-share-app.js?v=20261207-web-only1" defer></script>
+  <link rel="stylesheet" href="styles.css?v=a27f08c1">
+  <link rel="stylesheet" href="advanced-explore.css?v=1bde4db8">
+  <link rel="stylesheet" href="party.css?v=c3051e4e">
+<link rel="stylesheet" href="/js/wc-share-app.css?v=62b03029">
+<script src="/js/wc-share-app.js?v=5a8aa9ff" defer></script>
 </head>
 <body>
   <div id="app" class="app-shell">
@@ -795,36 +798,36 @@
   <!-- Toast 轻提示 -->
   <div id="toast" class="toast" hidden></div>
 
-  <script src="/js/wc-auth.js?v=math-league-1212a"></script>
-  <script src="js/app-update.js?v=math-20261207-upd2" defer></script>
-  <script src="js/sound.js?v=math-20261205-release1"></script>
-  <script src="js/study-membership.js?v=math-20261206-study1"></script>
-  <script src="js/storage.js?v=math-league-1212a"></script>
-  <script src="js/content-index.js?v=mxk6nupb"></script>
-  <script src="js/curriculum.js?v=math-20261212-adv1"></script>
-  <script src="js/rewards.js?v=math-league-1212a"></script>
-  <script src="js/league.js?v=math-friends-1212b"></script>
-  <script src="js/world.js?v=math-league-1212a"></script>
-  <script src="js/map3d.js?v=27848d2b"></script>
-  <script src="js/map2d.js?v=adv-review-1212c"></script>
-  <script src="js/engine.js?v=math-20261212-grade1"></script>
-  <script src="js/content-core.js?v=mxk6nupb"></script>
-  <script src="js/content/advanced.js?v=adv-review-1212c"></script>
-  <script src="js/advanced-explore.js?v=adv-review-1212c"></script>
-  <script src="js/vendor/katex-0.19.1.min.js"></script>
-  <script src="js/scratchpad.js?v=eab30cd8"></script>
-  <script src="js/placement.js?v=math-20261212-placement-uni2"></script>
-  <script src="js/sandbox-anim.js?v=adv-review-1212c"></script>
-  <script src="js/tutor.js?v=9494b101"></script>
-  <script src="js/party/scoring.js?v=20261202p2"></script>
-  <script src="js/party/costumes.js?v=math-20261206-experience1"></script>
-  <script src="/js/engagement.v1.js"></script>
-  <script src="js/peer-hints.js?v=20261206-mine1"></script>
-  <script src="js/forum-entry.js?v=20261206-ui3"></script>
-  <script src="js/feedback-viewport.js?v=20261206-ui3"></script>
-  <script src="js/retry-insight.js?v=20261206-ui3"></script>
-  <script src="js/app.js?v=adv-review-1212c"></script>
-  <script src="js/push-reminder.js?v=push-20261215-1"></script>
-<script defer src="/js/android-device.v1.js"></script>
+  <script src="/js/wc-auth.js?v=634f392a"></script>
+  <script src="js/app-update.js?v=e3d954da" defer></script>
+  <script src="js/sound.js?v=a1f4db8d"></script>
+  <script src="js/study-membership.js?v=f77b6d02"></script>
+  <script src="js/storage.js?v=924b1653"></script>
+  <script src="js/content-index.js?v=e69b235e"></script>
+  <script src="js/curriculum.js?v=955f0cb4"></script>
+  <script src="js/rewards.js?v=2c4786b3"></script>
+  <script src="js/league.js?v=c3a2f564"></script>
+  <script src="js/world.js?v=3bcb5587"></script>
+  <script src="js/map3d.js?v=3c83601c"></script>
+  <script src="js/map2d.js?v=759026f4"></script>
+  <script src="js/engine.js?v=33dbd41f"></script>
+  <script src="js/content-core.js?v=d2d870f2"></script>
+  <script src="js/content/advanced.js?v=346b1c29"></script>
+  <script src="js/advanced-explore.js?v=a2f4b291"></script>
+  <script src="js/vendor/katex-0.19.1.min.js?v=fa140498"></script>
+  <script src="js/scratchpad.js?v=f7d809fa"></script>
+  <script src="js/placement.js?v=8760ef19"></script>
+  <script src="js/sandbox-anim.js?v=4365be98"></script>
+  <script src="js/tutor.js?v=a3472bad"></script>
+  <script src="js/party/scoring.js?v=99dd0baa"></script>
+  <script src="js/party/costumes.js?v=d317ac8c"></script>
+  <script src="/js/engagement.v1.js?v=a7989ca7"></script>
+  <script src="js/peer-hints.js?v=57506139"></script>
+  <script src="js/forum-entry.js?v=4d559e73"></script>
+  <script src="js/feedback-viewport.js?v=6d99d12e"></script>
+  <script src="js/retry-insight.js?v=3f407edb"></script>
+  <script src="js/app.js?v=9d879c00"></script>
+  <script src="js/push-reminder.js?v=bc6653e7"></script>
+<script defer src="/js/android-device.v1.js?v=3aadbed8"></script>
 </body>
 </html>

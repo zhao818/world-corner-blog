@@ -739,6 +739,7 @@
     },
     getCurrentUser: function () { return cachedUser; },
     isDeveloper: function () { return Boolean(cachedUser && cachedIsDeveloper); },
+    getToken: readToken,
     getSession: getSession,
     startBrowserSso: startBrowserSso,
     _completeNativeHandoff: completeNativeHandoff,

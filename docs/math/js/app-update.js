@@ -5,15 +5,9 @@
   var VERSION_URL = 'https://worldcorner.xyz/downloads/apps/version.json';
   var APPS_BASE_URL = 'https://worldcorner.xyz/downloads/apps/';
   var EXTERNAL_APPS_BASE_URL = 'https://zhao818.github.io/world-corner-blog/downloads/apps/';
-  var FALLBACK_LATEST = {
-    versionCode: 5,
-    versionName: '1.0.4',
-    fileName: 'math-v1.0.4.apk',
-    sizeMB: 3.06,
-    changelog: '修复数学派对方程步骤块空白和换题后题干被遮挡，改进应用内更新检查提示'
-  };
-
-  var state = { checked: false, current: null, latest: FALLBACK_LATEST, hasUpdate: false };
+  // No hardcoded fallback release: after a failed check, showing a stale version
+  // misleads users. Fail honestly instead and let them retry the check.
+  var state = { checked: false, current: null, latest: null, hasUpdate: false };
 
 
   var nativeStage = 'idle';
@@ -122,8 +116,8 @@
   }
 
   function getApkUrl(latest) {
-    var fileName = latest && latest.fileName ? latest.fileName : FALLBACK_LATEST.fileName;
-    return getDownloadsBaseUrl() + encodeURIComponent(fileName);
+    if (!latest || !latest.fileName) return '';
+    return getDownloadsBaseUrl() + encodeURIComponent(latest.fileName);
   }
 
   async function getInstalledMathAppInfo() {
@@ -322,10 +316,11 @@
 
   function renderUI(showModalStatus) {
     ensureUI();
-    var latest = state.latest || FALLBACK_LATEST;
-    var verLabel = 'v' + (latest.versionName || FALLBACK_LATEST.versionName);
-    var buildLabel = latest.versionCode ? (' (Build ' + latest.versionCode + ')') : '';
-    var sizeLabel = latest.sizeMB ? (' · ' + latest.sizeMB + ' MB') : '';
+    var latest = state.latest;
+    var hasLatest = Boolean(latest && latest.versionName);
+    var verLabel = hasLatest ? ('v' + latest.versionName) : '';
+    var buildLabel = hasLatest && latest.versionCode ? (' (Build ' + latest.versionCode + ')') : '';
+    var sizeLabel = hasLatest && latest.sizeMB ? (' · ' + latest.sizeMB + ' MB') : '';
     var apkUrl = getApkUrl(latest);
 
     var topBtn = document.getElementById('math-app-update-btn');
@@ -345,9 +340,13 @@
         }
         profileTip.textContent = '当前版本：' + curStr + ' · ' + versionStatus;
       } else if (inShellFallback) {
-        profileTip.textContent = '当前为旧版安卓壳 · 请点击下方下载新版 ' + verLabel + sizeLabel;
+        profileTip.textContent = hasLatest
+          ? '当前为旧版安卓壳 · 请点击下方下载新版 ' + verLabel + sizeLabel
+          : '当前为旧版安卓壳 · 最新版本暂未确认，请重新检查';
       } else {
-        profileTip.textContent = '当前为网页端 · 最新安卓安装包 ' + verLabel + sizeLabel;
+        profileTip.textContent = hasLatest
+          ? '当前为网页端 · 最新安卓安装包 ' + verLabel + sizeLabel
+          : '当前为网页端 · 最新安卓安装包暂未确认，请重新检查';
       }
     }
 
@@ -359,9 +358,11 @@
         : (inShellFallback ? '旧版安卓壳（请点击下方下载新版覆盖安装）' : '网页端 / 浏览器访问');
       var lines = [
         '当前版本：' + currentText,
-        (state.checked ? '最新版本：' : '可下载安装包：') + verLabel + buildLabel + sizeLabel
+        hasLatest
+          ? (state.checked ? '最新版本：' : '可下载安装包：') + verLabel + buildLabel + sizeLabel
+          : '最新版本：暂未确认（检查失败或检查中）'
       ];
-      if (latest.changelog) lines.push('更新内容：' + latest.changelog);
+      if (hasLatest && latest.changelog) lines.push('更新内容：' + latest.changelog);
       lines.forEach(function (line, idx) {
         if (idx > 0) meta.appendChild(document.createElement('br'));
         meta.appendChild(document.createTextNode(line));
@@ -375,8 +376,6 @@
 
     var dl = document.getElementById('math-app-update-dl');
     if (dl) {
-      dl.href = apkUrl;
-      dl.textContent = '⬇️ 下载 ' + verLabel;
       dl.removeAttribute('aria-disabled');
       dl.style.pointerEvents = '';
       dl.style.opacity = '';
@@ -385,6 +384,18 @@
       dl.style.color = '';
 
       var useNative = nativeUpdater() && state.checked && state.hasUpdate;
+      if (!hasLatest) {
+        dl.setAttribute('aria-disabled', 'true');
+        dl.style.pointerEvents = 'none';
+        dl.style.opacity = '0.55';
+        dl.style.background = '#e2e8f0';
+        dl.style.borderColor = '#cbd5e1';
+        dl.style.color = '#475569';
+        dl.textContent = '请先检查更新';
+      } else {
+        dl.href = apkUrl;
+        dl.textContent = '⬇️ 下载 ' + verLabel;
+      }
       if (isAhead) {
         dl.textContent = '已高于公开版';
         dl.removeAttribute('href');
@@ -425,9 +436,12 @@
       } else if (isSame) {
         statusEl.style.color = '#15803d';
         statusEl.textContent = '当前已是最新版本 v' + state.current.versionName + '。';
-      } else {
+      } else if (hasLatest) {
         statusEl.style.color = '#64748b';
         statusEl.textContent = '可直接点击下方按钮下载最新版数学冒险安装包 ' + verLabel + '。';
+      } else {
+        statusEl.style.color = '#64748b';
+        statusEl.textContent = '暂时无法确认最新版本，请稍后重新检查。';
       }
     }
   }
@@ -450,7 +464,7 @@
       state = Object.assign({}, state, { current: current });
     }
     try {
-      var latest = state.latest || FALLBACK_LATEST;
+      var latest = state.latest;
       if (force || !state.checked) {
         var res = await fetch(VERSION_URL + '?t=' + Date.now(), { cache: 'no-store' });
         if (!res.ok) throw new Error('Could not load the version manifest');
@@ -470,7 +484,7 @@
       renderUI(false);
       if (showModalStatus && statusEl) {
         statusEl.style.color = '#b45309';
-        statusEl.textContent = '暂时无法确认最新版本。可以重新检查，或下载下方安装包。';
+        statusEl.textContent = '暂时无法确认最新版本，请稍后重新检查。';
       }
     } finally {
       if (recheckBtn) recheckBtn.disabled = false;
