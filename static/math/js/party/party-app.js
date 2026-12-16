@@ -3,6 +3,7 @@
   'use strict';
 
   var initialized = false;
+  var esc = root.MathHtml.escapeHtml;
   var overlayEl = null;
   var bodyEl = null;
   var voBubbleTimer = null;
@@ -37,14 +38,6 @@
   }
 
   function $(id) { return document.getElementById(id); }
-
-  function esc(str) {
-    return String(str == null ? '' : str)
-      .replace(/&/g, '&amp;')
-      .replace(/</g, '&lt;')
-      .replace(/>/g, '&gt;')
-      .replace(/"/g, '&quot;');
-  }
 
   function track(ev, meta) {
     if (root.MathAppBridge && typeof root.MathAppBridge.trackEvent === 'function') {

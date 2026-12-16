@@ -4,6 +4,7 @@
 
   var Sound = global.MathSound;
   var Storage = global.MathStorage;
+  var escapeHtml = global.MathHtml.escapeHtml;
 
   var activeTab = 'map';
   var session = null; // 当前闯关或错题特训状态
@@ -54,14 +55,6 @@
     toastTimer = setTimeout(function () {
       el.hidden = true;
     }, 2400);
-  }
-
-  function escapeHtml(str) {
-    return String(str || '')
-      .replace(/&/g, '&amp;')
-      .replace(/</g, '&lt;')
-      .replace(/>/g, '&gt;')
-      .replace(/"/g, '&quot;');
   }
 
   function formatDuration(ms) {
@@ -2575,7 +2568,7 @@
       'js/party/vo.js?v=84f02563',
       'js/party/ai-eggs.js?v=a32a77c4',
       'js/party/api.js?v=75681964',
-      'js/party/party-app.js?v=b418a329'
+      'js/party/party-app.js?v=bdbba291'
     ];
     partyLoaderPromise = files.reduce(function (chain, src) {
       return chain.then(function () {

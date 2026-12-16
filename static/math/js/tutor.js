@@ -3,6 +3,7 @@
   'use strict';
 
   var AI_API = 'https://api.worldcorner.xyz/community/api/ai';
+  var escapeHtml = global.MathHtml.escapeHtml;
   var history = [];
   var isBusy = false;
   var activeQuestion = null;
@@ -16,14 +17,6 @@
       .replace(/<br\s*\/?>|<\/(?:p|div|li)>/gi, ' ');
     var plain = global.MathEngine ? global.MathEngine.mathPlainText(source) : source.replace(/<[^>]+>/g, ' ');
     return plain.replace(/\s+/g, ' ').trim();
-  }
-
-  function escapeHtml(str) {
-    return String(str || '')
-      .replace(/&/g, '&amp;')
-      .replace(/</g, '&lt;')
-      .replace(/>/g, '&gt;')
-      .replace(/"/g, '&quot;');
   }
 
   // Parse delimited formulas before Markdown, so line breaks and bold cannot break TeX.

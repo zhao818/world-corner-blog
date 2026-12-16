@@ -17,7 +17,9 @@ function keypad(value = '') {
   };
   const session = { checked: false, currentQ: { type: 'keypad' }, userAnswer: value };
   const code = fs.readFileSync(path.join(__dirname, '../static/math/js/engine.js'), 'utf8');
+  const htmlUtils = fs.readFileSync(path.join(__dirname, '../static/math/js/html-utils.js'), 'utf8');
   const browser = { window: {} };
+  vm.runInNewContext(htmlUtils, browser);
   vm.runInNewContext(code, browser);
   const c = { session, global: browser.window, Sound: { tap() {} }, $: key => buttons[key] };
   vm.runInNewContext(source.slice(start, end), c);

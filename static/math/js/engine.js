@@ -6,12 +6,11 @@
   var lastPick = Object.create(null);
   var lastQuestionSignature = Object.create(null);
   var patternCalls = Object.create(null);
+  var lastPattern = Object.create(null);
   var serial = 0;
+  var RETRY_LIMIT = 8;
 
-  function escapeHtml(value) {
-    return String(value == null ? '' : value).replace(/&/g, '&amp;').replace(/</g, '&lt;')
-      .replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
-  }
+  var escapeHtml = global.MathHtml.escapeHtml;
 
   function formatMath(value) {
     var html = escapeHtml(value);
@@ -172,8 +171,8 @@
   // never the required input form from the representation of the solution.
   function answerFormat(q) {
     if (!q) return 'any';
-    if (q.requireExactRatio) return 'ratio';
     if (q.answerFormat) return q.answerFormat;
+    if (q.requireExactRatio) return 'ratio';
     var text = String(q.promptHtml || '').replace(/<[^>]*>/g, '');
     if (q.unit === '%' || /百分号前/.test(text)) return 'percent';
     if (/最简(?:假?分数|结果)|化简繁分数/.test(text)) return 'reduced';
@@ -335,20 +334,45 @@
     return template.content.textContent;
   }
 
+  function randomIntExcluding(min, range, last) {
+    var value;
+    for (var attempt = 0; attempt < RETRY_LIMIT; attempt++) {
+      value = min + Math.floor(Math.random() * range);
+      if (value !== last) return value;
+    }
+    return min + ((last - min + 1 + Math.floor(Math.random() * (range - 1))) % range);
+  }
+
   function nextInt(skillId, min, max) {
     var n = calls[skillId] || 0;
     calls[skillId] = n + 1;
     var range = max - min + 1;
     var value = min + ((n * 7 + Math.floor(Math.random() * range) + 3) % range);
-    if (range > 1 && lastPick[skillId] === value) value = min + ((value - min + 1) % range);
+    if (range > 1 && lastPick[skillId] === value) {
+      value = randomIntExcluding(min, range, lastPick[skillId]);
+    }
     lastPick[skillId] = value;
     return value;
   }
 
   function nextPattern(skillId, count) {
+    count = Math.max(1, Math.floor(count) || 1);
     var index = patternCalls[skillId] || 0;
     patternCalls[skillId] = index + 1;
-    return index % count;
+    if (count === 1) {
+      lastPattern[skillId] = 0;
+      return 0;
+    }
+    var last = lastPattern[skillId];
+    var value = Math.floor(Math.random() * count);
+    for (var attempt = 0; last !== undefined && value === last && attempt < RETRY_LIMIT; attempt++) {
+      value = Math.floor(Math.random() * count);
+    }
+    if (last !== undefined && value === last) {
+      value = (last + 1 + Math.floor(Math.random() * (count - 1))) % count;
+    }
+    lastPattern[skillId] = value;
+    return value;
   }
 
   function uniqueId(prefix) {
@@ -373,9 +397,10 @@
       v = String(v);
       if (vals.indexOf(v) === -1 && vals.length < optionLimit) vals.push(v);
     });
-    var bump = 1;
-    while (vals.length < optionLimit) {
-      var fallback = String(answer) + (bump++);
+    var fallbacks = ['以上都不对', '无法确定', '其他答案', '以上选项都不正确', '都不正确'];
+    var fallbackIndex = 0;
+    while (vals.length < optionLimit && fallbackIndex < fallbacks.length) {
+      var fallback = fallbacks[fallbackIndex++];
       if (vals.indexOf(fallback) === -1) vals.push(fallback);
     }
     var options = shuffle(vals).map(function (v) {
@@ -1122,7 +1147,7 @@
       } else {
         input = input.replace(/%$/, '');
         correct = [question.answer].concat(question.accepted || []).some(function (candidate) {
-          return equivalent(input, cleanAnswer(candidate));
+          return equivalent(input, cleanAnswer(candidate).replace(/%$/, ''));
         });
       }
       if (correct) return { correct: true, feedbackHtml: question.explanationHtml || '' };
@@ -1207,7 +1232,8 @@
     util: {
       escapeHtml: escapeHtml, uniqueId: uniqueId, shuffle: shuffle, mathSvg: mathSvg,
       choiceQuestion: choiceQuestion, keypadQuestion: keypadQuestion,
-      numberLineQuestion: numberLineQuestion, stepQuestion: stepQuestion
+      numberLineQuestion: numberLineQuestion, stepQuestion: stepQuestion,
+      nextInt: nextInt, nextPattern: nextPattern
     }
   };
 })(window);
