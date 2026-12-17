@@ -37,9 +37,15 @@
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(body)
     }).then(function (r) {
-      if (!r.ok) throw new Error('http ' + r.status);
+      if (r.status === 403) { var f = new Error('forbidden'); f.forbidden = true; throw f; }
+      if (!r.ok) { var e = new Error('http ' + r.status); e.status = r.status; throw e; }
       return r.json();
     });
+  }
+  // 未登录或不在开放范围：整块摘掉，别留一个点不动的浮窗
+  function hideIfForbidden(e) {
+    if (e && e.forbidden) { wrap.remove(); state = null; return true; }
+    return false;
   }
   function render(s) {
     state = s;
@@ -64,7 +70,8 @@
           btn.textContent = '🔔 每日文章提醒';
           msg.textContent = '当前打开方式不支持网页推送，请用 Chrome 打开 worldcorner.xyz 开启。';
         }
-      }).catch(function () {
+      }).catch(function (e) {
+        if (hideIfForbidden(e)) return;
         state = null;
         btn.textContent = '🔔 每日文章提醒';
         msg.textContent = '当前打开方式不支持网页推送，请用 Chrome 打开 worldcorner.xyz 开启。';
@@ -76,7 +83,8 @@
       return r.pushManager.getSubscription();
     }).then(function (sub) {
       return api('status', { endpoint: sub ? sub.endpoint : null });
-    }).then(render).catch(function () {
+    }).then(render).catch(function (e) {
+      if (hideIfForbidden(e)) return;
       btn.textContent = '🔔 开启每日文章提醒';
       msg.textContent = '提醒服务还没上线，敬请期待。';
       state = null;
