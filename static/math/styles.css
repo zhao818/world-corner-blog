@@ -4227,3 +4227,18 @@ body:has(#tab-review.active) .tutor-fab-wrap { display: none; }
 .outfit-hero[data-skin="matrix"],.outfit-option[data-skin="matrix"]:enabled {background:linear-gradient(#0f766e26 1px,transparent 1px) 0 0/14px 14px,linear-gradient(90deg,#0f766e26 1px,transparent 1px) 0 0/14px 14px,#ccfbf1;box-shadow:0 0 0 2px #14b8a6;}
 .outfit-hero[data-skin="chance"],.outfit-option[data-skin="chance"]:enabled {background:radial-gradient(ellipse at 32% 50%,#fff7ed,#fbcfe8 50%,#c4b5fd);box-shadow:0 0 0 2px #f472b6;}
 .outfit-hero[data-skin="discrete"],.outfit-option[data-skin="discrete"]:enabled {background:radial-gradient(circle,#b4530944 2px,transparent 2.5px) 0 0/16px 16px,#fef3c7;box-shadow:0 0 0 2px #f59e0b;}
+
+/* ====== 手机 WebView 防溢出（2026-12-18）：系统字体缩放放大时不撑爆布局 ====== */
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+img, svg, canvas { max-width: 100%; }
+.topbar-inner { min-width: 0; }
+.topbar .back-home { flex-shrink: 1; min-width: 0; }
+.topbar .stat-pills { flex-shrink: 1; min-width: 0; }
+.topbar .stat-pill { min-width: 0; white-space: nowrap; }
+.hero-card { overflow: hidden; }
+.hero-top { flex-wrap: wrap; gap: 6px; }
+.hero-body { min-width: 0; }
+.hero-info { min-width: 0; }
+.hero-title, .hero-sub { overflow-wrap: break-word; }
+.bottom-nav { min-width: 0; }
+.bottom-nav > * { min-width: 0; flex: 1 1 0; }
