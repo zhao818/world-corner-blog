@@ -153,7 +153,9 @@ self.addEventListener('notificationclick', (event) => {
   event.waitUntil(
     self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then((clients) => {
       for (const client of clients) {
-        if (new URL(client.url).origin === self.location.origin && 'focus' in client) {
+        const u = new URL(client.url);
+        // /math/ 与主站同源但归 /math/sw.js 管，这里跳走会把用户正在闯关的标签页换掉
+        if (u.origin === self.location.origin && !u.pathname.startsWith('/math/') && 'focus' in client) {
           client.navigate(target).catch(() => {});
           return client.focus();
         }
