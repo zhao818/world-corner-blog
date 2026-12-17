@@ -1,7 +1,7 @@
 /* 数学冒险离线缓存 Service Worker（纯本地运算题库支持断网闯关，API 走实时网络） */
 const CACHE_NAME = 'wc-math-shell-cd4ca824e1';
 const PRECACHE_URLS = [
-  'styles.css?v=ffd06c17',
+  'styles.css?v=bfdd7cf8',
   'advanced-explore.css?v=1bde4db8',
   'party.css?v=c3051e4e',
   'js/app-update.js?v=e3d954da',
