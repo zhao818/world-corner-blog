@@ -1,7 +1,7 @@
 /* 世界一隅每日文章提醒：订阅按钮（后端 site-reminders 通道未上线时优雅降级） */
 (function () {
   'use strict';
-  if (!('serviceWorker' in navigator) || !window.PushManager || !window.Notification) return;
+  var supported = ('serviceWorker' in navigator) && !!window.PushManager && !!window.Notification;
   var API = 'https://site.worldcorner.xyz/site-reminders/v1/';
   var wrap = document.createElement('div');
   wrap.style.cssText = 'position:fixed;right:14px;bottom:76px;z-index:9999;text-align:right;font-size:14px';
@@ -24,6 +24,8 @@
     try { localStorage.setItem('wc_site_reminder_folded', folded ? '1' : '0'); } catch (_) {}
     applyFold();
   };
+  btn.textContent = supported ? '🔔 开启每日文章提醒' : '🔔 每日文章提醒';
+  msg.textContent = supported ? '每天一条：今日文章或深读，不多打扰。' : '当前打开方式不支持网页推送，请用 Chrome 打开 worldcorner.xyz 开启。';
   wrap.appendChild(btn); wrap.appendChild(fold); wrap.appendChild(msg);
   document.body.appendChild(wrap);
   applyFold();
@@ -50,6 +52,24 @@
     }
   }
   function refresh() {
+    if (!supported) {
+      // 内置浏览器/WebView 没有 PushManager：不静默隐藏，先问后台账号状态，
+      // 已在其他设备开通就显示已开启，未开通才提示用 Chrome 开（与数学冒险一致）。
+      return api('status', { endpoint: null }).then(function (s) {
+        state = s;
+        if (s.state === 'this_device' || s.state === 'other_device') {
+          btn.textContent = '每日文章提醒已开启';
+          msg.textContent = '每天一条今日文章/深读提醒。如需关闭，请在开通的 Chrome 里操作。';
+        } else {
+          btn.textContent = '🔔 每日文章提醒';
+          msg.textContent = '当前打开方式不支持网页推送，请用 Chrome 打开 worldcorner.xyz 开启。';
+        }
+      }).catch(function () {
+        state = null;
+        btn.textContent = '🔔 每日文章提醒';
+        msg.textContent = '当前打开方式不支持网页推送，请用 Chrome 打开 worldcorner.xyz 开启。';
+      });
+    }
     return navigator.serviceWorker.getRegistration('/').then(function (r) {
       reg = r;
       if (!r) throw new Error('no-sw');
@@ -63,6 +83,7 @@
     });
   }
   btn.onclick = function () {
+    if (!supported) { folded = false; applyFold(); refresh(); return; }
     if (busy) return;
     if (!state) { refresh(); return; }
     busy = true; btn.disabled = true;
