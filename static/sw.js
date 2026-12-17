@@ -1,5 +1,5 @@
 /* 世界一隅全站轻量离线阅读 Service Worker（仅缓存已阅读的文章/书籍/静态资源，不缓存大音频与 API） */
-const CACHE_NAME = 'wc-site-offline-v20261216-push';
+const CACHE_NAME = 'wc-site-offline-v20261217-atomic1';
 const PRECACHE = [
   '/',
   '/offline/',
@@ -8,21 +8,47 @@ const PRECACHE = [
   '/favicon-192x192.png'
 ];
 
+const ARTICLE_CACHE = 'wc-reading-articles-v1';
+const SITE_CACHE_PREFIX = 'wc-site-offline-';
+
+function isArticle(url) {
+  return url.origin === self.location.origin && url.pathname.startsWith('/posts/') &&
+    !url.pathname.includes('/api/') && !url.pathname.endsWith('/version.json') &&
+    !url.pathname.endsWith('.apk');
+}
+
+function isArticlePage(resp) {
+  return resp && resp.ok && !resp.redirected &&
+    /^text\/html(?:;|$)/i.test(resp.headers.get('content-type') || '');
+}
+
 self.addEventListener('install', (event) => {
-  self.skipWaiting();
-  event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) =>
-      Promise.allSettled(PRECACHE.map((u) => cache.add(new Request(u, { cache: 'reload' }))))
-    )
-  );
+  event.waitUntil((async () => {
+    const cache = await caches.open(CACHE_NAME);
+    await cache.addAll(PRECACHE.map((u) => new Request(u, { cache: 'reload' })));
+    await self.skipWaiting();
+  })());
 });
 
 self.addEventListener('activate', (event) => {
-  event.waitUntil(
-    caches.keys().then((keys) =>
-      Promise.all(keys.filter((k) => k.startsWith('wc-site-offline-') && k !== CACHE_NAME).map((k) => caches.delete(k)))
-    ).then(() => self.clients.claim())
-  );
+  event.waitUntil((async () => {
+    const articles = await caches.open(ARTICLE_CACHE);
+    const keys = (await caches.keys()).filter((k) => k.startsWith(SITE_CACHE_PREFIX) && k !== CACHE_NAME);
+    for (const name of keys.reverse()) {
+      try {
+        const previous = await caches.open(name);
+        for (const req of await previous.keys()) {
+          if (!isArticle(new URL(req.url))) continue;
+          const resp = await previous.match(req);
+          if (isArticlePage(resp) && !(await articles.match(req))) await articles.put(req, resp);
+        }
+        await caches.delete(name);
+      } catch (_) {
+        // Keep the source cache if migration failed (e.g. quota).
+      }
+    }
+    await self.clients.claim();
+  })());
 });
 
 self.addEventListener('fetch', (event) => {
@@ -59,19 +85,31 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // 页面导航与文章阅读：Network-First，断网时回退缓存文章或离线书架页
   if (req.mode === 'navigate' || (req.headers.get('accept') || '').includes('text/html')) {
-    event.respondWith(
-      fetch(req).then((resp) => {
-        if (resp && resp.ok && resp.type === 'basic') {
-          const copy = resp.clone();
-          caches.open(CACHE_NAME).then((c) => c.put(req, copy));
+    const article = isArticle(url);
+    event.respondWith((async () => {
+      let resp;
+      try { resp = await fetch(req); } catch (_) {}
+      if (resp) {
+        if (resp.ok && resp.type === 'basic' && (!article || isArticlePage(resp))) {
+          try { await (await caches.open(article ? ARTICLE_CACHE : CACHE_NAME)).put(req, resp.clone()); } catch (_) {}
         }
         return resp;
-      }).catch(() =>
-        caches.match(req).then((cached) => cached || caches.match('/offline/').then((off) => off || caches.match('/')))
-      )
-    );
+      }
+      if (article) {
+        const hit = await caches.match(req, { cacheName: ARTICLE_CACHE });
+        if (hit) return hit;
+        const keys = await caches.keys();
+        for (const name of keys.reverse()) {
+          if (!name.startsWith(SITE_CACHE_PREFIX) || name === CACHE_NAME) continue;
+          const old = await caches.match(req, { cacheName: name });
+          if (isArticlePage(old)) return old;
+        }
+      }
+      return (await caches.match(req, { cacheName: CACHE_NAME })) ||
+        (await caches.match('/offline/', { cacheName: CACHE_NAME })) ||
+        (await caches.match('/', { cacheName: CACHE_NAME })) || Response.error();
+    })());
   }
 });
 
@@ -82,11 +120,15 @@ self.addEventListener('message', (event) => {
     const url = new URL(data.url, self.location.origin);
     if (url.origin !== self.location.origin) return;
     if (url.pathname.startsWith('/math/') || url.pathname.includes('/api/')) return;
-    event.waitUntil(
-      caches.open(CACHE_NAME).then((cache) =>
-        cache.match(url.pathname).then((hit) => hit || cache.add(url.pathname))
-      ).catch(() => {})
-    );
+    event.waitUntil((async () => {
+      const article = isArticle(url);
+      const cache = await caches.open(article ? ARTICLE_CACHE : CACHE_NAME);
+      if (await cache.match(url.pathname)) return;
+      if (!article) { await cache.add(url.pathname); return; }
+      const req = new Request(url.pathname, { credentials: 'same-origin' });
+      const resp = await fetch(req);
+      if (isArticlePage(resp)) await cache.put(req, resp);
+    })().catch(() => {}));
   } catch (_) {}
 });
 
