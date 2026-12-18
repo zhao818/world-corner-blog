@@ -1,0 +1,70 @@
+name: Gemini PR 评审
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+
+permissions:
+  contents: read
+  pull-requests: write
+
+concurrency:
+  group: gemini-review-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  review:
+    name: Gemini 自动评审
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: 取 PR 差异
+        run: |
+          git diff "${{ github.event.pull_request.base.sha }}" "${{ github.event.pull_request.head.sha }}" > pr.diff || true
+          # 单参数上限 128KB（MAX_ARG_STRLEN），diff 截到 100KB
+          truncate -s 100000 pr.diff 2>/dev/null || true
+          echo "diff bytes: $(wc -c < pr.diff)"
+
+      - name: 运行 Gemini CLI 评审
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          if [ -z "$GEMINI_API_KEY" ]; then
+            echo "NO_KEY=1" >> "$GITHUB_ENV"
+            exit 0
+          fi
+          {
+            echo "你是数学冒险站点（world-corner-blog）的资深代码评审。以下是本 PR 的 diff。"
+            echo "请对照仓库 qa/math-issues-20261216/ 中对应 Issue 的验收标准与仓库既有约定（内容哈希缓存戳体系、前端兼容性、隐私）审查："
+            echo "1) 按严重度列出问题（阻断 / 应修 / 建议）；2) 指出遗漏与回归风险；3) 不复述提交信息已写明的改动。"
+            echo "用简体中文、markdown 输出。若 diff 已截断，只评审可见部分并在开头注明。"
+            echo
+            echo '```diff'
+            cat pr.diff
+            echo '```'
+          } > review-prompt.txt
+          if ! npx -y @google/gemini-cli@latest -p "$(cat review-prompt.txt)" > gemini-output.md 2>gemini-err.log; then
+            echo "GEMINI_FAILED=1" >> "$GITHUB_ENV"
+            tail -20 gemini-err.log || true
+          fi
+
+      - name: 发布评审评论
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number }}
+        run: |
+          if [ "${NO_KEY:-0}" = "1" ]; then
+            gh pr comment "$PR" --body "🤖 Gemini 评审未运行：仓库尚未配置 \`GEMINI_API_KEY\`。请在 Settings → Secrets and variables → Actions 中添加后重跑本工作流。"
+            exit 0
+          fi
+          if [ "${GEMINI_FAILED:-0}" = "1" ]; then
+            gh pr comment "$PR" --body "🤖 Gemini 评审调用失败（密钥无效或配额不足）。检查后可在 Actions 页面 Re-run。"
+            exit 0
+          fi
+          # GitHub 评论正文上限约 65536 字符
+          head -c 60000 gemini-output.md > gemini-comment.md
+          gh pr comment "$PR" --body-file gemini-comment.md
