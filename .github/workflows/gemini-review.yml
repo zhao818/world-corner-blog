@@ -45,6 +45,7 @@ jobs:
       - name: 运行 Gemini CLI 评审
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_CLI_TRUST_WORKSPACE: "true"
         run: |
           if [ -z "$GEMINI_API_KEY" ]; then
             echo "NO_KEY=1" >> "$GITHUB_ENV"
