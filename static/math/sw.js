@@ -1,5 +1,6 @@
 /* 数学冒险离线缓存 Service Worker（纯本地运算题库支持断网闯关，API 走实时网络） */
 const CACHE_NAME = 'wc-math-shell-96af3e1817';
+const SHELL_CACHE = CACHE_NAME + '-atomic1';
 const PRECACHE_URLS = [
   'styles.css?v=bfdd7cf8',
   'advanced-explore.css?v=1bde4db8',
@@ -73,13 +74,13 @@ async function prepareShell(cache, response, allowNetwork) {
 }
 
 async function rememberCompleteShell(response) {
-  const cache = await caches.open(CACHE_NAME);
+  const cache = await caches.open(SHELL_CACHE);
   await prepareShell(cache, response, true);
   await cache.put(COMPLETE_SHELL, response);
 }
 
 async function offlineShell() {
-  const cache = await caches.open(CACHE_NAME);
+  const cache = await caches.open(SHELL_CACHE);
   const complete = await cache.match(COMPLETE_SHELL);
   if (complete) {
     try { return await prepareShell(cache, complete, false); } catch (_) {}
@@ -93,15 +94,33 @@ async function offlineShell() {
   });
 }
 
+// Course URLs are keyed by content hash. Carry over only exact current URLs.
+async function migrateCurrentCourses(target, html) {
+  const assets = exactShellAssets(await html.text());
+  const core = assets.find(url => new URL(url).pathname === MATH_PATH + 'js/content-core.js');
+  const source = await target.match(core);
+  const stamps = JSON.parse(/\bvar COURSE_STAMPS\s*=\s*(\{[^;\r\n]+\})\s*;/.exec(await source.text())?.[1] || '{}');
+  const legacy = (await caches.keys()).filter(k => k.startsWith('wc-math-shell-') && k !== SHELL_CACHE).reverse();
+  for (const [id, stamp] of Object.entries(stamps)) {
+    if (!/^[a-z][a-z0-9]*$/.test(id) || !/^[a-f0-9]{8}$/.test(stamp)) continue;
+    const url = new URL('js/content/' + id + '.js?v=' + stamp, SHELL_URL);
+    for (const name of legacy) {
+      const response = await (await caches.open(name)).match(url);
+      if (!response?.ok || !/(?:java|ecma)script/i.test(response.headers.get('content-type') || '')) continue;
+      await target.put(url, response);
+      break;
+    }
+  }
+}
+
 self.addEventListener('install', (event) => {
   event.waitUntil((async () => {
-    const cache = await caches.open(CACHE_NAME);
+    const cache = await caches.open(SHELL_CACHE);
     await Promise.allSettled(PRECACHE_URLS.map((url) => cache.add(new Request(url, {cache:'reload'}))));
-    try {
-      await rememberCompleteShell(await fetch(new Request(SHELL_URL, {cache:'reload'})));
-    } catch (_) {
-      // Keep any complete older shell instead of replacing it on a partial download.
-    }
+    // Keep the old worker if the new HTML or any referenced file is missing.
+    const html = await fetch(new Request(SHELL_URL, {cache:'reload'}));
+    await rememberCompleteShell(html.clone());
+    await migrateCurrentCourses(cache, html);
     await self.skipWaiting();
   })());
 });
@@ -161,7 +180,7 @@ async function migrateLegacyAudio(oldKeys) {
 self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches.keys().then(async (keys) => {
-      const oldKeys = keys.filter((k) => k.startsWith('wc-math-shell-') && k !== CACHE_NAME);
+      const oldKeys = keys.filter((k) => k.startsWith('wc-math-shell-') && k !== SHELL_CACHE);
       // 迁移失败（如配额不足）只会损失旧配音，绝不能阻断旧壳清理与 clients.claim()
       try { await migrateLegacyAudio(oldKeys); } catch {}
       await Promise.all(oldKeys.map((k) => caches.delete(k)));
@@ -187,7 +206,7 @@ self.addEventListener('fetch', (event) => {
   if (isStaticAsset) {
     const audio = url.pathname.startsWith('/math/audio/');
     event.respondWith((async () => {
-      const cache = await caches.open(audio ? AUDIO_CACHE : CACHE_NAME);
+      const cache = await caches.open(audio ? AUDIO_CACHE : SHELL_CACHE);
       const cached = await cache.match(req);
       if (cached) return cached;
       const resp = await fetch(req).catch(() => null);
