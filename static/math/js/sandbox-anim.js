@@ -4,6 +4,7 @@
 
   var TAU = Math.PI * 2;
   var SPEEDS = [0.5, 1, 1.5, 2];
+  var esc = global.MathHtml.escapeHtml;
 
   var ANIM_LIST = [
     {
@@ -143,11 +144,6 @@
 
   function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
   function mix(a, b, t) { return a + (b - a) * t; }
-  function esc(s) {
-    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
-      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
-    });
-  }
 
   function findAnimMeta(id) {
     for (var i = 0; i < ANIM_LIST.length; i++) {
