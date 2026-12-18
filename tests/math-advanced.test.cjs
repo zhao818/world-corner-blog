@@ -1,7 +1,7 @@
 const {test} = require('node:test');
 const assert = require('node:assert/strict');
 global.window=global;
-for (const file of ['content-index','curriculum','engine','content-core','content/advanced']) {
+for (const file of ['html-utils','content-index','curriculum','engine','content-core','content/advanced']) {
   require('../static/math/js/'+file+'.js');
 }
 const course=MathContent.get('advanced');

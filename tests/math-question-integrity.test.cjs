@@ -10,6 +10,7 @@ function game(random = () => 0.25) {
   const math = Object.create(Math);
   math.random = random;
   const context = vm.createContext({ window, Math: math });
+  vm.runInContext(source('html-utils'), context);
   vm.runInContext(source('engine'), context);
   vm.runInContext(source('curriculum'), context);
   return window;

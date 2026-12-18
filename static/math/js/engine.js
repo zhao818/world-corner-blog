@@ -9,10 +9,7 @@
   var lastPattern = Object.create(null);
   var serial = 0;
 
-  function escapeHtml(value) {
-    return String(value == null ? '' : value).replace(/&/g, '&amp;').replace(/</g, '&lt;')
-      .replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
-  }
+  var escapeHtml = global.MathHtml.escapeHtml;
 
   function formatMath(value) {
     var html = escapeHtml(value);
@@ -173,6 +170,7 @@
   // never the required input form from the representation of the solution.
   function answerFormat(q) {
     if (!q) return 'any';
+    if (q.answerFormatExplicit) return q.answerFormat;
     if (q.requireExactRatio) return 'ratio';
     if (q.answerFormat) return q.answerFormat;
     var text = String(q.promptHtml || '').replace(/<[^>]*>/g, '');
@@ -431,6 +429,9 @@
     if (typeof opts.numericValue === 'number') q.numericValue = opts.numericValue;
     if (opts.requireExactRatio) q.requireExactRatio = true;
     q.answerFormat = opts.answerFormat || answerFormat(q);
+    // 作者显式声明的作答格式优先级最高（高于 requireExactRatio 与正则推断）；
+    // 未声明时推断值仅在 requireExactRatio 之后生效。
+    if (opts.answerFormat) q.answerFormatExplicit = true;
     if (/^decimal[12]$/.test(q.answerFormat)) {
       var places = Number(q.answerFormat.slice(7));
       var fixed = Number(q.answer).toFixed(places);

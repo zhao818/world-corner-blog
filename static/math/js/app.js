@@ -76,13 +76,7 @@
     });
   }
 
-  function escapeHtml(str) {
-    return String(str || '')
-      .replace(/&/g, '&amp;')
-      .replace(/</g, '&lt;')
-      .replace(/>/g, '&gt;')
-      .replace(/"/g, '&quot;');
-  }
+  var escapeHtml = global.MathHtml.escapeHtml;
 
   function formatDuration(ms) {
     var sec = Math.max(1, Math.round(ms / 1000));
@@ -2672,7 +2666,7 @@
       'js/party/vo.js?v=84f02563',
       'js/party/ai-eggs.js?v=a32a77c4',
       'js/party/api.js?v=75681964',
-      'js/party/party-app.js?v=b418a329'
+      'js/party/party-app.js?v=bdbba291'
     ];
     partyLoaderPromise = files.reduce(function (chain, src) {
       return chain.then(function () {
