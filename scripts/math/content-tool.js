@@ -81,6 +81,7 @@ let runtime = null;
 function loadRuntime() {
   if (runtime) return runtime;
   global.window = global.window || global; // browser-style IIFEs attach to `window`
+  require('../../static/math/js/html-utils.js');
   require('../../static/math/js/engine.js');
   require('../../static/math/js/content-core.js');
   runtime = { MathEngine: global.MathEngine, helpers: global.MathQuestHelpers, content: global.MathContent };

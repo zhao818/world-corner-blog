@@ -18,8 +18,6 @@ var timestamp = 0;
 var frameId = 0;
 var layer;
 var totals = { cases: 0, islands: 0, targets: 0, safe: 0, overview: 0, switched: 0, idle: 0, input: 0 };
-// Captured before the rewrite at 358×486, with alg2's first level active and no clears.
-var stationary = { ascend: 16559, galaxy: 16076 };
 
 global.requestAnimationFrame = function (callback) {
   queued[++frameId] = callback;
@@ -317,8 +315,10 @@ assert.deepEqual(courses.map(function (units) { return units.length; }), [1, 4, 
         }
         if (count === 13 && size[0] === 358) {
           var after = checkIdle(canvas, map);
-          console.log(skin + ' · 13 units / 90 beacons · stationary paint: ' + stationary[skin] + ' → ' + after +
-            ' Canvas calls (overview: ' + overviewCalls + '); idle: 0 frames');
+          assert.ok(after > 0, 'stationary repaint still draws the map');
+          assert.ok(after < overviewCalls, 'stationary repaint reuses the static layer instead of a full overview');
+          console.log(skin + ' · 13 units / 90 beacons · stationary repaint: ' + after +
+            ' Canvas calls (full overview: ' + overviewCalls + '); idle: 0 frames');
         }
         map.resetCamera();
         assert.equal(Object.keys(queued).length, 1, 'destroy test has a pending frame');

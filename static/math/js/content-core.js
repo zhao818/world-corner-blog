@@ -18,7 +18,15 @@
   function int(key, min, max) {
     var range = max - min + 1;
     var value = min + Math.floor(Math.random() * range);
-    if (range > 1 && lastInt[key] === value) value = min + ((value - min + 1) % range);
+    var last = lastInt[key];
+    if (range > 1 && last === value) {
+      var attempts = 0;
+      while (value === last && attempts < 8) {
+        value = min + Math.floor(Math.random() * range);
+        attempts += 1;
+      }
+      if (value === last) value = min + ((last - min + 1 + Math.floor(Math.random() * (range - 1))) % range);
+    }
     lastInt[key] = value;
     return value;
   }
@@ -178,6 +186,7 @@
     }
     (def.units || []).forEach(function (u) {
       var cu = C.getUnitById(u.id);
+      if (!cu && Array.isArray(C.UNITS)) cu = C.UNITS.filter(function (item) { return item.id === u.id; })[0] || null;
       if (cu) {
         if (u.guidebook) cu.guidebook = u.guidebook.map(function (g) { return { title: fixMinus(g.title), body: fixMinus(g.body) }; });
         if (u.realm) cu.realm = u.realm;
@@ -185,6 +194,7 @@
       }
       (u.levels || []).forEach(function (l) {
         var cl = C.getLevelById(l.id);
+        if (!cl && cu) cl = (cu.levels || []).filter(function (item) { return item.id === l.id; })[0] || null;
         if (cl && l.lesson) cl.lesson = normalizeLesson(l.lesson);
       });
     });

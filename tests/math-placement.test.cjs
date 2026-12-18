@@ -1,7 +1,7 @@
 const {test}=require('node:test');
 const assert=require('node:assert/strict');
 global.window=global;
-for(const f of ['content-index','curriculum','engine','content-core','content/advanced','placement'])
+for(const f of ['html-utils','content-index','curriculum','engine','content-core','content/advanced','placement'])
   require('../static/math/js/'+f+'.js');
 const units=MathContent.get('advanced').units;
 function play(unit,answer){

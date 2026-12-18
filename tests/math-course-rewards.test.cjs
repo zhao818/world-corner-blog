@@ -45,14 +45,15 @@ test('planned, missing and duplicate stage definitions cannot unlock a skin or d
  assert.equal(s.equipReward('skin','jade'),true);
  assert.equal(s.equipReward('skin','nova'),false);
 });
-test('ZCode loader snapshot can register lessons without changing reward eligibility', {skip:!process.env.MATH_COURSE_SNAPSHOT},()=>{
+test('course loader can register lessons without changing reward eligibility',()=>{
  const [s,c,r,w,context]=render();
- for (const f of ['engine','content-core']) {
-   vm.runInContext(fs.readFileSync(path.join(process.env.MATH_COURSE_SNAPSHOT,f+'.js'),'utf8'),context);
+ const jsDir=process.env.MATH_COURSE_SNAPSHOT||path.join(__dirname,'../static/math/js');
+ for (const f of ['html-utils','engine','content-core']) {
+   vm.runInContext(fs.readFileSync(path.join(jsDir,f+'.js'),'utf8'),context);
  }
  c.UNITS.push(unit()); c.STAGES.push(stage());
  w.MathContent.register('reward-test',{units:[{id:'algebra-two',subtitle:'Fixture lesson'}]});
- assert.equal(c.getUnitById('algebra-two').subtitle,'Fixture lesson');
+ assert.equal(c.UNITS.find(x=>x.id==='algebra-two').subtitle,'Fixture lesson');
  assert.equal(s.equipReward('skin','algebra-ember'),false);
  s.completeLevel('ab-p',100,true,null); s.completeLevel('ab-q',100,true,null);
  assert.equal(s.equipReward('skin','algebra-ember'),true);

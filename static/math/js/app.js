@@ -76,13 +76,7 @@
     });
   }
 
-  function escapeHtml(str) {
-    return String(str || '')
-      .replace(/&/g, '&amp;')
-      .replace(/</g, '&lt;')
-      .replace(/>/g, '&gt;')
-      .replace(/"/g, '&quot;');
-  }
+  var escapeHtml = global.MathHtml.escapeHtml;
 
   function formatDuration(ms) {
     var sec = Math.max(1, Math.round(ms / 1000));
@@ -317,7 +311,12 @@
         if (err || !C.isLevelsReady(courseId)) {
           showToast('课程地图加载失败，请检查网络后重试');
           if (nextTitleEl) nextTitleEl.textContent = '课程地图加载失败，请检查网络后重试';
-          if (loadCta) loadCta.textContent = '请稍后重试 →';
+          if (loadCta) {
+              loadCta.textContent = '点击重试 →';
+              loadCta.onclick = function () {
+                if (renderMapTab._seq === seq) renderMapTab();
+              };
+            }
           return;
         }
         renderMapTab();
@@ -2794,7 +2793,7 @@
       'js/party/vo.js?v=84f02563',
       'js/party/ai-eggs.js?v=a32a77c4',
       'js/party/api.js?v=75681964',
-      'js/party/party-app.js?v=b418a329'
+      'js/party/party-app.js?v=bdbba291'
     ];
     partyLoaderPromise = files.reduce(function (chain, src) {
       return chain.then(function () {

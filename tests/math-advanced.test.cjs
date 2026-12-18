@@ -4,7 +4,7 @@ const fs=require('node:fs');
 const path=require('node:path');
 const vm=require('node:vm');
 global.window=global;
-for (const file of ['content-index','curriculum','engine','content-core']) {
+for (const file of ['html-utils','content-index','curriculum','engine','content-core']) {
   require('../static/math/js/'+file+'.js');
 }
 const indexed=MathContentIndex.courses.find(c=>c.id==='advanced');
@@ -17,7 +17,7 @@ function lazyContext(files) {
 }
 
 test('the advanced course starts as a lazy skeleton with no materialized levels',()=>{
-  const {window:w}=lazyContext(['content-index','curriculum','engine','content-core']);
+  const {window:w}=lazyContext(['html-utils','content-index','curriculum','engine','content-core']);
   const C=w.MathCurriculum;
   assert.ok(indexed.optional);
   assert.equal(indexed.levelCount,68);
@@ -37,7 +37,7 @@ test('the advanced course starts as a lazy skeleton with no materialized levels'
 });
 
 test('the lazy level index hydrates every indexed level before content arrives',()=>{
-  const {window:w,context}=lazyContext(['content-index','curriculum','engine','content-core','content-levels/advanced']);
+  const {window:w,context}=lazyContext(['html-utils','content-index','curriculum','engine','content-core','content-levels/advanced']);
   const C=w.MathCurriculum;
   assert.equal(w.MathContent.isLoaded('advanced'),false);
   assert.equal(C.isLevelsReady('advanced'),true);

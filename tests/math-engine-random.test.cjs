@@ -5,12 +5,14 @@ const path = require('node:path');
 const vm = require('node:vm');
 
 const JS_DIR = path.join(__dirname, '..', 'static', 'math', 'js');
+const HTML_UTILS_JS = fs.readFileSync(path.join(JS_DIR, 'html-utils.js'), 'utf8');
 const ENGINE_JS = fs.readFileSync(path.join(JS_DIR, 'engine.js'), 'utf8');
 const CORE_JS = fs.readFileSync(path.join(JS_DIR, 'content-core.js'), 'utf8');
 
 function loadEngine() {
   const window = {};
   const ctx = vm.createContext({ window, Math, Date, console });
+  vm.runInContext(HTML_UTILS_JS, ctx);
   vm.runInContext(ENGINE_JS, ctx);
   vm.runInContext(CORE_JS, ctx);
   return { H: window.MathQuestHelpers, E: window.MathEngine };

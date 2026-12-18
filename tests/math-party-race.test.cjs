@@ -53,6 +53,7 @@ function harness(opts = {}) {
     return nodes.get(id);
   }
   const runtime={window:{}};
+  vm.runInNewContext(fs.readFileSync(path.join(__dirname,'../static/math/js/html-utils.js'),'utf8'),runtime);
   vm.runInNewContext(fs.readFileSync(path.join(__dirname,'../static/math/js/engine.js'),'utf8'),runtime);
   const root = {
     Date: class extends Date { static now() { return now; } },
@@ -61,6 +62,7 @@ function harness(opts = {}) {
     clearTimeout: id => jobs.delete(id), clearInterval: id => jobs.delete(id),
     document: { getElementById: node, createElement: stubNode },
     MathEngine: { ...runtime.window.MathEngine, checkAnswer: opts.check || (() => ({ correct: true })), typesetFractions: none, mathPlainText: value => value || '', renderKeypadValue: runtime.window.MathEngine.renderKeypadValue },
+    MathHtml: runtime.window.MathHtml,
     MathPartyScoring: { TIME_LIMIT: { keypad: 15 }, questionScore: () => ({ total: 100 }) },
     MathPartyAPI: {
       submitAnswer: opts.submit || (() => Promise.reject(new Error('Unexpected submission'))),

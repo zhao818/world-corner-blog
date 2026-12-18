@@ -7,11 +7,7 @@
     ascend: ['苦海扁舟', '寒渊冰阶', '泰山之巅', '凌霄仙桥', '凌霄仙宫'],
     galaxy: ['启明星港', '零度星渊', '银河枢机', '几何星团', '函数星云']
   };
-  function esc(value) {
-    return String(value == null ? '' : value).replace(/[&<>"']/g, function (ch) {
-      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch];
-    });
-  }
+  var esc = global.MathHtml.escapeHtml;
 
   function getBossTitle(level, unitIndex, skin, legacy) {
     if (!level.isBoss) return level.title || '数学关卡';
