@@ -77,6 +77,46 @@ if (!version) {
   }
 }
 
+// 4. content-core.js 的 LEVEL_STAMPS 必须与 js/content-levels/*.js 一一对应且为内容哈希
+const levelStampsMatch = /var LEVEL_STAMPS = (\{[^}]*\});/.exec(core);
+if (!levelStampsMatch) {
+  problems.push('content-core.js: 找不到 LEVEL_STAMPS 常量 — 跑 node scripts/math/bump-cache.js 生成');
+} else {
+  let stamps = null;
+  try {
+    stamps = JSON.parse(levelStampsMatch[1]);
+  } catch (_) {
+    problems.push('content-core.js: LEVEL_STAMPS 不是合法 JSON');
+  }
+  if (stamps) {
+    const levelDir = path.join(MATH_DIR, 'js/content-levels');
+    const files = fs.existsSync(levelDir) ? fs.readdirSync(levelDir).filter((f) => f.endsWith('.js')).sort() : [];
+    const ids = new Set(files.map((f) => f.slice(0, -3)));
+    for (const id of Object.keys(stamps).sort()) {
+      const stamp = stamps[id];
+      const rel = 'js/content-levels/' + id + '.js';
+      if (!ids.has(id)) {
+        problems.push(`content-core.js: LEVEL_STAMPS 指向不存在的 ${rel}`);
+        continue;
+      }
+      if (!/^[0-9a-f]{8}$/.test(stamp || '')) {
+        problems.push(`content-core.js: LEVEL_STAMPS["${id}"] 的戳 "${stamp}" 不是内容哈希`);
+        continue;
+      }
+      const want = hash(rel);
+      if (stamp !== want) {
+        problems.push(`content-core.js: LEVEL_STAMPS["${id}"] 为 ${stamp}，${rel} 实际是 ${want}`);
+      }
+    }
+    for (const f of files) {
+      const id = f.slice(0, -3);
+      if (!Object.prototype.hasOwnProperty.call(stamps, id)) {
+        problems.push(`content-core.js: LEVEL_STAMPS 缺少 js/content-levels/${f}`);
+      }
+    }
+  }
+}
+
 if (problems.length) {
   console.error('缓存戳不一致，共 ' + problems.length + ' 处：');
   for (const p of problems) console.error('  ✗ ' + p);

@@ -161,7 +161,7 @@
     { id: 'quest_review', title: '完成 1 次错题复习', target: 1, metric: 'reviewsToday' }
   ];
 
-  // ====== 课程扩展：js/content/<course>.js 经 scripts/math/content-tool.js build 生成的轻量索引 ======
+  // ====== 课程扩展：content-index.js 只保留课程/单元骨架，关卡明细在 js/content-levels/<course>.js ======
   // 上面 5 个单元保留原有 ID（老存档不变），作为「初中核心」课程；新课程按可汗目录顺序排在后面。
   var index = global.MathContentIndex || { courses: [] };
   var THEMES = ['green', 'blue', 'purple', 'teal'];
@@ -172,42 +172,99 @@
     units: units.map(function (u) { return u.id; })
   }];
   units.forEach(function (u) { u.courseId = 'core'; u.levels.forEach(function (l) { l.skills.forEach(function (s) { SKILL_COURSE[s] = 'core'; }); }); });
+  // 课程 id 按长度降序，供技能前缀推导 fallback（如 alg1_/alg2_、g1_/g10_）
+  var COURSE_ID_PREFIXES = [];
   (index.courses || []).slice().sort(function (a, b) { return (a.order || 0) - (b.order || 0); }).forEach(function (c, ci) {
     COURSES.push({
       id: c.id, slug: c.slug || '', title: c.title, order: c.order || 0, realm: c.realm || null, optional: c.optional === true,
       khanRef: c.khanRef || '', khanUrl: c.khanUrl || '', levelCount: c.levelCount,
       units: c.units.map(function (u) { return u.id; })
     });
+    COURSE_ID_PREFIXES.push(c.id);
     c.units.forEach(function (iu, ui) {
+      var legacyLevels = Array.isArray(iu.levels) ? iu.levels : [];
       var unit = {
         id: iu.id, courseId: c.id, order: (ci + 2) * 100 + ui, theme: iu.theme || THEMES[(ci + ui) % THEMES.length],
         badgeId: iu.id + '_badge', title: iu.title, subtitle: iu.subtitle || '', realm: iu.realm || null,
         icon: iu.icon || '', landmarks: iu.landmarks || null, badgeName: iu.badgeName || '',
         khanRef: c.optional ? '原创选修' : (c.khanRef || '可汗中文版') + (iu.khanTitle ? ' · ' + iu.khanTitle : ''),
         khanUrl: (c.khanUrl || '') + (iu.khan ? '/' + iu.khan : ''),
-        levels: iu.levels.map(function (il) {
-          il.skills.forEach(function (s) { SKILL_COURSE[s] = c.id; });
-          return { id: il.id, unitId: iu.id, index: il.index, title: il.title, icon: il.icon, isBoss: il.isBoss,
-            skills: il.skills.slice(), questionCount: il.questionCount, lesson: null };
-        })
+        levelCount: Number(iu.levelCount) || legacyLevels.length,
+        levelTitles: Array.isArray(iu.levelTitles) ? iu.levelTitles.slice() : legacyLevels.map(function (l) { return l.title; }),
+        levels: []
       };
       units.push(unit);
       badges.push({ id: unit.badgeId, icon: iu.icon || '🏅', name: iu.badgeName || (iu.title + '通关'),
         desc: '完成「' + iu.title + '」单元的 BOSS 试炼。' });
     });
   });
+  COURSE_ID_PREFIXES.sort(function (a, b) { return b.length - a.length; });
 
   var levelIndex = Object.create(null);
   var unitIndex = Object.create(null);
   var badgeIndex = Object.create(null);
   var courseIndex = Object.create(null);
   var allLevels = [];
-  units.forEach(function (u) {
-    unitIndex[u.id] = u;
-    u.levels.forEach(function (l) { levelIndex[l.id] = l; allLevels.push(l); });
-  });
+  var levelState = Object.create(null);
+  levelState.core = true;
+  units.forEach(function (u) { unitIndex[u.id] = u; });
   badges.forEach(function (b) { badgeIndex[b.id] = b; });
   COURSES.forEach(function (c) { courseIndex[c.id] = c; });
+
+  function rebuildLevelIndex() {
+    levelIndex = Object.create(null);
+    allLevels = [];
+    units.forEach(function (u) {
+      (u.levels || []).forEach(function (l) { levelIndex[l.id] = l; allLevels.push(l); });
+    });
+  }
+  rebuildLevelIndex();
+
+  function levelCountOf(u) {
+    if (Array.isArray(u.levels) && u.levels.length) return u.levels.length;
+    var n = Number(u.levelCount);
+    if (n > 0) return n;
+    return Array.isArray(u.levelTitles) ? u.levelTitles.length : 0;
+  }
+  // 未加载关卡索引时按单元确定性规则推导（content-tool check 会校验每条真实关卡都符合该规则）
+  function levelIdAt(u, i) {
+    if (Array.isArray(u.levels) && u.levels[i]) return u.levels[i].id;
+    var total = levelCountOf(u), n = i + 1;
+    return u.id + (n === total ? '_boss' : '_l' + n);
+  }
+  function levelTitleAt(u, i) {
+    if (Array.isArray(u.levels) && u.levels[i]) return u.levels[i].title;
+    return (u.levelTitles && u.levelTitles[i]) || u.title || '';
+  }
+  function levelIsBossAt(u, i) {
+    if (Array.isArray(u.levels) && u.levels[i]) return !!u.levels[i].isBoss;
+    return i === levelCountOf(u) - 1;
+  }
+
+  function registerLevels(courseId, map) {
+    var course = courseIndex[courseId];
+    if (!course || levelState[courseId] || !map || typeof map !== 'object') return false;
+    course.units.forEach(function (unitId) {
+      var u = unitIndex[unitId];
+      if (!u) return;
+      var list = map[unitId];
+      if (!Array.isArray(list)) return;
+      u.levels = list.map(function (il, i) {
+        var l = {
+          id: il.id, unitId: u.id, index: il.index || i + 1, title: il.title, icon: il.icon || (il.isBoss ? '🏆' : '📘'),
+          isBoss: !!il.isBoss, skills: Array.isArray(il.skills) ? il.skills.slice() : [],
+          questionCount: il.questionCount || (il.isBoss ? 6 : 4), lesson: il.lesson || null
+        };
+        if (il.playable === false) l.playable = false;
+        l.skills.forEach(function (s) { SKILL_COURSE[s] = courseId; });
+        return l;
+      });
+    });
+    levelState[courseId] = true;
+    rebuildLevelIndex();
+    return true;
+  }
+  global.MathContentLevels = { register: registerLevels };
 
   function getAllLevels() {
     return allLevels;
@@ -220,7 +277,28 @@
   }
   function getUnitByLevelId(levelId) {
     var l = getLevelById(levelId);
-    return l ? getUnitById(l.unitId) : null;
+    if (l) return getUnitById(l.unitId);
+    if (typeof levelId !== 'string') return null;
+    var best = null;
+    for (var i = 0; i < units.length; i++) {
+      var u = units[i];
+      if (levelId.indexOf(u.id + '_') !== 0) continue;
+      var suffix = levelId.slice(u.id.length + 1);
+      if (!/^(?:l[1-9]\d*|boss)$/.test(suffix)) continue;
+      var total = levelCountOf(u);
+      if (!total) continue;
+      if (suffix !== 'boss') {
+        var n = Number(suffix.slice(1));
+        if (n < 1 || n >= total) continue;
+        if (!levelTitlesLooksValid(u, n - 1)) continue;
+      }
+      if (!best || u.id.length > best.id.length) best = u;
+    }
+    return best;
+  }
+  function levelTitlesLooksValid(u, i) {
+    if (Array.isArray(u.levels) && u.levels.length) return i < u.levels.length;
+    return i < levelCountOf(u);
   }
   function getBadgeById(id) {
     return badgeIndex[id] || null;
@@ -234,7 +312,96 @@
   }
   function getCourseOfLevel(levelId) {
     var l = getLevelById(levelId);
-    return l ? getCourseOfUnit(l.unitId) : null;
+    if (l) return getCourseOfUnit(l.unitId);
+    var u = getUnitByLevelId(levelId);
+    return u ? getCourse(u.courseId) : null;
+  }
+  function getCourseIdOfSkill(skillId) {
+    if (!skillId) return null;
+    if (SKILL_COURSE[skillId]) return SKILL_COURSE[skillId];
+    if (skillId.indexOf('adv_') === 0 && courseIndex.advanced) return 'advanced';
+    for (var i = 0; i < COURSE_ID_PREFIXES.length; i++) {
+      if (skillId.indexOf(COURSE_ID_PREFIXES[i] + '_') === 0) return COURSE_ID_PREFIXES[i];
+    }
+    return null;
+  }
+  function isLevelsReady(courseId) {
+    if (courseId === 'core') return true;
+    return levelState[courseId] === true;
+  }
+  function ensureLevels(courseId, cb) {
+    cb = typeof cb === 'function' ? cb : function () {};
+    if (courseId === 'core') { cb(null); return; }
+    if (!courseIndex[courseId]) { cb(new Error('unknown course ' + courseId)); return; }
+    if (levelState[courseId] === true) { cb(null); return; }
+    if (global.MathContent && typeof global.MathContent.loadLevels === 'function') {
+      global.MathContent.loadLevels(courseId, function (err) { cb(err || null); });
+    } else {
+      cb(new Error('levels loader unavailable'));
+    }
+  }
+  function ensureCourse(courseId, cb) {
+    cb = typeof cb === 'function' ? cb : function () {};
+    if (courseId === 'core') { cb(null); return; }
+    if (!courseIndex[courseId]) { cb(new Error('unknown course ' + courseId)); return; }
+    if (global.MathContent) global.MathContent.load(courseId, function (err) { cb(err || null); });
+    else cb(new Error('course loader unavailable'));
+  }
+  function getNextPlayableLevel(completed) {
+    completed = completed || {};
+    function nonOptional(u) {
+      var c = getCourse(u.courseId);
+      return !(c && c.optional);
+    }
+    var furthest = -1, pos = 0, i, j;
+    for (i = 0; i < units.length; i++) {
+      var u = units[i];
+      if (!nonOptional(u)) continue;
+      var count = levelCountOf(u);
+      for (j = 0; j < count; j++, pos++) {
+        if (completed[levelIdAt(u, j)]) furthest = pos;
+      }
+    }
+    var total = pos;
+    if (!total) return null;
+    function firstUncompleted(from, to) {
+      var p = 0;
+      for (var a = 0; a < units.length; a++) {
+        var unit = units[a];
+        if (!nonOptional(unit)) continue;
+        var n = levelCountOf(unit);
+        var segEnd = p + n;
+        if (segEnd > from && p < to) {
+          var startJ = Math.max(0, from - p);
+          var endJ = Math.min(n, to - p);
+          for (var b = startJ; b < endJ; b++) {
+            if (!completed[levelIdAt(unit, b)]) return p + b;
+          }
+        }
+        p = segEnd;
+        if (p >= to) break;
+      }
+      return -1;
+    }
+    var target = firstUncompleted(furthest + 1, total);
+    if (target === -1) target = firstUncompleted(0, total);
+    if (target === -1) target = total - 1;
+    var cursor = 0;
+    for (i = 0; i < units.length; i++) {
+      var unit = units[i];
+      if (!nonOptional(unit)) continue;
+      var n2 = levelCountOf(unit);
+      if (target < cursor + n2) {
+        var k = target - cursor;
+        var id = levelIdAt(unit, k);
+        return levelIndex[id] || {
+          id: id, title: levelTitleAt(unit, k), unitId: unit.id,
+          index: k + 1, isBoss: levelIsBossAt(unit, k)
+        };
+      }
+      cursor += n2;
+    }
+    return null;
   }
 
   global.MathCurriculum = {
@@ -242,16 +409,15 @@
     getAllLevels: getAllLevels, getLevelById: getLevelById, getUnitById: getUnitById,
     getUnitByLevelId: getUnitByLevelId, getBadgeById: getBadgeById,
     getCourse: getCourse, getCourseOfUnit: getCourseOfUnit, getCourseOfLevel: getCourseOfLevel,
-    getCourseIdOfSkill: function (skillId) { return SKILL_COURSE[skillId] || null; },
-    // 初中核心课程已随页面加载；其它课程的讲解与出题在 js/content/<id>.js，用到时再加载
+    getCourseIdOfSkill: getCourseIdOfSkill,
+    // 初中核心课程已随页面加载；其它课程的讲解/技能在 js/content/<id>.js，关卡索引在 js/content-levels/<id>.js，用到时再加载
     isCourseReady: function (courseId) {
       if (courseId === 'core') return true;
       return !!(global.MathContent && global.MathContent.isLoaded(courseId));
     },
-    ensureCourse: function (courseId, cb) {
-      if (courseId === 'core') { cb(); return; }
-      if (global.MathContent) global.MathContent.load(courseId, function () { cb(); });
-      else cb();
-    }
+    ensureCourse: ensureCourse,
+    isLevelsReady: isLevelsReady, ensureLevels: ensureLevels, registerLevels: registerLevels,
+    getNextPlayableLevel: getNextPlayableLevel,
+    getUnitLevelCount: levelCountOf, getUnitLevelId: levelIdAt, getUnitLevelTitle: levelTitleAt
   };
 })(window);

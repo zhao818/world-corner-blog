@@ -7,8 +7,10 @@
   var U = E.util;
   var COURSE_STAMPS = {"advanced":"346b1c29","alg1":"7e65dff4","alg2":"eb2eba39","algb":"f6ccac03","arith":"882c864a","bgeo":"be7870d1","g1":"9bbc9279","g2":"3c4299e1","g3":"98b5cee9","g4":"55ab83c4","g5":"0f4e7f0d","g6":"a6c67414","g7":"c6cd9088","g8":"8c85a458","gk":"d23f26cf","hgeo":"726d9f85","prealg":"6b5411d5","trig":"251e568c"};
   var VERSION = '9d49611c'; // 全部课程文件的组合指纹，由 bump-cache.js 生成
+  var LEVEL_STAMPS = {"advanced":"4f67d4d2","alg1":"d2ae5029","alg2":"1a89178e","algb":"fcb32698","arith":"a1084871","bgeo":"81d2bc5b","g1":"feb31f5b","g2":"3631b9ed","g3":"800ece28","g4":"9f7daa44","g5":"81cb2012","g6":"d5c72c61","g7":"6242d45c","g8":"6e944a2a","gk":"6c7ffaa9","hgeo":"6d252806","prealg":"69af95c1","trig":"7f7a6be5"}; // 按课程拆分后的关卡索引戳，由 bump-cache.js 生成
   var defs = Object.create(null);
   var pending = Object.create(null);
+  var pendingLevels = Object.create(null);
   var listeners = [];
   var lastInt = Object.create(null);
 
@@ -157,9 +159,31 @@
   };
 
   /* ====== registry ====== */
+  function levelsMapFromDef(def) {
+    var map = Object.create(null);
+    (def.units || []).forEach(function (u) {
+      map[u.id] = (u.levels || []).map(function (l, i) {
+        var entry = {
+          id: l.id, index: l.index || i + 1, title: l.title, icon: l.icon || (l.isBoss ? '🏆' : '📘'),
+          isBoss: !!l.isBoss, skills: Array.isArray(l.skills) ? l.skills.slice() : [],
+          questionCount: l.questionCount || (l.isBoss ? 6 : 4),
+          lesson: l.lesson ? normalizeLesson(l.lesson) : null
+        };
+        if (l.playable === false) entry.playable = false;
+        return entry;
+      });
+    });
+    return map;
+  }
   function applyToCurriculum(def) {
     var C = global.MathCurriculum;
     if (!C || typeof C.getUnitById !== 'function') return;
+    var courseId = def.id;
+    // 课程文件里带着完整关卡（含讲解），注册时顺手把该课程的地图关卡索引补全，省掉再拉一次 levels 文件
+    if (typeof C.registerLevels === 'function' && typeof C.isLevelsReady === 'function' &&
+        typeof C.getCourse === 'function' && C.getCourse(courseId) && !C.isLevelsReady(courseId)) {
+      C.registerLevels(courseId, levelsMapFromDef(def));
+    }
     (def.units || []).forEach(function (u) {
       var cu = C.getUnitById(u.id);
       if (!cu && Array.isArray(C.UNITS)) cu = C.UNITS.filter(function (item) { return item.id === u.id; })[0] || null;
@@ -208,11 +232,47 @@
     (document.head || document.body).appendChild(script);
   }
 
+  function flushLevels(courseId, err) {
+    var cbs = pendingLevels[courseId] || [];
+    delete pendingLevels[courseId];
+    cbs.forEach(function (fn) { fn(err || null); });
+  }
+
+  function levelsReady(courseId) {
+    var C = global.MathCurriculum;
+    return !!(C && typeof C.isLevelsReady === 'function' && C.isLevelsReady(courseId));
+  }
+
+  function loadLevels(courseId, cb) {
+    cb = typeof cb === 'function' ? cb : function () {};
+    var C = global.MathCurriculum;
+    if (!C || typeof C.getCourse !== 'function' || !C.getCourse(courseId)) {
+      cb(new Error('unknown course "' + courseId + '"'));
+      return;
+    }
+    if (levelsReady(courseId)) { cb(null); return; }
+    if (pendingLevels[courseId]) { pendingLevels[courseId].push(cb); return; }
+    pendingLevels[courseId] = [cb];
+    if (typeof document === 'undefined' || !document.createElement) {
+      flushLevels(courseId, new Error('loader unavailable'));
+      return;
+    }
+    var script = document.createElement('script');
+    script.src = 'js/content-levels/' + courseId + '.js?v=' + (LEVEL_STAMPS[courseId] || VERSION);
+    script.async = true;
+    script.onload = function () {
+      flushLevels(courseId, levelsReady(courseId) ? null : new Error('levels file did not register "' + courseId + '"'));
+    };
+    script.onerror = function () { flushLevels(courseId, new Error('failed to load levels "' + courseId + '"')); };
+    (document.head || document.body).appendChild(script);
+  }
+
   global.MathQuestHelpers = helpers;
   global.MathContent = {
     VERSION: VERSION,
     register: register,
     load: load,
+    loadLevels: loadLevels,
     get: function (id) { return defs[id] || null; },
     isLoaded: function (id) { return !!defs[id]; },
     onReady: function (fn) { listeners.push(fn); }

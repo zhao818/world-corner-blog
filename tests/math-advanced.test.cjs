@@ -1,20 +1,72 @@
 const {test} = require('node:test');
 const assert = require('node:assert/strict');
+const fs=require('node:fs');
+const path=require('node:path');
+const vm=require('node:vm');
 global.window=global;
-for (const file of ['html-utils','content-index','curriculum','engine','content-core','content/advanced']) {
+for (const file of ['html-utils','content-index','curriculum','engine','content-core']) {
   require('../static/math/js/'+file+'.js');
 }
-const course=MathContent.get('advanced');
-test('the advanced map preserves old IDs and registers every new skill once',()=>{
-  const indexed=MathContentIndex.courses.find(c=>c.id==='advanced');
+const indexed=MathContentIndex.courses.find(c=>c.id==='advanced');
+function lazyContext(files) {
+  const window={}, context=vm.createContext({window});
+  for (const file of files) {
+    vm.runInContext(fs.readFileSync(path.join(__dirname,'../static/math/js',file+'.js'),'utf8'),context);
+  }
+  return {window,context};
+}
+
+test('the advanced course starts as a lazy skeleton with no materialized levels',()=>{
+  const {window:w}=lazyContext(['html-utils','content-index','curriculum','engine','content-core']);
+  const C=w.MathCurriculum;
   assert.ok(indexed.optional);
   assert.equal(indexed.levelCount,68);
+  assert.equal(w.MathContent.isLoaded('advanced'),false);
+  assert.equal(C.isLevelsReady('advanced'),false);
+  assert.equal(C.getAllLevels().length,34);
+  assert.equal(indexed.units.length,14);
+  assert.ok(indexed.units.every(u=>!Array.isArray(u.levels)));
+  assert.equal(indexed.units[0].levelCount,3);
+  assert.deepEqual(indexed.units[0].levelTitles,['一段路跑得多快','把两个点拉近','这一刻有多快']);
+  for(const u of indexed.units){
+    assert.equal(u.levelCount,u.levelTitles.length);
+    assert.ok(C.getUnitByLevelId(u.id+'_l1'));
+    assert.equal(C.getUnitByLevelId(u.id+'_boss').id,u.id);
+  }
+  assert.equal(C.getCourseIdOfSkill('adv_avg_speed'),'advanced');
+});
+
+test('the lazy level index hydrates every indexed level before content arrives',()=>{
+  const {window:w,context}=lazyContext(['html-utils','content-index','curriculum','engine','content-core','content-levels/advanced']);
+  const C=w.MathCurriculum;
+  assert.equal(w.MathContent.isLoaded('advanced'),false);
+  assert.equal(C.isLevelsReady('advanced'),true);
+  assert.equal(C.getAllLevels().length,34+68);
+  assert.deepEqual(Array.from(C.getUnitById('adv_u1').levels,x=>x.id),['adv_u1_l1','adv_u1_l2','adv_u1_boss']);
+  assert.equal(C.getLevelById('adv_u1_l1').lesson,null);
+  vm.runInContext(fs.readFileSync(path.join(__dirname,'../static/math/js/content/advanced.js'),'utf8'),context);
+  assert.equal(w.MathContent.isLoaded('advanced'),true);
+  assert.ok(C.getLevelById('adv_u1_l1').lesson.intro);
+  assert.equal(C.getLevelById('adv_u1_l1').lesson.visualHtml,undefined);
+});
+
+require('../static/math/js/content-levels/advanced.js');
+require('../static/math/js/content/advanced.js');
+const course=MathContent.get('advanced');
+test('the advanced map preserves old IDs and registers every new skill once',()=>{
+  assert.ok(MathContent.isLoaded('advanced'));
+  assert.ok(MathCurriculum.isLevelsReady('advanced'));
+  assert.equal(MathCurriculum.getAllLevels().length,34+68);
   assert.equal(course.units.length,14);
   assert.deepEqual(course.units[0].levels.map(l=>l.id),['adv_u1_l1','adv_u1_l2','adv_u1_boss']);
   const ids=new Set();
   course.units.forEach((u,i)=>{
-    assert.deepEqual(indexed.units[i].levels.map(l=>l.id),u.levels.map(l=>l.id));
-    for (const level of u.levels) {
+    const skeleton=indexed.units[i], mappedUnit=MathCurriculum.getUnitById(u.id);
+    assert.equal(skeleton.levelCount,u.levels.length);
+    assert.deepEqual(skeleton.levelTitles,u.levels.map(l=>l.title));
+    assert.deepEqual(mappedUnit.levels.map(l=>l.id),u.levels.map(l=>l.id));
+    u.levels.forEach((level,j)=>{
+      assert.equal(level.id,u.id+(level.isBoss?'_boss':'_l'+(j+1)));
       const mapped=MathCurriculum.getLevelById(level.id);
       assert.ok(mapped.lesson.intro);
       assert.deepEqual(mapped.skills,level.skills);
@@ -23,7 +75,7 @@ test('the advanced map preserves old IDs and registers every new skill once',()=
         assert.ok(!ids.has(level.skills[0]));
         ids.add(level.skills[0]);
       }
-    }
+    });
     if(i) assert.deepEqual(u.levels.at(-1).skills,u.levels.slice(0,-1).flatMap(l=>l.skills));
   });
   assert.equal(ids.size,52);

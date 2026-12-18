@@ -27,12 +27,19 @@ const combined = crypto.createHash('sha256');
 for (const id of Object.keys(courseStamps).sort()) combined.update(courseStamps[id]);
 const version = combined.digest('hex').slice(0, 8);
 
+// 1b. 按课程拆分出的关卡索引文件：与课程文件分开盖章，互不拖累
+const levelDir = path.join(MATH_DIR, 'js/content-levels');
+const levelFiles = fs.existsSync(levelDir) ? fs.readdirSync(levelDir).filter((f) => f.endsWith('.js')).sort() : [];
+const levelStamps = {};
+for (const f of levelFiles) levelStamps[f.slice(0, -3)] = fileHash(path.join(levelDir, f));
+
 let core = fs.readFileSync(CORE_PATH, 'utf8');
-// 同时吃掉首跑的裸 VERSION 行和已注入的两行块，保证重复运行只有一份声明
+// 同时吃掉首跑的裸 VERSION 行和已注入的三行块，保证重复运行只有一份声明
 core = core.replace(
-  /var COURSE_STAMPS = \{[^}]*\};\s*\n\s*var VERSION = '[^']*';[^\n]*|var VERSION = '[^']*';[^\n]*/,
+  /var COURSE_STAMPS = \{[^}]*\};\r?\n\s*var VERSION = '[^']*';[^\r\n]*(?:\r?\n\s*var LEVEL_STAMPS = \{[^}]*\};[^\r\n]*)?|var VERSION = '[^']*';[^\r\n]*(?:\r?\n\s*var LEVEL_STAMPS = \{[^}]*\};[^\r\n]*)?/,
   'var COURSE_STAMPS = ' + JSON.stringify(courseStamps) + ';\n'
-  + '  var VERSION = \'' + version + '\'; // 全部课程文件的组合指纹，由 bump-cache.js 生成'
+  + '  var VERSION = \'' + version + '\'; // 全部课程文件的组合指纹，由 bump-cache.js 生成\n'
+  + '  var LEVEL_STAMPS = ' + JSON.stringify(levelStamps) + '; // 按课程拆分后的关卡索引戳，由 bump-cache.js 生成'
 );
 core = core.replace(
   /script\.src = 'js\/content\/' \+ courseId \+ '\.js\?v=' \+ VERSION;/,
@@ -70,9 +77,12 @@ fs.writeFileSync(INDEX_PATH, nextHtml, 'utf8');
 
 // 4. sw.js 预热列表必须带最终戳：无 query 的 URL 和页面请求不是同一缓存键，以前全部落空
 const sw = fs.readFileSync(SW_PATH, 'utf8');
+const levelTag = crypto.createHash('sha256');
+for (const id of Object.keys(levelStamps).sort()) levelTag.update(levelStamps[id]);
+const levelDigest = levelTag.digest('hex').slice(0, 8);
 const shellTag = digest(Buffer.from(
   shellAssets.map((rel) => fileHash(path.join(MATH_DIR, rel)))
-    .concat(outsideHashes).concat(version).join('|')
+    .concat(outsideHashes).concat(version).concat(levelDigest).join('|')
 )).slice(0, 10);
 const precached = shellAssets.map((rel) => "'" + rel + '?v=' + fileHash(path.join(MATH_DIR, rel)) + "'");
 let nextSw = sw.replace(
@@ -83,5 +93,5 @@ nextSw = nextSw.replace(/const CACHE_NAME = '[^']+';/, "const CACHE_NAME = 'wc-m
 fs.writeFileSync(SW_PATH, nextSw, 'utf8');
 
 console.log('content-core VERSION=' + version + ' · 课程 ' + courseFiles.length
-  + ' 门逐个盖章 · index.html ' + shellAssets.length + ' 个资源 · party ' + partyRels.length
-  + ' 个 · CACHE_NAME=wc-math-shell-' + shellTag);
+  + ' 门逐个盖章 · 关卡索引 ' + levelFiles.length + ' 门逐个盖章 · index.html ' + shellAssets.length
+  + ' 个资源 · party ' + partyRels.length + ' 个 · CACHE_NAME=wc-math-shell-' + shellTag);

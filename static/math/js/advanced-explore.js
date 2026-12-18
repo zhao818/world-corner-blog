@@ -183,35 +183,93 @@
 
   function bindLoaded(root, go, learn) {
     root.querySelector('[data-adv-go]').onclick=go;
-    var units = global.MathContent.get('advanced').units;
     var picker = root.querySelector('[data-adv-unit]');
     var start = root.querySelector('[data-adv-start]');
+    function contentUnits() {
+      var def = global.MathContent && typeof global.MathContent.get === 'function' && global.MathContent.get('advanced');
+      return def && Array.isArray(def.units) ? def.units : null;
+    }
+    function skeletonUnits() {
+      var C = global.MathCurriculum;
+      if (!C || !Array.isArray(C.UNITS)) return [];
+      return C.UNITS.filter(function (u) { return u.courseId === 'advanced'; }).map(function (u) {
+        var total = typeof C.getUnitLevelCount === 'function' ? C.getUnitLevelCount(u)
+          : (Array.isArray(u.levels) && u.levels.length ? u.levels.length : (Number(u.levelCount) || 0));
+        var levels = [];
+        for (var i = 0; i < total; i++) {
+          if (typeof C.getUnitLevelId === 'function' && typeof C.getUnitLevelTitle === 'function') {
+            levels.push({ id: C.getUnitLevelId(u, i), title: C.getUnitLevelTitle(u, i), isBoss: i === total - 1 });
+          } else {
+            var n = i + 1;
+            levels.push({
+              id: u.id + (n === total ? '_boss' : '_l' + n),
+              title: (u.levelTitles && u.levelTitles[i]) || u.title,
+              isBoss: n === total
+            });
+          }
+        }
+        return { id: u.id, title: u.title, levels: levels };
+      });
+    }
+    function units() { return contentUnits() || skeletonUnits(); }
+    var loadingAdvanced = false;
+    function ensureAdvanced() {
+      var C = global.MathCurriculum, MC = global.MathContent;
+      if (!C || !MC) return;
+      if (MC.isLoaded('advanced')) {
+        if (typeof C.isLevelsReady === 'function' && typeof C.ensureLevels === 'function' && !C.isLevelsReady('advanced')) {
+          C.ensureLevels('advanced', function () { refresh(); });
+        }
+        return;
+      }
+      if (loadingAdvanced) return;
+      loadingAdvanced = true;
+      C.ensureCourse('advanced', function (err) {
+        loadingAdvanced = false;
+        if (err || !MC.isLoaded('advanced')) { refresh(); return; }
+        if (typeof C.isLevelsReady === 'function' && typeof C.ensureLevels === 'function' && !C.isLevelsReady('advanced')) {
+          C.ensureLevels('advanced', function () { refresh(); });
+        } else refresh();
+      });
+    }
     function next(unit) {
+      if (!unit || !Array.isArray(unit.levels)) return null;
       var completed = global.MathStorage.get().completed;
       return unit.levels.find(function (level) { return !completed[level.id]; });
     }
     function refresh() {
-      units.forEach(function (u,i) {
+      var list = units();
+      while (picker.options.length > list.length) picker.remove(picker.options.length - 1);
+      list.forEach(function (u,i) {
         var completed = global.MathStorage.get().completed;
-        var count = u.levels.filter(function (l) { return completed[l.id]; }).length;
+        var total = u.levels ? u.levels.length : 0;
+        var count = total ? u.levels.filter(function (l) { return completed[l.id]; }).length : 0;
         var option = picker.options[i] || document.createElement('option');
         option.value = u.id;
-        option.textContent = (i+1)+' · '+u.title+' ('+count+'/'+u.levels.length+')';
+        option.textContent = (i+1)+' · '+u.title+' ('+count+'/'+total+')';
         if (!option.parentNode) picker.appendChild(option);
       });
-      var level = next(units[picker.selectedIndex]);
+      if (list.length && (picker.selectedIndex < 0 || picker.selectedIndex >= list.length)) picker.selectedIndex = 0;
+      var level = list.length ? next(list[picker.selectedIndex]) : null;
       start.textContent = level ? '开始 · '+level.title : '从头复习这个单元';
     }
     refresh();
-    picker.selectedIndex = Math.max(0,units.findIndex(next));
+    picker.selectedIndex = Math.max(0,units().findIndex(next));
     refresh();
     picker.addEventListener('change',refresh);
-    root.addEventListener('toggle',refresh);
+    root.addEventListener('toggle',function () {
+      refresh();
+      if (root.open) ensureAdvanced();
+    });
+    if (root.open) ensureAdvanced();
     start.onclick = function () {
-      var u = units[picker.selectedIndex];
+      var list = units();
+      var u = list[picker.selectedIndex] || list[0];
+      if (!u) { ensureAdvanced(); return; }
       root.open = false;
       go();
-      learn((next(u) || u.levels[0]).id);
+      var level = next(u) || (u.levels && u.levels[0]);
+      if (level) learn(level.id);
     };
     root.querySelector('[data-adv-warmup]').addEventListener('submit',function (event) {
       event.preventDefault();

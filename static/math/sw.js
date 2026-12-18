@@ -1,5 +1,5 @@
 /* 数学冒险离线缓存 Service Worker（纯本地运算题库支持断网闯关，API 走实时网络） */
-const CACHE_NAME = 'wc-math-shell-96af3e1817';
+const CACHE_NAME = 'wc-math-shell-d2ee8e7acb';
 const SHELL_CACHE = CACHE_NAME + '-atomic1';
 const PRECACHE_URLS = [
   'styles.css?v=bfdd7cf8',
@@ -9,26 +9,26 @@ const PRECACHE_URLS = [
   'js/sound.js?v=a1f4db8d',
   'js/study-membership.js?v=f77b6d02',
   'js/storage.js?v=12d025c6',
-  'js/content-index.js?v=45278cea',
-  'js/curriculum.js?v=955f0cb4',
-  'js/rewards.js?v=2c4786b3',
+  'js/content-index.js?v=d062cfee',
+  'js/curriculum.js?v=f62999fa',
+  'js/rewards.js?v=c746aae5',
   'js/league.js?v=c3a2f564',
   'js/world.js?v=3bcb5587',
   'js/html-utils.js?v=06e1edb7',
   'js/map3d.js?v=3c83601c',
   'js/map2d.js?v=a453088a',
   'js/engine.js?v=abfdcc07',
-  'js/content-core.js?v=77e5a110',
-  'js/advanced-explore.js?v=d5d97c4b',
+  'js/content-core.js?v=85cda370',
+  'js/advanced-explore.js?v=07eca000',
   'js/vendor/katex-0.19.1.min.js?v=fa140498',
   'js/scratchpad.js?v=f7d809fa',
-  'js/placement.js?v=ead484b0',
+  'js/placement.js?v=470a8ba5',
   'js/sandbox-anim.js?v=c06cf993',
   'js/tutor.js?v=b61621d4',
   'js/party/scoring.js?v=99dd0baa',
   'js/party/costumes.js?v=d317ac8c',
   'js/small-bundle.js?v=ff1170f3',
-  'js/app.js?v=09345be2',
+  'js/app.js?v=0e8d2193',
   'js/push-reminder.js?v=d041a338'
 ];
 
@@ -99,16 +99,34 @@ async function migrateCurrentCourses(target, html) {
   const assets = exactShellAssets(await html.text());
   const core = assets.find(url => new URL(url).pathname === MATH_PATH + 'js/content-core.js');
   const source = await target.match(core);
-  const stamps = JSON.parse(/\bvar COURSE_STAMPS\s*=\s*(\{[^;\r\n]+\})\s*;/.exec(await source.text())?.[1] || '{}');
+  const body = await source.text();
+  const stamps = name => JSON.parse(new RegExp('\\bvar ' + name + '\\s*=\\s*(\\{[^;\\r\\n]+\\})\\s*;').exec(body)?.[1] || '{}');
+  const courses = stamps('COURSE_STAMPS'), levels = stamps('LEVEL_STAMPS');
   const legacy = (await caches.keys()).filter(k => k.startsWith('wc-math-shell-') && k !== SHELL_CACHE).reverse();
-  for (const [id, stamp] of Object.entries(stamps)) {
-    if (!/^[a-z][a-z0-9]*$/.test(id) || !/^[a-f0-9]{8}$/.test(stamp)) continue;
-    const url = new URL('js/content/' + id + '.js?v=' + stamp, SHELL_URL);
+  const usable = response => response?.ok && /(?:java|ecma)script/i.test(response.headers.get('content-type') || '');
+  async function adopt(url, required = false) {
+    if (usable(await target.match(url))) return true;
     for (const name of legacy) {
       const response = await (await caches.open(name)).match(url);
-      if (!response?.ok || !/(?:java|ecma)script/i.test(response.headers.get('content-type') || '')) continue;
+      if (!usable(response)) continue;
       await target.put(url, response);
-      break;
+      return true;
+    }
+    if (!required) return false;
+    const response = await fetch(new Request(url, {cache:'reload'}));
+    if (!usable(response)) throw new Error('Previously cached course could not be migrated');
+    await target.put(url, response);
+    return true;
+  }
+  const pathFor = (folder, id, stamp) => new URL('js/' + folder + '/' + id + '.js?v=' + stamp, SHELL_URL);
+  for (const [id, stamp] of Object.entries(courses)) {
+    if (!/^[a-z][a-z0-9]*$/.test(id) || !/^[a-f0-9]{8}$/.test(stamp)) continue;
+    const cached = await adopt(pathFor('content', id, stamp));
+    const level = levels[id];
+    // Old releases stored all level lists in the shell. Preserve offline access
+    // for previously downloaded courses; do not fetch every course on first install.
+    if (/^[a-f0-9]{8}$/.test(level || '')) {
+      await adopt(pathFor('content-levels', id, level), cached);
     }
   }
 }

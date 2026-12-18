@@ -128,20 +128,31 @@
   function getNextPlayableLevel() {
     var C = global.MathCurriculum;
     var st = Storage.get();
-    var all = C.getAllLevels().filter(function (level) {
-      var course = C.getCourseOfLevel(level.id);
-      return !course || !course.optional;
-    });
-    var furthest = -1;
-    var i;
-    for (i = 0; i < all.length; i++) if (st.completed[all[i].id]) furthest = i;
-    for (i = furthest + 1; i < all.length; i++) if (!st.completed[all[i].id]) return all[i];
-    for (i = 0; i < all.length; i++) if (!st.completed[all[i].id]) return all[i];
-    return all[all.length - 1];
+    if (typeof C.getNextPlayableLevel === 'function') {
+      var pick = C.getNextPlayableLevel(st.completed);
+      if (pick) return C.getLevelById(pick.id) || pick;
+    }
+    var all = C.getAllLevels();
+    return all[all.length - 1] || null;
   }
 
   function unitsOfCourse(courseId) {
     return global.MathCurriculum.UNITS.filter(function (u) { return u.courseId === courseId; });
+  }
+
+  function unitLevelStats(u, completed) {
+    if (Array.isArray(u.levels) && u.levels.length) {
+      return {
+        total: u.levels.length,
+        done: u.levels.filter(function (l) { return !!completed[l.id]; }).length
+      };
+    }
+    var total = Number(u.levelCount) || 0;
+    var done = 0;
+    for (var i = 1; i <= total; i++) {
+      if (completed[u.id + (i === total ? '_boss' : '_l' + i)]) done++;
+    }
+    return { total: total, done: done };
   }
 
   /* ====== 课程选择条：按可汗目录顺序切换不同课程的世界地图 ====== */
@@ -179,14 +190,18 @@
     var rail = $('course-rail');
     if (!rail) return;
     rail.innerHTML = C.COURSES.filter(function (c) { return !c.optional || c.id === activeId; }).map(function (course) {
-      var levels = unitsOfCourse(course.id).reduce(function (a, u) { return a.concat(u.levels); }, []);
-      var done = levels.filter(function (l) { return !!st.completed[l.id]; }).length;
-      var cls = 'course-chip' + (course.id === activeId ? ' active' : '') + (levels.length && done === levels.length ? ' done' : '');
+      var stats = unitsOfCourse(course.id).reduce(function (acc, u) {
+        var s = unitLevelStats(u, st.completed);
+        acc.done += s.done; acc.total += s.total;
+        return acc;
+      }, { done: 0, total: 0 });
+      var done = stats.done, total = stats.total;
+      var cls = 'course-chip' + (course.id === activeId ? ' active' : '') + (total && done === total ? ' done' : '');
       // 初中核心的全名太长，会占掉小半个屏幕；年级信息挪到第二行
       var core = course.id === 'core';
       return '<button type="button" class="' + cls + '" data-course="' + course.id + '" aria-pressed="' + (course.id === activeId ? 'true' : 'false') + '">' +
         '<span class="course-chip-name">' + escapeHtml(core ? '初中核心' : course.title) + '</span>' +
-        '<span class="course-chip-meta">' + (core ? '六至八年级 · ' : '') + done + '/' + levels.length + ' 关</span></button>';
+        '<span class="course-chip-meta">' + (core ? '六至八年级 · ' : '') + done + '/' + total + ' 关</span></button>';
     }).join('') +
       '<button type="button" class="course-chip more" data-course="__more"><span class="course-chip-name">🗺️ 更多课程规划中</span><span class="course-chip-meta">看大纲</span></button>';
     rail.querySelectorAll('[data-course]').forEach(function (btn) {
@@ -279,14 +294,40 @@
     var course = C.getCourse(courseId);
     $('tab-map').classList.toggle('advanced-map', courseId==='advanced');
     var courseUnits = unitsOfCourse(courseId);
+    renderCourseRail(courseId);
+    var seq = (renderMapTab._seq = (renderMapTab._seq || 0) + 1);
+    // 除 core 外，关卡明细在按需加载的 js/content-levels/<id>.js 里；只加载当前激活课程
+    if (!C.isLevelsReady(courseId)) {
+      var stageEl = $('hero-stage-badge');
+      if (stageEl) stageEl.textContent = '正在加载课程地图…';
+      var nextTitleEl = $('hero-next-title');
+      if (nextTitleEl) nextTitleEl.textContent = '正在加载「' + (course ? course.title : courseId) + '」…';
+      var nextSubEl = $('hero-next-sub');
+      if (nextSubEl) nextSubEl.textContent = '首次进入该课程需要加载关卡索引';
+      var loadCta = $('btn-continue-play');
+      if (loadCta) { loadCta.textContent = '加载中…'; loadCta.onclick = null; }
+      C.ensureLevels(courseId, function (err) {
+        if (renderMapTab._seq !== seq) return;
+        if (err || !C.isLevelsReady(courseId)) {
+          showToast('课程地图加载失败，请检查网络后重试');
+          if (nextTitleEl) nextTitleEl.textContent = '课程地图加载失败，请检查网络后重试';
+          if (loadCta) {
+              loadCta.textContent = '点击重试 →';
+              loadCta.onclick = function () {
+                if (renderMapTab._seq === seq) renderMapTab();
+              };
+            }
+          return;
+        }
+        renderMapTab();
+      });
+      return;
+    }
     var allLevels = courseUnits.reduce(function (a,u) { return a.concat(u.levels); },[]);
     var clearedCount = allLevels.filter(function (l) { return !!st.completed[l.id]; }).length;
     var nextLevel = allLevels.some(function (l) { return l.id === recommendation.id; }) ? recommendation
       : (allLevels.find(function (l) { return !st.completed[l.id]; }) || allLevels[allLevels.length-1] || recommendation);
     var nextUnit = C.getUnitByLevelId(nextLevel.id);
-    // 地图只需要索引数据；讲解与出题技能在后台按需加载，进入关卡时会再确认一次
-    if (!C.isCourseReady(courseId)) C.ensureCourse(courseId, function () {});
-    renderCourseRail(courseId);
 
     // 段位与联赛状态
     var rankInfo = W.getRankInfo(st.xp);
@@ -566,11 +607,10 @@
     var st = Storage.get();
     var currentIdx = meta && typeof meta.currentIndex === 'number' ? meta.currentIndex : -1;
     list.innerHTML = units.map(function (u, idx) {
-      var done = (u.levels || []).filter(function (l) { return !!st.completed[l.id]; }).length;
-      var total = (u.levels || []).length;
+      var stats = unitLevelStats(u, st.completed);
       return '<button type="button" class="map3d-layer-item' + (idx === currentIdx ? ' is-current' : '') + '" data-layer-unit="' + escapeHtml(u.id) + '">' +
         '<span>第 ' + (idx + 1) + ' 层 · ' + escapeHtml(u.title) + '</span>' +
-        '<span class="map3d-layer-meta">' + done + '/' + total + ' 关</span>' +
+        '<span class="map3d-layer-meta">' + stats.done + '/' + stats.total + ' 关</span>' +
       '</button>';
     }).join('');
     list.querySelectorAll('[data-layer-unit]').forEach(function (btn) {
@@ -676,11 +716,18 @@
     $('modal-backdrop').hidden = true;
   }
 
-  function openUnitGuideModal(unitId) {
+  function openUnitGuideModal(unitId, retried) {
     var unit = global.MathCurriculum.getUnitById(unitId);
     if (!unit) return;
     if (!global.MathCurriculum.isCourseReady(unit.courseId)) {
-      global.MathCurriculum.ensureCourse(unit.courseId, function () { openUnitGuideModal(unitId); });
+      if (retried) { showToast('课程内容加载失败，请检查网络后再试'); return; }
+      global.MathCurriculum.ensureCourse(unit.courseId, function (err) {
+        if (err || !global.MathCurriculum.isCourseReady(unit.courseId)) {
+          showToast('课程内容加载失败，请检查网络后再试');
+          return;
+        }
+        openUnitGuideModal(unitId, true);
+      });
       return;
     }
     var html = '<p style="margin-top:0;color:#64748b;font-size:13px;">对应可汗课程：<strong>' + escapeHtml(unit.khanRef) + '</strong></p>';
@@ -692,8 +739,8 @@
         '</div>';
     });
     if (unit.courseId==='advanced') {
-      var boss=unit.levels.find(l=>l.isBoss);
-      if(boss)html+='<div class="guide-block"><h4>🏆 '+escapeHtml(boss.title)+'</h4><p>综合挑战 · '+boss.questionCount+' 题。'+escapeHtml(boss.lesson.intro)+'</p></div>';
+      var boss=(unit.levels||[]).find(l=>l.isBoss);
+      if(boss)html+='<div class="guide-block"><h4>🏆 '+escapeHtml(boss.title)+'</h4><p>综合挑战 · '+boss.questionCount+' 题。'+escapeHtml(boss.lesson && boss.lesson.intro || '')+'</p></div>';
     }
     if (unit.khanUrl) {
       html +=
@@ -1018,6 +1065,30 @@
 
   /* ===== 学习会员：独立于 XP，按学习证据免费解锁 ===== */
   var study = global.MathStudyMembership;
+  function ensureCoursesLevels(ids, done) {
+    var C = global.MathCurriculum;
+    var left = ids.filter(function (id) { return id && C.getCourse(id) && !C.isLevelsReady(id); });
+    if (!left.length || typeof C.ensureLevels !== 'function') { done(true); return; }
+    var pending = left.length, ok = true;
+    left.forEach(function (id) {
+      C.ensureLevels(id, function (err) {
+        if (err || !C.isLevelsReady(id)) ok = false;
+        if (--pending === 0) done(ok);
+      });
+    });
+  }
+  function studyRequiredCourses(st) {
+    var C = global.MathCurriculum, ids = new Set(), data = st.studyMembership;
+    if (data.plan && data.plan.unit) {
+      var u = C.getUnitById(data.plan.unit);
+      if (u) ids.add(u.courseId);
+    }
+    Object.keys(data.skills || {}).forEach(function (skill) {
+      var cid = C.getCourseIdOfSkill(skill);
+      if (cid) ids.add(cid);
+    });
+    return Array.from(ids);
+  }
   function updateStudyChoices(source) {
     var C = global.MathCurriculum, p = Storage.get().studyMembership.plan;
     var course = $('study-course'), unit = $('study-unit'), level = $('study-level');
@@ -1033,20 +1104,33 @@
       $('study-view').value = p ? p.view : 'quest';
     }
     if (source !== 'unit') {
-      fill(unit,C.UNITS.filter(function (u) { return u.courseId === course.value && u.levels.length; })
+      fill(unit,C.UNITS.filter(function (u) { return u.courseId === course.value && (u.levels.length || Number(u.levelCount) > 0); })
         .map(function (u) { return [u.id,u.title]; }), !source && chosen && chosen.id);
     }
     var actual = C.getUnitById(unit.value);
-    fill(level,[['','整章 · 优先练薄弱处']].concat(actual ? actual.levels.filter(function (l) { return !l.isBoss; })
-      .map(function (l) { return [l.id,l.title]; }) : []), !source && p && p.level);
+    var picked = !source && p && p.level;
+    function fillLevels() {
+      fill(level,[['','整章 · 优先练薄弱处']].concat(actual ? (actual.levels || []).filter(function (l) { return !l.isBoss; })
+        .map(function (l) { return [l.id,l.title]; }) : []), picked);
+    }
+    if (actual && !C.isLevelsReady(actual.courseId) && typeof C.ensureLevels === 'function') {
+      var expectCourse = course.value, expectUnit = unit.value;
+      fillLevels();
+      C.ensureLevels(actual.courseId, function (err) {
+        if (err || !C.isLevelsReady(actual.courseId)) return;
+        if ($('study-course').value !== expectCourse || $('study-unit').value !== expectUnit) return;
+        fillLevels();
+      });
+    } else fillLevels();
   }
   function challengeStudyTopics(st) {
     var list = [], used = new Set();
     global.MathCurriculum.UNITS.forEach(function (u) {
       if (list.length >= 4) return;
-      for (var i = 0; i < u.levels.length; i++) {
-        var l = u.levels[i];
-        var skill = l.skills.find(function (s) {
+      var levels = u.levels || [];
+      for (var i = 0; i < levels.length; i++) {
+        var l = levels[i];
+        var skill = (l.skills || []).find(function (s) {
           var v = st.studyMembership.skills[s];
           return !used.has(s) && v && v.answers.length >= 2;
         });
@@ -1059,7 +1143,7 @@
     var p = st.studyMembership.plan, C = global.MathCurriculum;
     var u = p && C.getUnitById(p.unit);
     if (!u) return null;
-    var l = p.level && u.levels.find(function (v) { return v.id === p.level && !v.isBoss; });
+    var l = p.level && (u.levels || []).find(function (v) { return v.id === p.level && !v.isBoss; });
     var today = Storage.todayStr(), dayNumber = study.routeDay(p.since || today,today);
     return {p:p, unit:u, key:l ? 'l_'+l.id : 'u_'+u.id, dayNumber:dayNumber,
       items:study.practiceSteps(st.studyMembership,u,l,today,dayNumber)};
@@ -1125,9 +1209,14 @@
     try {
       var courses = Array.from(new Set(topics.map(function (t) { return C.getCourseIdOfSkill(t.skill); })));
       for (var cid of courses) {
-        if (cid && !C.isCourseReady(cid)) {
+        if (!cid) continue;
+        if (!C.isCourseReady(cid)) {
           await new Promise(function (resolve) { C.ensureCourse(cid,resolve); });
           if (!C.isCourseReady(cid)) throw new Error('课程未加载');
+        }
+        if (!C.isLevelsReady(cid)) {
+          await new Promise(function (resolve) { C.ensureLevels(cid,resolve); });
+          if (!C.isLevelsReady(cid)) throw new Error('关卡未加载');
         }
       }
       if (activeTab !== 'profile' || !$('play-overlay').hidden) return;
@@ -1239,6 +1328,19 @@
 
   function renderProfileTab() {
     var st = Storage.get();
+    if (study && study.summary(st.studyMembership).unlocked) {
+      var needed = studyRequiredCourses(st).filter(function (id) { return !global.MathCurriculum.isLevelsReady(id); }).sort();
+      if (needed.length) {
+        var key = needed.join(',');
+        if (renderProfileTab.pendingKey !== key) {
+          renderProfileTab.pendingKey = key;
+          ensureCoursesLevels(needed, function (ok) {
+            if (renderProfileTab.pendingKey === key) renderProfileTab.pendingKey = '';
+            if (ok && activeTab === 'profile') renderProfileTab();
+          });
+        }
+      }
+    }
     renderProfileProgress(st);
     renderCorruptSaveNotice();
     $('toggle-sound').checked = !!st.settings.sound;
@@ -1647,21 +1749,37 @@
     $('play-progress-fill').style.width = Math.round((done / total) * 100) + '%';
   }
 
-  function startLevel(levelId) {
+  function startLevel(levelId, retried) {
     var C = global.MathCurriculum;
     var E = global.MathEngine;
     var st = Storage.get();
-    var level = C.getLevelById(levelId);
     var unit = C.getUnitByLevelId(levelId);
-    if (!level) return;
+    if (!unit) return;
+    var level = C.getLevelById(levelId);
 
-    // 新课程的讲解与出题技能在独立的课程文件里，首次进入时先加载
-    if (!C.isCourseReady(unit.courseId)) {
+    // 课程正文与关卡索引分别按需加载（core 随首屏就绪）
+    if (!C.isCourseReady(unit.courseId) || !C.isLevelsReady(unit.courseId) || !level) {
+      if (retried) { showToast('课程加载失败，请检查网络后再试'); return; }
       showToast('正在加载课程内容…');
-      C.ensureCourse(unit.courseId, function () {
-        if (C.isCourseReady(unit.courseId)) startLevel(levelId);
-        else showToast('课程加载失败，请检查网络后再试');
-      });
+      var finish = function () {
+        if (C.isCourseReady(unit.courseId) && C.isLevelsReady(unit.courseId) && C.getLevelById(levelId)) {
+          startLevel(levelId, true);
+        } else {
+          showToast('课程加载失败，请检查网络后再试');
+        }
+      };
+      if (!C.isCourseReady(unit.courseId)) {
+        C.ensureCourse(unit.courseId, function (err) {
+          if (err || !C.isCourseReady(unit.courseId)) {
+            showToast('课程加载失败，请检查网络后再试');
+            return;
+          }
+          if (!C.isLevelsReady(unit.courseId) && typeof C.ensureLevels === 'function') C.ensureLevels(unit.courseId, finish);
+          else finish();
+        });
+      } else {
+        C.ensureLevels(unit.courseId, finish);
+      }
       return;
     }
 
@@ -1745,13 +1863,22 @@
     var pendingCourse = null;
     mistakes.slice(0, 5).forEach(function (m) {
       var cid = global.MathCurriculum.getCourseIdOfSkill(m.skillId);
-      if (cid && !pendingCourse && !global.MathCurriculum.isCourseReady(cid)) pendingCourse = cid;
+      if (cid && !pendingCourse && (!global.MathCurriculum.isCourseReady(cid) || !global.MathCurriculum.isLevelsReady(cid))) pendingCourse = cid;
     });
     startReviewSession._tries = (startReviewSession._tries || 0) + 1;
     if (pendingCourse) {
       if (startReviewSession._tries > 6) { showToast('课程加载失败，请检查网络后再试'); return; }
       showToast('正在加载错题所属课程…');
-      global.MathCurriculum.ensureCourse(pendingCourse, function () { startReviewSession(); });
+      var C = global.MathCurriculum;
+      if (!C.isCourseReady(pendingCourse)) {
+        C.ensureCourse(pendingCourse, function (err) {
+          if (!err && C.isCourseReady(pendingCourse) && !C.isLevelsReady(pendingCourse) && typeof C.ensureLevels === 'function') {
+            C.ensureLevels(pendingCourse, function () { startReviewSession(); });
+          } else startReviewSession();
+        });
+      } else {
+        C.ensureLevels(pendingCourse, function () { startReviewSession(); });
+      }
       return;
     }
     startReviewSession._tries = 0;
@@ -2718,6 +2845,7 @@
             var summary = advanced.querySelector('summary');
             if (summary) summary.focus({preventScroll:true});
             advanced.scrollIntoView({block:'start'});
+            advanced.dispatchEvent(new Event('toggle'));
           } : null,
           onJumpLevel: function (levelId) {
             var unit = global.MathCurriculum.getUnitByLevelId(levelId);

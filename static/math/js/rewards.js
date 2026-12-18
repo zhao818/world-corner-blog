@@ -9,22 +9,45 @@
     { id:'nova', palette:'nova', icon:'✨', name:'代数星辉', desc:'完成初中数学基础及代数 I 的全部 5 场单元试炼', unitIds:legacyIds }
   ];
 
+  function levelCount(u) {
+    if (Array.isArray(u.levels) && u.levels.length) return u.levels.length;
+    return Number(u.levelCount) > 0 ? Number(u.levelCount) : 0;
+  }
+  function levelIdAt(u, i) {
+    if (Array.isArray(u.levels) && u.levels[i]) return u.levels[i].id;
+    var n = i + 1;
+    return u.id + (n === levelCount(u) ? '_boss' : '_l' + n);
+  }
+  function levelIsBossAt(u, i) {
+    if (Array.isArray(u.levels) && u.levels[i]) return !!u.levels[i].isBoss;
+    return i === levelCount(u) - 1;
+  }
+
   function liveUnits() {
     return C.UNITS.filter(function (u) {
-      return u && (!u.status || u.status === 'live') && u.playable !== false &&
-        Array.isArray(u.levels) && u.levels.some(function (l) { return l && l.playable !== false; });
+      if (!u || (u.status && u.status !== 'live') || u.playable === false) return false;
+      if (Array.isArray(u.levels) && u.levels.length) return u.levels.some(function (l) { return l && l.playable !== false; });
+      return Number(u.levelCount) > 0;
     });
   }
 
   function cleared(st, u) {
+    if (!u) return false;
     // Preserve existing unlocks even for older archives which only contain the badge.
     if (legacyIds.indexOf(u.id) !== -1 && st.badges.indexOf(u.badgeId) !== -1) return true;
-    var playable = u.levels.filter(function (l) { return l && l.playable !== false; });
-    var bosses = playable.filter(function (l) { return l.isBoss; });
-    return (bosses.length ? bosses : playable).every(function (l) {
-      var record = st.completed[l.id];
-      return record && Number(record.stars) >= 1;
-    });
+    if (Array.isArray(u.levels) && u.levels.length) {
+      var playable = u.levels.filter(function (l) { return l && l.playable !== false; });
+      var bosses = playable.filter(function (l) { return l.isBoss; });
+      return (bosses.length ? bosses : playable).every(function (l) {
+        var record = st.completed[l.id];
+        return record && Number(record.stars) >= 1;
+      });
+    }
+    // 关卡索引还没加载时按契约推导：每单元最后一关是 BOSS。
+    var total = levelCount(u);
+    if (!total) return false;
+    var record = st.completed[levelIdAt(u, total - 1)];
+    return !!(record && Number(record.stars) >= 1);
   }
 
   var paths = [
@@ -42,21 +65,35 @@
     }).filter(function(p){return p.unitIds.every(function(id){return ids.has(id);});});
   }
   function achievements(st,units) {
-    var levels=units.flatMap(function(u){return u.levels;});
-    var perfect=levels.filter(function(l){return st.completed[l.id] && st.completed[l.id].perfect;});
+    var totalLevels=0, perfectCount=0, perfectBossCount=0, advancedTotal=0, allDone=true, advancedDone=true;
+    units.forEach(function (u) {
+      var count=levelCount(u);
+      var isAdv=typeof u.id==='string' && u.id.indexOf('adv_u')===0;
+      for (var i=0;i<count;i++) {
+        var id=levelIdAt(u,i), record=st.completed[id], boss=levelIsBossAt(u,i);
+        totalLevels++;
+        if (isAdv) advancedTotal++;
+        if (record && record.perfect) {
+          perfectCount++;
+          if (boss) perfectBossCount++;
+        }
+        if (!(record && record.stars>=1)) {
+          allDone=false;
+          if (isAdv) advancedDone=false;
+        }
+      }
+    });
     var byId=new Map(units.map(function(u){return [u.id,u];}));
     var rewards=pathRewards(units).map(function(p){
       return {id:'master_'+p.palette,name:p.title,icon:p.icon,desc:p.desc,
         unlocked:p.unitIds.every(function(id){return cleared(st,byId.get(id));})};
     });
-    var advanced=levels.filter(function(l){return l.unitId && l.unitId.startsWith('adv_u');});
-    function all(list){return list.length>0 && list.every(function(l){return st.completed[l.id] && st.completed[l.id].stars>=1;});}
     function add(id,icon,name,desc,unlocked){rewards.push({id:id,icon:icon,name:name,desc:desc,unlocked:unlocked});}
-    add('perfect_ten','💯','满分达人','10 个不同关卡获得满分',perfect.length>=10);
+    add('perfect_ten','💯','满分达人','10 个不同关卡获得满分',perfectCount>=10);
     add('steady_week','🔥','七日学者','连续学习达到 7 天',Math.max(st.streak||0,st.bestStreak||0)>=7);
-    add('clean_boss','🎯','零失误挑战者','5 个不同单元试炼满分通过',perfect.filter(function(l){return l.isBoss;}).length>=5);
-    if(advanced.length) add('advanced_graduate','🎓','大学数学毕业生','完成进阶探索全部 '+advanced.length+' 关',all(advanced));
-    add('all_round','👑','数学全能王','完成全部 '+levels.length+' 关，含进阶探索',all(levels));
+    add('clean_boss','🎯','零失误挑战者','5 个不同单元试炼满分通过',perfectBossCount>=5);
+    if(advancedTotal) add('advanced_graduate','🎓','大学数学毕业生','完成进阶探索全部 '+advancedTotal+' 关',advancedDone);
+    add('all_round','👑','数学全能王','完成全部 '+totalLevels+' 关，含进阶探索',totalLevels>0 && allDone);
     return rewards;
   }
 

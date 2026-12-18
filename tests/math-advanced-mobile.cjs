@@ -38,6 +38,7 @@ async function run(){
     const summary=p.locator('#advanced-explore-entry summary');
     const picker=p.locator('[data-adv-unit]');
     await summary.tap();
+    await p.waitForFunction(()=>window.MathContent&&MathContent.isLoaded('advanced')&&MathCurriculum.isLevelsReady('advanced'));
     const report=await p.evaluate(async(checkAudio)=>{
       let count=0, clips=0, wrong=[], visuals=[];
       const ctx=new OfflineAudioContext(1,1,22050);

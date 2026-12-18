@@ -192,6 +192,23 @@
     var body=document.getElementById('modal-body');
     if (!backdrop || !title || !body) return;
     var E=global.MathEngine, C=global.MathCurriculum;
+    if (!opts._advancedSettled && C && typeof C.getCourse==='function' && C.getCourse('advanced') &&
+        typeof C.isCourseReady==='function' && !C.isCourseReady('advanced')) {
+      var next=Object.assign({},opts,{_advancedSettled:true});
+      title.textContent='🧭 3 分钟定级测';
+      body.innerHTML='<div class="placement-card"><div class="placement-tag">自适应摸底 · 最多 8 题</div><p class="placement-prompt">正在准备定级题目…</p></div>';
+      backdrop.hidden=false;
+      var settled=false;
+      C.ensureCourse('advanced',function(err){
+        if(settled) return;
+        settled=true;
+        if(!err && C.isCourseReady('advanced') && typeof C.isLevelsReady==='function' &&
+            !C.isLevelsReady('advanced') && typeof C.ensureLevels==='function'){
+          C.ensureLevels('advanced',function(){ open(next); });
+        }else open(next);
+      });
+      return;
+    }
     var course=global.MathContent && global.MathContent.get('advanced');
     var test;
     function show(heading,html) {
