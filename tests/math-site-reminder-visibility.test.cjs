@@ -4,9 +4,10 @@ const fs = require('node:fs');
 
 const src = fs.readFileSync('static/js/site-reminder.js', 'utf8');
 
-test('403（未登录/非白名单）时隐藏浮窗，而不是显示“还没上线”', () => {
-  assert.match(src, /r\.status === 403/, 'api() 需把状态码交给调用方判定');
-  assert.match(src, /wrap\.remove\(\)/, '403 分支必须把浮窗摘掉');
+test('403（未登录/非白名单）显示授权提示，而不是把浮窗整块摘掉', () => {
+  assert.match(src, /登录状态已失效或当前账号未获授权/, 'forbidden 需映射为可见的授权提示文案');
+  assert.doesNotMatch(src, /wrap\.remove\(\)/, '不得静默移除浮窗：未登录访客也要能看到订阅入口');
+  assert.match(src, /failureText/, '错误码需经 failureText 统一映射为中文提示');
 });
 
 test('其他故障（网络/503）仍保留可见的降级文案', () => {
