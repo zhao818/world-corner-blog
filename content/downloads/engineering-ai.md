@@ -11,11 +11,11 @@ comments: false
 
 **工程协作台是「世界一隅」面向土建和市政项目推出的 Windows 本地多智能体工作台。** 输入一个工程目标，把任务拆成几步，让不同助手分工处理、独立复核，最后由负责人审核归档。
 
-<p><strong><a href="https://github.com/zhao818/world-corner-blog/releases/download/engineering-ai-v0.9.6/EngineeringAIWorkbench-v0.9.6-Windows-Portable.zip" download>下载 Windows 便携版（V0.9.6）</a></strong></p>
+<p><strong><a href="https://github.com/zhao818/world-corner-blog/releases/download/engineering-ai-v0.9.8/EngineeringAIWorkbench-v0.9.8-Windows-Portable.zip" download>下载 Windows 便携版（V0.9.8）</a></strong></p>
 
-版本 0.9.6 · 29.06 MiB · Windows 10/11（64 位），解压后直接运行 `工程协作台.exe`。本地点表试算、离线演练和任务归档不需要联网。程序未做商业代码签名，Windows 可能提示「未知发布者」；请先核对来源与下方校验值，并将完整目录解压到稳定可写路径后使用。
+版本 0.9.8 · 29.04 MiB · Windows 10/11（64 位），解压后直接运行 `工程协作台.exe`。本地点表试算、离线演练和任务归档不需要联网。程序未做商业代码签名，Windows 可能提示「未知发布者」；请先核对来源与下方校验值，并将完整目录解压到稳定可写路径后使用。
 
-<details><summary>便携包 SHA-256</summary><code>bee735e24118dcaad30dd977009f752730305d861add6df46de0ec4e36a6420b</code></details>
+<details><summary>便携包 SHA-256</summary><code>d6ed3308ac07756f4914b9ff6716ebfd458977726d7dc796eb798ddf77419b98</code></details>
 
 
 ### 协作功能
@@ -30,6 +30,12 @@ comments: false
 道路标高复核是首批可体验场景之一。准备 UTF-8 CSV（最简表头 `编号,X,Y,H`），也可以加上 DWG/DXF 副本核对；当前版本可生成 Excel 对照表、复核用 DXF 与文本报告。首次打开可用四步向导走完这个样例，也可以用离线演练体验派单、复核和归档。
 
 后续优先验证道路与排水施工复核，再评估把这套协作流程用于工程量复核、签证整理和验收资料核对。这些是后续方向，不是 V0.4.0 已有的专项功能。
+
+### V0.9.8 更新（2026-12-19）
+- 步骤对话、模型交接与派单前的材料检查补齐到可用：材料需求分「待确认 / 需要登记原始材料 / 无需登记原始材料」；追问和交接都先预览、确认后才发送，回答只写回对话记录。
+- 新增桌面接管、跳转总控对齐计划并导入、重规划后续步骤；点「开始 / 继续」前会提醒缺资料或可能空跑。
+- 外部回执通道可识别联审仓里 `reviews/<计划编号>/replies/<成员>-<步骤>.md` 形式的回执，认不出时会列出文件和命名要求。
+- 修复目标超过 800 字时规划必然失败、导入与重规划丢失材料需求、桌面接管无法录入人工回执。0.9.7 为内部构建，未对外发布。
 
 ### V0.9.6 更新（2026-12-19）
 - 步骤对话可以记录问题、回答，以及经确认发出的模型交接。回执不代表审批。
