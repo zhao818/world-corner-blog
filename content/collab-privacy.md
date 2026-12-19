@@ -82,7 +82,7 @@ Google 的有限使用要求规定，从 Google API 获得的数据只能用于�
 
 ## 9. 联系我们
 
-对本政策有疑问，或需要就你的数据提出请求，请通过 [GitHub Issues](https://github.com/zhao818/world-corner-blog/issues) 联系我们。我们会在合理期限内答复。
+对本政策有疑问，或需要就你的数据提出请求，请发送邮件至 [tianbingzhao1@gmail.com](mailto:tianbingzhao1@gmail.com)，或通过 [GitHub Issues](https://github.com/zhao818/world-corner-blog/issues) 联系我们。我们会在合理期限内答复。
 
 ## English summary
 
@@ -95,4 +95,4 @@ This policy explains how 协作平台 (Collaboration Platform; program name 工�
 - **External recipients, as verified.** A local model (for example Ollama) keeps data on your device. The DeepSeek Open Platform API states in its privacy policy (Chapter 7, item 2) that, unless otherwise agreed in writing, inputs and outputs submitted through the platform may be used to develop, train, evaluate, and improve its models after security processing and de-identification, so content sent to it **may be used for model training**. Desktop agent command-line tools (for example Antigravity, 智谱 ZCode, Codex CLI, Qoder) forward content to their own model providers under their own terms; we have not verified each of their training policies. Bridge data is written only to your own private GitHub repository. We state verified facts and make no promises on behalf of third-party services. The current version of the app asks you to confirm the recipients before each round but does not automatically block such transfers.
 - **Limited Use.** The app's use of Google API data is limited to the user-facing features: storing receipts, tracking progress, and, after your confirmation for each round, passing context to the member you chose. It is not otherwise transferred to third parties and is not used for advertising, resale, or credit assessment, and Google APIs are never used to create non-consensual intimate imagery (AI NCII) or for any such purpose. The app's use of Google APIs and any information received from them adheres to the [Google API Services User Data Policy, including the Limited Use requirements](https://developers.google.com/terms/api-services-user-data-policy#limited-use).
 - **Your rights.** Revoke access at any time at [https://myaccount.google.com/connections](https://myaccount.google.com/connections), and delete data by deleting the files in Drive or on your computer.
-- **Contact.** [https://github.com/zhao818/world-corner-blog/issues](https://github.com/zhao818/world-corner-blog/issues)
+- **Contact.** Email: [tianbingzhao1@gmail.com](mailto:tianbingzhao1@gmail.com) · [GitHub Issues](https://github.com/zhao818/world-corner-blog/issues)
