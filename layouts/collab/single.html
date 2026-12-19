@@ -11,7 +11,7 @@
     <header class="header">
         <nav class="nav">
             <div class="logo">
-                <a href="{{ .Permalink }}" accesskey="h" title="{{ site.Title }} · {{ .Title }}">{{ site.Title }} · {{ .Title }}</a>
+                <a href="{{ .Permalink }}" accesskey="h" title="{{ .Title }}">{{ .Title }}</a>
             </div>
         </nav>
     </header>
@@ -31,7 +31,7 @@
         </article>
     </main>
     <footer class="footer">
-        <span>&copy; {{ now.Year }} {{ site.Title }} · {{ .Title }}</span>
+        <span>&copy; {{ now.Year }} {{ site.Title }} · 本页是「{{ .Title }}」的官方说明页</span>
     </footer>
 </body>
 </html>

@@ -19,7 +19,7 @@ build:
 - 手机端 AI 助手保存的审核回执（Markdown 文本文件）；
 - 你选择放入该文件夹、供手机端助手读取的任务单和资料。
 
-授权范围为 `https://www.googleapis.com/auth/drive`。这一范围在技术上覆盖整个云盘，但协作平台只在上述文件夹内列出和读取文件，不会读取、修改或删除你云盘中的其他文件。协作平台不访问你的 Gmail、通讯录、日历或其他 Google 服务的数据，也不使用 Cookie 或跟踪器。
+授权范围为 `https://www.googleapis.com/auth/drive`。**通过 Google 授权，协作平台得不到你的账号、邮箱、头像或通讯录**；它得到的只是在上述文件夹内列出和读取文件的能力（下发资料功能上线后还包括写入）。这一范围在技术上覆盖整个云盘，但协作平台只在上述文件夹内列出和读取文件，不会读取、修改或删除你云盘中的其他文件。协作平台不访问你的 Gmail、通讯录、日历或其他 Google 服务的数据，也不使用 Cookie 或跟踪器。
 
 ## 2. 数据如何流转：何时发送什么
 
@@ -88,7 +88,7 @@ Google 的有限使用要求规定，从 Google API 获得的数据只能用于�
 
 This policy explains how 协作平台 (Collaboration Platform; program name 工程协作台, published by 世界一隅) handles your data, in particular Google user data. Facts were verified against version 0.9.8 of the program and the public policies of the services named below, on 2026-12-19.
 
-- **Data we access.** The app does not ask for personal information and does not collect it on its own. With your authorization it uses the open-source tool rclone to list and read files only inside the Google Drive folder named 协作平台 in your own Drive: review receipts written by your own phone-side assistants, and task sheets or materials you choose to place there. It does not read, modify, or delete other files in your Drive, does not access Gmail, Contacts, or Calendar, and does not use cookies or trackers. The scope is `https://www.googleapis.com/auth/drive`.
+- **Data we access.** The app does not ask for personal information and does not collect it on its own. With your authorization it uses the open-source tool rclone to list and read files only inside the Google Drive folder named 协作平台 in your own Drive: review receipts written by your own phone-side assistants, and task sheets or materials you choose to place there. It does not read, modify, or delete other files in your Drive, does not access Gmail, Contacts, or Calendar, and does not use cookies or trackers. The Google authorization does not give the app the user's account, email address, profile picture, or contacts, only the ability to list and read files inside that folder (and, once the materials-delivery feature ships, to write there). The scope is `https://www.googleapis.com/auth/drive`.
 - **When data is sent, and what.** Only when you start a step and confirm the dispatch. The app then sends one text prompt to the member assigned to that step: the goal, the step title and acceptance criteria, the replies and evidence of prerequisite steps (this includes the full text of a receipt when a prerequisite came from a phone-side assistant), text excerpts of registered materials, and a correction note. Files themselves are never sent to any model service. Before every round the app lists the recipients and waits for your confirmation. If a member fails, the step may be reassigned to another member with the same role, according to your settings.
 - **Joint review.** Review packets are stored on your computer; they are sent to matching model-type reviewers only after you start the automated joint review and confirm.
 - **Storage and retention.** Data is stored only in your own Google Drive and on your own computer, and is kept until you delete it. There is no developer server and no server-side copy.
