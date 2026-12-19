@@ -228,9 +228,13 @@ self.addEventListener('fetch', (event) => {
       const cached = await cache.match(req);
       if (cached) return cached;
       const resp = await fetch(req).catch(() => null);
-      if (resp && resp.ok && resp.type === 'basic') {
-        await cache.put(req, resp.clone());
-        if (audio) await trimAudioCache(cache);
+      // 音频元素发 Range 请求，服务器回 206；cache.put 拒绝 206 会让 respondWith 整体失败、语音播不出。
+      // 只缓存完整 200，且缓存失败绝不阻断响应。
+      if (resp && resp.status === 200 && resp.type === 'basic' && !req.headers.has('range')) {
+        try {
+          await cache.put(req, resp.clone());
+          if (audio) await trimAudioCache(cache);
+        } catch {}
       }
       return resp || new Response('离线，且该资源尚未缓存。', {
         status: 503, headers: { 'Content-Type': 'text/plain; charset=utf-8' }
