@@ -28,7 +28,7 @@ const PRECACHE_URLS = [
   'js/party/scoring.js?v=99dd0baa',
   'js/party/costumes.js?v=d317ac8c',
   'js/small-bundle.js?v=ff1170f3',
-  'js/app.js?v=0e8d2193',
+  'js/app.js?v=1fbfbb92',
   'js/push-reminder.js?v=d041a338'
 ];
 
@@ -146,7 +146,7 @@ self.addEventListener('install', (event) => {
 // 带 ?v=<内容哈希> 的 URL 是不可变的：同一 URL 永远是同一份字节，
 // 因此命中缓存后不再重新下载，改动只会通过 index.html 里的新戳自然生效。
 // 音频单独成缓存且不随壳版本清除，避免每次发版重下几十 MB 配音。
-const AUDIO_CACHE = 'wc-math-audio';
+const AUDIO_CACHE = 'wc-math-audio-v2';
 const AUDIO_LIMIT = 1500;
 
 async function trimAudioCache(cache) {
@@ -226,7 +226,8 @@ self.addEventListener('fetch', (event) => {
     event.respondWith((async () => {
       const cache = await caches.open(audio ? AUDIO_CACHE : SHELL_CACHE);
       const cached = await cache.match(req);
-      if (cached) return cached;
+      if (cached && cached.status === 200) return cached;
+      if (cached) await cache.delete(req); // 旧版可能缓存了 206 残片，播不出，删掉重拉
       const resp = await fetch(req).catch(() => null);
       // 音频元素发 Range 请求，服务器回 206；cache.put 拒绝 206 会让 respondWith 整体失败、语音播不出。
       // 只缓存完整 200，且缓存失败绝不阻断响应。

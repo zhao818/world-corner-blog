@@ -3292,7 +3292,7 @@
       global.MathPartyApp.init();
     }
     if (typeof navigator !== 'undefined' && 'serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
-      navigator.serviceWorker.register('/math/sw.js', { scope: '/math/' }).catch(function () {});
+      navigator.serviceWorker.register('/math/sw.js', { scope: '/math/' }).then(function (reg) { if (reg && reg.update) reg.update(); }).catch(function () {});
     }
     global.addEventListener('online', function () {
       try {
