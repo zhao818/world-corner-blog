@@ -119,7 +119,7 @@ test('activate migrates /math/audio/ entries from old shell cache and deletes ol
   await sw.triggerActivate();
 
   assert.equal(sw.stores.has('wc-math-shell-legacy-v1'), false);
-  const audioCache = sw.stores.get('wc-math-audio');
+  const audioCache = sw.stores.get('wc-math-audio-v2');
   assert.ok(audioCache);
   assert.equal(audioCache._store.get('https://worldcorner.xyz/math/audio/q1.mp3?v=abc'), audio1);
   assert.equal(audioCache._store.get('https://worldcorner.xyz/math/audio/q2.mp3?v=def'), audio2);
@@ -127,11 +127,11 @@ test('activate migrates /math/audio/ entries from old shell cache and deletes ol
   assert.equal(sw.isClaimed(), true);
 });
 
-test('activate preserves existing entries in wc-math-audio without overwriting', async () => {
+test('activate preserves existing entries in wc-math-audio-v2 without overwriting', async () => {
   const existingAudio = { body: 'newer-audio' };
   const legacyAudio = { body: 'older-audio' };
   const sw = loadSw({
-    'wc-math-audio': [
+    'wc-math-audio-v2': [
       ['https://worldcorner.xyz/math/audio/q1.mp3?v=abc', existingAudio],
     ],
     'wc-math-shell-legacy-v1': [
@@ -142,11 +142,11 @@ test('activate preserves existing entries in wc-math-audio without overwriting',
   await sw.triggerActivate();
 
   assert.equal(sw.stores.has('wc-math-shell-legacy-v1'), false);
-  const audioCache = sw.stores.get('wc-math-audio');
+  const audioCache = sw.stores.get('wc-math-audio-v2');
   assert.equal(audioCache._store.get('https://worldcorner.xyz/math/audio/q1.mp3?v=abc'), existingAudio);
 });
 
-test('activate trims wc-math-audio to AUDIO_LIMIT (1500) after migration', async () => {
+test('activate trims wc-math-audio-v2 to AUDIO_LIMIT (1500) after migration', async () => {
   const existing = [];
   for (let i = 0; i < 1495; i++) {
     existing.push([`https://worldcorner.xyz/math/audio/existing-${i}.mp3`, { id: i }]);
@@ -156,13 +156,13 @@ test('activate trims wc-math-audio to AUDIO_LIMIT (1500) after migration', async
     legacy.push([`https://worldcorner.xyz/math/audio/legacy-${i}.mp3`, { legacy: i }]);
   }
   const sw = loadSw({
-    'wc-math-audio': existing,
+    'wc-math-audio-v2': existing,
     'wc-math-shell-legacy-v1': legacy,
   });
 
   await sw.triggerActivate();
 
-  const audioCache = sw.stores.get('wc-math-audio');
+  const audioCache = sw.stores.get('wc-math-audio-v2');
   assert.equal(audioCache._store.size, 1500);
   assert.equal(audioCache._store.has('https://worldcorner.xyz/math/audio/existing-0.mp3'), false);
   assert.equal(audioCache._store.has('https://worldcorner.xyz/math/audio/existing-4.mp3'), false);
@@ -189,7 +189,7 @@ test('activate handles empty or failing legacy cache entries without blocking cl
 
   assert.equal(sw.stores.has('wc-math-shell-corrupt'), false);
   assert.equal(sw.stores.has('wc-math-shell-broken-open'), false);
-  const audioCache = sw.stores.get('wc-math-audio');
+  const audioCache = sw.stores.get('wc-math-audio-v2');
   assert.equal(audioCache._store.has('https://worldcorner.xyz/math/audio/missing.mp3'), false);
   assert.equal(audioCache._store.get('https://worldcorner.xyz/math/audio/good.mp3'), validAudio);
   assert.equal(sw.isClaimed(), true);
@@ -202,7 +202,7 @@ test('activate still deletes old shells and claims clients when the audio cache 
         ['https://worldcorner.xyz/math/audio/q1.mp3', { body: 'a' }],
       ],
     },
-    { failOpen: new Set(['wc-math-audio']) }
+    { failOpen: new Set(['wc-math-audio-v2']) }
   );
 
   await sw.triggerActivate();
