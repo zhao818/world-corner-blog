@@ -1,13 +1,20 @@
 {{- /* 「协作平台」主页与隐私政策专用模板。
-       复用主题的样式（head.html）与页头导航（header.html），但不引入 extend_footer：
-       其中的全站账号登录控件、安卓应用更新弹窗与访问统计不属于这两份面向 Google 审核的公开说明页。 */ -}}
+       复用主题样式（head.html），但不引入 header.html 与 extend_footer：
+       页头导航指向的页面和全站页脚里带有账号登录控件、安卓应用更新弹窗与访问统计，
+       不属于这两份面向 Google 审核的公开说明页。页头只保留站名，页脚只有一行文字。 */ -}}
 <!DOCTYPE html>
 <html lang="{{ site.Language }}" dir="{{ .Language.LanguageDirection | default "auto" }}">
 <head>
     {{- partial "head.html" . }}
 </head>
 <body class="{{ if eq site.Params.defaultTheme `dark` }} dark{{ end }}">
-    {{- partialCached "header.html" . .Page -}}
+    <header class="header">
+        <nav class="nav">
+            <div class="logo">
+                <a href="{{ .Permalink }}" accesskey="h" title="{{ site.Title }} · {{ .Title }}">{{ site.Title }} · {{ .Title }}</a>
+            </div>
+        </nav>
+    </header>
     <main class="main">
         <article class="post-single">
             <header class="post-header">
@@ -24,8 +31,7 @@
         </article>
     </main>
     <footer class="footer">
-        <span>&copy; {{ now.Year }} <a href="{{ "" | absLangURL }}">{{ site.Title }}</a></span>
-        <span>{{ .Title }}</span>
+        <span>&copy; {{ now.Year }} {{ site.Title }} · {{ .Title }}</span>
     </footer>
 </body>
 </html>

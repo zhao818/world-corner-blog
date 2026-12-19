@@ -1,6 +1,6 @@
 ---
 title: "协作平台"
-description: "协作平台是给项目负责人用的 Windows 本地工作台：把目标拆成任务步骤，派给电脑和手机上的 AI 助手，并通过你自己的 Google 云盘与手机端交换回执。"
+description: "协作平台（Collaboration Platform）是给项目负责人用的 Windows 本地工作台：把目标拆成任务步骤，派给电脑和手机上的 AI 助手，并通过你自己的 Google 云盘与手机端交换回执。"
 url: "/collab/"
 type: "collab"
 hiddenInHomeList: true
@@ -9,6 +9,8 @@ build:
 ---
 
 **协作平台**是「世界一隅」推出的 Windows 本地工作台（桌面程序名为「工程协作台」）。它供项目负责人安排多智能体协作：把一个目标拆成带前置依赖的任务步骤，分别派给电脑上的 AI 助手和手机上的 AI 助手，收回每一步的回复，最后由负责人审核归档。
+
+隐私政策：[协作平台隐私政策（Privacy Policy）](https://worldcorner.xyz/collab/privacy/)
 
 ## 协作平台做什么
 
@@ -38,9 +40,17 @@ https://www.googleapis.com/auth/drive
 
 协作平台面向个人和团队负责人，在自己的 Google 账号和自己的设备上使用。它不投放广告，不出售用户数据，不把从 Google API 获得的数据用于广告，也不会把 Google API 用于生成未经当事人同意的私密图像（AI NCII）。协作平台对 Google API 的使用遵守 [Google API 服务条款](https://developers.google.com/terms/) 和 [Google API 服务用户数据政策（包括有限使用要求）](https://developers.google.com/terms/api-services-user-data-policy)。
 
-数据处理细节见 [协作平台隐私政策](/collab/privacy/)。
-
 ## 下载与支持
 
-- 程序下载与说明：[工程协作台（Windows 便携版）](/downloads/engineering-ai/)
+- 程序下载与说明：[工程协作台（Windows 便携版）](https://worldcorner.xyz/downloads/engineering-ai/)
 - 问题反馈：[GitHub Issues](https://github.com/zhao818/world-corner-blog/issues)
+
+## English summary
+
+**Collaboration Platform (协作平台)** is a Windows desktop workbench for project leads, published by 世界一隅 (World Corner) under the program name 工程协作台. It breaks a goal into dependent task steps, assigns each step to an AI assistant on the computer or on the user's own phone, collects every reply, and lets the project lead review and archive the results.
+
+It uses the Google Drive scope `https://www.googleapis.com/auth/drive` only to read files that the user's own phone-side assistants save into a folder named 协作平台 in the user's own Google Drive (review receipts), and, in an upcoming version, to place task sheets and materials into that same folder. Transfers happen directly between the user's device and Google Drive through the open-source tool rclone. There is no developer server.
+
+The app does not advertise, does not sell data, does not use Google API data for advertising, and does not use Google APIs for AI-generated non-consensual intimate images. It follows the [Google API Terms of Service](https://developers.google.com/terms/) and the [Google API Services User Data Policy, including the Limited Use requirements](https://developers.google.com/terms/api-services-user-data-policy).
+
+Privacy policy: [https://worldcorner.xyz/collab/privacy/](https://worldcorner.xyz/collab/privacy/) · Download: [https://worldcorner.xyz/downloads/engineering-ai/](https://worldcorner.xyz/downloads/engineering-ai/)
