@@ -1,0 +1,31 @@
+{{- /* 「协作平台」主页与隐私政策专用模板。
+       复用主题的样式（head.html）与页头导航（header.html），但不引入 extend_footer：
+       其中的全站账号登录控件、安卓应用更新弹窗与访问统计不属于这两份面向 Google 审核的公开说明页。 */ -}}
+<!DOCTYPE html>
+<html lang="{{ site.Language }}" dir="{{ .Language.LanguageDirection | default "auto" }}">
+<head>
+    {{- partial "head.html" . }}
+</head>
+<body class="{{ if eq site.Params.defaultTheme `dark` }} dark{{ end }}">
+    {{- partialCached "header.html" . .Page -}}
+    <main class="main">
+        <article class="post-single">
+            <header class="post-header">
+                <h1 class="post-title">{{ .Title }}</h1>
+                {{- with .Description }}
+                <div class="post-description">{{ . }}</div>
+                {{- end }}
+            </header>
+            <div class="post-content md-content">
+                {{- if not (.Param "disableAnchoredHeadings") }}
+                {{- partial "anchored_headings.html" .Content -}}
+                {{- else }}{{ .Content }}{{ end }}
+            </div>
+        </article>
+    </main>
+    <footer class="footer">
+        <span>&copy; {{ now.Year }} <a href="{{ "" | absLangURL }}">{{ site.Title }}</a></span>
+        <span>{{ .Title }}</span>
+    </footer>
+</body>
+</html>
