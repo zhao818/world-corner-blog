@@ -36,9 +36,11 @@ https://www.googleapis.com/auth/drive
 
 需要完整的云盘读写范围，是因为文件夹里的回执由手机上的其他应用写入，只允许应用读取「自己创建的文件」的较小范围（`drive.file`）读不到这些回执。实际使用中，协作平台只在你指定的「协作平台」文件夹内列出和读取文件，不读取也不修改你云盘中的其他文件，也不访问 Gmail、通讯录、日历等其他 Google 服务的数据。
 
+**读写与只读的取舍**：当前版本对云盘只做读取（收回回执）。申请读写范围是为了「下发任务单和资料」：它需要在文件夹里创建和写入文件，只读范围做不到。只读范围（`drive.readonly`）在 Google 的分类里与读写范围同属受限范围，验证要求相同，换成只读并不能降低验证门槛，却会让下发功能无法实现。
+
 ## 面向谁、遵守什么
 
-协作平台面向个人和团队负责人，在自己的 Google 账号和自己的设备上使用。它不投放广告，不出售用户数据，不把从 Google API 获得的数据用于广告，也不会把 Google API 用于生成未经当事人同意的私密图像（AI NCII）。协作平台对 Google API 的使用遵守 [Google API 服务条款](https://developers.google.com/terms/) 和 [Google API 服务用户数据政策（包括有限使用要求）](https://developers.google.com/terms/api-services-user-data-policy)。
+协作平台面向个人和团队负责人，在自己的 Google 账号和自己的设备上使用。它不投放广告，不出售用户数据，不把从 Google API 获得的数据用于广告，也不会把 Google API 用于生成未经当事人同意的私密图像（AI NCII）。前置步骤的成果只有在你就该轮派发确认后，才会发给该步骤的执行成员；外部模型服务是否会把收到的内容用于训练，以及你该如何选择，见隐私政策的核实结果。协作平台对 Google API 的使用遵守 [Google API 服务条款](https://developers.google.com/terms/) 和 [Google API 服务用户数据政策（包括有限使用要求）](https://developers.google.com/terms/api-services-user-data-policy#limited-use)。
 
 ## 下载与支持
 
@@ -49,8 +51,10 @@ https://www.googleapis.com/auth/drive
 
 **Collaboration Platform (协作平台)** is a Windows desktop workbench for project leads, published by 世界一隅 (World Corner) under the program name 工程协作台. It breaks a goal into dependent task steps, assigns each step to an AI assistant on the computer or on the user's own phone, collects every reply, and lets the project lead review and archive the results.
 
-It uses the Google Drive scope `https://www.googleapis.com/auth/drive` only to read files that the user's own phone-side assistants save into a folder named 协作平台 in the user's own Google Drive (review receipts), and, in an upcoming version, to place task sheets and materials into that same folder. Transfers happen directly between the user's device and Google Drive through the open-source tool rclone. There is no developer server.
+It uses the Google Drive scope `https://www.googleapis.com/auth/drive` only within a folder named 协作平台 in the user's own Google Drive: the current version reads review receipts that the user's own phone-side assistants save there, and an upcoming version will also write task sheets and materials into that same folder. The read-write scope is requested because writing needs it; the read-only scope `drive.readonly` is in the same restricted category at Google, and the narrower `drive.file` scope cannot read receipts written by other apps. Transfers happen directly between the user's device and Google Drive through the open-source tool rclone. There is no developer server.
 
-The app does not advertise, does not sell data, does not use Google API data for advertising, and does not use Google APIs for AI-generated non-consensual intimate images. It follows the [Google API Terms of Service](https://developers.google.com/terms/) and the [Google API Services User Data Policy, including the Limited Use requirements](https://developers.google.com/terms/api-services-user-data-policy).
+Replies from earlier steps are sent to the member assigned to a later step only after the user confirms that round of dispatch. Whether an external model service may use received content for training, and how to choose, is documented with verified facts in the privacy policy.
+
+The app does not advertise, does not sell data, does not use Google API data for advertising, and does not use Google APIs for AI-generated non-consensual intimate images. It follows the [Google API Terms of Service](https://developers.google.com/terms/) and the [Google API Services User Data Policy, including the Limited Use requirements](https://developers.google.com/terms/api-services-user-data-policy#limited-use).
 
 Privacy policy: [https://worldcorner.xyz/collab/privacy/](https://worldcorner.xyz/collab/privacy/) · Download: [https://worldcorner.xyz/downloads/engineering-ai/](https://worldcorner.xyz/downloads/engineering-ai/)
