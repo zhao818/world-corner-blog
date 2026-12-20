@@ -52,13 +52,13 @@ function show(lat,lon,items){
   var list=document.getElementById('list'); list.innerHTML='';
   items.sort(function(a,b){return a.d-b.d;});
   items.forEach(function(it){
-    L.marker([it.lat,it.lon]).addTo(markers).bindPopup('<b>'+it.name+'</b><br>'+it.addr);
+    var g=wgs2gcj(it.lat,it.lon),b=gcj2bd(g[0],g[1]);L.marker([it.lat,it.lon]).addTo(markers).bindPopup('<b>'+it.name+'</b><br>'+it.addr+'<br><a target="_blank" href="https://uri.amap.com/navigation?to='+g[1]+','+g[0]+','+encodeURIComponent(it.name)+'&mode=walk&callnative=1">高德导航</a> · <a target="_blank" href="https://api.map.baidu.com/marker?location='+b[0]+','+b[1]+'&title='+encodeURIComponent(it.name)+'&output=html">百度地图</a>');
     var div=document.createElement('div'); div.className='card';
     var g=wgs2gcj(it.lat,it.lon),b=gcj2bd(g[0],g[1]);div.innerHTML='<b>'+it.name+'</b> · '+it.d.toFixed(1)+' km<small>'+it.addr+'</small><a target="_blank" href="https://uri.amap.com/navigation?to='+g[1]+','+g[0]+','+encodeURIComponent(it.name)+'&mode=walk&callnative=1">高德导航</a> · <a target="_blank" href="https://api.map.baidu.com/marker?location='+b[0]+','+b[1]+'&title='+encodeURIComponent(it.name)+'&output=html">百度地图</a> · <a target="_blank" href="https://www.openstreetmap.org/directions?to='+it.lat+'%2C'+it.lon+'">路线</a>';
     list.appendChild(div);
   });
   if(items.length){var b=L.latLngBounds([[lat,lon]].concat(items.map(function(i){return[i.lat,i.lon];})));map.fitBounds(b.pad(0.15));}
-  status(items.length?('找到 '+items.length+' 家图书馆'):'附近没找到，试试输入城市名搜索');
+  status(items.length?('找到 '+items.length+' 家图书馆，点地图标记或往下翻列表可导航'):'附近没找到，试试输入城市名搜索');
 }
 function query(lat,lon,span){
   var vb=[lon-span,lat+span,lon+span,lat-span].join(',');
