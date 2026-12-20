@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>附近图书馆 | 世界一隅</title>
+<meta name="description" content="查你附近的图书馆，在地图上标出来。">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>
+body{margin:0;font-family:"Noto Serif SC",serif;color:#2b2b2b;background:#faf6ec}
+header{padding:1rem;text-align:center}
+h1{margin:.2rem 0;font-size:1.4rem;color:#1B2A4A}
+.bar{display:flex;gap:.5rem;justify-content:center;flex-wrap:wrap;padding:0 1rem 1rem}
+input{padding:.55rem .8rem;border:1px solid #c9a227;border-radius:999px;font-size:1rem;width:min(16rem,70vw)}
+button{padding:.55rem 1.1rem;border:0;border-radius:999px;background:#1B2A4A;color:#fff;font-size:1rem;cursor:pointer}
+#map{height:52vh;min-height:320px}
+#status{text-align:center;padding:.6rem;color:#666}
+#list{max-width:44rem;margin:0 auto;padding:0 1rem 2rem}
+.card{background:#fff;border:1px solid #e7ddc4;border-radius:12px;padding:.8rem 1rem;margin:.6rem 0}
+.card b{color:#1B2A4A}
+.card small{color:#777;display:block;margin-top:.25rem}
+.card a{color:#c9a227;text-decoration:none}
+footer{text-align:center;color:#999;font-size:.8rem;padding-bottom:1.5rem}
+</style>
+</head>
+<body>
+<header><h1>📚 附近图书馆</h1><div>找到离你最近的图书馆，去读一会儿书</div></header>
+<div class="bar">
+<button id="near">查我附近</button>
+<input id="city" placeholder="或输入城市/地点，如：汉川">
+<button id="search">搜索</button>
+</div>
+<div id="map"></div>
+<div id="status">点「查我附近」开始（需要允许定位）</div>
+<div id="list"></div>
+<footer>数据 © OpenStreetMap contributors · <a href="/">世界一隅</a></footer>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+var map=L.map('map').setView([30.59,114.30],11);
+L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© OpenStreetMap'}).addTo(map);
+var markers=L.layerGroup().addTo(map), me=null;
+function dist(a,b,c,d){var R=6371,p=Math.PI/180,x=(c-a)*p,y=(d-b)*p;var h=Math.sin(x/2)*Math.sin(x/2)+Math.cos(a*p)*Math.cos(c*p)*Math.sin(y/2)*Math.sin(y/2);return 2*R*Math.asin(Math.sqrt(h));}
+function status(t){document.getElementById('status').textContent=t;}
+function show(lat,lon,items){
+  markers.clearLayers(); me=L.marker([lat,lon]).addTo(markers).bindPopup('你在这里');
+  var list=document.getElementById('list'); list.innerHTML='';
+  items.sort(function(a,b){return a.d-b.d;});
+  items.forEach(function(it){
+    L.marker([it.lat,it.lon]).addTo(markers).bindPopup('<b>'+it.name+'</b><br>'+it.addr);
+    var div=document.createElement('div'); div.className='card';
+    div.innerHTML='<b>'+it.name+'</b> · '+it.d.toFixed(1)+' km<small>'+it.addr+'</small><a target="_blank" href="https://uri.amap.com/marker?position='+it.lon+','+it.lat+'&name='+encodeURIComponent(it.name)+'">用高德导航 →</a>';
+    list.appendChild(div);
+  });
+  if(items.length){var b=L.latLngBounds([[lat,lon]].concat(items.map(function(i){return[i.lat,i.lon];})));map.fitBounds(b.pad(0.15));}
+  status(items.length?('找到 '+items.length+' 家图书馆'):'附近没找到，试试输入城市名搜索');
+}
+function query(lat,lon,span){
+  var vb=[lon-span,lat+span,lon+span,lat-span].join(',');
+  var url='https://nominatim.openstreetmap.org/search?q='+encodeURIComponent('图书馆')+'&format=json&limit=30&bounded=1&viewbox='+vb;
+  return fetch(url).then(function(r){return r.json();}).then(function(rows){
+    return rows.filter(function(r){return r.name;}).map(function(r){
+      return {name:r.name,lat:+r.lat,lon:+r.lon,addr:r.display_name,d:dist(lat,lon,+r.lat,+r.lon)};
+    });
+  });
+}
+function around(lat,lon){
+  status('正在查找…');
+  query(lat,lon,0.08).then(function(items){
+    if(items.length>=3){show(lat,lon,items);return;}
+    return query(lat,lon,0.25).then(function(more){show(lat,lon,more);});
+  }).catch(function(){status('查找失败，网络可能不通，稍后再试');});
+}
+document.getElementById('near').onclick=function(){
+  if(!navigator.geolocation){status('这个浏览器不支持定位，请输入城市搜索');return;}
+  status('正在定位…');
+  navigator.geolocation.getCurrentPosition(function(p){around(p.coords.latitude,p.coords.longitude);},
+    function(){status('定位没成功，请允许定位，或输入城市搜索');},{timeout:10000});
+};
+document.getElementById('search').onclick=function(){
+  var q=document.getElementById('city').value.trim(); if(!q)return;
+  status('正在搜索 '+q+' …');
+  fetch('https://nominatim.openstreetmap.org/search?q='+encodeURIComponent(q)+'&format=json&limit=1')
+    .then(function(r){return r.json();}).then(function(rows){
+      if(!rows.length){status('没找到这个地点');return;}
+      around(+rows[0].lat,+rows[0].lon);
+    }).catch(function(){status('搜索失败，稍后再试');});
+};
+</script>
+</body>
+</html>
