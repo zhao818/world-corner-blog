@@ -1464,3 +1464,26 @@
   transform: translateY(-1px);
   border-color: var(--zen-ink-deep);
 }
+
+/* 首屏骨架（plaza.js 渲染内联精选前占位，避免空白跳动） */
+.wc-skeleton-card {
+  background: var(--zen-bg-card);
+  border: 1px solid var(--zen-border);
+  border-radius: 16px;
+  overflow: hidden;
+}
+.wc-skeleton-media { min-height: 190px; background: var(--zen-bg-subtle); }
+.wc-skeleton-lines { padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 9px; }
+.wc-skeleton-line { height: 12px; border-radius: 6px; background: var(--zen-bg-subtle); }
+.wc-skeleton-line.short { width: 55%; }
+.wc-skeleton-media,
+.wc-skeleton-line { animation: wcSkeletonPulse 1.4s ease-in-out infinite; }
+@keyframes wcSkeletonPulse {
+  0%, 100% { opacity: 0.55; }
+  50% { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wc-skeleton-media,
+  .wc-skeleton-line,
+  .wc-wall-fade { animation: none; }
+}

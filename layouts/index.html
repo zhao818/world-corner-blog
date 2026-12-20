@@ -93,7 +93,7 @@
 
   {{- /* 3. 横向顺排瀑布流画刊墙 + 底部分批加载 */ -}}
   <div id="wc-wall-status" class="wc-loading">{{ if $isEn }}Loading scenery &amp; reading corners…{{ else }}正在铺开各地风景与读书角落…{{ end }}</div>
-  <div class="wc-wall-cols" id="wc-wall"></div>
+  <div class="wc-wall-cols" id="wc-wall" aria-busy="true"><div class="wc-col" aria-hidden="true"><div class="wc-skeleton-card"><div class="wc-skeleton-media"></div><div class="wc-skeleton-lines"><div class="wc-skeleton-line"></div><div class="wc-skeleton-line short"></div></div></div></div><div class="wc-col" aria-hidden="true"><div class="wc-skeleton-card"><div class="wc-skeleton-media"></div><div class="wc-skeleton-lines"><div class="wc-skeleton-line"></div><div class="wc-skeleton-line short"></div></div></div></div><div class="wc-col" aria-hidden="true"><div class="wc-skeleton-card"><div class="wc-skeleton-media"></div><div class="wc-skeleton-lines"><div class="wc-skeleton-line"></div><div class="wc-skeleton-line short"></div></div></div></div></div>
   <div class="wc-wall-more" id="wc-wall-more" style="display:none"></div>
 
   {{- /* 3.5 世界一隅 · 工具家族轻量入口 */ -}}
@@ -240,5 +240,6 @@
 </div>
 
 <script>window.__WC_PLAZA_CFG={isEn:{{ if $isEn }}true{{ else }}false{{ end }},innerUrl:'{{ $innerUrl }}'};</script>
-<script src="/js/plaza.js?v=20261207-2" defer></script>
+<script type="application/json" id="wc-inline-posts">[{"id":"official-scenery-1","type":"scenery","owner_id":"official-curated","tag":"mind,mood:day","nickname":"世界一隅 · 公共景色","spot_name":"洱海生态廊道","book_title":"","quote":"看一眼远处的云和水面，把心从屏幕里收回来。","images":["/community/media/curated/erhai_lake.jpg"],"likes":12,"comments":0},{"id":"official-scenery-2","type":"scenery","owner_id":"official-curated","tag":"mind,mood:morning","nickname":"世界一隅 · 公共景色","spot_name":"元阳晨雾梯田","book_title":"","quote":"大地不争抢时间，一季一季把水田盛满天光。","images":["/community/media/curated/yunnan_terraces.jpg"],"likes":9,"comments":0},{"id":"official-scenery-3","type":"book","owner_id":"official-curated","tag":"thought,mood:night","nickname":"世界一隅 · 阅读角落","spot_name":"老图书馆长桌","book_title":"沉思录","quote":"人在任何地方都找不到比自己的灵魂更安静、更不受打扰的退隐之所。——马可·奥勒留《沉思录》卷四","images":["/community/media/curated/library_room.jpg"],"likes":14,"comments":0},{"id":"official-scenery-4","type":"scenery","owner_id":"official-curated","tag":"mind,mood:evening","nickname":"世界一隅 · 公共景色","spot_name":"海边日落礁石","book_title":"","quote":"海浪一直重复相同的节奏，反而让人更容易静下来。","images":["/community/media/curated/ocean_sunset.jpg"],"likes":11,"comments":0},{"id":"official-scenery-5","type":"scenery","owner_id":"official-curated","tag":"mind,mood:morning","nickname":"世界一隅 · 公共景色","spot_name":"晨雾松林山谷","book_title":"","quote":"云雾漫过山脊之前，先替人把喧嚣挡在山外。","images":["/community/media/curated/mountain_mist.jpg"],"likes":8,"comments":0}]</script>
+<script src="/js/plaza.js?v=eb8cf1a1" defer></script>
 {{- end }}
