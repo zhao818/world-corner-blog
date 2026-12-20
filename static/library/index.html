@@ -48,7 +48,7 @@ function show(lat,lon,items){
   items.forEach(function(it){
     L.marker([it.lat,it.lon]).addTo(markers).bindPopup('<b>'+it.name+'</b><br>'+it.addr);
     var div=document.createElement('div'); div.className='card';
-    div.innerHTML='<b>'+it.name+'</b> · '+it.d.toFixed(1)+' km<small>'+it.addr+'</small><a target="_blank" href="https://uri.amap.com/marker?position='+it.lon+','+it.lat+'&name='+encodeURIComponent(it.name)+'">用高德导航 →</a>';
+    div.innerHTML='<b>'+it.name+'</b> · '+it.d.toFixed(1)+' km<small>'+it.addr+'</small><a target="_blank" href="https://uri.amap.com/navigation?to='+it.lon+','+it.lat+','+encodeURIComponent(it.name)+'&mode=walk&callnative=1">高德导航</a> · <a target="_blank" href="https://api.map.baidu.com/marker?location='+it.lat+','+it.lon+'&title='+encodeURIComponent(it.name)+'&output=html">百度地图</a> · <a target="_blank" href="https://www.openstreetmap.org/directions?to='+it.lat+'%2C'+it.lon+'">路线</a>';
     list.appendChild(div);
   });
   if(items.length){var b=L.latLngBounds([[lat,lon]].concat(items.map(function(i){return[i.lat,i.lon];})));map.fitBounds(b.pad(0.15));}
