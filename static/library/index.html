@@ -7,7 +7,7 @@
 <meta name="description" content="查你附近的图书馆，在地图上标出来。">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <style>
-body{margin:0;font-family:"Noto Serif SC",serif;color:#2b2b2b;background:#faf6ec}
+body{margin:0;font-family:"Noto Serif SC",serif;color:#2b2b2b;background:#faf6ec;-webkit-text-size-adjust:100%;text-size-adjust:100%}
 header{padding:1rem;text-align:center}
 h1{margin:.2rem 0;font-size:1.4rem;color:#1B2A4A}
 .bar{display:flex;gap:.5rem;justify-content:center;flex-wrap:wrap;padding:0 1rem 1rem}
@@ -21,13 +21,22 @@ button{padding:.55rem 1.1rem;border:0;border-radius:999px;background:#1B2A4A;col
 .card small{color:#777;display:block;margin-top:.25rem}
 .card a{color:#c9a227;text-decoration:none}
 footer{text-align:center;color:#999;font-size:.8rem;padding-bottom:1.5rem}
+@media (max-width:600px){
+  header{padding:.55rem .8rem .3rem}
+  h1{margin:.1rem 0;font-size:1.15rem}
+  header div{font-size:.82rem}
+  .bar{gap:.4rem;flex-wrap:nowrap;padding:0 .7rem .55rem}
+  input{flex:1 1 auto;width:auto;min-width:0;padding:.45rem .7rem;font-size:.9rem}
+  button{flex:0 0 auto;white-space:nowrap;padding:.5rem .85rem;font-size:.92rem}
+  #map{height:46vh;min-height:260px}
+}
 </style>
 </head>
 <body>
 <header><h1>📚 附近图书馆</h1><div>找到离你最近的图书馆，去读一会儿书</div></header>
 <div class="bar">
 <button id="near">查我附近</button>
-<input id="city" placeholder="或输入城市/地点，如：汉川">
+<input id="city" placeholder="城市/地点，如汉川">
 <button id="search">搜索</button>
 </div>
 <div id="map"></div>
