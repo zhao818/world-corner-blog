@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>附近图书馆 | 世界一隅</title>
-<meta name="description" content="查你附近的图书馆，在地图上标出来。">
+<title>附近图书馆与公园景区 | 世界一隅</title>
+<meta name="description" content="查你附近的图书馆、公园和景区，在地图上标出来。">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <style>
 body{margin:0;font-family:"Noto Serif SC",serif;color:#2b2b2b;background:#faf6ec;-webkit-text-size-adjust:100%;text-size-adjust:100%}
@@ -20,85 +20,588 @@ button{padding:.55rem 1.1rem;border:0;border-radius:999px;background:#1B2A4A;col
 .card b{color:#1B2A4A}
 .card small{color:#777;display:block;margin-top:.25rem}
 .card a{color:#c9a227;text-decoration:none}
+.card .links{margin-top:.25rem}
+.tag{display:inline-block;font-size:.72rem;padding:.05rem .45rem;border-radius:999px;background:#f0e8d0;color:#7a5c12;vertical-align:middle}
+.chips{display:flex;gap:.4rem;justify-content:center;flex-wrap:wrap;padding:0 .7rem .6rem}
+.chips button{padding:.3rem .7rem;border:1px solid #d9c99a;border-radius:999px;background:#fff;color:#3b3b3b;font-size:.85rem;line-height:1.4;cursor:pointer}
+.chips button.on{background:#1B2A4A;color:#fff;border-color:#1B2A4A}
+.pin{display:flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:#fff;border:2px solid #1B2A4A;box-shadow:0 1px 5px rgba(0,0,0,.35);font-size:15px;line-height:1}
+.pin-pk{border-color:#2e7d32}
+.pin-sc{border-color:#b86b1b}
+#expand{display:block;margin:.8rem auto 0}
 footer{text-align:center;color:#999;font-size:.8rem;padding-bottom:1.5rem}
 @media (max-width:600px){
   header{padding:.55rem .8rem .3rem}
   h1{margin:.1rem 0;font-size:1.15rem}
   header div{font-size:.82rem}
-  .bar{gap:.4rem;flex-wrap:nowrap;padding:0 .7rem .55rem}
+  .bar{gap:.4rem;flex-wrap:nowrap;padding:0 .7rem .45rem}
   input{flex:1 1 auto;width:auto;min-width:0;padding:.45rem .7rem;font-size:.9rem}
   button{flex:0 0 auto;white-space:nowrap;padding:.5rem .85rem;font-size:.92rem}
+  .chips{gap:.35rem;padding:0 .5rem .5rem}
+  .chips button{padding:.26rem .6rem;font-size:.8rem}
   #map{height:46vh;min-height:260px}
 }
 </style>
 </head>
 <body>
-<header><h1>📚 附近图书馆</h1><div>找到离你最近的图书馆，去读一会儿书</div></header>
+<header><h1>📚 附近图书馆与公园景区</h1><div>读一会儿书，看一会儿风景</div></header>
 <div class="bar">
 <button id="near">查我附近</button>
 <input id="city" placeholder="城市/地点，如汉川">
 <button id="search">搜索</button>
 </div>
+<div class="chips" id="cats"></div>
 <div id="map"></div>
-<div id="status">点「查我附近」开始（需要允许定位）</div>
+<div id="status">点「查我附近」找图书馆、公园和景区（需要允许定位）</div>
 <div id="list"></div>
-<footer>数据 © OpenStreetMap contributors · <a href="/">世界一隅</a></footer>
+<footer>数据 © 高德地图 · OpenStreetMap contributors · <a href="/">世界一隅</a></footer>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
 var map=L.map('map').setView([30.59,114.30],11);
 L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© OpenStreetMap'}).addTo(map);
 var markers=L.layerGroup().addTo(map), me=null;
-function dist(a,b,c,d){var R=6371,p=Math.PI/180,x=(c-a)*p,y=(d-b)*p;var h=Math.sin(x/2)*Math.sin(x/2)+Math.cos(a*p)*Math.cos(c*p)*Math.sin(y/2)*Math.sin(y/2);return 2*R*Math.asin(Math.sqrt(h));}
 
+/*<core>*/
+var AMAP_KEY='a6d8d1dd5f8338c2141230e0ce0dcb33';
+var AMAP_API='https://restapi.amap.com/v3/place/around?key='+AMAP_KEY+'&extensions=all&offset=25';
+var AMAP_KWS=['书房','阅览室','书屋','自助图书馆','借阅柜'];
+var OVERPASS=['https://overpass.openstreetmap.fr/api/interpreter','https://overpass-api.de/api/interpreter','https://maps.mail.ru/osm/tools/overpass/api/interpreter'];
+var RADII=[10000,25000,50000];
+var SCENIC_RADII=[25000,50000,50000];
+var NOM_SPANS=[0.08,0.25,0.45];
+var SCHOOL_RE=/大学|学院|中学|小学|学校|幼儿园|附中|附小|校区|学部|党校|技师|职院|职业/;
+function dist(a,b,c,d){var R=6371,p=Math.PI/180,x=(c-a)*p,y=(d-b)*p;var h=Math.sin(x/2)*Math.sin(x/2)+Math.cos(a*p)*Math.cos(c*p)*Math.sin(y/2)*Math.sin(y/2);return 2*R*Math.asin(Math.sqrt(h));}
 function outChina(lat,lon){return lon<72.004||lon>137.8347||lat<0.8293||lat>55.8271;}
 function tfLat(x,y){var r=-100+2*x+3*y+0.2*y*y+0.1*x*y+0.2*Math.sqrt(Math.abs(x));r+=(20*Math.sin(6*x*Math.PI)+20*Math.sin(2*x*Math.PI))*2/3;r+=(20*Math.sin(y*Math.PI)+40*Math.sin(y/3*Math.PI))*2/3;r+=(160*Math.sin(y/12*Math.PI)+320*Math.sin(y*Math.PI/30))*2/3;return r;}
 function tfLon(x,y){var r=300+x+2*y+0.1*x*x+0.1*x*y+0.1*Math.sqrt(Math.abs(x));r+=(20*Math.sin(6*x*Math.PI)+20*Math.sin(2*x*Math.PI))*2/3;r+=(20*Math.sin(x*Math.PI)+40*Math.sin(x/3*Math.PI))*2/3;r+=(150*Math.sin(x/12*Math.PI)+300*Math.sin(x/30*Math.PI))*2/3;return r;}
 function wgs2gcj(lat,lon){if(outChina(lat,lon))return[lat,lon];var a=6378245,ee=0.00669342162296594323;var dLat=tfLat(lon-105,lat-35),dLon=tfLon(lon-105,lat-35);var rad=lat/180*Math.PI,m=Math.sin(rad);m=1-ee*m*m;var sm=Math.sqrt(m);dLat=dLat*180/((a*(1-ee))/(m*sm)*Math.PI);dLon=dLon*180/(a/sm*Math.cos(rad)*Math.PI);return[lat+dLat,lon+dLon];}
+function gcj2wgs(lat,lon){if(outChina(lat,lon))return[lat,lon];var wlat=lat,wlon=lon;for(var i=0;i<3;i++){var g=wgs2gcj(wlat,wlon);wlat-=(g[0]-lat);wlon-=(g[1]-lon);}return[wlat,wlon];}
 function gcj2bd(lat,lon){var x=lon,y=lat,z=Math.sqrt(x*x+y*y)+0.00002*Math.sin(y*Math.PI*3000/180),t=Math.atan2(y,x)+0.000003*Math.cos(x*Math.PI*3000/180);return[z*Math.sin(t)+0.006,z*Math.cos(t)+0.0065];}
-function status(t){document.getElementById('status').textContent=t;}
-function show(lat,lon,items){
-  markers.clearLayers(); me=L.marker([lat,lon]).addTo(markers).bindPopup('你在这里');
-  var list=document.getElementById('list'); list.innerHTML='';
-  items.sort(function(a,b){return a.d-b.d;});
-  items.forEach(function(it){
-    var g=wgs2gcj(it.lat,it.lon),b=gcj2bd(g[0],g[1]);L.marker([it.lat,it.lon]).addTo(markers).bindPopup('<b>'+it.name+'</b><br>'+it.addr+'<br><a target="_blank" href="https://uri.amap.com/navigation?to='+g[1]+','+g[0]+','+encodeURIComponent(it.name)+'&mode=walk&callnative=1">高德导航</a> · <a target="_blank" href="https://api.map.baidu.com/marker?location='+b[0]+','+b[1]+'&title='+encodeURIComponent(it.name)+'&output=html">百度地图</a>');
-    var div=document.createElement('div'); div.className='card';
-    var g=wgs2gcj(it.lat,it.lon),b=gcj2bd(g[0],g[1]);div.innerHTML='<b>'+it.name+'</b> · '+it.d.toFixed(1)+' km<small>'+it.addr+'</small><a target="_blank" href="https://uri.amap.com/navigation?to='+g[1]+','+g[0]+','+encodeURIComponent(it.name)+'&mode=walk&callnative=1">高德导航</a> · <a target="_blank" href="https://api.map.baidu.com/marker?location='+b[0]+','+b[1]+'&title='+encodeURIComponent(it.name)+'&output=html">百度地图</a> · <a target="_blank" href="https://www.openstreetmap.org/directions?to='+it.lat+'%2C'+it.lon+'">路线</a>';
-    list.appendChild(div);
-  });
-  if(items.length){var b=L.latLngBounds([[lat,lon]].concat(items.map(function(i){return[i.lat,i.lon];})));map.fitBounds(b.pad(0.15));}
-  status(items.length?('找到 '+items.length+' 家图书馆，点地图标记或往下翻列表可导航'):'附近没找到，试试输入城市名搜索');
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function libName(t){
+  var n=(t.name||'').trim();
+  if(n) return n;
+  var o=(t.operator||'').trim();
+  return o?o+'图书馆':'图书馆（未命名）';
 }
-function query(lat,lon,span){
+function libType(t){
+  var n=libName(t);
+  if(/少年儿童|少儿/.test(n)) return '少儿馆';
+  if(/自助|借阅柜|24小时/.test(n)) return '自助借阅';
+  if(/书房/.test(n)) return '城市书房';
+  if(/书屋/.test(n)) return '书屋';
+  if(/阅览室|图书室|阅空间/.test(n)) return '阅览室';
+  return '公共馆';
+}
+function isSchoolLib(t){
+  if(/^(university|school|college)$/.test(t.library||'')) return true;
+  if(/^(school|college|university|kindergarten)$/.test(t.building||'')) return true;
+  if(t.amenity==='kindergarten') return true;
+  return false;
+}
+function acceptLib(t){
+  if(!t) return false;
+  if(t.highway||t.public_transport||t.railway||t.shop==='books'||t.amenity==='bus_station'||t.tourism==='information') return false;
+  var tagged=t.amenity==='library'||t.building==='library';
+  if(!tagged&&(t.historic||t.heritage||t.building==='museum')) return false;
+  var n=t.name||'';
+  if(/档案馆|档案室|旧址|旧居/.test(n)) return false;
+  if(isSchoolLib(t)) return false;
+  if(SCHOOL_RE.test(n)||SCHOOL_RE.test(t.operator||'')) return false;
+  return true;
+}
+function acceptAmap(p){
+  if(!p) return false;
+  var n=(p.name||'').trim();
+  if(!n) return false;
+  var tc=String(p.typecode||'');
+  if(!/^(14|06)/.test(tc)) return false;
+  if(!/图书馆|图书室|阅览室|书房|书屋|书馆|阅空间|借阅柜/.test(n)) return false;
+  if(/停车场|公交|公厕|母婴|宿舍|公司|培训|亚朵|竹居|流动图书馆|酒店|宾馆|书店|档案馆|档案室|旧址|旧居|便利店|超市/.test(n)) return false;
+  if(SCHOOL_RE.test(n)) return false;
+  return true;
+}
+function acceptAmapPark(p){
+  if(!p) return false;
+  var n=(p.name||'').trim();
+  if(!n) return false;
+  var tc=String(p.typecode||'').split('|')[0];
+  if(!/^1101(01|02|03)$/.test(tc)) return false;
+  if(/-/.test(n)) return false;
+  if(/[A-F]区|闸口|岗亭|出入口|停车场|公厕|入口|出口|售票|管理处|派出所|公司|造型|网红|婚纱|纪念|篮球|足球|网球|蹦床|游乐|乐园|Taproom|餐|咖啡|酒吧|酒店|宾馆|民宿|商店|小卖部|雕像|之像|亭$|广场$|^小区/.test(n)) return false;
+  if(tc!=='110101'&&!/动物园|植物园/.test(n)) return false;
+  return true;
+}
+function acceptAmapScenic(p){
+  if(!p) return false;
+  var n=(p.name||'').trim();
+  if(!n) return false;
+  var tc=String(p.typecode||'').split('|')[0];
+  if(tc!=='110202'&&tc!=='110203') return false;
+  if(/-/.test(n)) return false;
+  if(/之像|雕像|塑像|铜顶|纪念|亭$|大门|入口|出口|码头|停车场/.test(n)) return false;
+  return true;
+}
+function acceptOsmPark(t){
+  if(!t) return false;
+  var n=(t.name||'').trim();
+  if(!n) return false;
+  if(!/^(park|nature_reserve)$/.test(t.leisure||'')) return false;
+  if(/-|出入口|岗亭|停车场|公厕|入口|出口|雕像|纪念碑|亭$/.test(n)) return false;
+  return true;
+}
+function parksFrom(els,lat,lon){
+  var out=[];
+  for(var i=0;i<els.length;i++){
+    var e=els[i],t=e.tags;
+    if(!acceptOsmPark(t)) continue;
+    var ll=elemLatLon(e); if(!ll) continue;
+    out.push({
+      id:(e.type||'')+'/'+e.id,
+      src:'osm',
+      cat:'park',
+      name:t.name.trim().replace(/公園/g,'公园'),
+      type:'公园',
+      lat:ll[0],lon:ll[1],
+      gcjLat:null,gcjLon:null,
+      d:dist(lat,lon,ll[0],ll[1]),
+      addr:addrOf(t),
+      hours:t.opening_hours||'',
+      phone:t.phone||t['contact:phone']||'',
+      web:t.website||t['contact:website']||'',
+      op:t.operator||''
+    });
+  }
+  return out;
+}
+function amapHours(p){
+  var b=(p&&p.biz_ext)||{};
+  function s(v){return Array.isArray(v)?v.filter(Boolean).join('；'):String(v||'');}
+  var h=s(b.opentime2).trim();
+  if(!h) h=s(b.open_time).trim();
+  return h;
+}
+function elemLatLon(e){
+  if(e.type==='node'&&e.lat!=null) return[e.lat,e.lon];
+  if(e.center) return[e.center.lat,e.center.lon];
+  return null;
+}
+function addrOf(t){
+  if(t['addr:full']) return t['addr:full'];
+  var street=(t['addr:street']||'')+(t['addr:housenumber']||'');
+  var area=t['addr:district']||t['addr:suburb']||'';
+  return[area,street].filter(Boolean).join(' ');
+}
+function itemsFrom(els,lat,lon){
+  var out=[];
+  for(var i=0;i<els.length;i++){
+    var e=els[i],t=e.tags;
+    if(!acceptLib(t)) continue;
+    var ll=elemLatLon(e); if(!ll) continue;
+    out.push({
+      id:(e.type||'')+'/'+e.id,
+      src:'osm',
+      cat:'lib',
+      name:libName(t),
+      type:libType(t),
+      lat:ll[0],lon:ll[1],
+      gcjLat:null,gcjLon:null,
+      d:dist(lat,lon,ll[0],ll[1]),
+      addr:addrOf(t),
+      hours:t.opening_hours||'',
+      phone:t.phone||t['contact:phone']||'',
+      web:t.website||t['contact:website']||'',
+      op:t.operator||''
+    });
+  }
+  return out;
+}
+function itemsFromAmap(pois,lat,lon,kind){
+  var cat=kind||'lib';
+  var keep=cat==='park'?acceptAmapPark:cat==='scenic'?acceptAmapScenic:acceptAmap;
+  var label=cat==='park'?'公园':cat==='scenic'?'景区':'';
+  var out=[];
+  for(var i=0;i<pois.length;i++){
+    var p=pois[i];
+    if(!keep(p)) continue;
+    var ll=String(p.location||'').split(',');
+    if(ll.length!==2) continue;
+    var glon=+ll[0],glat=+ll[1];
+    if(!isFinite(glat)||!isFinite(glon)) continue;
+    var w=gcj2wgs(glat,glon);
+    var tel=String(p.tel||'').replace(/^\[\]$/,'').split(';')[0].trim();
+    out.push({
+      id:'amap/'+p.id,
+      src:'amap',
+      cat:cat,
+      name:p.name.trim(),
+      type:cat==='lib'?libType({name:p.name}):label,
+      lat:w[0],lon:w[1],
+      gcjLat:glat,gcjLon:glon,
+      d:dist(lat,lon,w[0],w[1]),
+      addr:(p.address&&p.address!=='[]')?p.address:'',
+      hours:amapHours(p),
+      phone:tel,
+      web:(p.website&&p.website!=='[]')?p.website:'',
+      op:''
+    });
+  }
+  return out;
+}
+function normName(s){return(s||'').replace(/[\s()（）·\-—_]/g,'').replace(/少年儿童/g,'少儿').replace(/公園/g,'公园');}
+function mergeItems(list){
+  var out=[];
+  list.sort(function(a,b){return a.d-b.d;});
+  for(var i=0;i<list.length;i++){
+    var it=list[i],dup=null,itCat=it.cat||'lib',itName=normName(it.name);
+    for(var j=0;j<out.length;j++){
+      var o=out[j];
+      if((o.cat||'lib')!==itCat) continue;
+      var lim=itCat==='lib'?0.25:0.6;
+      if(dist(o.lat,o.lon,it.lat,it.lon)<lim&&(normName(o.name)===itName||(/未命名/.test(o.name)&&/未命名/.test(it.name)))){dup=o;break;}
+    }
+    if(!dup){out.push(it);continue;}
+    ['addr','hours','phone','web','op'].forEach(function(k){if((!dup[k]||(dup.src==='osm'&&it.src==='amap'))&&it[k])dup[k]=it[k];});
+    if((dup.gcjLat==null||(dup.src==='osm'&&it.src==='amap'))&&it.gcjLat!=null){dup.gcjLat=it.gcjLat;dup.gcjLon=it.gcjLon;}
+    if(dup.type==='公共馆'&&it.type!=='公共馆')dup.type=it.type;
+  }
+  return out;
+}
+function stage1ql(lat,lon,r){
+  var a='around:'+RADII[r]+','+lat.toFixed(5)+','+lon.toFixed(5);
+  return '[out:json][timeout:25];(nwr["amenity"="library"]('+a+');nwr["building"="library"]('+a+'););out center tags 300;';
+}
+function stage2ql(lat,lon,r){
+  var a='around:'+RADII[r]+','+lat.toFixed(5)+','+lon.toFixed(5);
+  return '[out:json][timeout:25];nwr["name"~"图书馆|图书室|阅览室|书房|书屋"]('+a+');out center tags 300;';
+}
+function parksQl(lat,lon,r){
+  var a='around:'+RADII[r]+','+lat.toFixed(5)+','+lon.toFixed(5);
+  return '[out:json][timeout:25];(nwr["leisure"="park"]('+a+');nwr["leisure"="nature_reserve"]('+a+'););out center tags 200;';
+}
+function navHtml(it){
+  var g=(it.gcjLat!=null)?[it.gcjLat,it.gcjLon]:wgs2gcj(it.lat,it.lon),b=gcj2bd(g[0],g[1]);
+  return '<a target="_blank" rel="noopener" href="https://uri.amap.com/navigation?to='+g[1].toFixed(6)+','+g[0].toFixed(6)+','+encodeURIComponent(it.name)+'&mode=walk&callnative=1">高德导航</a> · '+
+    '<a target="_blank" rel="noopener" href="https://api.map.baidu.com/marker?location='+b[0].toFixed(6)+','+b[1].toFixed(6)+'&title='+encodeURIComponent(it.name)+'&output=html">百度地图</a> · '+
+    '<a target="_blank" rel="noopener" href="https://www.openstreetmap.org/directions?to='+it.lat+'%2C'+it.lon+'">路线</a>';
+}
+function webHtml(it){
+  if(!/^https?:\/\//i.test(it.web||'')) return '';
+  return ' · <a target="_blank" rel="noopener" href="'+esc(it.web)+'">网站</a>';
+}
+function metaHtml(it){
+  var h='';
+  if(it.addr) h+='<small>'+esc(it.addr)+'</small>';
+  var m=[];
+  if(it.op) m.push('管理：'+esc(it.op));
+  if(it.hours) m.push('开放：'+esc(it.hours));
+  if(it.phone) m.push('<a href="tel:'+encodeURIComponent(it.phone.replace(/\s+/g,''))+'">'+esc(it.phone)+'</a>');
+  if(m.length) h+='<small>'+m.join(' · ')+'</small>';
+  return h;
+}
+function itemHtml(it){
+  return '<b>'+esc(it.name)+'</b> <span class="tag">'+esc(it.type)+'</span> · '+it.d.toFixed(1)+' km'+metaHtml(it)+'<div class="links">'+navHtml(it)+webHtml(it)+'</div>';
+}
+/*</core>*/
+
+function status(t){document.getElementById('status').textContent=t;}
+var seq=0;
+var state={lat:0,lon:0,rIdx:0,items:[],cat:'all',pending:false};
+var CKEY='wc_lib_v3:';
+function ck(lat,lon){return CKEY+lat.toFixed(2)+','+lon.toFixed(2);}
+function cacheGet(lat,lon){
+  try{
+    var raw=localStorage.getItem(ck(lat,lon));
+    if(!raw) return null;
+    var o=JSON.parse(raw);
+    if(!o||!o.items||Date.now()-o.t>12*3600*1000) return null;
+    return o;
+  }catch(e){return null;}
+}
+function persist(){
+  if(state.pending||!state.items.length) return;
+  try{localStorage.setItem(ck(state.lat,state.lon),JSON.stringify({t:Date.now(),r:state.rIdx,items:state.items}));}catch(e){}
+}
+function fetchJSONT(url,ms,opts){
+  return new Promise(function(res,rej){
+    var done=false,ctl=typeof AbortController!=='undefined'?new AbortController():null;
+    var o=opts||{};
+    if(ctl) o.signal=ctl.signal;
+    var to=setTimeout(function(){done=true;if(ctl)ctl.abort();rej(new Error('timeout'));},ms);
+    fetch(url,o)
+      .then(function(r){if(!r.ok) throw new Error('http '+r.status);return r.json();})
+      .then(function(j){if(done)return;done=true;clearTimeout(to);res(j);},
+            function(e){if(done)return;done=true;clearTimeout(to);rej(e);});
+  });
+}
+function amapGet(params,ms){
+  return fetchJSONT(AMAP_API+'&'+params,ms).then(function(j){
+    if(j&&j.status==='0'&&j.infocode==='10021'){var e=new Error('amap qps');e.qps=true;throw e;}
+    if(!j||j.status!=='1'||!Array.isArray(j.pois)) throw new Error('amap '+(j&&j.info||'bad'));
+    return j.pois;
+  });
+}
+function amapOne(url,tries){
+  return amapGet(url,12000).catch(function(e){
+    if(e&&e.qps&&tries>0){
+      return new Promise(function(r){setTimeout(r,800);}).then(function(){return amapOne(url,tries-1);});
+    }
+    throw e;
+  });
+}
+function amapBatch(reqs){
+  var ok=0,seen={},all=[],i=0;
+  function add(ps){ok++;ps.forEach(function(p){if(p&&p.id&&!seen[p.id]){seen[p.id]=1;all.push(p);}});}
+  function next(){
+    if(i>=reqs.length) return Promise.resolve();
+    var batch=reqs.slice(i,i+2); i+=2;
+    return Promise.all(batch.map(function(u){return amapOne(u,2).then(add,function(){});}))
+      .then(function(){return new Promise(function(r){setTimeout(r,260);});})
+      .then(next);
+  }
+  return next().then(function(){
+    if(!ok) throw new Error('amap unavailable');
+    return all;
+  });
+}
+function amapSearch(lat,lon,rIdx){
+  var g=wgs2gcj(lat,lon);
+  var base='location='+g[1].toFixed(6)+','+g[0].toFixed(6)+'&radius='+RADII[rIdx];
+  var reqs=[];
+  for(var p=1;p<=4;p++) reqs.push(base+'&types=140500&page='+p);
+  for(var q=1;q<=2;q++) reqs.push(base+'&keywords='+encodeURIComponent('图书馆')+'&page='+q);
+  AMAP_KWS.forEach(function(kw){reqs.push(base+'&keywords='+encodeURIComponent(kw)+'&page=1');});
+  return amapBatch(reqs);
+}
+function amapSpots(lat,lon,rIdx){
+  var g=wgs2gcj(lat,lon);
+  var loc='location='+g[1].toFixed(6)+','+g[0].toFixed(6);
+  var base=loc+'&radius='+RADII[rIdx];
+  var reqs=[];
+  for(var p=1;p<=4;p++) reqs.push(base+'&types=110101&page='+p);
+  reqs.push(base+'&types=110102|110103&page=1');
+  reqs.push(loc+'&radius='+SCENIC_RADII[rIdx]+'&types=110202|110203&page=1');
+  return amapBatch(reqs);
+}
+function amapGeocode(q){
+  return fetchJSONT('https://restapi.amap.com/v3/geocode/geo?key='+AMAP_KEY+'&address='+encodeURIComponent(q),10000).then(function(j){
+    var g=j&&j.status==='1'&&j.geocodes&&j.geocodes[0];
+    if(!g||!g.location) throw new Error('amap geocode miss');
+    var ll=String(g.location).split(','); if(ll.length!==2) throw new Error('bad location');
+    var w=gcj2wgs(+ll[1],+ll[0]);
+    return [w[0],w[1]];
+  });
+}
+function overpass(ql,ms){
+  var i=0;
+  function next(err){
+    if(i>=OVERPASS.length) return Promise.reject(err||new Error('no overpass mirror'));
+    var url=OVERPASS[i++];
+    return fetchJSONT(url,ms,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:'data='+encodeURIComponent(ql)}).then(function(j){
+      if(!j||!j.elements) throw new Error('bad response');
+      return j.elements;
+    }).catch(next);
+  }
+  return next();
+}
+var CATS=[{k:'all',t:'全部'},{k:'lib',t:'📚 图书馆'},{k:'park',t:'🌳 公园'},{k:'scenic',t:'🏞️ 景区'}];
+var CAT_LABEL={lib:'图书馆',park:'公园',scenic:'景区'};
+function counts(items){
+  var c={all:items.length,lib:0,park:0,scenic:0};
+  items.forEach(function(it){var k=it.cat||'lib';if(c[k]!=null)c[k]++;});
+  return c;
+}
+function pinIcon(cat){
+  var m=cat==='park'?'<span class="pin pin-pk">🌳</span>':cat==='scenic'?'<span class="pin pin-sc">🏞️</span>':'<span class="pin pin-lib">📚</span>';
+  return L.divIcon({className:'',html:m,iconSize:[30,30],iconAnchor:[15,15],popupAnchor:[0,-16]});
+}
+function renderChips(c){
+  var box=document.getElementById('cats');
+  box.innerHTML='';
+  CATS.forEach(function(cat){
+    var b=document.createElement('button');
+    b.type='button';
+    b.className=state.cat===cat.k?'on':'';
+    b.textContent=cat.t+' '+(c[cat.k]||0);
+    b.onclick=function(){state.cat=cat.k;render();};
+    box.appendChild(b);
+  });
+}
+function show(lat,lon,items,rIdx){
+  state={lat:lat,lon:lon,rIdx:rIdx,items:items,cat:state.cat,pending:state.pending};
+  render();
+}
+function addItems(more,my){
+  if(my!=null&&my!==seq) return false;
+  var m=mergeItems(state.items.concat(more));
+  if(m.length===state.items.length) return false;
+  state.items=m;
+  render();
+  return true;
+}
+function render(){
+  var lat=state.lat,lon=state.lon,items=state.items,rIdx=state.rIdx;
+  markers.clearLayers();
+  me=L.circleMarker([lat,lon],{radius:7,color:'#1B2A4A',weight:3,fillColor:'#fff',fillOpacity:1}).addTo(markers).bindPopup('你在这里');
+  var c=counts(items);
+  renderChips(c);
+  var vis=items.filter(function(it){return state.cat==='all'||(it.cat||'lib')===state.cat;});
+  vis.sort(function(a,b){return a.d-b.d;});
+  var list=document.getElementById('list');list.innerHTML='';
+  var shown=vis.slice(0,60);
+  var pts=[[lat,lon]];
+  shown.forEach(function(it){
+    L.marker([it.lat,it.lon],{icon:pinIcon(it.cat)}).addTo(markers).bindPopup(itemHtml(it));
+    var div=document.createElement('div');div.className='card';div.innerHTML=itemHtml(it);
+    list.appendChild(div);pts.push([it.lat,it.lon]);
+  });
+  if(vis.length){map.fitBounds(L.latLngBounds(pts).pad(0.15));}
+  var km=RADII[rIdx]/1000,skm=SCENIC_RADII[rIdx]/1000;
+  if(items.length){
+    var near=[],far=[];
+    if(c.lib) near.push(c.lib+' 家图书馆');
+    if(c.park) near.push(c.park+' 处公园');
+    if(c.scenic) far.push(c.scenic+' 处景区');
+    var t;
+    if(!vis.length&&state.cat!=='all'){
+      t='在 '+(state.cat==='scenic'?skm:km)+' km 内没有找到'+CAT_LABEL[state.cat];
+    }else if(far.length){
+      t='在 '+km+' km 内找到 '+(near.length?near.join('、'):'0 个地点')+'；'+skm+' km 内找到 '+far.join('、');
+    }else{
+      t='在 '+km+' km 内找到 '+near.join('、');
+    }
+    if(state.pending) t+='（正在补充公园与景区…）';
+    if(vis.length>60) t+='（列表仅显示最近 60 个）';
+    if(vis.length||state.pending) t+='，点地图标记或卡片可导航';
+    status(t);
+  }else if(state.pending){
+    status('正在查找图书馆…');
+  }else{
+    status('附近 '+km+' km 内没找到图书馆、公园或景区，'+(rIdx<RADII.length-1?'试试扩大范围或输入城市名':'试试输入城市名搜索'));
+  }
+  if(rIdx<RADII.length-1){
+    var b=document.createElement('button');b.id='expand';
+    b.textContent='扩大范围再找找（到 '+(RADII[rIdx+1]/1000)+' km）';
+    b.onclick=function(){findAround(lat,lon,rIdx+1,true);};
+    list.appendChild(b);
+  }
+}
+function findAround(lat,lon,rIdx,force){
+  var my=++seq;
+  if(!force){
+    var c=cacheGet(lat,lon);
+    if(c){state.pending=false;show(lat,lon,c.items,c.r);return;}
+  }
+  state.pending=false;
+  status('正在查找图书馆…');
+  amapSearch(lat,lon,rIdx).then(function(pois){
+    if(my!==seq) return;
+    var items=mergeItems(itemsFromAmap(pois,lat,lon));
+    if(items.length<6&&rIdx<RADII.length-1){findAround(lat,lon,rIdx+1,force);return;}
+    state.pending=true;
+    show(lat,lon,items,rIdx);
+    spotsSupplement(lat,lon,rIdx,my);
+    osmSupplement(lat,lon,rIdx,my);
+  }).catch(function(){
+    if(my!==seq) return;
+    status('高德没连上，改用备用数据源查找…');
+    osmOnly(lat,lon,rIdx,my);
+  });
+}
+function spotsSupplement(lat,lon,rIdx,my){
+  amapSpots(lat,lon,rIdx).then(function(pois){
+    if(my!==seq) return;
+    state.pending=false;
+    addItems(mergeItems(itemsFromAmap(pois,lat,lon,'park').concat(itemsFromAmap(pois,lat,lon,'scenic'))),my);
+    render();
+    persist();
+  }).catch(function(){
+    if(my!==seq) return;
+    state.pending=false;
+    render();
+    persist();
+  });
+}
+function osmSupplement(lat,lon,rIdx,my){
+  overpass(stage1ql(lat,lon,rIdx),20000).then(function(o1){
+    if(my!==seq) return;
+    addItems(itemsFrom(o1,lat,lon),my);
+    persist();
+    return overpass(stage2ql(lat,lon,rIdx),45000).then(function(o2){
+      if(my!==seq) return;
+      addItems(itemsFrom(o2,lat,lon),my);
+      persist();
+    });
+  }).catch(function(){persist();});
+  overpass(parksQl(lat,lon,rIdx),20000).then(function(o3){
+    if(my!==seq) return;
+    addItems(parksFrom(o3,lat,lon),my);
+    persist();
+  }).catch(function(){});
+}
+function osmOnly(lat,lon,rIdx,my){
+  state.pending=false;
+  status('正在查找图书馆…');
+  overpass(stage1ql(lat,lon,rIdx),20000).then(function(o1){
+    if(my!==seq) return;
+    var items=mergeItems(itemsFrom(o1,lat,lon));
+    if(items.length<6&&rIdx<RADII.length-1){var my2=++seq;osmOnly(lat,lon,rIdx+1,my2);return;}
+    show(lat,lon,items,rIdx);
+    overpass(stage2ql(lat,lon,rIdx),45000).then(function(o2){
+      if(my!==seq) return;
+      addItems(itemsFrom(o2,lat,lon),my);
+      persist();
+    }).catch(function(){persist();});
+    overpass(parksQl(lat,lon,rIdx),20000).then(function(o3){
+      if(my!==seq) return;
+      addItems(parksFrom(o3,lat,lon),my);
+      persist();
+    }).catch(function(){});
+  }).catch(function(){
+    if(my!==seq) return;
+    status('主数据源没连上，正在用备用方式查找…');
+    fallback(lat,lon,my);
+  });
+}
+function nomQuery(lat,lon,span){
   var vb=[lon-span,lat+span,lon+span,lat-span].join(',');
-  var url='https://nominatim.openstreetmap.org/search?q='+encodeURIComponent('图书馆')+'&format=json&limit=30&bounded=1&viewbox='+vb;
-  return fetch(url).then(function(r){return r.json();}).then(function(rows){
+  var url='https://nominatim.openstreetmap.org/search?q='+encodeURIComponent('图书馆')+'&format=json&limit=50&bounded=1&viewbox='+vb;
+  return fetch(url).then(function(r){if(!r.ok) throw new Error('http '+r.status);return r.json();}).then(function(rows){
     return rows.filter(function(r){return r.name;}).map(function(r){
-      return {name:r.name,lat:+r.lat,lon:+r.lon,addr:r.display_name,d:dist(lat,lon,+r.lat,+r.lon)};
+      return{type:'node',id:r.osm_type+r.osm_id,lat:+r.lat,lon:+r.lon,tags:{name:r.name,display_name:r.display_name}};
     });
   });
 }
-function around(lat,lon){
-  status('正在查找…');
-  query(lat,lon,0.08).then(function(items){
-    if(items.length>=3){show(lat,lon,items);return;}
-    return query(lat,lon,0.25).then(function(more){show(lat,lon,more);});
-  }).catch(function(){status('查找失败，网络可能不通，稍后再试');});
+function fallback(lat,lon,my){
+  function q(rIdx){
+    return nomQuery(lat,lon,NOM_SPANS[rIdx]).then(function(els){
+      if(my!==seq) return;
+      var items=mergeItems(itemsFrom(els,lat,lon));
+      if(items.length<6&&rIdx<RADII.length-1) return q(rIdx+1);
+      show(lat,lon,items,rIdx);
+    });
+  }
+  q(0).catch(function(){if(my===seq) status('查找失败，网络可能不通，稍后再试');});
 }
 document.getElementById('near').onclick=function(){
   if(!navigator.geolocation){status('这个浏览器不支持定位，请输入城市搜索');return;}
   status('正在定位…');
-  navigator.geolocation.getCurrentPosition(function(p){around(p.coords.latitude,p.coords.longitude);},
+  navigator.geolocation.getCurrentPosition(function(p){findAround(p.coords.latitude,p.coords.longitude,0,false);},
     function(){status('定位没成功，请允许定位，或输入城市搜索');},{timeout:10000});
 };
 document.getElementById('search').onclick=function(){
   var q=document.getElementById('city').value.trim(); if(!q)return;
   status('正在搜索 '+q+' …');
-  fetch('https://nominatim.openstreetmap.org/search?q='+encodeURIComponent(q)+'&format=json&limit=1')
-    .then(function(r){return r.json();}).then(function(rows){
-      if(!rows.length){status('没找到这个地点');return;}
-      around(+rows[0].lat,+rows[0].lon);
-    }).catch(function(){status('搜索失败，稍后再试');});
+  function byNom(q){
+    return fetch('https://nominatim.openstreetmap.org/search?q='+encodeURIComponent(q)+'&format=json&limit=1')
+      .then(function(r){return r.json();}).then(function(rows){
+        if(!rows.length) throw new Error('no place');
+        return [+rows[0].lat,+rows[0].lon];
+      });
+  }
+  amapGeocode(q).catch(function(){return byNom(q);}).then(function(ll){
+    findAround(ll[0],ll[1],0,false);
+  }).catch(function(e){status(e&&e.message==='no place'?'没找到这个地点':'搜索失败，稍后再试');});
 };
 </script>
 </body>
