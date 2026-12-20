@@ -40,6 +40,12 @@ var map=L.map('map').setView([30.59,114.30],11);
 L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© OpenStreetMap'}).addTo(map);
 var markers=L.layerGroup().addTo(map), me=null;
 function dist(a,b,c,d){var R=6371,p=Math.PI/180,x=(c-a)*p,y=(d-b)*p;var h=Math.sin(x/2)*Math.sin(x/2)+Math.cos(a*p)*Math.cos(c*p)*Math.sin(y/2)*Math.sin(y/2);return 2*R*Math.asin(Math.sqrt(h));}
+
+function outChina(lat,lon){return lon<72.004||lon>137.8347||lat<0.8293||lat>55.8271;}
+function tfLat(x,y){var r=-100+2*x+3*y+0.2*y*y+0.1*x*y+0.2*Math.sqrt(Math.abs(x));r+=(20*Math.sin(6*x*Math.PI)+20*Math.sin(2*x*Math.PI))*2/3;r+=(20*Math.sin(y*Math.PI)+40*Math.sin(y/3*Math.PI))*2/3;r+=(160*Math.sin(y/12*Math.PI)+320*Math.sin(y*Math.PI/30))*2/3;return r;}
+function tfLon(x,y){var r=300+x+2*y+0.1*x*x+0.1*x*y+0.1*Math.sqrt(Math.abs(x));r+=(20*Math.sin(6*x*Math.PI)+20*Math.sin(2*x*Math.PI))*2/3;r+=(20*Math.sin(x*Math.PI)+40*Math.sin(x/3*Math.PI))*2/3;r+=(150*Math.sin(x/12*Math.PI)+300*Math.sin(x/30*Math.PI))*2/3;return r;}
+function wgs2gcj(lat,lon){if(outChina(lat,lon))return[lat,lon];var a=6378245,ee=0.00669342162296594323;var dLat=tfLat(lon-105,lat-35),dLon=tfLon(lon-105,lat-35);var rad=lat/180*Math.PI,m=Math.sin(rad);m=1-ee*m*m;var sm=Math.sqrt(m);dLat=dLat*180/((a*(1-ee))/(m*sm)*Math.PI);dLon=dLon*180/(a/sm*Math.cos(rad)*Math.PI);return[lat+dLat,lon+dLon];}
+function gcj2bd(lat,lon){var x=lon,y=lat,z=Math.sqrt(x*x+y*y)+0.00002*Math.sin(y*Math.PI*3000/180),t=Math.atan2(y,x)+0.000003*Math.cos(x*Math.PI*3000/180);return[z*Math.sin(t)+0.006,z*Math.cos(t)+0.0065];}
 function status(t){document.getElementById('status').textContent=t;}
 function show(lat,lon,items){
   markers.clearLayers(); me=L.marker([lat,lon]).addTo(markers).bindPopup('你在这里');
@@ -48,7 +54,7 @@ function show(lat,lon,items){
   items.forEach(function(it){
     L.marker([it.lat,it.lon]).addTo(markers).bindPopup('<b>'+it.name+'</b><br>'+it.addr);
     var div=document.createElement('div'); div.className='card';
-    div.innerHTML='<b>'+it.name+'</b> · '+it.d.toFixed(1)+' km<small>'+it.addr+'</small><a target="_blank" href="https://uri.amap.com/navigation?to='+it.lon+','+it.lat+','+encodeURIComponent(it.name)+'&mode=walk&callnative=1">高德导航</a> · <a target="_blank" href="https://api.map.baidu.com/marker?location='+it.lat+','+it.lon+'&title='+encodeURIComponent(it.name)+'&output=html">百度地图</a> · <a target="_blank" href="https://www.openstreetmap.org/directions?to='+it.lat+'%2C'+it.lon+'">路线</a>';
+    var g=wgs2gcj(it.lat,it.lon),b=gcj2bd(g[0],g[1]);div.innerHTML='<b>'+it.name+'</b> · '+it.d.toFixed(1)+' km<small>'+it.addr+'</small><a target="_blank" href="https://uri.amap.com/navigation?to='+g[1]+','+g[0]+','+encodeURIComponent(it.name)+'&mode=walk&callnative=1">高德导航</a> · <a target="_blank" href="https://api.map.baidu.com/marker?location='+b[0]+','+b[1]+'&title='+encodeURIComponent(it.name)+'&output=html">百度地图</a> · <a target="_blank" href="https://www.openstreetmap.org/directions?to='+it.lat+'%2C'+it.lon+'">路线</a>';
     list.appendChild(div);
   });
   if(items.length){var b=L.latLngBounds([[lat,lon]].concat(items.map(function(i){return[i.lat,i.lon];})));map.fitBounds(b.pad(0.15));}
