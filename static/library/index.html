@@ -15,7 +15,7 @@ input{padding:.55rem .8rem;border:1px solid #c9a227;border-radius:999px;font-siz
 button{padding:.55rem 1.1rem;border:0;border-radius:999px;background:#1B2A4A;color:#fff;font-size:1rem;cursor:pointer}
 #map{height:52vh;min-height:320px}
 #status{text-align:center;padding:.6rem;color:#666}
-#list{max-width:44rem;margin:0 auto;padding:0 1rem 2rem}
+#list{max-width:44rem;margin:0 auto;padding:0 1rem 4.5rem}
 .card{background:#fff;border:1px solid #e7ddc4;border-radius:12px;padding:.8rem 1rem;margin:.6rem 0}
 .card b{color:#1B2A4A}
 .card small{color:#777;display:block;margin-top:.25rem}
@@ -36,6 +36,28 @@ button{padding:.55rem 1.1rem;border:0;border-radius:999px;background:#1B2A4A;col
 .mk .lbl-t{left:50%;top:auto;bottom:32px;transform:translateX(-50%)}
 .mk .lbl-b{left:50%;top:32px;transform:translateX(-50%)}
 .mk .lbl-hide{display:none}
+.aib{display:inline-block;margin-left:.25rem;padding:.05rem .5rem;border:1px solid #c9a227;border-radius:999px;background:#fff;color:#7a5c12;font-size:.78rem;line-height:1.5;cursor:pointer}
+.aib[disabled]{opacity:.6}
+.ai-out{margin-top:.45rem;font-size:.85rem;line-height:1.6;color:#4a4a4a;background:#f8f4e8;border:1px solid #eadfbf;border-radius:8px;padding:.45rem .6rem;white-space:pre-wrap}
+.ai-src{display:block;margin-top:.25rem;color:#9a8a66;font-size:.72rem}
+#aifab{position:fixed;right:14px;bottom:18px;z-index:1500;padding:.55rem 1rem;border:0;border-radius:999px;background:#1B2A4A;color:#fff;font-size:.92rem;box-shadow:0 3px 12px rgba(0,0,0,.3);cursor:pointer}
+#aifab.off{display:none}
+#aipanel{position:fixed;left:50%;bottom:0;transform:translate(-50%,105%);visibility:hidden;width:min(100%,480px);height:min(72vh,540px);background:#fffdf7;border:1px solid #e2d5b0;border-radius:16px 16px 0 0;box-shadow:0 -4px 20px rgba(0,0,0,.22);z-index:1501;display:flex;flex-direction:column;transition:transform .22s ease,visibility .22s}
+#aipanel.open{transform:translate(-50%,0);visibility:visible}
+.ai-head{display:flex;align-items:center;gap:.5rem;padding:.6rem .8rem;border-bottom:1px solid #eee3c6;color:#1B2A4A}
+.ai-head b{font-size:1rem}
+.ai-head span{flex:1;font-size:.75rem;color:#7a6a45;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#aiclose{padding:.25rem .7rem;border:1px solid #d9c99a;border-radius:999px;background:#fff;color:#3b3b3b;font-size:.8rem}
+#aimsgs{flex:1;overflow-y:auto;padding:.6rem .8rem;display:flex;flex-direction:column;gap:.5rem}
+.ai-msg{max-width:88%;padding:.45rem .65rem;border-radius:10px;font-size:.88rem;line-height:1.6;white-space:pre-wrap;word-break:break-word}
+.ai-u{align-self:flex-end;background:#1B2A4A;color:#fff;border-bottom-right-radius:3px}
+.ai-a{align-self:flex-start;background:#f3ecd8;color:#2b2b2b;border-bottom-left-radius:3px}
+.ai-quick{display:flex;gap:.35rem;flex-wrap:wrap;padding:0 .8rem .45rem}
+.ai-quick button{padding:.25rem .6rem;border:1px solid #d9c99a;border-radius:999px;background:#fff;color:#5a4a1f;font-size:.78rem;line-height:1.4}
+.ai-input{display:flex;gap:.4rem;padding:0 .8rem .35rem}
+.ai-input input{flex:1 1 auto;width:auto;min-width:0;padding:.45rem .7rem;font-size:.9rem}
+.ai-input button{flex:0 0 auto;padding:.45rem .9rem;font-size:.88rem}
+.ai-note{text-align:center;font-size:.7rem;color:#9a8a66;padding:0 0 .45rem}
 #expand{display:block;margin:.8rem auto 0}
 footer{text-align:center;color:#999;font-size:.8rem;padding-bottom:1.5rem}
 @media (max-width:600px){
@@ -63,6 +85,18 @@ footer{text-align:center;color:#999;font-size:.8rem;padding-bottom:1.5rem}
 <div id="status">点「查我附近」找图书馆、公园和景区（需要允许定位）</div>
 <div id="list"></div>
 <footer>数据 © 高德地图 · OpenStreetMap contributors · <a href="/">世界一隅</a></footer>
+<button type="button" id="aifab">✨ 问 AI</button>
+<div id="aipanel" aria-hidden="true">
+<div class="ai-head"><b>✨ AI 向导</b><span id="aictx"></span><button type="button" id="aiclose">收起</button></div>
+<div id="aimsgs"></div>
+<div class="ai-quick">
+<button type="button">推荐 3 个最值得去的地方（图书馆/公园/景区）</button>
+<button type="button">带小孩或散步适合去哪？</button>
+<button type="button">图书馆和公园怎么安排半天？</button>
+</div>
+<div class="ai-input"><input id="aiq" placeholder="问问当前这些地方…" autocomplete="off"><button type="button" id="aisend">发送</button></div>
+<div class="ai-note">AI 生成仅供参考，开放时间、票价等以现场或高德信息为准</div>
+</div>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
 var map=L.map('map').setView([30.59,114.30],11);
@@ -384,7 +418,20 @@ function metaHtml(it){
   return h;
 }
 function itemHtml(it){
-  return '<b>'+esc(it.name)+'</b> <span class="tag">'+esc(it.type)+'</span> · '+it.d.toFixed(1)+' km'+metaHtml(it)+'<div class="links">'+navHtml(it)+webHtml(it)+'</div>';
+  return '<b>'+esc(it.name)+'</b> <span class="tag">'+esc(it.type)+'</span> · '+it.d.toFixed(1)+' km'+metaHtml(it)+'<div class="links">'+navHtml(it)+webHtml(it)+' <button type="button" class="aib" data-aiid="'+esc(it.id||'')+'">✨ AI 介绍</button></div><div class="ai-out" hidden></div>';
+}
+function introPrompt(it){
+  var catName=it.cat==='lib'?'图书馆':it.cat==='park'?'公园':it.cat==='scenic'?'景区':'';
+  var typ=String(it.type)+(catName&&String(it.type).indexOf(catName)<0?'（'+catName+'）':'');
+  var lines=['地点：'+it.name,'类别：'+typ];
+  if(it.addr) lines.push('地址：'+it.addr);
+  if(it.op) lines.push('管理：'+it.op);
+  if(it.hours) lines.push('开放时间：'+it.hours);
+  if(it.d!=null) lines.push('距离当前查看位置约 '+it.d.toFixed(1)+' km');
+  return [
+    {role:'system',content:'你是「世界一隅」的地点和生活向导。请用中文介绍用户点选的地点，110字以内，分3小句或列点：它是什么/有什么特色、适合什么人什么时候去、一条实用建议。语气平实温和。不要编造营业时间、票价、电话、历史年份等具体事实，不确定就直说以现场为准。不要用markdown标记。'},
+    {role:'user',content:lines.join('\n')}
+  ];
 }
 /*</core>*/
 
@@ -756,6 +803,162 @@ document.getElementById('search').onclick=function(){
     findAround(r.lat,r.lon,0,false);
   }).catch(function(e){status(e&&e.message==='no place'?'没找到这个地点':'搜索失败，稍后再试');});
 };
+
+// ---- AI 通道（站点现成接口，后端模型 deepseek-chat 由 Worker 固定，前端不传 model）----
+var AI_URL='https://api.worldcorner.xyz/community/api/ai';
+var AI_POI_KEY='wc_lib_ai:poi:';
+function aiParseContent(j){
+  var c=j&&j.content;
+  if(!c&&j&&j.choices&&j.choices[0]&&j.choices[0].message) c=j.choices[0].message.content;
+  return c||'';
+}
+function askAI(messages,onDelta,stream){
+  var ctl=typeof AbortController!=='undefined'?new AbortController():null;
+  var to=setTimeout(function(){if(ctl)ctl.abort();},28000);
+  var body={messages:messages,stream:!!stream,tab:'ai',lang:'zh'};
+  return fetch(AI_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),signal:ctl?ctl.signal:undefined}).then(function(r){
+    if(!r.ok) throw new Error('http '+r.status);
+    var ct=r.headers.get('content-type')||'';
+    if(!stream||ct.indexOf('json')>=0||!r.body){
+      return r.json().then(function(j){var c=aiParseContent(j);if(!c) throw new Error('empty');if(onDelta) onDelta(c);return c;});
+    }
+    var reader=r.body.getReader(),dec=new TextDecoder('utf-8'),buf='',full='';
+    function pump(){
+      return reader.read().then(function(ch){
+        if(ch.done) return full;
+        buf+=dec.decode(ch.value,{stream:true});
+        var lines=buf.split('\n');buf=lines.pop();
+        for(var i=0;i<lines.length;i++){
+          var l=lines[i].trim();
+          if(l.indexOf('data:')!==0) continue;
+          var js=l.slice(5).trim();
+          if(!js||js==='[DONE]') continue;
+          try{var p=JSON.parse(js);if(p.d){full+=p.d;if(onDelta) onDelta(full);}}catch(e){}
+        }
+        return pump();
+      });
+    }
+    return pump().then(function(t){if(!t) throw new Error('empty');return t;});
+  }).then(function(t){clearTimeout(to);return t;},function(e){clearTimeout(to);throw e;});
+}
+
+// ---- POI 气泡/卡片里的「AI 介绍」----
+function findItemById(id){
+  for(var i=0;i<state.items.length;i++) if(String(state.items[i].id)===String(id)) return state.items[i];
+  return null;
+}
+function aiFitPopup(el){
+  if(!el||!el.closest||!el.closest('.leaflet-popup')) return;
+  var p=el.closest('.leaflet-popup'),mr=document.getElementById('map').getBoundingClientRect(),pr=p.getBoundingClientRect();
+  if(pr.top<mr.top+6) map.panBy([0,-(mr.top+6-pr.top)],{animate:true});
+  else if(pr.bottom>mr.bottom-6) map.panBy([0,pr.bottom-mr.bottom+6],{animate:true});
+}
+function aiShowOutro(out,t){
+  out.textContent=t;
+  var s=document.createElement('small');s.className='ai-src';s.textContent='AI 生成，仅供参考';
+  out.appendChild(s);
+  aiFitPopup(out);
+}
+document.addEventListener('click',function(ev){
+  var el=ev.target;
+  while(el&&el!==document&&!(el.classList&&el.classList.contains('aib'))) el=el.parentNode;
+  if(!el||el===document) return;
+  ev.preventDefault();ev.stopPropagation();
+  var it=findItemById(el.getAttribute('data-aiid'));
+  if(!it) return;
+  var links=el.parentNode,out=links&&links.parentNode?links.parentNode.querySelector('.ai-out'):null;
+  if(!out) return;
+  out.hidden=false;
+  var key=AI_POI_KEY+(it.id||(it.name+'@'+it.lat.toFixed(3)+','+it.lon.toFixed(3)));
+  var cached='';
+  try{cached=localStorage.getItem(key)||'';}catch(e){}
+  if(cached){aiShowOutro(out,cached);return;}
+  if(el.disabled) return;
+  el.disabled=true;var old=el.textContent;el.textContent='生成中…';
+  out.textContent='正在请 AI 介绍一下这里…';
+  aiFitPopup(out);
+  askAI(introPrompt(it),null,false).then(function(t){
+    aiShowOutro(out,t);
+    try{localStorage.setItem(key,t);}catch(e){}
+  }).catch(function(){
+    out.textContent='AI 暂时没回应，稍后再试。';
+    aiFitPopup(out);
+  }).then(function(){
+    el.disabled=false;el.textContent=old;
+  });
+});
+
+// ---- 常驻「问 AI」对话面板 ----
+var aiHist=[],aiBusy=false;
+var aim=document.getElementById('aimsgs'),aiq=document.getElementById('aiq'),aisend=document.getElementById('aisend'),aipanel=document.getElementById('aipanel'),aifab=document.getElementById('aifab'),aictx=document.getElementById('aictx');
+function aiScroll(){aim.scrollTop=aim.scrollHeight;}
+function aiBubble(role,text){
+  var d=document.createElement('div');
+  d.className='ai-msg '+(role==='user'?'ai-u':'ai-a');
+  d.textContent=text;
+  aim.appendChild(d);aiScroll();
+  return d;
+}
+function aiContext(){
+  var items=state.items||[];
+  var n=items.length;
+  if(!n){
+    aictx.textContent='暂无地点';
+    return '当前还没有搜索结果：请提示用户先点「查我附近」或在上方搜索城市/地点，再根据结果做推荐。';
+  }
+  var c=counts(items),vis=items.slice().sort(function(a,b){return a.d-b.d;});
+  aictx.textContent='已带入 '+n+' 个地点';
+  var parts=[];
+  parts.push('当前查看位置：'+(state.hereName?state.hereName+'（'+state.lat.toFixed(4)+','+state.lon.toFixed(4)+'）':'坐标 '+state.lat.toFixed(4)+','+state.lon.toFixed(4)));
+  parts.push('共找到 '+n+' 个地点（图书馆 '+(c.lib||0)+' · 公园 '+(c.park||0)+' · 景区 '+(c.scenic||0)+'）。最近的地点：');
+  vis.slice(0,15).forEach(function(it,i){
+    parts.push((i+1)+'. '+it.name+'｜'+it.type+'｜'+it.d.toFixed(1)+'km'+(it.addr?'｜'+it.addr:'')+(it.hours?'｜开放 '+it.hours:''));
+  });
+  if(vis.length>15) parts.push('（另有 '+(vis.length-15)+' 个更远的地点未列出）');
+  return parts.join('\n');
+}
+function chatMessages(q){
+  var sys='你是「世界一隅」的本地生活向导，帮用户在已查到的图书馆、公园、景区里做选择和安排。只根据下面这份实时列表推荐，推荐时要点名列表里的地点；推荐多个地点时尽量覆盖不同类型（图书馆、公园、景区）。列表里没写的营业时间、票价、电话、评价一律不要猜，不知道就说不知道。回答用中文，简洁口语化，150字以内，可用短列表，不要用markdown标题。\n\n'+aiContext();
+  var msgs=[{role:'system',content:sys}];
+  aiHist.slice(-8).forEach(function(m){msgs.push(m);});
+  msgs.push({role:'user',content:q});
+  return msgs;
+}
+function sendAI(q){
+  q=(q||'').trim();
+  if(!q||aiBusy) return;
+  aiBusy=true;aisend.disabled=true;
+  var quick=document.querySelector('.ai-quick');if(quick) quick.style.display='none';
+  aiBubble('user',q);
+  var out=aiBubble('assistant','正在思考…');
+  var msgs=chatMessages(q);
+  askAI(msgs,function(full){out.textContent=full;aiScroll();},true).then(function(full){
+    out.textContent=full;
+    aiHist.push({role:'user',content:q});
+    aiHist.push({role:'assistant',content:full});
+    if(aiHist.length>8) aiHist=aiHist.slice(-8);
+  }).catch(function(){
+    out.textContent='AI 暂时没回应，稍后再试；也可以直接看下方列表里的距离和开放时间做参考。';
+  }).then(function(){
+    aiBusy=false;aisend.disabled=false;aiScroll();
+    aiq.value='';
+  });
+}
+aifab.onclick=function(){
+  aipanel.classList.add('open');aipanel.setAttribute('aria-hidden','false');aifab.classList.add('off');
+  aiContext();
+  if(!aim.children.length){
+    aiBubble('assistant','你好，我是这里的 AI 向导。可以问我当前这些图书馆、公园、景区哪个更值得去、怎么安排顺序或适合什么时候去。');
+  }
+};
+document.getElementById('aiclose').onclick=function(){
+  aipanel.classList.remove('open');aipanel.setAttribute('aria-hidden','true');aifab.classList.remove('off');
+};
+aisend.onclick=function(){sendAI(aiq.value);};
+aiq.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();sendAI(aiq.value);}});
+Array.prototype.forEach.call(document.querySelectorAll('.ai-quick button'),function(b){
+  b.onclick=function(){sendAI(b.textContent);};
+});
 </script>
 </body>
 </html>
