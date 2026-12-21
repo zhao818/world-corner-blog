@@ -25,9 +25,17 @@ button{padding:.55rem 1.1rem;border:0;border-radius:999px;background:#1B2A4A;col
 .chips{display:flex;gap:.4rem;justify-content:center;flex-wrap:wrap;padding:0 .7rem .6rem}
 .chips button{padding:.3rem .7rem;border:1px solid #d9c99a;border-radius:999px;background:#fff;color:#3b3b3b;font-size:.85rem;line-height:1.4;cursor:pointer}
 .chips button.on{background:#1B2A4A;color:#fff;border-color:#1B2A4A}
-.pin{display:flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:#fff;border:2px solid #1B2A4A;box-shadow:0 1px 5px rgba(0,0,0,.35);font-size:15px;line-height:1}
+.mk{position:relative;width:30px;height:30px}
+.pin{position:absolute;left:0;top:0;box-sizing:border-box;display:flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:#fff;border:2px solid #1B2A4A;box-shadow:0 1px 5px rgba(0,0,0,.35);font-size:15px;line-height:1}
 .pin-pk{border-color:#2e7d32}
 .pin-sc{border-color:#b86b1b}
+.mk .lbl{position:absolute;left:32px;top:50%;transform:translateY(-50%);padding:1px 5px;background:rgba(255,255,255,.92);border:1px solid #1B2A4A;border-radius:5px;color:#1B2A4A;font-size:11px;line-height:1.5;white-space:nowrap;box-shadow:0 1px 2px rgba(0,0,0,.25);pointer-events:none}
+.mk .lbl-pk{border-color:#2e7d32;color:#1b5e20}
+.mk .lbl-sc{border-color:#b86b1b;color:#8a4b0f}
+.mk .lbl-l{left:auto;right:32px}
+.mk .lbl-t{left:50%;top:auto;bottom:32px;transform:translateX(-50%)}
+.mk .lbl-b{left:50%;top:32px;transform:translateX(-50%)}
+.mk .lbl-hide{display:none}
 #expand{display:block;margin:.8rem auto 0}
 footer{text-align:center;color:#999;font-size:.8rem;padding-bottom:1.5rem}
 @media (max-width:600px){
@@ -59,7 +67,8 @@ footer{text-align:center;color:#999;font-size:.8rem;padding-bottom:1.5rem}
 <script>
 var map=L.map('map').setView([30.59,114.30],11);
 L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© OpenStreetMap'}).addTo(map);
-var markers=L.layerGroup().addTo(map), me=null;
+var markers=L.layerGroup().addTo(map), me=null, labels=[];
+map.on('zoomend moveend resize',function(){requestAnimationFrame(declutter);});
 
 /*<core>*/
 var AMAP_KEY='a6d8d1dd5f8338c2141230e0ce0dcb33';
@@ -249,6 +258,27 @@ function itemsFromAmap(pois,lat,lon,kind){
   return out;
 }
 function normName(s){return(s||'').replace(/[\s()（）·\-—_]/g,'').replace(/少年儿童/g,'少儿').replace(/公園/g,'公园');}
+function shortName(name){
+  var s=String(name||'').trim();
+  var bm=s.match(/^(.+?(?:书房|图书馆|自助图书馆|阅览室|图书室))[（(]([^）)]+)[）)]$/);
+  if(bm&&(/(店|分馆|院)$/.test(bm[2])||/^(24小时)?自助图书馆$|^城市书房$|^图书馆$/.test(bm[1]))) s=bm[2].replace(/店$/,'');
+  else s=s.replace(/[（(][^）)]*[）)]/g,'').trim();
+  s=s.replace(/^[\u4e00-\u9fa5]{2,3}省/,'省');
+  var mm=s.match(/^(省)?([\u4e00-\u9fa5]{2,4})市/);
+  if(mm&&!/城$/.test(mm[2])) s=(mm[1]||'')+s.slice(mm[0].length);
+  s=s.replace(/^[\u4e00-\u9fa5]{2,4}区(?=(?!图书馆).{4,})/,'');
+  s=s.replace(/少年儿童/g,'少儿')
+    .replace(/图书馆24小时自助图书馆/g,'图书馆·24h自助')
+    .replace(/24小时自助图书馆/g,'24h自助')
+    .replace(/自助图书馆/g,'自助馆')
+    .replace(/生态旅游风景区|生态风景区/g,'风景区')
+    .replace(/国家森林公园/g,'森林公园')
+    .replace(/旅游度假区/g,'度假区')
+    .replace(/中国科学院/g,'')
+    .replace(/^魔方[·]?城市书房/,'魔方书房')
+    .replace(/^武汉(?=.{2,})/,'');
+  return s;
+}
 function mergeItems(list){
   var out=[];
   list.sort(function(a,b){return a.d-b.d;});
@@ -411,9 +441,44 @@ function counts(items){
   items.forEach(function(it){var k=it.cat||'lib';if(c[k]!=null)c[k]++;});
   return c;
 }
-function pinIcon(cat){
-  var m=cat==='park'?'<span class="pin pin-pk">🌳</span>':cat==='scenic'?'<span class="pin pin-sc">🏞️</span>':'<span class="pin pin-lib">📚</span>';
-  return L.divIcon({className:'',html:m,iconSize:[30,30],iconAnchor:[15,15],popupAnchor:[0,-16]});
+function pinIcon(it){
+  var cat=it.cat||'lib';
+  var pin=cat==='park'?'<span class="pin pin-pk">🌳</span>':cat==='scenic'?'<span class="pin pin-sc">🏞️</span>':'<span class="pin pin-lib">📚</span>';
+  return L.divIcon({className:'',html:'<div class="mk">'+pin+'<span class="lbl lbl-'+cat+'">'+esc(shortName(it.name))+'</span></div>',iconSize:[30,30],iconAnchor:[15,15],popupAnchor:[0,-16]});
+}
+function declutter(){
+  if(!labels.length) return;
+  labels.forEach(function(l){
+    var el=l.el; if(!el) return;
+    el.classList.remove('lbl-hide','lbl-l','lbl-t','lbl-b');
+  });
+  var placed=[], size=map.getSize();
+  labels.forEach(function(l){
+    var p=map.latLngToContainerPoint(l.mk.getLatLng());
+    placed.push([p.x-13,p.y-13,p.x+13,p.y+13]);
+  });
+  labels.forEach(function(l){
+    var el=l.el; if(!el) return;
+    var w=el.offsetWidth,h=el.offsetHeight;
+    if(!w||!h){el.classList.add('lbl-hide');return;}
+    var p=map.latLngToContainerPoint(l.mk.getLatLng());
+    var cands=[
+      {c:'',x:p.x+17,y:p.y-h/2},
+      {c:'lbl-l',x:p.x-17-w,y:p.y-h/2},
+      {c:'lbl-t',x:p.x-w/2,y:p.y-17-h},
+      {c:'lbl-b',x:p.x-w/2,y:p.y+17}
+    ];
+    var chosen=null;
+    for(var i=0;i<cands.length;i++){
+      var q=cands[i],b=[q.x,q.y,q.x+w,q.y+h];
+      if(b[0]<0||b[1]<0||b[2]>size.x||b[3]>size.y) continue;
+      var hit=placed.some(function(o){return !(b[2]<=o[0]||b[0]>=o[2]||b[3]<=o[1]||b[1]>=o[3]);});
+      if(!hit){chosen={c:q.c,b:b};break;}
+    }
+    if(!chosen){el.classList.add('lbl-hide');return;}
+    if(chosen.c) el.classList.add(chosen.c);
+    placed.push(chosen.b);
+  });
 }
 function renderChips(c){
   var box=document.getElementById('cats');
@@ -450,12 +515,18 @@ function render(){
   var list=document.getElementById('list');list.innerHTML='';
   var shown=vis.slice(0,60);
   var pts=[[lat,lon]];
+  labels=[];
   shown.forEach(function(it){
-    L.marker([it.lat,it.lon],{icon:pinIcon(it.cat)}).addTo(markers).bindPopup(itemHtml(it));
+    var mk=L.marker([it.lat,it.lon],{icon:pinIcon(it)}).addTo(markers).bindPopup(itemHtml(it));
+    var el=mk.getElement()?mk.getElement().querySelector('.lbl'):null;
+    labels.push({mk:mk,el:el});
     var div=document.createElement('div');div.className='card';div.innerHTML=itemHtml(it);
     list.appendChild(div);pts.push([it.lat,it.lon]);
   });
   if(vis.length){map.fitBounds(L.latLngBounds(pts).pad(0.15));}
+  declutter();
+  setTimeout(declutter,80);
+  setTimeout(declutter,400);
   var km=RADII[rIdx]/1000,skm=SCENIC_RADII[rIdx]/1000;
   if(items.length){
     var near=[],far=[];
