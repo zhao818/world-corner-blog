@@ -29,7 +29,7 @@ button{padding:.55rem 1.1rem;border:0;border-radius:999px;background:#1B2A4A;col
 .pin{position:absolute;left:0;top:0;box-sizing:border-box;display:flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:#fff;border:2px solid #1B2A4A;box-shadow:0 1px 5px rgba(0,0,0,.35);font-size:15px;line-height:1}
 .pin-pk{border-color:#2e7d32}
 .pin-sc{border-color:#b86b1b}
-.mk .lbl{position:absolute;left:32px;top:50%;transform:translateY(-50%);padding:1px 5px;background:rgba(255,255,255,.92);border:1px solid #1B2A4A;border-radius:5px;color:#1B2A4A;font-size:11px;line-height:1.5;white-space:nowrap;box-shadow:0 1px 2px rgba(0,0,0,.25);pointer-events:none}
+.mk .lbl{position:absolute;left:32px;top:50%;transform:translateY(-50%);padding:2px 6px;background:rgba(255,255,255,.92);border:1px solid #1B2A4A;border-radius:5px;color:#1B2A4A;font-size:11px;line-height:1.5;white-space:nowrap;box-shadow:0 1px 2px rgba(0,0,0,.25);pointer-events:auto;cursor:pointer}
 .mk .lbl-pk{border-color:#2e7d32;color:#1b5e20}
 .mk .lbl-sc{border-color:#b86b1b;color:#8a4b0f}
 .mk .lbl-l{left:auto;right:32px}
@@ -95,8 +95,9 @@ footer{text-align:center;color:#999;font-size:.8rem;padding-bottom:1.5rem}
 <button type="button">图书馆和公园怎么安排半天？</button>
 </div>
 <div class="ai-input"><input id="aiq" placeholder="问问当前这些地方…" autocomplete="off"><button type="button" id="aisend">发送</button></div>
-<div class="ai-note">AI 生成仅供参考，开放时间、票价等以现场或高德信息为准</div>
+<div class="ai-note">需登录使用 · AI 生成仅供参考，开放时间、票价等以现场或高德信息为准</div>
 </div>
+<script src="/js/wc-auth.js?v=20261207-1"></script>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
 var map=L.map('map').setView([30.59,114.30],11);
@@ -804,20 +805,64 @@ document.getElementById('search').onclick=function(){
   }).catch(function(e){status(e&&e.message==='no place'?'没找到这个地点':'搜索失败，稍后再试');});
 };
 
-// ---- AI 通道（站点现成接口，后端模型 deepseek-chat 由 Worker 固定，前端不传 model）----
+// ---- AI 通道（站点现成接口，后端模型由 Worker 固定，前端不传 model；图书馆 AI 需登录世界一隅统一账号）----
 var AI_URL='https://api.worldcorner.xyz/community/api/ai';
 var AI_POI_KEY='wc_lib_ai:poi:';
+function aiAuthApi(){return window.WorldCornerAuth||null;}
+function aiToken(){
+  var A=aiAuthApi();
+  if(!A||typeof A.getToken!=='function') return '';
+  try{return A.getToken()||'';}catch(e){return '';}
+}
+function aiSession(){
+  var A=aiAuthApi();
+  if(!A||typeof A.getSession!=='function') return Promise.resolve(null);
+  return A.getSession(false).then(function(u){
+    if(u&&!aiToken()) return A.getSession(true);
+    return u||null;
+  }).catch(function(){return null;});
+}
+function aiOpenLogin(onOk,subtitle){
+  var A=aiAuthApi();
+  if(!A||typeof A.openModal!=='function'){
+    alert('请先登录世界一隅账号后再使用 AI 功能');
+    return;
+  }
+  A.openModal({
+    app:'worldcorner',
+    title:'登录后使用 AI 功能',
+    subtitle:subtitle||'AI 介绍与「问 AI」仅对登录用户开放；未注册邮箱验证后自动创建账号。',
+    submitLabel:'登录并使用 AI',
+    onSuccess:function(){if(typeof onOk==='function') onOk();}
+  });
+}
+function aiEnsureLogin(onOk,subtitle){
+  return aiSession().then(function(u){
+    if(u&&aiToken()){onOk();return;}
+    aiOpenLogin(onOk,subtitle);
+  });
+}
 function aiParseContent(j){
   var c=j&&j.content;
   if(!c&&j&&j.choices&&j.choices[0]&&j.choices[0].message) c=j.choices[0].message.content;
   return c||'';
 }
-function askAI(messages,onDelta,stream){
+function askAI(messages,onDelta,stream,kind){
   var ctl=typeof AbortController!=='undefined'?new AbortController():null;
   var to=setTimeout(function(){if(ctl)ctl.abort();},28000);
-  var body={messages:messages,stream:!!stream,tab:'ai',lang:'zh'};
-  return fetch(AI_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),signal:ctl?ctl.signal:undefined}).then(function(r){
-    if(!r.ok) throw new Error('http '+r.status);
+  var body={messages:messages,stream:!!stream,tab:'ai',lang:'zh',scene:'library',kind:kind==='intro'?'intro':'chat'};
+  var headers={'Content-Type':'application/json'};
+  var tk=aiToken();
+  if(tk) headers['Authorization']='Bearer '+tk;
+  return fetch(AI_URL,{method:'POST',headers:headers,body:JSON.stringify(body),signal:ctl?ctl.signal:undefined}).then(function(r){
+    if(!r.ok){
+      var err=new Error(r.status===401?'请先登录后再使用 AI 功能':'http '+r.status);
+      if(r.status===401){
+        err.loginRequired=true;
+        try{localStorage.removeItem('wc_user_token_v1');}catch(e){}
+      }
+      throw err;
+    }
     var ct=r.headers.get('content-type')||'';
     if(!stream||ct.indexOf('json')>=0||!r.body){
       return r.json().then(function(j){var c=aiParseContent(j);if(!c) throw new Error('empty');if(onDelta) onDelta(c);return c;});
@@ -859,13 +904,7 @@ function aiShowOutro(out,t){
   out.appendChild(s);
   aiFitPopup(out);
 }
-document.addEventListener('click',function(ev){
-  var el=ev.target;
-  while(el&&el!==document&&!(el.classList&&el.classList.contains('aib'))) el=el.parentNode;
-  if(!el||el===document) return;
-  ev.preventDefault();ev.stopPropagation();
-  var it=findItemById(el.getAttribute('data-aiid'));
-  if(!it) return;
+function aiShowIntro(el,it){
   var links=el.parentNode,out=links&&links.parentNode?links.parentNode.querySelector('.ai-out'):null;
   if(!out) return;
   out.hidden=false;
@@ -877,15 +916,31 @@ document.addEventListener('click',function(ev){
   el.disabled=true;var old=el.textContent;el.textContent='生成中…';
   out.textContent='正在请 AI 介绍一下这里…';
   aiFitPopup(out);
-  askAI(introPrompt(it),null,false).then(function(t){
+  askAI(introPrompt(it),null,false,'intro').then(function(t){
     aiShowOutro(out,t);
     try{localStorage.setItem(key,t);}catch(e){}
-  }).catch(function(){
+  }).catch(function(err){
+    if(err&&err.loginRequired){
+      out.textContent='请先登录后再使用 AI 介绍。';
+      aiFitPopup(out);
+      aiOpenLogin(function(){el.disabled=false;el.textContent=old;aiShowIntro(el,it);},'登录状态已失效，请重新登录后继续使用 AI 介绍。');
+      return;
+    }
     out.textContent='AI 暂时没回应，稍后再试。';
     aiFitPopup(out);
   }).then(function(){
     el.disabled=false;el.textContent=old;
   });
+}
+document.addEventListener('click',function(ev){
+  var el=ev.target;
+  while(el&&el!==document&&!(el.classList&&el.classList.contains('aib'))) el=el.parentNode;
+  if(!el||el===document) return;
+  ev.preventDefault();ev.stopPropagation();
+  if(el.disabled) return;
+  var it=findItemById(el.getAttribute('data-aiid'));
+  if(!it) return;
+  aiEnsureLogin(function(){aiShowIntro(el,it);});
 });
 
 // ---- 常驻「问 AI」对话面板 ----
@@ -924,32 +979,53 @@ function chatMessages(q){
   msgs.push({role:'user',content:q});
   return msgs;
 }
-function sendAI(q){
-  q=(q||'').trim();
-  if(!q||aiBusy) return;
-  aiBusy=true;aisend.disabled=true;
-  var quick=document.querySelector('.ai-quick');if(quick) quick.style.display='none';
-  aiBubble('user',q);
-  var out=aiBubble('assistant','正在思考…');
+function aiRunChat(q,out){
   var msgs=chatMessages(q);
-  askAI(msgs,function(full){out.textContent=full;aiScroll();},true).then(function(full){
+  return askAI(msgs,function(full){out.textContent=full;aiScroll();},true,'chat').then(function(full){
     out.textContent=full;
     aiHist.push({role:'user',content:q});
     aiHist.push({role:'assistant',content:full});
     if(aiHist.length>8) aiHist=aiHist.slice(-8);
-  }).catch(function(){
+  }).catch(function(err){
+    if(err&&err.loginRequired){
+      out.textContent='登录状态已失效，请重新登录后继续使用 AI。';
+      aiOpenLogin(function(){
+        aiBusy=true;aisend.disabled=true;
+        out.textContent='正在重新连接 AI…';
+        aiRunChat(q,out).catch(function(e){
+          out.textContent=(e&&e.loginRequired)?'登录状态已失效，请重新登录后继续使用 AI。':'AI 暂时没回应，稍后再试；也可以直接看下方列表里的距离和开放时间做参考。';
+        }).then(function(){aiBusy=false;aisend.disabled=false;aiScroll();});
+      },'登录状态已失效，请重新登录后继续使用问 AI。');
+      return;
+    }
     out.textContent='AI 暂时没回应，稍后再试；也可以直接看下方列表里的距离和开放时间做参考。';
-  }).then(function(){
-    aiBusy=false;aisend.disabled=false;aiScroll();
-    aiq.value='';
   });
 }
-aifab.onclick=function(){
+function aiSendNow(q){
+  if(aiBusy) return;
+  aiBusy=true;aisend.disabled=true;
+  var quick=document.querySelector('.ai-quick');if(quick) quick.style.display='none';
+  aiq.value='';
+  aiBubble('user',q);
+  var out=aiBubble('assistant','正在思考…');
+  aiRunChat(q,out).then(function(){
+    aiBusy=false;aisend.disabled=false;aiScroll();
+  });
+}
+function sendAI(q){
+  q=(q||'').trim();
+  if(!q||aiBusy) return;
+  aiEnsureLogin(function(){aiSendNow(q);});
+}
+function aiOpenPanel(){
   aipanel.classList.add('open');aipanel.setAttribute('aria-hidden','false');aifab.classList.add('off');
   aiContext();
   if(!aim.children.length){
     aiBubble('assistant','你好，我是这里的 AI 向导。可以问我当前这些图书馆、公园、景区哪个更值得去、怎么安排顺序或适合什么时候去。');
   }
+}
+aifab.onclick=function(){
+  aiEnsureLogin(aiOpenPanel);
 };
 document.getElementById('aiclose').onclick=function(){
   aipanel.classList.remove('open');aipanel.setAttribute('aria-hidden','true');aifab.classList.remove('off');
