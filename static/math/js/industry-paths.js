@@ -1142,6 +1142,37 @@
         '</section>';
     }).join('');
 
+    var planHtml = '';
+    if (path.placementLevel) {
+      var plan = buildTrainingPlan(ind, path, map);
+      if (plan.todo.length) {
+        var weakLabel = plan.weakStages.length
+          ? '重点补强：' + plan.weakStages.map(function (st) { return stageLabel(st); }).join('、')
+          : '全部阶段已打底，按拓展巩固即可';
+        var topItems = plan.todo.slice(0, 3).map(function (n, idx) {
+          return '<li><button type="button" class="ind-plan-item" data-ind-action="open-node" data-unit="' + esc(n.unitId) + '">' +
+            '<span class="ind-plan-idx">' + (idx + 1) + '</span>' +
+            '<span class="ind-plan-main">' +
+              '<span class="ind-plan-title">' + esc(n.title) + '</span>' +
+              '<span class="ind-plan-meta">' + esc(stageLabel(n.stage)) + ' · ' + esc(n.unitName) + ' · ' + esc(n.focus) + '</span>' +
+            '</span>' +
+            '<span class="ind-node-arrow" aria-hidden="true">›</span>' +
+          '</button></li>';
+        }).join('');
+        planHtml =
+          '<section class="ind-plan-card" aria-label="专属课程训练计划">' +
+            '<div class="ind-plan-head">' +
+              '<strong>📋 专属课程训练（待学 ' + plan.todo.length + ' 课 · 约 ' + plan.estMinutes + ' 分钟）</strong>' +
+              '<span class="ind-plan-weak">' + esc(weakLabel) + '</span>' +
+            '</div>' +
+            '<ol class="ind-plan-list">' + topItems + '</ol>' +
+            '<button type="button" class="ind-btn ind-btn-primary ind-plan-cta" data-ind-action="open-node" data-unit="' + esc(plan.firstNode.unitId) + '">开始下一课：' + esc(plan.firstNode.title) + ' →</button>' +
+          '</section>';
+      } else {
+        planHtml = '<section class="ind-plan-card is-done" aria-label="专属课程训练计划"><strong>🎉 本行业推荐课程已全部掌握！</strong><p class="ind-plan-weak">你可以随时点下方节点复习，或重新定级 / 切换其他行业。</p></section>';
+      }
+    }
+
     var hasPathState = !!path.placementLevel || path.mastered.length > 0 || path.skipped.length > 0;
     bodyEl.innerHTML =
       '<div class="ind-route-head">' +
@@ -1156,7 +1187,8 @@
       '</div>' +
       statusHtml +
       '<p class="ind-status-note ind-status-inline" id="ind-route-note" role="status"></p>' +
-      (rec ? '<p class="ind-rec-hint">建议起点：<strong>' + esc(stageLabel(rec.stage)) + ' · ' + esc(rec.title) + '</strong></p>' : '') +
+      planHtml +
+      (rec && !path.placementLevel ? '<p class="ind-rec-hint">建议起点：<strong>' + esc(stageLabel(rec.stage)) + ' · ' + esc(rec.title) + '</strong></p>' : '') +
       stagesHtml;
   }
 
@@ -1344,9 +1376,36 @@
     openSheet({ kind: 'quiz', title: '🧭 6 题定级测 · ' + ind.name, sub: ind.audience, body: body, foot: foot });
   }
 
+  function buildTrainingPlan(ind, path, map) {
+    var nodes = visibleNodes(ind, map);
+    var mastered = path.mastered || [];
+    var skipped = path.skipped || [];
+    var startIdx = STAGE_ORDER.indexOf(path.placementLevel || 'basic');
+    if (startIdx < 0) startIdx = 0;
+    var sc = path.placementScore || { basic: 0, core: 0, extend: 0 };
+    var weakStages = STAGE_ORDER.filter(function (st, idx) {
+      return idx >= startIdx && (sc[st] || 0) < 2;
+    });
+    var todo = [];
+    var optional = [];
+    nodes.forEach(function (n) {
+      if (mastered.indexOf(n.unitId) !== -1) return;
+      var stIdx = STAGE_ORDER.indexOf(n.stage);
+      if (skipped.indexOf(n.unitId) !== -1 || stIdx < startIdx) optional.push(n);
+      else todo.push(n);
+    });
+    return {
+      todo: todo,
+      optional: optional,
+      weakStages: weakStages,
+      firstNode: todo[0] || nodes[0] || null,
+      estMinutes: todo.length * 8
+    };
+  }
+
   function renderQuizResult(ind, s) {
+    var map = buildIndexMap();
     if (!s.result) {
-      var map = buildIndexMap();
       var score = computeScore(ind, s.answers);
       var level = levelFromScore(score);
       applyPlacement(ind.id, score, level, map);
@@ -1355,17 +1414,37 @@
       render();
     }
     var r = s.result;
-    var skipNodes = skippedFor(ind, r.level, buildIndexMap());
+    var path = getPath(ind.id);
+    var plan = buildTrainingPlan(ind, path, map);
+    var skipNodes = skippedFor(ind, r.level, map);
     var skipNames = skipNodes.map(function (unitId) {
-      var n = findNode(ind, unitId, buildIndexMap());
+      var n = findNode(ind, unitId, map);
       return n ? n.unitName : unitId;
     }).join('、');
     var levelCopy = {
-      extend: '本次建议起点为拓展阶段，前置节点已标为「可跳过」（仅作建议，不代表全部掌握）。遇到不熟的节点仍可随时点开概念卡或练手。',
-      core: '基础题全部答对，建议起点为核心阶段，基础节点已标为「可跳过」（仅作建议，不代表全部掌握）。基础内容仍可随时点开查看或练手。',
-      basic: '建议从基础阶段第 1 个节点开始，把概念和判断直觉打牢；已熟悉的节点可以打开概念卡后点「标记掌握」速通。'
+      extend: '本次建议起点为拓展阶段，前置节点已标为「可跳过」（仅作建议，不代表全部掌握）。已为你整理好接下来的拓展训练清单。',
+      core: '基础题全部答对，建议起点为核心阶段，基础节点已标为「可跳过」（仅作建议，不代表全部掌握）。已为你整理好核心 → 拓展训练清单。',
+      basic: '建议从基础阶段第 1 个节点开始，把概念和判断直觉打牢。已为你梳理好从基础到拓展的训练顺序。'
     }[r.level];
     var emoji = r.level === 'extend' ? '🚀' : (r.level === 'core' ? '🎯' : '🌱');
+    var planItemsHtml = plan.todo.map(function (n, idx) {
+      return '<li><button type="button" class="ind-plan-item" data-ind-action="quiz-open-node" data-unit="' + esc(n.unitId) + '">' +
+        '<span class="ind-plan-idx">' + (idx + 1) + '</span>' +
+        '<span class="ind-plan-main">' +
+          '<span class="ind-plan-title">' + esc(n.title) + '</span>' +
+          '<span class="ind-plan-meta">' + esc(stageLabel(n.stage)) + ' · ' + esc(n.unitName) + ' · ' + esc(n.focus) + '</span>' +
+        '</span>' +
+        '<span class="ind-node-arrow" aria-hidden="true">›</span>' +
+      '</button></li>';
+    }).join('');
+    var planSection = plan.todo.length
+      ? '<div class="ind-result-plan">' +
+          '<div class="ind-plan-head"><strong>📋 你的专属训练清单（共 ' + plan.todo.length + ' 课 · 约 ' + plan.estMinutes + ' 分钟）</strong>' +
+          (plan.weakStages.length ? '<span class="ind-plan-weak">重点补强：' + esc(plan.weakStages.map(stageLabel).join('、')) + '</span>' : '') +
+          '</div>' +
+          '<ol class="ind-plan-list">' + planItemsHtml + '</ol>' +
+        '</div>'
+      : '';
     var body =
       '<div class="ind-result-hero">' +
         '<span class="ind-result-emoji" aria-hidden="true">' + emoji + '</span>' +
@@ -1376,11 +1455,15 @@
           '<span class="ind-score-pill">核心 ' + r.score.core + '/2</span>' +
           '<span class="ind-score-pill">拓展 ' + r.score.extend + '/2</span>' +
         '</div>' +
+        planSection +
         '<p class="ind-result-note">' + (skipNames ? '已把 ' + esc(skipNames) + ' 标记为「可跳过」——仍可随时点开查看概念卡或去闯关练手。' : '当前没有需要跳过的前置节点；之后随时可以手动标记掌握或重新定级。') + '</p>' +
       '</div>';
     var foot =
-      '<button type="button" class="ind-btn ind-btn-primary" data-ind-action="quiz-view-route">查看我的路线 →</button>' +
-      '<button type="button" class="ind-btn" data-ind-action="quiz-retry">重新测一次</button>';
+      (plan.firstNode
+        ? '<button type="button" class="ind-btn ind-btn-primary" data-ind-action="quiz-open-node" data-unit="' + esc(plan.firstNode.unitId) + '">开始第 1 课 →</button>'
+        : '') +
+      '<button type="button" class="ind-btn" data-ind-action="quiz-view-route">查看完整路线</button>' +
+      '<button type="button" class="ind-btn ind-btn-ghost" data-ind-action="quiz-retry">重测</button>';
     openSheet({
       kind: 'quiz-result',
       title: '🧭 定级结果 · ' + ind.name,
@@ -1671,6 +1754,20 @@
     }
     if (action === 'quiz-retry') {
       if (quizSession) openTest(quizSession.industryId);
+      return;
+    }
+    if (action === 'quiz-open-node') {
+      var qid = quizSession && quizSession.industryId;
+      var unit = el.getAttribute('data-unit');
+      var qInd = findIndustry(qid || STATE.activeIndustry);
+      if (qInd && unit) {
+        STATE.activeIndustry = qInd.id;
+        currentView = 'route';
+        render();
+        var qNode = findNode(qInd, unit, buildIndexMap());
+        if (qNode) { renderCard(qNode); return; }
+      }
+      closeModal();
       return;
     }
     if (action === 'quiz-view-route') {
