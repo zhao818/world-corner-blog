@@ -786,7 +786,7 @@
 
   function fallbackLevelId(unitId) { return unitId + '_l1'; }
 
-  /* 内容索引校验：收集 content-index.js 中的真实 courseId / unitId / levelId */
+  /* 内容索引校验：兼容完整 u.levels 与线上精简版 u.levelCount / u.levelTitles */
   function buildIndexMap() {
     var idx = global.MathContentIndex;
     if (!idx || !Array.isArray(idx.courses)) return null;
@@ -795,14 +795,24 @@
       if (!c || !Array.isArray(c.units)) return;
       c.units.forEach(function (u) {
         if (!u || !u.id) return;
+        var hasLevels = Array.isArray(u.levels) && u.levels.length > 0;
         map[u.id] = {
           courseId: c.id,
           title: u.title || '',
-          levels: Array.isArray(u.levels) ? u.levels.map(function (l) { return l && l.id; }) : []
+          hasLevels: hasLevels,
+          levels: hasLevels ? u.levels.map(function (l) { return l && l.id; }) : [],
+          levelCount: Number(u.levelCount) || 0,
+          levelTitles: Array.isArray(u.levelTitles) ? u.levelTitles : []
         };
       });
     });
     return map;
+  }
+
+  function unitMatchesNode(item, n) {
+    if (!item || item.courseId !== n.courseId) return false;
+    if (item.hasLevels) return item.levels.indexOf(n.primaryLevelId) !== -1;
+    return item.levelCount > 0 || item.levelTitles.length > 0;
   }
 
   /* 拿到一个行业在当前内容索引里真实存在的节点 */
@@ -810,8 +820,7 @@
     if (!industry || !Array.isArray(industry.nodes)) return [];
     if (!map) return industry.nodes.slice();
     return industry.nodes.filter(function (n) {
-      var item = map[n.unitId];
-      return !!item && item.courseId === n.courseId && item.levels.indexOf(n.primaryLevelId) !== -1;
+      return unitMatchesNode(map[n.unitId], n);
     });
   }
 
@@ -851,7 +860,8 @@
         var item = map[n.unitId];
         if (!item) { errors.push(ind.id + '/' + n.unitId + ': 单元不在 content-index'); return; }
         if (item.courseId !== n.courseId) errors.push(ind.id + '/' + n.unitId + ': courseId 应为 ' + item.courseId + '，实际 ' + n.courseId);
-        if (item.levels.indexOf(n.primaryLevelId) === -1) errors.push(ind.id + '/' + n.unitId + ': primaryLevelId ' + n.primaryLevelId + ' 不存在');
+        if (item.hasLevels && item.levels.indexOf(n.primaryLevelId) === -1) errors.push(ind.id + '/' + n.unitId + ': primaryLevelId ' + n.primaryLevelId + ' 不存在');
+        else if (!item.hasLevels && item.levelCount <= 0 && !item.levelTitles.length) errors.push(ind.id + '/' + n.unitId + ': 单元无任何关卡');
         if (!STAGE_BY_ID[n.stage]) errors.push(ind.id + '/' + n.unitId + ': 未知阶段 ' + n.stage);
         ['unitName', 'focus', 'title', 'why', 'concept', 'caseStudy', 'aiPrompt', 'primaryLevelId'].forEach(function (k) {
           if (!n[k]) errors.push(ind.id + '/' + n.unitId + ': 缺少字段 ' + k);
@@ -1268,6 +1278,20 @@
     return null;
   }
 
+  function findNextNode(ind, path, map, currentUnitId) {
+    var plan = buildTrainingPlan(ind, path, map);
+    for (var i = 0; i < plan.todo.length; i++) {
+      if (plan.todo[i].unitId !== currentUnitId) return plan.todo[i];
+    }
+    var all = visibleNodes(ind, map);
+    var curIdx = -1;
+    for (var j = 0; j < all.length; j++) if (all[j].unitId === currentUnitId) { curIdx = j; break; }
+    for (var k = curIdx + 1; k < all.length; k++) {
+      if ((path.mastered || []).indexOf(all[k].unitId) === -1) return all[k];
+    }
+    return null;
+  }
+
   function renderCard(node, statusText) {
     var ind = findIndustry(currentCard && currentCard.industryId) || findIndustry(STATE.activeIndustry) || INDUSTRIES[0];
     var map = buildIndexMap();
@@ -1275,7 +1299,9 @@
     var mastered = path.mastered.indexOf(node.unitId) !== -1;
     var skipped = !mastered && path.skipped.indexOf(node.unitId) !== -1;
     var level = getCurriculumLevel(node.primaryLevelId);
-    var levelLabel = level ? level.title : node.primaryLevelId;
+    var mapUnit = map && map[node.unitId];
+    var levelLabel = (level && level.title) || (mapUnit && mapUnit.levelTitles && mapUnit.levelTitles[0]) || node.primaryLevelId;
+    var nextNode = findNextNode(ind, path, map, node.unitId);
     var pills = '<span class="ind-pill ind-pill-stage-' + esc(node.stage) + '">' + esc(stageLabel(node.stage)) + '</span>' +
       '<span class="ind-pill">' + esc(node.unitName) + ' · ' + esc(node.unitId) + '</span>' +
       (mastered ? '<span class="ind-pill ind-pill-mastered">✓ 已掌握</span>' : '') +
@@ -1295,10 +1321,21 @@
       '</div>' +
       '<p class="ind-card-footnote">对应原课程关卡：' + esc(levelLabel) + '（' + esc(node.courseId) + ' · ' + esc(node.primaryLevelId) + '）</p>';
 
-    var footHtml =
-      '<button type="button" class="ind-btn ' + (mastered ? 'ind-btn-primary' : 'ind-btn-green') + '" data-ind-action="toggle-mastered" data-unit="' + esc(node.unitId) + '">' + (mastered ? '取消掌握标记' : '✓ 标记掌握（速通）') + '</button>' +
-      '<button type="button" class="ind-btn ind-btn-blue" data-ind-action="jump-level" data-unit="' + esc(node.unitId) + '">去闯关练手 →</button>' +
-      '<p class="ind-sheet-status" id="ind-sheet-status" role="status">' + esc(statusText || '') + '</p>';
+    var footHtml;
+    if (mastered) {
+      footHtml =
+        (nextNode
+          ? '<button type="button" class="ind-btn ind-btn-green" data-ind-action="open-next-node" data-unit="' + esc(nextNode.unitId) + '">下一课：' + esc(nextNode.title) + ' →</button>'
+          : '<button type="button" class="ind-btn ind-btn-green" data-ind-action="close-modal">🎉 全部掌握，回路线</button>') +
+        '<button type="button" class="ind-btn ind-btn-blue" data-ind-action="jump-level" data-unit="' + esc(node.unitId) + '">去闯关练手 →</button>' +
+        '<button type="button" class="ind-btn ind-btn-ghost" data-ind-action="toggle-mastered" data-unit="' + esc(node.unitId) + '">取消掌握标记</button>' +
+        '<p class="ind-sheet-status" id="ind-sheet-status" role="status">' + esc(statusText || '') + '</p>';
+    } else {
+      footHtml =
+        '<button type="button" class="ind-btn ind-btn-green" data-ind-action="toggle-mastered" data-unit="' + esc(node.unitId) + '">✓ 标记掌握（速通）</button>' +
+        '<button type="button" class="ind-btn ind-btn-blue" data-ind-action="jump-level" data-unit="' + esc(node.unitId) + '">去闯关练手 →</button>' +
+        '<p class="ind-sheet-status" id="ind-sheet-status" role="status">' + esc(statusText || '') + '</p>';
+    }
 
     openSheet({
       kind: 'card',
@@ -1591,24 +1628,64 @@
     return false;
   }
 
-  function jumpToLevel(levelId, unitId) {
+  function showReturnBar(ind, node) {
+    var entry = document.getElementById('industry-paths-entry');
+    if (!entry || !ind) return;
+    var bar = document.getElementById('ind-return-bar');
+    if (!bar) {
+      bar = document.createElement('div');
+      bar.id = 'ind-return-bar';
+      bar.className = 'ind-return-bar';
+      entry.insertAdjacentElement('afterend', bar);
+      bar.addEventListener('click', function (e) {
+        var btn = e.target && e.target.closest ? e.target.closest('[data-ind-action]') : null;
+        if (!btn) return;
+        var act = btn.getAttribute('data-ind-action');
+        if (act === 'return-dismiss') { bar.hidden = true; return; }
+        if (act === 'return-plan') {
+          bar.hidden = true;
+          var e2 = document.getElementById('industry-paths-entry');
+          if (e2) { e2.open = true; if (e2.scrollIntoView) e2.scrollIntoView({ block: 'nearest' }); }
+          currentView = 'route';
+          render();
+        }
+      });
+    }
+    var map = buildIndexMap();
+    var nextNode = findNextNode(ind, getPath(ind.id), map, node && node.unitId);
+    bar.innerHTML =
+      '<span class="ind-return-text">🎯 正在练：<strong>' + esc(ind.name) + '</strong>' + (node ? ' · ' + esc(node.unitName) : '') + (nextNode ? '（下一课：' + esc(nextNode.title) + '）' : '') + '</span>' +
+      '<span class="ind-return-actions">' +
+        '<button type="button" class="ind-btn ind-btn-primary ind-btn-sm" data-ind-action="return-plan">← 回训练清单</button>' +
+        '<button type="button" class="ind-btn ind-btn-ghost ind-btn-sm" data-ind-action="return-dismiss" aria-label="收起返回条">收起</button>' +
+      '</span>';
+    bar.hidden = false;
+  }
+
+  function jumpToLevel(levelId, unitId, courseIdHint) {
     var C = global.MathCurriculum;
     if (!C || typeof C.getLevelById !== 'function') {
       toast('课程模块未加载，请刷新页面后重试');
       return;
     }
-    var level = C.getLevelById(levelId);
-    var unit = (typeof C.getUnitById === 'function' && C.getUnitById(unitId)) || (typeof C.getUnitByLevelId === 'function' ? C.getUnitByLevelId(levelId) : null);
-    if (!level || !unit) {
-      toast('关卡索引未命中，暂时无法跳转');
-      return;
-    }
-    var courseId = unit.courseId;
+    var map = buildIndexMap();
+    var courseId = courseIdHint || (map && map[unitId] && map[unitId].courseId) || '';
+    var ind = findIndustry(currentCard && currentCard.industryId) || findIndustry(STATE.activeIndustry);
+    var curNode = ind && findNode(ind, unitId, map);
+
     closeModal();
     var entry = document.getElementById('industry-paths-entry');
     if (entry) entry.open = false;
+    if (ind) showReturnBar(ind, curNode);
 
     function proceed() {
+      var level = C.getLevelById(levelId);
+      var unit = (typeof C.getUnitById === 'function' && C.getUnitById(unitId)) || (typeof C.getUnitByLevelId === 'function' ? C.getUnitByLevelId(levelId) : null);
+      var resolvedCourse = (unit && unit.courseId) || courseId;
+      if (!level || !resolvedCourse) {
+        toast('未找到对应关卡，请点下方「回训练清单」继续概念卡');
+        return;
+      }
       var tabMap = document.getElementById('tab-map');
       if (tabMap && !tabMap.classList.contains('active')) {
         var navBtn = document.querySelector('.nav-item[data-target="map"]');
@@ -1616,15 +1693,15 @@
       }
       try {
         if (global.MathStorage && typeof global.MathStorage.setSetting === 'function') {
-          global.MathStorage.setSetting('mapCourse', courseId);
+          global.MathStorage.setSetting('mapCourse', resolvedCourse);
         }
       } catch (e) {}
-      if (!switchCourseAndJump(courseId, levelId)) {
-        toast('请先在闯关地图切到「' + (C.getCourse(courseId) && C.getCourse(courseId).title || courseId) + '」课程，再点开本关');
+      if (!switchCourseAndJump(resolvedCourse, levelId)) {
+        toast('请先在闯关地图切到「' + (C.getCourse(resolvedCourse) && C.getCourse(resolvedCourse).title || resolvedCourse) + '」课程，再点开本关');
       }
     }
 
-    if (typeof C.isCourseReady === 'function' && !C.isCourseReady(courseId)) {
+    if (courseId && typeof C.isCourseReady === 'function' && !C.isCourseReady(courseId)) {
       toast('正在加载课程内容…');
       C.ensureCourse(courseId, function () {
         if (C.isCourseReady(courseId)) proceed();
@@ -1715,10 +1792,17 @@
       renderCard(found.node, (nowMastered ? '已标记掌握（速通），可随时取消' : '已取消掌握标记') + saveNote);
       return;
     }
+    if (action === 'open-next-node') {
+      var fNext = nodeFromAction(el);
+      if (!fNext || !fNext.node) return;
+      currentCard = { industryId: fNext.ind.id, unitId: fNext.node.unitId };
+      renderCard(fNext.node, '');
+      return;
+    }
     if (action === 'jump-level') {
       var f2 = nodeFromAction(el);
       if (!f2 || !f2.node) return;
-      jumpToLevel(f2.node.primaryLevelId, f2.node.unitId);
+      jumpToLevel(f2.node.primaryLevelId, f2.node.unitId, f2.node.courseId);
       return;
     }
     if (action === 'copy-prompt') {
@@ -1765,7 +1849,11 @@
         currentView = 'route';
         render();
         var qNode = findNode(qInd, unit, buildIndexMap());
-        if (qNode) { renderCard(qNode); return; }
+        if (qNode) {
+          currentCard = { industryId: qInd.id, unitId: qNode.unitId };
+          renderCard(qNode);
+          return;
+        }
       }
       closeModal();
       return;

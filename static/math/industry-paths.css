@@ -579,3 +579,21 @@
 .ind-plan-title { font-size: .84rem; font-weight: 750; color: #12446f; overflow-wrap: anywhere; }
 .ind-plan-meta { font-size: .72rem; color: #5b7590; overflow-wrap: anywhere; }
 .ind-plan-cta { width: 100%; margin-top: .65rem; }
+
+/* ===== 跳入原课后的返回训练清单条 ===== */
+.ind-return-bar {
+  margin: .45rem 0 .65rem;
+  padding: .55rem .75rem;
+  border: 1px solid #9cc1df;
+  border-radius: 12px;
+  background: #f3f9ff;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .45rem .75rem;
+  font-size: .82rem;
+  color: #12446f;
+}
+.ind-return-text { flex: 1 1 200px; min-width: 0; overflow-wrap: anywhere; }
+.ind-return-actions { display: flex; gap: .4rem; flex: 0 0 auto; }
