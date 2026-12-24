@@ -1179,7 +1179,7 @@
             '<button type="button" class="ind-btn ind-btn-primary ind-plan-cta" data-ind-action="open-node" data-unit="' + esc(plan.firstNode.unitId) + '">开始下一课：' + esc(plan.firstNode.title) + ' →</button>' +
           '</section>';
       } else {
-        planHtml = '<section class="ind-plan-card is-done" aria-label="专属课程训练计划"><strong>🎉 本行业推荐课程已全部掌握！</strong><p class="ind-plan-weak">你可以随时点下方节点复习，或重新定级 / 切换其他行业。</p></section>';
+        planHtml = '<section class="ind-plan-card is-done" aria-label="专属课程训练计划"><strong>🎉 推荐路线已完成！</strong><p class="ind-plan-weak">' + (plan.optional.length ? '另有 ' + plan.optional.length + ' 课可选补学，尚未标记掌握。' : '') + '你可以随时点下方节点复习，或重新定级 / 切换其他行业。</p></section>';
       }
     }
 
@@ -1302,6 +1302,8 @@
     var mapUnit = map && map[node.unitId];
     var levelLabel = (level && level.title) || (mapUnit && mapUnit.levelTitles && mapUnit.levelTitles[0]) || node.primaryLevelId;
     var nextNode = findNextNode(ind, path, map, node.unitId);
+    var remainingNodes = visibleNodes(ind, map);
+    var allMastered = remainingNodes.length === ind.nodes.length && remainingNodes.every(function (n) { return path.mastered.indexOf(n.unitId) !== -1; });
     var pills = '<span class="ind-pill ind-pill-stage-' + esc(node.stage) + '">' + esc(stageLabel(node.stage)) + '</span>' +
       '<span class="ind-pill">' + esc(node.unitName) + ' · ' + esc(node.unitId) + '</span>' +
       (mastered ? '<span class="ind-pill ind-pill-mastered">✓ 已掌握</span>' : '') +
@@ -1326,7 +1328,7 @@
       footHtml =
         (nextNode
           ? '<button type="button" class="ind-btn ind-btn-green" data-ind-action="open-next-node" data-unit="' + esc(nextNode.unitId) + '">下一课：' + esc(nextNode.title) + ' →</button>'
-          : '<button type="button" class="ind-btn ind-btn-green" data-ind-action="close-modal">🎉 全部掌握，回路线</button>') +
+          : '<button type="button" class="ind-btn ind-btn-green" data-ind-action="close-modal">' + (allMastered ? '🎉 全部标记掌握，回路线' : '🎉 推荐路线已完成，回路线补学') + '</button>') +
         '<button type="button" class="ind-btn ind-btn-blue" data-ind-action="jump-level" data-unit="' + esc(node.unitId) + '">去闯关练手 →</button>' +
         '<button type="button" class="ind-btn ind-btn-ghost" data-ind-action="toggle-mastered" data-unit="' + esc(node.unitId) + '">取消掌握标记</button>' +
         '<p class="ind-sheet-status" id="ind-sheet-status" role="status">' + esc(statusText || '') + '</p>';
