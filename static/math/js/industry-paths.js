@@ -2003,13 +2003,15 @@
       for (var i = 0; i < 4; i++) token += chars.charAt(Math.floor(Math.random() * chars.length));
       if (attempt > 0) token += attempt.toString(36);
       var id = 'custom_' + base + '_' + token;
-      if (CUSTOM_ID_RE.test(id) && !INDUSTRY_BY_ID[id] && !findCustomIndustryRaw(id)) return id;
+      if (CUSTOM_ID_RE.test(id) && !INDUSTRY_BY_ID[id] && !findCustomIndustryRaw(id) && !hasDeferredCustom(id)) return id;
       attempt++;
     }
     return ('custom_' + base + '_' + Date.now().toString(36) + Math.floor(Math.random() * 1e9).toString(36)).slice(0, 44);
   }
 
   function saveCustomRoute(route, input) {
+    refreshDeferredCustom();
+    if (customRouteCount() >= CUSTOM_MAX_PATHS) return null;
     var map = buildIndexMap();
     if (!map || !route || typeof route !== 'object') return null;
     var cleanIn = cleanUserInput(input != null ? input : route.input);
@@ -2017,10 +2019,7 @@
     var check = validateCustomRoute(route, cleanIn, map);
     if (!check.ok || !check.route) return null;
     if (!Array.isArray(STATE.customPaths)) STATE.customPaths = [];
-    while (STATE.customPaths.length >= CUSTOM_MAX_PATHS) {
-      var removed = STATE.customPaths.shift();
-      if (removed && removed.id && STATE.paths) delete STATE.paths[removed.id];
-    }
+    if (customRouteCount() >= CUSTOM_MAX_PATHS) return null;
     var id = generateCustomId();
     var custom = {
       id: id,
@@ -2080,12 +2079,37 @@
     return out;
   }
 
+  // A completed app-generated route carries authoritative course and primary-level IDs.
+  // If its index is temporarily missing/incomplete, retain the raw record off-screen instead
+  // of normalizing a truncated route or dropping its progress.
+  function isDeferredStoredCustom(raw, map) {
+    if (!raw || typeof raw !== 'object' || Array.isArray(raw) ||
+        typeof raw.id !== 'string' || !CUSTOM_ID_RE.test(raw.id) || INDUSTRY_BY_ID[raw.id] ||
+        typeof raw.input !== 'string' || !cleanUserInput(raw.input) ||
+        !Array.isArray(raw.nodes) || raw.nodes.length < 6 || raw.nodes.length > 9) return false;
+    var seen = Object.create(null), stages = { basic: 0, core: 0, extend: 0 };
+    var canonical = raw.nodes.every(function (n) {
+      if (!n || typeof n !== 'object' || typeof n.unitId !== 'string' || !n.unitId ||
+          typeof n.courseId !== 'string' || !n.courseId ||
+          typeof n.primaryLevelId !== 'string' || !n.primaryLevelId ||
+          !STAGE_BY_ID[n.stage] || seen[n.unitId]) return false;
+      seen[n.unitId] = true; stages[n.stage]++;
+      return true;
+    });
+    if (!canonical || STAGE_ORDER.some(function (st) { return stages[st] < 2 || stages[st] > 3; }) ||
+        validateCustomQuiz(raw.quiz).errors.length) return false;
+    return !map || raw.nodes.some(function (n) {
+      return !map[n.unitId] || !unitMatchesNode(map[n.unitId], n);
+    });
+  }
+
   function normalizeStoredCustom(raw, map, seen) {
     if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return null;
     var id = typeof raw.id === 'string' ? raw.id.trim() : '';
     if (!CUSTOM_ID_RE.test(id) || INDUSTRY_BY_ID[id] || seen[id]) return null;
     var input = typeof raw.input === 'string' ? cleanUserInput(raw.input) : '';
     if (!input) return null;
+    if (isDeferredStoredCustom(raw, map)) return null;
     var check = validateCustomRoute(raw, input, map);
     if (!check.ok || !check.route) return null;
     if (seen[id]) return null;
@@ -2170,13 +2194,77 @@
     }
   }
 
-  var STATE = normalizeState(readRawState());
+  var initialRawState = readRawState();
+  var STATE = normalizeState(initialRawState);
+  var deferredCustom = [];
+  var deferredActive = null;
+  (function collectDeferred(raw) {
+    if (!raw || !Array.isArray(raw.customPaths)) return;
+    var map = buildIndexMap(), seen = Object.create(null);
+    STATE.customPaths.forEach(function (c) { seen[c.id] = true; });
+    raw.customPaths.forEach(function (rc) {
+      if (!isDeferredStoredCustom(rc, map) || seen[rc.id]) return;
+      seen[rc.id] = true;
+      deferredCustom.push({ route: rc, path: raw.paths && Object.prototype.hasOwnProperty.call(raw.paths, rc.id) ? raw.paths[rc.id] : undefined });
+      if (raw.activeIndustry === rc.id) deferredActive = rc.id;
+    });
+  })(initialRawState);
+  initialRawState = null;
+
+  function hasDeferredCustom(id) {
+    return deferredCustom.some(function (item) { return item.route.id === id; });
+  }
+
+  function customRouteCount() {
+    return (Array.isArray(STATE.customPaths) ? STATE.customPaths.length : 0) + deferredCustom.length;
+  }
+
+  function capacityMessage() {
+    return '已达到 20 条自定义路线的上限，请先自行删除一条不再需要的路线；已保存的路线和进度不会自动删除。' +
+      (deferredCustom.length ? ' 另有 ' + deferredCustom.length + ' 条路线等待课程索引恢复，刷新后可查看。' : '');
+  }
+
+  function refreshDeferredCustom() {
+    if (!deferredCustom.length) return;
+    var map = buildIndexMap();
+    if (!map) return;
+    var seen = Object.create(null);
+    STATE.customPaths.forEach(function (c) { seen[c.id] = true; });
+    deferredCustom = deferredCustom.filter(function (item) {
+      if (STATE.customPaths.length >= CUSTOM_MAX_PATHS) return true;
+      var c = normalizeStoredCustom(item.route, map, seen);
+      if (!c) return true;
+      STATE.customPaths.push(c);
+      if (item.path && typeof item.path === 'object') {
+        var norm = normalizePathState(item.path, c.nodes.map(function (n) { return n.unitId; }));
+        if (norm) STATE.paths[c.id] = norm;
+      }
+      if (deferredActive === c.id) {
+        if (!STATE.activeIndustry) STATE.activeIndustry = c.id;
+        deferredActive = null;
+      }
+      return false;
+    });
+  }
+
+  function snapshotForStorage() {
+    if (!deferredCustom.length) return STATE;
+    var paths = {};
+    Object.keys(STATE.paths).forEach(function (id) { paths[id] = STATE.paths[id]; });
+    deferredCustom.forEach(function (item) {
+      if (item.path !== undefined) paths[item.route.id] = item.path;
+    });
+    return { version: STATE.version, activeIndustry: STATE.activeIndustry || deferredActive,
+      customPaths: STATE.customPaths.concat(deferredCustom.map(function (item) { return item.route; })), paths: paths };
+  }
+
   var lastPersistOk = true;
 
   function persist() {
     try {
       if (!global.localStorage) { lastPersistOk = false; return false; }
-      global.localStorage.setItem(STORAGE_KEY, JSON.stringify(STATE));
+      refreshDeferredCustom();
+      global.localStorage.setItem(STORAGE_KEY, JSON.stringify(snapshotForStorage()));
       lastPersistOk = true;
       return true;
     } catch (e) {
@@ -2375,7 +2463,7 @@
         '<span class="ind-card-meta">' + esc(meta.join(' · ')) + '</span>' +
         '</button>';
     }).join('');
-    var customCount = customList.length;
+    var customCount = customRouteCount();
     var customMeta = customCount ? ('AI 定制 · 已有 ' + customCount + ' 条自定义路线') : 'AI 定制 · 说出你的行业 / 岗位';
     var custom = '<button type="button" class="ind-card ind-card-custom" data-ind-action="open-custom">' +
       '<span class="ind-card-emoji" aria-hidden="true">✨</span>' +
@@ -2384,6 +2472,7 @@
       '<span class="ind-card-meta">' + esc(customMeta) + '</span>' +
       '</button>';
     bodyEl.innerHTML =
+      (deferredCustom.length ? '<p role="status">有 ' + deferredCustom.length + ' 条已保存路线等待课程索引恢复，路线与进度仍已保留，请稍后刷新。</p>' : '') +
       '<p class="ind-intro">AI 已经能秒算结果，人更需要建立<strong>概念体系、判断直觉和向 AI 提问的能力</strong>。选一个行业，先做 6 题轻量概念定级测，或直接开始；这里的掌握标记与跳转都<strong>不会改动主线进度</strong>。</p>' +
       '<div class="ind-grid">' + cards + customCards + custom + '</div>';
   }
@@ -2496,6 +2585,7 @@
   }
 
   function render() {
+    refreshDeferredCustom();
     if (!bodyEl) return;
     if (currentView === 'route' && findIndustry(STATE.activeIndustry)) renderRoute();
     else renderGrid();
@@ -2969,6 +3059,13 @@
 
   function submitCustomInput() {
     if (customState.busy) return;
+    refreshDeferredCustom();
+    if (customRouteCount() >= CUSTOM_MAX_PATHS) {
+      customState.error = capacityMessage();
+      customState.fallback = null;
+      renderCustomSheet();
+      return;
+    }
     var input = readCustomInput();
     if (!input) {
       customState.input = '';
@@ -3009,7 +3106,12 @@
       }
       var saved = saveCustomRoute(check.route, input);
       if (!saved) {
-        showCustomFallback(input);
+        if (customRouteCount() >= CUSTOM_MAX_PATHS) {
+          customState.busy = false;
+          customState.error = capacityMessage();
+          customState.fallback = null;
+          renderCustomSheet();
+        } else showCustomFallback(input);
         return;
       }
       customState.busy = false;
@@ -3503,6 +3605,7 @@
     stages: STAGES,
     industries: INDUSTRIES,
     open: function (industryId) {
+      refreshDeferredCustom();
       if (industryId && findIndustry(industryId)) {
         STATE.activeIndustry = industryId;
         persist();
@@ -3521,7 +3624,9 @@
       recommendedNode: recommendedNode,
       normalizeState: normalizeState,
       getState: function () { return STATE; },
-      resetStateForTest: function () { STATE = defaultState(); },
+      resetStateForTest: function () { STATE = defaultState(); deferredCustom = []; deferredActive = null; },
+      refreshDeferredCustom: refreshDeferredCustom,
+      customRouteCount: customRouteCount,
       defaultPath: defaultPath,
       shuffleQuizItem: shuffleQuizItem,
       jumpToLevel: jumpToLevel,
