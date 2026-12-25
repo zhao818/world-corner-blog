@@ -244,26 +244,22 @@
     border-color: rgba(250, 204, 21, 0.52);
 }
 
-/* 归档 — warm earth / wood */
-.nav-menu-archives {
-    background: rgba(234, 88, 12, 0.12);
-    color: #c2410c;
-    border: 1px solid rgba(234, 88, 12, 0.25);
+/* 归档与主导航保持同一视觉层级；当前页由 active 下划线区分。 */
+#menu .nav-menu-archives,
+.dark #menu .nav-menu-archives {
+    background: transparent;
+    color: var(--primary);
+    border: 1px solid transparent;
 }
-.nav-menu-archives:hover {
-    background: rgba(234, 88, 12, 0.22);
-    border-color: rgba(234, 88, 12, 0.45);
+#menu .nav-menu-archives:hover,
+.dark #menu .nav-menu-archives:hover {
+    background: var(--entry);
+    border-color: var(--border);
 }
-.dark .nav-menu-archives {
-    background: rgba(251, 146, 60, 0.16);
-    color: #fb923c;
-    border-color: rgba(251, 146, 60, 0.30);
+#menu .nav-btn .active {
+    font-weight: 700;
+    border-bottom: 2px solid currentColor;
 }
-.dark .nav-menu-archives:hover {
-    background: rgba(251, 146, 60, 0.28);
-    border-color: rgba(251, 146, 60, 0.50);
-}
-
 
 /* ===== Series Sidebar ===== */
 .post-with-sidebar {

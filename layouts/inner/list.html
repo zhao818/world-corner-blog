@@ -83,6 +83,7 @@
   </p>
 
   <!-- 真实音频播放器 -->
+  <button type="button" id="zen-first-play" class="zen-book-chip" style="display:none">{{ if $isEn }}▶ Play prologue · 3:19 total{{ else }}▶ 播放序言 · 共 3:19{{ end }}</button>
   <audio id="zen-mini-audio" class="zen-player-audio" controls preload="none" src="/audio/neixin/01.mp3"></audio>
 
   <!-- 4首精选短试听切换 -->
@@ -406,6 +407,7 @@
 
     var audio = document.getElementById('zen-mini-audio');
     if (audio) {
+      revealZenNativeControls();
       audio.src = src;
       audio.play().catch(function() {});
     }
@@ -422,8 +424,27 @@
     } catch(e) {}
   };
 
+  function revealZenNativeControls() {
+    var first = document.getElementById('zen-first-play');
+    var audio = document.getElementById('zen-mini-audio');
+    if (first) first.style.display = 'none';
+    if (audio) audio.style.display = '';
+  }
+
   var miniAudio = document.getElementById('zen-mini-audio');
   if (miniAudio) {
+    var firstPlay = document.getElementById('zen-first-play');
+    if (firstPlay && miniAudio.readyState === 0) {
+      firstPlay.addEventListener('click', function() {
+        revealZenNativeControls();
+        miniAudio.focus({preventScroll:true});
+        miniAudio.play().catch(function() {});
+      });
+      firstPlay.style.display = 'inline-flex';
+      miniAudio.style.display = 'none';
+    }
+    miniAudio.addEventListener('play', revealZenNativeControls);
+    miniAudio.addEventListener('error', revealZenNativeControls);
     // 监听播放进度，节流存储
     var lastSaveTime = 0;
     miniAudio.addEventListener('timeupdate', function() {
@@ -488,6 +509,7 @@
 
       var audio = document.getElementById('zen-mini-audio');
       if (audio) {
+        revealZenNativeControls();
         audio.src = data.src;
         audio.currentTime = data.time || 0;
         audio.play().catch(function() {});
