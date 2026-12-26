@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-16",
+  "updatedAt": "2026-12-26",
   "apps": {
     "welder": {
       "appId": "xyz.worldcorner.welder",
@@ -52,14 +52,14 @@
     "litecadPreview": {
       "appId": "xyz.worldcorner.litecad.preview",
       "appName": "轻图 CAD 安卓试用",
-      "versionCode": 22,
-      "versionName": "0.1.22",
-      "fileName": "litecad-preview-v0.1.22.apk",
-      "sizeBytes": 4557252,
+      "versionCode": 23,
+      "versionName": "0.1.23",
+      "fileName": "litecad-preview-v0.1.23.apk",
+      "sizeBytes": 4558856,
       "sizeMB": 4.35,
-      "sha256": "b816e43614a60451ee3184badf1b4711213b61fba39f6e586c966a97e9ab3e2e",
+      "sha256": "01dda86fe46253b4f27135e183de50d1e7b3fb32157be60b31bfda5316560510",
       "forceUpdate": false,
-      "changelog": "修复 R2007/R2010 原生 DWG（UNKNOWN_ENT 内 0x08 天正 8 位流）被误判为 T20 格式导致天正图元解码为 0 的问题。请先保存图纸，再覆盖安装。"
+      "changelog": "同步优化修剪 TR 与延伸 EX，支持多边界、预览确认、撤销与取消；更多菜单新增手机触控入口，保留原有 DWG 解码。覆盖安装前请保存图纸。"
     },
     "remoteCompanion": {
       "appId": "xyz.worldcorner.remotecompanion",
