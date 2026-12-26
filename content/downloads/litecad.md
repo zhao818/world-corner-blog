@@ -13,7 +13,7 @@ comments: false
 
 [打开轻图 CAD 网页版](/tools/litecad/)
 
-<p><strong><a href="/downloads/litecad/LiteCAD-DXF-Setup-0.1.20.exe" download>下载 Windows 安装版</a> · <a href="/downloads/apps/litecad-preview-v0.1.22.apk" download>下载安卓试用版</a></strong></p>
+<p><strong><a href="/downloads/litecad/LiteCAD-DXF-Setup-0.1.20.exe" download>下载 Windows 安装版</a> · <a href="/downloads/apps/litecad-preview-v0.1.23.apk" download>下载安卓试用版</a></strong></p>
 
 版本 0.1.20 · 2.87 MiB · Windows 10/11，需已安装 Microsoft Edge。开图、量测和保存不需要联网。安装包未签名，Windows 可能显示「未知发布者」；请核对来源与校验值。
 
@@ -47,7 +47,7 @@ comments: false
 
 - 输入 EX、EXTEND 或「延伸」：先选择边界，回车或点击确认；不选边界直接回车表示全部可见边界。
 - 点击直线需要延伸的一端，预览最近的实际交点，确认后才修改；可连续操作，Esc 取消未确认预览，支持撤销和重做。缺口或没有真实交点时不改变图元，不自动补虚拟边界。
-- 本次限 Windows 安装版的直线目标与实际二维边界，网页版、安卓试用版保持原版本。DWG 解码器保持不变。
+- 本次延伸支持直线目标与实际二维边界；Windows 版已发布，2026-12-26 网页和安卓试用版同步补齐。各端原有 DWG/DXF 能力保持不变。
 - 如需回退，可下载 [Windows 0.1.19](/downloads/litecad/LiteCAD-DXF-Setup-0.1.19.exe) 与 [对应源码](/downloads/litecad/LiteCAD-0.1.19-source.zip)。覆盖前保存并关闭图纸。
 
 ### Windows 0.1.19 修剪（TRIM）
@@ -134,11 +134,13 @@ comments: false
 
 0.1.22 修复 R2007/R2010 原生 DWG 中 `UNKNOWN_ENT`（`0x08` 天正 8 位流）被误判为 T20 格式导致天正图元未解码的问题。
 
-[下载轻图 CAD 安卓试用版 0.1.22（构建 22）](/downloads/apps/litecad-preview-v0.1.22.apk)
+0.1.23 同步优化 TRIM / EXTEND：多边界选择、预览确认、取消、连续延伸与撤销；手机端通过「更多 → 修剪 TR / 延伸 EX」操作，无需外接键盘。
+
+[下载轻图 CAD 安卓试用版 0.1.23（构建 23）](/downloads/apps/litecad-preview-v0.1.23.apk) · [上一版 0.1.22](/downloads/apps/litecad-preview-v0.1.22.apk)
 
 支持 DWG / DXF 开图、天正原生对象解析、面积和连续测距、坐标标注。已安装「轻图 CAD 试用」的用户可点「更多 → 检查更新」，或直接下载后覆盖安装，不用卸载。安装前请保存需要保留的图纸。
 
-<details><summary>安卓安装包 SHA-256</summary><code>b816e43614a60451ee3184badf1b4711213b61fba39f6e586c966a97e9ab3e2e</code></details>
+<details><summary>安卓安装包 SHA-256</summary><code>01dda86fe46253b4f27135e183de50d1e7b3fb32157be60b31bfda5316560510</code></details>
 
 ### Windows 怎么更新？
 
