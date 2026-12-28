@@ -1,0 +1,71 @@
+/* 数学冒险外观主题：浅色（默认）/ 深色 / 护眼 / 跟随系统（由 theme.js 解析为 data-theme） */
+.theme-picker { display: flex; flex-wrap: wrap; gap: 8px; }
+.theme-option {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 8px 14px; border-radius: 999px; cursor: pointer;
+  border: 2px solid var(--border-strong); background: var(--surface);
+  color: var(--text); font-size: 14px; font-weight: 700;
+}
+.theme-option[aria-pressed="true"] {
+  border-color: var(--green); background: var(--green-bg); color: var(--green-dark);
+}
+
+/* ===== 护眼（米黄） ===== */
+:root[data-theme="sepia"] {
+  --bg: #f7f0dd; --surface: #fffaf0; --surface-2: #f1e7cf;
+  --border: #e3d5b8; --border-strong: #cbb98f;
+  --text: #3f3428; --text-sub: #7a6a52;
+  --green-bg: #eef3d8; --blue-bg: #e3ecdd; --gold-bg: #fbf0cd;
+  --red-bg: #f9e3d3; --purple-bg: #efe3d3;
+}
+:root[data-theme="sepia"] body {
+  background: linear-gradient(180deg, #f8f1de 0%, #f7f0dd 42%, #f1e7cf 100%);
+}
+:root[data-theme="sepia"] .topbar { background: rgba(255, 250, 240, 0.94); }
+:root[data-theme="sepia"] .card,
+:root[data-theme="sepia"] .modal-sheet,
+:root[data-theme="sepia"] .bottom-nav { background-color: var(--surface); }
+
+/* ===== 深色 ===== */
+:root[data-theme="dark"] {
+  --bg: #0f172a; --surface: #1e293b; --surface-2: #16213a;
+  --border: #334155; --border-strong: #475569;
+  --text: #e2e8f0; --text-sub: #94a3b8;
+  --green: #4ade80; --green-dark: #86efac; --green-bg: #14532d;
+  --blue: #38bdf8; --blue-dark: #7dd3fc; --blue-bg: #0c2d48;
+  --gold-bg: #451a03; --red: #f87171; --red-dark: #fca5a5; --red-bg: #450a0a;
+  --purple: #c084fc; --purple-dark: #d8b4fe; --purple-bg: #3b0764;
+  color-scheme: dark;
+}
+:root[data-theme="dark"] body {
+  background: linear-gradient(180deg, #0b1220 0%, #0f172a 42%, #111c33 100%);
+  color: var(--text);
+}
+:root[data-theme="dark"] .topbar { background: rgba(15, 23, 42, 0.94); box-shadow: none; }
+:root[data-theme="dark"] .card,
+:root[data-theme="dark"] .modal-sheet,
+:root[data-theme="dark"] .bottom-nav,
+:root[data-theme="dark"] .choice-btn,
+:root[data-theme="dark"] .stat-pill,
+:root[data-theme="dark"] .back-home,
+:root[data-theme="dark"] .theme-option,
+:root[data-theme="dark"] details.card,
+:root[data-theme="dark"] .lesson-bubble,
+:root[data-theme="dark"] .quiz-prompt,
+:root[data-theme="dark"] .quiz-visual,
+:root[data-theme="dark"] input,
+:root[data-theme="dark"] textarea,
+:root[data-theme="dark"] select {
+  background-color: var(--surface); color: var(--text); border-color: var(--border);
+}
+:root[data-theme="dark"] .choice-btn.selected {
+  background-color: var(--blue-bg); border-color: var(--blue);
+}
+:root[data-theme="dark"] .theme-option[aria-pressed="true"] {
+  background-color: var(--green-bg); border-color: var(--green); color: var(--green-dark);
+}
+:root[data-theme="dark"] a { color: var(--blue-dark); }
+:root[data-theme="dark"] .stat-pill.streak { background: #431407; border-color: #7c2d12; color: #fdba74; }
+:root[data-theme="dark"] .stat-pill.xp { background: #451a03; border-color: #92400e; color: #fcd34d; }
+:root[data-theme="dark"] .stat-pill.hearts { background: #450a0a; border-color: #991b1b; color: #fca5a5; }
+:root[data-theme="dark"] img, :root[data-theme="dark"] canvas { filter: brightness(0.92); }
