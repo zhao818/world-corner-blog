@@ -58,22 +58,14 @@
       } catch (_) {}
     }
     send('pv');
+    if (/^\/(?:en\/)?inner\/?$/.test(location.pathname)) {
+      send('enter_inner');
+    }
     document.addEventListener('play', function (e) {
       if (e.target && e.target.tagName === 'AUDIO' && !fired.audio) {
         fired.audio = 1;
         send('audio_play');
       }
-    }, true);
-    document.addEventListener('click', function (e) {
-      var a = e.target && e.target.closest ? e.target.closest('a') : null;
-      if (!a || !a.href || fired.inner) return;
-      try {
-        var u = new URL(a.href, location.origin);
-        if (u.pathname.indexOf('/inner/') !== -1) {
-          fired.inner = 1;
-          send('enter_inner');
-        }
-      } catch (_) {}
     }, true);
   } catch (_) {}
 })();
