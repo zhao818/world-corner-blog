@@ -1,7 +1,7 @@
 ---
 title: "安卓应用下载"
 url: "/downloads/apps/"
-description: "安卓应用 APK 软件下载，包括世界一隅、工程填报、电熔焊机、数学冒险和远控随行。"
+description: "安卓应用 APK 软件下载，包括世界一隅、工程填报、电熔焊机、数学冒险、远控随行和轻图 CAD。"
 hideMeta: true
 ShowToc: false
 comments: false
@@ -34,7 +34,7 @@ build:
 {{< wc-app-download "welder" "welder" "/downloads/apps/icons/welder-brand.png" "通过蓝牙读取电熔焊机、查看设备状态。" "https://site.worldcorner.xyz/welder/" >}}
 {{< wc-app-download "math" "math-app" "/downloads/apps/icons/math-brand.png" "闯关学数学，支持错题训练和 AI 助教。" "/math/" >}}
 {{< wc-app-download "remoteCompanion" "remote-companion-app" "/downloads/apps/icons/remote-companion-brand.png" "在手机上远程控制电脑端 Antigravity 与 ZCODE，大字易操作，双平台随时切换。" "" >}}
-{{< wc-app-download "litecadPreview" "litecad-preview" "/icon-512.png" "手机端随身查看 CAD / DXF 图纸，与电脑版无缝衔接。" "/downloads/litecad/" >}}
+{{< wc-app-download "litecadPreview" "litecad-preview" "/icon-512.png" "手机端查看 CAD / DXF 图纸，另有 DXF 网页版和 Windows 安装版。" "/downloads/litecad/" >}}
 </div>
 <p class="app-download-all"><a href="/downloads/apps/">查看全部应用</a></p>
 
@@ -42,7 +42,7 @@ build:
 
 ### 苹果手机（iPhone / iPad）
 
-iOS 不支持直接安装 APK。用 **Safari** 打开 [世界一隅](/) 或 [数学冒险](/math/)，点底部分享按钮 → **「添加到主屏幕」**，即可获得全屏独立图标体验。
+iOS 不支持直接安装 APK。用 **Safari** 打开 [世界一隅](/) 或 [数学冒险](/math/)，点底部分享按钮 → **「添加到主屏幕」**，即可获得全屏独立图标体验。也可通过 Safari 访问 [轻图 CAD 网页版](/tools/litecad/)、[工程填报](https://site.worldcorner.xyz/collect.html) 和 [电熔焊机](https://site.worldcorner.xyz/welder/) 的网页入口；部分功能仍需登录、兼容设备或相应浏览器支持。
 
 ### 扫码下载
 

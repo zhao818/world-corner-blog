@@ -10,7 +10,7 @@
   <div class="app-download-actions">
     <a class="wc-download-primary" href="/downloads/apps/{{ $app.fileName }}" download aria-label="下载{{ $app.appName }}安卓版">下载安卓版</a>
     {{- with .Get 4 }}
-    <a class="wc-download-web" href="{{ . }}">打开网页版</a>
+    <a class="wc-download-web" href="{{ . }}">{{ if eq $key "litecadPreview" }}查看详情（含网页版与 Windows）{{ else }}打开网页版{{ end }}</a>
     {{- end }}
   </div>
 </article>

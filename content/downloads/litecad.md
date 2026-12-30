@@ -15,7 +15,9 @@ comments: false
 
 <p><strong><a href="/downloads/litecad/LiteCAD-DXF-Setup-0.1.20.exe" download>下载 Windows 安装版</a> · <a href="/downloads/apps/litecad-preview-v0.1.23.apk" download>下载安卓试用版</a></strong></p>
 
-版本 0.1.20 · 2.87 MiB · Windows 10/11，需已安装 Microsoft Edge。开图、量测和保存不需要联网。安装包未签名，Windows 可能显示「未知发布者」；请核对来源与校验值。
+Windows 0.1.20 · 2.87 MiB · Windows 10/11，需已安装 Microsoft Edge。开图、量测和保存不需要联网。安装包未签名，Windows 可能显示「未知发布者」；请核对来源与校验值。
+
+安卓试用版 0.1.23 · 4.35 MiB；安装前请核对安卓应用下载页的版本。
 
 <details><summary>安装包 SHA-256</summary><code>6bfd5e692a3e8000c89b0cdaa3162fa1444ea157fa895c4a6e28d2b7fdc9c9f1</code></details>
 
