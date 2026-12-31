@@ -723,13 +723,13 @@
     var unseen = posts.filter(function(p) { return p.images && p.images.length && !seenSnapshot[p.id]; }).length;
     var labelsZh = {
       morning: '🌅 早安漫游 · 优先为你挑了晨光山海与尚未看过的新图',
-      day: '☀️ 午后漫游 · 优先呈现明亮风景与阅读角落',
+      day: '☀️ 白天漫游 · 优先呈现明亮风景与阅读角落',
       evening: '🌆 黄昏漫游 · 优先为你铺上落日余晖与晚读角落',
       night: '🌙 夜读漫游 · 优先为你挑了静夜星河与暖光书桌'
     };
     var labelsEn = {
       morning: '🌅 Morning Discover · Morning light & unseen frames first',
-      day: '☀️ Afternoon Discover · Bright landscapes & reading corners first',
+      day: '☀️ Daytime Discover · Bright landscapes & reading corners first',
       evening: '🌆 Dusk Discover · Golden hour views & reading desks first',
       night: '🌙 Late-Night Discover · Night skies & warm study lamps first'
     };

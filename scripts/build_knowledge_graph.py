@@ -140,6 +140,14 @@ def main():
                 continue
                 
             permalink, is_en, section_dir = get_rel_permalink(file_path)
+            # Hugo explicit canonical path overrides the content filename.
+            explicit_url = fm.get("url")
+            if explicit_url is not None:
+                if not isinstance(explicit_url, str) or not re.fullmatch(r"/(?:[A-Za-z0-9_-]+/)+", explicit_url):
+                    raise ValueError(f"Unsupported explicit URL in {file_path}: {explicit_url!r}")
+                permalink = explicit_url
+            if permalink in articles:
+                raise ValueError(f"Duplicate canonical graph URL: {permalink}")
             section_name = SECTION_NAMES.get(section_dir, section_dir)
             
             tags = fm.get("tags") or []
