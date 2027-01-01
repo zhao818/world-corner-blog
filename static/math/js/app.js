@@ -1926,12 +1926,13 @@
   function renderLessonCard(level, unit) {
     var les = level.lesson;
     var qCount = session && session.totalGoal ? session.totalGoal : 4;
+    var canAppendPractice = session && (session.mode === 'level' || (session.mode === 'personal' && session.personalKind === 'practice'));
     $('btn-start-quiz').textContent = session && session.mode === 'personal' ? '明白了，开始练习' : '明白了，开始闯关！';
     $('lesson-kicker').textContent = (unit ? unit.title + ' · ' : '') + '第 ' + level.index + ' 关' + (level.isBoss ? ' · 🏆 BOSS 试炼' : '');
     $('lesson-title').textContent = level.icon + ' ' + level.title;
     var ov = $('lesson-overview-bar');
     if (ov) {
-      ov.textContent = '📌 本关学什么：' + (level.title || '核心概念') + ' · 共 ' + qCount + ' 题 · 看完下方原理即可开始闯关';
+      ov.textContent = '📌 本关学什么：' + (level.title || '核心概念') + ' · ' + (canAppendPractice ? '基础题 ' + qCount + ' 道；答错后可能追加同类练习' : '共 ' + qCount + ' 题') + ' · 看完下方原理即可开始闯关';
     }
     $('lesson-mascot').innerHTML = mascotSvg('happy');
     $('lesson-intro').classList.remove('adv-speaking');
@@ -2014,7 +2015,7 @@
 
     updatePlayHeader();
 
-    $('quiz-type-tag').textContent = q._isRetry ? '🔁 错题再战' : (q.typeLabel || '互动练习');
+    $('quiz-type-tag').textContent = q._isRetry ? (session.mode === 'level' ? '🔁 关末加练题' : session.mode === 'personal' ? '🔁 加练题' : '🔁 错题再战') : (q.typeLabel || '互动练习');
     $('btn-quiz-hint').hidden = !q.hint;
     $('quiz-prompt').innerHTML = q.promptHtml;
 
@@ -2536,7 +2537,7 @@
       if (mastery) {
         var progress = document.createElement('p');
         progress.textContent = mastery.cleared ? '已独立答对两道不同的题，自动移出错题本。' :
-          '错题巩固 ' + mastery.count + '/2，继续独立做对一道不同的题。';
+          '该知识点巩固 ' + mastery.count + '/2，继续独立做对一道不同的题。';
         $('feedback-detail').append(progress);
       }
       nextBtn.className = 'btn-3d btn-green full-btn';
@@ -2561,7 +2562,8 @@
         global.MathEngine.mathPlainText(res.feedbackHtml || q.explanationHtml).slice(0, 110)
       );
 
-      // 像多邻国一样：本关末尾自动追加一道“同知识点换新数”的重练题！
+      // 本关末尾自动追加一道同知识点重练题，只有实际追加时才提示。
+      var addedPracticeRetry = false;
       if (session.mode === 'review') {
         queueReviewFollowUp(q);
       } else if (session.personalKind !== 'challenge' && session.personalKind !== 'diagnostic' && !session.retrySkillsQueued[q.skillId]) {
@@ -2571,6 +2573,7 @@
         retryQ._reviewLevelTitle = q._reviewLevelTitle || (session.level && session.level.title);
         session.queue.push(retryQ);
         session.totalGoal += 1;
+        addedPracticeRetry = session.mode === 'level' || (session.mode === 'personal' && session.personalKind === 'practice');
       }
 
       drawer.className = 'feedback-drawer is-wrong';
@@ -2585,6 +2588,11 @@
           ? (mistake.updated ? '已更新错题本：同一知识点合并记录，已放到最上方。' : '已记入错题本。')
           : '错题暂未能保存到本机，刷新后可能会丢失。';
         $('feedback-detail').append(recorded);
+      }
+      if (addedPracticeRetry) {
+        var retryNotice = document.createElement('p');
+        retryNotice.textContent = (session.mode === 'level' ? '关末已追加' : '已追加') + ' 1 道同类练习；还剩 ' + session.queue.length + ' 道题。';
+        $('feedback-detail').append(retryNotice);
       }
       if ($('btn-feedback-tutor')) $('btn-feedback-tutor').hidden = false;
       nextBtn.className = 'btn-3d btn-red full-btn';
@@ -2699,6 +2707,21 @@
       (session.studyUnlocked ? ' · 学习会员已自动开通！' : '');
     $('complete-open-study').hidden = !session.studyUnlocked && session.mode !== 'personal';
     $('comp-acc').textContent = acc + '%';
+    var accLabel = $('comp-acc-label');
+    if (accLabel) accLabel.textContent = session.mode === 'review' ? '本次答题正确率' : '首答正确率';
+    var accNote = $('complete-accuracy-note');
+    if (accNote) {
+      var isReview = session.mode === 'review';
+      var denominator = isReview ? session.reviewAnswered : session.answeredFirstPass;
+      var numerator = isReview ? session.correctCount : session.answeredFirstPass - session.firstPassErrors;
+      accNote.hidden = !denominator;
+      accNote.textContent = denominator ? (numerator + '/' + denominator + (isReview ? '，含本次全部作答' : '，不含加练')) + '。' : '';
+    }
+    var rewardNote = $('complete-reward-note');
+    if (rewardNote) {
+      rewardNote.hidden = session.mode === 'personal' && !session.studyPoints && !session.studyUnlocked;
+      rewardNote.textContent = session.mode === 'personal' || reviewPending ? '学习积分用于开通学习会员。' : '经验提升段位；学习积分用于开通学习会员。';
+    }
     $('comp-time').textContent = formatDuration(elapsed);
 
     var noteEl = $('complete-xp-note');

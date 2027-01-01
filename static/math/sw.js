@@ -1,9 +1,10 @@
 /* 数学冒险离线缓存 Service Worker（纯本地运算题库支持断网闯关，API 走实时网络） */
-const CACHE_NAME = 'wc-math-shell-theme1';
+const CACHE_NAME = 'wc-math-shell-288664064a';
 const SHELL_CACHE = CACHE_NAME + '-atomic1';
 const PRECACHE_URLS = [
   'styles.css?v=bfdd7cf8',
   'advanced-explore.css?v=1bde4db8',
+  'industry-paths.css?v=2b491e1c',
   'party.css?v=c3051e4e',
   'theme.css?v=c5a503f3',
   'js/theme.js?v=c5a976d7',
@@ -30,7 +31,8 @@ const PRECACHE_URLS = [
   'js/party/scoring.js?v=99dd0baa',
   'js/party/costumes.js?v=d317ac8c',
   'js/small-bundle.js?v=ff1170f3',
-  'js/app.js?v=1fbfbb92',
+  'js/app.js?v=789ad60e',
+  'js/industry-paths.js?v=58d4b1f6',
   'js/push-reminder.js?v=d041a338'
 ];
 
