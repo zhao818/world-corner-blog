@@ -14,6 +14,7 @@ import json
 import yaml
 from pathlib import Path
 from collections import defaultdict
+from urllib.parse import urlsplit, urljoin
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 CONTENT_DIR = BASE_DIR / "content"
@@ -99,6 +100,30 @@ def get_rel_permalink(file_path):
     else:
         section_key = "root"
     return permalink, is_en, section_key
+
+def resolve_markdown_graph_target(source_url, href, articles):
+    """Resolve internal navigable URLs exactly; never guess by suffix."""
+    href = href.strip()
+    if not href or href.startswith(('#', '?', '///')):
+        return None
+    try:
+        parsed = urlsplit(href)
+        if parsed.scheme and parsed.scheme.lower() not in ('http', 'https'):
+            return None
+        if parsed.scheme and not parsed.netloc:
+            return None
+        if parsed.path.startswith('//'):
+            return None
+        if parsed.netloc and (parsed.hostname not in ('worldcorner.xyz', 'www.worldcorner.xyz') or parsed.username is not None or parsed.password is not None or parsed.port not in (None, 80, 443)):
+            return None
+        path = urlsplit(urljoin(source_url, parsed.path or '/')).path
+    except ValueError:
+        return None
+    if not path.startswith('/'):
+        return None
+    canonical = path.rstrip('/') + '/'
+    return canonical if canonical in articles else None
+
 
 def main():
     print("🚀 开始构建知识拓扑与双链关系网络...")
@@ -212,19 +237,7 @@ def main():
         # B. 提取标准 Markdown 内部链接 [text](/posts/...)
         md_links = re.findall(r'\[([^\]]+)\]\(([^)]+)\)', body)
         for text, href in md_links:
-            href_clean = href.split('#')[0].split('?')[0].strip()
-            if not href_clean:
-                continue
-            if not href_clean.endswith('/'):
-                href_clean += '/'
-            target_url = None
-            if href_clean in articles:
-                target_url = href_clean
-            else:
-                for a_url in articles:
-                    if href_clean.endswith(a_url) or a_url.endswith(href_clean):
-                        target_url = a_url
-                        break
+            target_url = resolve_markdown_graph_target(url, href, articles)
             if target_url and target_url != url:
                 found_targets.add((target_url, "link", text))
 
